@@ -1,6 +1,6 @@
 # BƯỚC 1: KIỂM KÊ NGUỒN VÀ ĐỐI CHIẾU KẾT QUẢ ENGINE V2 (B0, M1, M2)
 
-- **Thành viên thực hiện:** Huỳnh Chí Kiên — MSSV: `24520880` — Lớp/Nhóm: `DS317.R11` (Nhóm 03)
+- **Thành viên thực hiện:** Huỳnh Chí Kiên - MSSV: `24520880` - Lớp/Nhóm: `DS317.R11` (Nhóm 03)
 - **Thư mục lưu sản phẩm:** `06_Dong_Gop_Cac_Thanh_Vien/Thanh_Vien_04_HuynhChiKien/`
 - **Sản phẩm Bước 1:**
   1. [`buoc1_b0_m1_m2.csv`](buoc1_b0_m1_m2.csv) (`378` dòng × `14` cột)
@@ -27,7 +27,7 @@
    - Cell 3: Chạy `00_Baseline` (`Variant = B0`, 7 mô hình × 3 Folds).
    - Cell 4: Chạy `M1_Outlier` (`m1_a` = `Module1SpeedCap`, `m1_b` = `Module1SpeedConsistency`) và gọi `compare_m1_common_rows(...)` xuất `m1_common_rows_comparison.csv`.
    - Cell 5: Chạy `M2_Impute` với 4 biến thể `V1_Solo_Goc`, `V2_Solo_NoiSuy`, `V3_Solo_HinhHoc`, `V4_Full_Combined` (`RUN_M2_V0 = False`).
-2. **Báo cáo tổng hợp ablation:** `03_Bao_Cao_Va_Ket_Qua_Thuc_Nghiem/Tong_Hop_Ket_Qua_Thuc_Nghiem_Ablation_7_Module.md` (Phần 0, Phần 1 — Baseline `B0`, Phần 2 — `M1` và `M2`).
+2. **Báo cáo tổng hợp ablation:** `03_Bao_Cao_Va_Ket_Qua_Thuc_Nghiem/Tong_Hop_Ket_Qua_Thuc_Nghiem_Ablation_7_Module.md` (Phần 0, Phần 1 - Baseline `B0`, Phần 2 - `M1` và `M2`).
 
 ### 2.2. Danh sách 7 tệp `*_folds.csv` và `m1_common_rows_comparison.csv`
 Thư mục gốc: `05_Output_Cac_Notebook/07_Runner_Song_Song_1_Baseline_M1_M2_M3/results/`
@@ -71,7 +71,7 @@ Kiểm tra trực tiếp trên khóa `(Model, Fold, Eval_Q)`:
 
 | Tệp CSV | Số dòng | Số khóa trùng | Số dòng không ghép được với `B0` |
 | :--- | :---: | :---: | :---: |
-| `00_baseline_b0_folds.csv` | 21 | 0 | — (bảng chuẩn) |
+| `00_baseline_b0_folds.csv` | 21 | 0 | - (bảng chuẩn) |
 | `m1_outlier_m1_a_folds.csv` | 21 | 0 | 0 |
 | `m1_outlier_m1_b_folds.csv` | 21 | 0 | 0 |
 | `m2_impute_v1_solo_goc_folds.csv` | 21 | 0 | 0 |
@@ -96,6 +96,7 @@ Cần tách bạch rõ **hai phép đối chiếu độc lập** đối với Mo
 2. **Phép đối chiếu trên tập giao dòng chung `Common Rows` (`m1_common_rows_comparison.csv`):**
    - Được hàm `compare_m1_common_rows` trong Runner 1 tính trực tiếp từ `detailed_predictions/*.parquet` kết hợp `eval_meta_fold*.parquet` bằng phép giao 1-1 theo `row_id` giữa dự báo của `B0` và dự báo của `m1_a`/`m1_b`.
    - Đánh giá công bằng cả `B0` lẫn biến thể `M1` trên **cùng một tập dòng giao nhau** (`Common_Rows`), loại bỏ hoàn toàn sai lệch do khác mẫu. Các cột `Baseline_MAE_Common_hours`, `Variant_MAE_Common_hours`, `Delta_MAE_Common_hours`, `LE168_Delta_MAE_Common_hours`, `GT168_Delta_MAE_Common_hours` thuộc phép đối chiếu riêng này.
+   - **Phạm vi cột `Common_Rows`:** Xác minh trực tiếp từ `compare_m1_common_rows` (`Runner 1`, Cell 2) cho thấy `Common_Rows` (và `Fewer_Predicted_Rows`) là **số dòng toàn tập giao (`All`)**, không tách cột đếm riêng cho `LE_168h` hay `GT_168h`.
 
 ---
 
@@ -125,7 +126,7 @@ $$\Delta N_{\text{LE\_168h}} = 2{,}781{,}687 - 2{,}799{,}536 = -17{,}849\text{ (
 
 | Hạng mục kiểm kê | Trạng thái trong workspace cục bộ | Đường dẫn / Chi tiết thực tế xác minh | Ghi chú & Hành động cho bước sau |
 | :--- | :---: | :--- | :--- |
-| **`runner2_master_summary.csv`** (và `runner*_master_horizons.csv`) | **ĐÃ CÓ** | `05_Output_Cac_Notebook/08_Runner_Song_Song_2_M4_M5_M6_M7/results/runner2_master_summary.csv` (`43,339` bytes, `91 × 54`, đủ 4 module `M4_RTMA`, `M5_Selection`, `M6_AsymLoss`, `M7_Intervals`). Ngoài ra đã có `runner1_master_horizons.csv` (`283,946` bytes) và `runner2_master_horizons.csv` (`283,996` bytes). | Đủ điều kiện vẽ ngay các biểu đồ tổng hợp Engine v2 (`All`/`LE_168h`/`GT_168h` và Delta Ablation M1–M7) trên máy cục bộ. |
+| **`runner2_master_summary.csv`** (và `runner*_master_horizons.csv`) | **ĐÃ CÓ** | `05_Output_Cac_Notebook/08_Runner_Song_Song_2_M4_M5_M6_M7/results/runner2_master_summary.csv` (`43,339` bytes, `91 × 54`, đủ 4 module `M4_RTMA`, `M5_Selection`, `M6_AsymLoss`, `M7_Intervals`). Ngoài ra đã có `runner1_master_horizons.csv` (`283,946` bytes) và `runner2_master_horizons.csv` (`283,996` bytes). | Đủ điều kiện vẽ ngay các biểu đồ tổng hợp Engine v2 (`All`/`LE_168h`/`GT_168h` và Delta Ablation M1-M7) trên máy cục bộ. |
 | **`detailed_predictions/*.parquet`** | **THIẾU** | Cả `05_Output_Cac_Notebook/07_Runner_Song_Song_1_Baseline_M1_M2_M3/detailed_predictions/` và `08_Runner_Song_Song_2_M4_M5_M6_M7/detailed_predictions/` chỉ có `.gitkeep` (0 tệp `.parquet`). Bị chặn bởi `.gitignore` dòng 40 (`05_Output_Cac_Notebook/**/detailed_predictions/*.parquet`). | Chưa thể vẽ biểu đồ residual cấp dòng cục bộ; cần chạy hoặc trích xuất từ output Kaggle / Google Drive nhóm. |
-| **Trọng số mô hình đã lưu (Engine v2)** | **THIẾU (chưa có trong workspace cục bộ)** | Dù `README.md` có nhắc `runner1_saved_models.zip` (`72.98 MB`) và `runner2_saved_models.zip` (`74.40 MB`), nhưng `.gitignore` dòng 45 chặn `runner*_saved_models.zip` và kiểm tra đĩa xác nhận **không có** hai gói `.zip` này trong repo; cả hai thư mục `saved_models/` của Runner 1 & Runner 2 chỉ có `.gitkeep`. Hiện trong workspace chỉ có `274` tệp metadata/tham số mỗi runner (`parameters/*_meta.json` + `parameters_summary.csv`) và trọng số Ridge cũ của BTVN (`ridge_raw_cc_model.joblib`, `scaler_raw_cc.joblib` — **không phải** trọng số Engine v2). | Cần tải `runner1_saved_models.zip` / `runner2_saved_models.zip` từ Google Drive nhóm hoặc mount trực tiếp trên Kaggle trước khi chạy SHAP. |
-| **Dữ liệu test cho SHAP (`q4.parquet` / `test.parquet`)** | **THIẾU (tập đầy đủ bị `.gitignore`)** | Không có `q1.parquet..q4.parquet`, `train.parquet`, `test.parquet` hay `weather_rtma_2025_sidecar/` trong workspace (`.gitignore` dòng 12, 18–29). Workspace chỉ có mẫu demo `DS317_R11_Nhom03_HoSoNopDoAn/04_Data/demo_sample_3000.csv` & `.parquet` (`3,000 × 39`, trích từ mẫu BT5 với `berth_lon`, `berth_lat` và 10 cột `rtma_*` đang là `NaN` placeholder) và `ais_sample_clustering_outlier.parquet` (mẫu BT5). | Không dùng mẫu BT5/placeholder để tính SHAP chính thức; cần chạy script SHAP trên Kaggle (mount `noaa-ais-2025-full-year-tin-x-l-nn-tng` + `dataset-noaa-rtma-2025`) với trọng số Engine v2 đã tải/mount. |
+| **Trọng số mô hình đã lưu (Engine v2)** | **THIẾU (chưa có trong workspace cục bộ)** | Dù `README.md` có nhắc `runner1_saved_models.zip` (`72.98 MB`) và `runner2_saved_models.zip` (`74.40 MB`), nhưng `.gitignore` dòng 45 chặn `runner*_saved_models.zip` và kiểm tra đĩa xác nhận **không có** hai gói `.zip` này trong repo; cả hai thư mục `saved_models/` của Runner 1 & Runner 2 chỉ có `.gitkeep`. Hiện trong workspace chỉ có `274` tệp metadata/tham số mỗi runner (`parameters/*_meta.json` + `parameters_summary.csv`) và trọng số Ridge cũ của BTVN (`ridge_raw_cc_model.joblib`, `scaler_raw_cc.joblib` - **không phải** trọng số Engine v2). | Cần tải `runner1_saved_models.zip` / `runner2_saved_models.zip` từ Google Drive nhóm hoặc mount trực tiếp trên Kaggle trước khi chạy SHAP. |
+| **Dữ liệu test cho SHAP (`q4.parquet` / `test.parquet`)** | **THIẾU (tập đầy đủ bị `.gitignore`)** | Không có `q1.parquet..q4.parquet`, `train.parquet`, `test.parquet` hay `weather_rtma_2025_sidecar/` trong workspace (`.gitignore` dòng 12, 18-29). Workspace chỉ có mẫu demo `DS317_R11_Nhom03_HoSoNopDoAn/04_Data/demo_sample_3000.csv` & `.parquet` (`3,000 × 39`, trích từ mẫu BT5 với `berth_lon`, `berth_lat` và 10 cột `rtma_*` đang là `NaN` placeholder) và `ais_sample_clustering_outlier.parquet` (mẫu BT5). | Không dùng mẫu BT5/placeholder để tính SHAP chính thức; cần chạy script SHAP trên Kaggle (mount `noaa-ais-2025-full-year-tin-x-l-nn-tng` + `dataset-noaa-rtma-2025`) với trọng số Engine v2 đã tải/mount. |
