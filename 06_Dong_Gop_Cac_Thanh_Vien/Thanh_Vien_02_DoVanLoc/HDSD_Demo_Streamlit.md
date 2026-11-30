@@ -35,10 +35,10 @@ python -m streamlit run 06_Dong_Gop_Cac_Thanh_Vien/Thanh_Vien_02_DoVanLoc/app.py
 ```
 
 Ứng dụng mở tại `http://localhost:8501` (hoặc bấm đúp `Mo_Web_Demo.bat`) với 4 tab phục vụ Trung tâm Điều độ Cầu bến:
-1. **Điều độ Cầu Bến (JIT):** Suy luận Predicted ATA, khoảng an toàn 90%, cảnh báo rủi ro (`XANH`/`VÀNG`/`ĐỎ`), biểu đồ Gantt phát hiện xung đột bến, hàng đợi 3 nhóm chân trời (`< 24h`, `24h - 72h`, `72h - 168h`), ước tính Demurrage/ILWU và xuất file `.csv`.
-2. **Theo dõi Hành trình & Sai số:** Bản đồ vị trí tàu và đánh giá độ chính xác theo 3 nhóm chân trời.
-3. **Giám sát Dữ liệu & Cảnh báo:** Cảnh báo sức khỏe dữ liệu đo trực tiếp trên luồng đang nạp (độ phủ RTMA, tọa độ bến, tỷ trọng `> 168h`, lỗi vận tốc/trùng lặp, biến động quý), Radar chất lượng dữ liệu và xu hướng 4 Quý.
-4. **Phân tích Đội tàu & Lưu lượng:** Yếu tố ảnh hưởng ETA, phân bổ chân trời, bản đồ đội tàu Cargo/Tanker.
+1. **Điều độ Cầu Bến (Chính):** Giao diện tác nghiệp chính hiển thị giờ cập bến dự kiến, khung giờ an toàn 90%, cảnh báo lệch lịch (`XANH`/`VÀNG`/`ĐỎ`), biểu đồ Gantt phát hiện trùng giờ bến, lọc theo khung thời gian đến (`Dưới 24 giờ`, `24 - 72 giờ`, `3 - 7 ngày`), tính phí lưu tàu/bốc xếp và xuất file `.csv`.
+2. **Mô phỏng Kịch bản & Hành trình:** Thử nghiệm thay đổi vận tốc, cự ly, mớn nước, gió biển (What-if Simulation), bản đồ tuyến tàu -> bến đích và bảng độ chính xác thực tế.
+3. **Giám sát Dữ liệu & Cảnh báo:** Cảnh báo sức khỏe dữ liệu đo trực tiếp trên luồng AIS, Radar chất lượng dữ liệu và xu hướng 4 Quý.
+4. **Thống kê Đội tàu & Lưu lượng:** Yếu tố ảnh hưởng ETA, phân bổ thời gian cập bến, bản đồ tàu hàng/tàu dầu.
 
 > **Chế độ Kỹ thuật / Đối soát Báo cáo:** Công tắc ở cuối sidebar (mặc định TẮT) cho phép mở khóa các bảng đối soát kỹ thuật (chuỗi biến đổi đặc trưng `X`, đường dẫn trọng số, bảng 6 chiều DAMA chi tiết và bảng thực nghiệm `Runner_v2/`).
 
