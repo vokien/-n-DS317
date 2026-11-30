@@ -17,13 +17,13 @@ Trong quá trình nghiên cứu khoa học và phát triển mô hình lớn, vi
 
 | STT | Tên Notebook | Module nghiên cứu | Nội dung kỹ thuật và thuật toán | Phân công phụ trách |
 | :-: | :--- | :---: | :--- | :--- |
-| 1 | `DS317_Thuc_Nghiem_00_Baseline.ipynb` | **Baseline B0** | Huấn luyện mô hình cơ sở Ridge Regression, Random Forest và GBDT trên tập thuộc tính gốc để làm mốc đối chứng tối thiểu ($MAE \approx 24.94h$ ở tầng $\le 168h$). | **Võ Đình Kiên & Trần Hồng Lĩnh** |
+| 1 | `DS317_Thuc_Nghiem_00_Baseline.ipynb` | **Baseline B0** | Huấn luyện 7 mô hình Engine v2 (`LightGBM`, `XGBoost`, `CatBoost`, `Bi-LSTM`, `PatchTST`, `TFT`, `ST-GNN`) trên tập thuộc tính gốc để làm mốc đối chứng ($MAE \approx 23.78h - 24.94h$ ở tầng $\le 168h$). | **Võ Đình Kiên & Trần Hồng Lĩnh** |
 | 2 | `DS317_Thuc_Nghiem_M1_Loc_Ngoai_Lai.ipynb` | **Module M1** | Khảo sát thuật toán lọc ngoại lai theo quy tắc IQR truyền thống (M1-A) và IQR thích ứng theo phân loại tàu hàng hải (M1-B). | **Huỳnh Chí Kiên** |
 | 3 | `DS317_Thuc_Nghiem_M2_Dien_Khuyet.ipynb` | **Module M2** | Đánh giá 4 chiến lược điền khuyết giá trị thiếu: M2-V1 (Group Median gốc), M2-V2 (Nội suy chuỗi thời gian tuyến tính), M2-V3 (Ước lượng hình học cự ly bến), M2-V4 (Kết hợp đa phương pháp). | **Đỗ Văn Lộc** |
 | 4 | `DS317_Thuc_Nghiem_M3_Tao_Dac_Trung.ipynb` | **Module M3** | Đánh giá hiệu quả của 6 nhóm đặc trưng tương tác: G1 Động học ($sog \times \cos(heading)$), G2 Không gian bến, G3 Thân vỏ ($length \times width \times draft$), G4 Lịch sử hành trình, G5 Tương tác phi tuyến, G6 Kết hợp toàn bộ. | **Quách Tuấn Kiệt** |
 | 5 | `DS317_Thuc_Nghiem_M4_Thoi_Tiet_RTMA.ipynb` | **Module M4** | Đánh giá tác động của 32 đặc trưng khí tượng NOAA RTMA 2025 (vận tốc gió ngược chiều, gió ngang, nhiệt độ mặt biển, áp suất khí quyển) đến độ chính xác ETA. | **Võ Đình Kiên** |
 | 6 | `DS317_Thuc_Nghiem_M5_Chon_Loc_Dac_Trung.ipynb` | **Module M5** | Thử nghiệm các chiến lược lựa chọn đặc trưng: xếp hạng độ tương hỗ thông tin (Mutual Information top 16, top 12) kết hợp biến đổi hàm logarithm $log1p(x)$ cho các biến phân phối lệch. | **Nguyễn Hữu Bảo Lộc** |
-| 7 | `DS317_Thuc_Nghiem_M6_Mat_Mat_Bat_Doi_Xung.ipynb` | **Module M6** | Thử nghiệm hàm mất mát bất đối xứng (Asymmetric Loss) phạt nặng trường hợp dự báo trễ tàu (Underprediction) so với dự báo sớm (Overprediction) với các hệ số $\alpha \in \{0.5, 1.0, 2.0\}$. | **Trần Hồng Lĩnh** |
+| 7 | `DS317_Thuc_Nghiem_M6_Mat_Mat_Bat_Doi_Xung.ipynb` | **Module M6** | Thử nghiệm hàm mất mát bất đối xứng (Asymmetric Loss) phạt nặng trường hợp dự báo sớm (`Underprediction`: $\hat{y} < y$, tàu đến muộn hơn dự kiến) so với dự báo trễ với các hệ số $\alpha \in \{0.5, 1.0, 1.5, 2.0, 2.5\}$. | **Trần Hồng Lĩnh** |
 | 8 | `DS317_Thuc_Nghiem_M7_Gom_Cum_Khoang_Sai_So.ipynb` | **Module M7** | Thiết lập khoảng tin cậy conformal không tham số (Conformal Prediction) và phân cụm sai số thích ứng (Adaptive Error Clustering) đảm bảo độ phủ $PICP \ge 90\%$. | **Lê Sỹ Liêm** |
 
 ---

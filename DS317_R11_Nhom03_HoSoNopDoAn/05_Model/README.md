@@ -29,8 +29,8 @@ Dữ liệu mô hình được tổ chức phân tầng rõ ràng giữa "Tham s
 | Phân hệ thực nghiệm | Số lượng tham số (`parameters/`) | Số lượng trọng số (`saved_models/`) | Định dạng lưu trữ | Mô hình đại diện |
 | :--- | :---: | :---: | :---: | :--- |
 | **Baseline Ridge** | 2 tệp | 2 tệp | `.joblib`, `.json`, `.csv` | Scikit-learn Ridge Regression & StandardScaler |
-| **Runner 1 (Baseline, M1, M2, M3)** | 274 tệp | 273 tệp (trong gói zip 72.98 MB) | `.cbm`, `.txt`, `.json`, `.pt`, `.joblib` | CatBoost, LightGBM, XGBoost, Random Forest, Ridge, Bi-LSTM |
-| **Runner 2 (M4, M5, M6, M7)** | 274 tệp | 273 tệp (trong gói zip 74.40 MB) | `.cbm`, `.txt`, `.json`, `.pt`, `.joblib` | CatBoost AsymLoss, XGBoost, LightGBM, Conformal Models |
+| **Runner 1 (Baseline, M1, M2, M3)** | 274 tệp | 273 tệp (trong gói zip 72.98 MB) | `.cbm`, `.txt`, `.json`, `.pt`, `.joblib` | LightGBM, XGBoost, CatBoost, Bi-LSTM, PatchTST, TFT, ST-GNN |
+| **Runner 2 (M4, M5, M6, M7)** | 274 tệp | 273 tệp (trong gói zip 74.40 MB) | `.cbm`, `.txt`, `.json`, `.pt`, `.joblib` | LightGBM, XGBoost, CatBoost, Bi-LSTM, PatchTST, TFT, ST-GNN (M4, M5, M6 AsymLoss, M7 Conformal) |
 | **TỔNG CỘNG** | **550 tệp** | **548 tệp trọng số** | - | **Đầy đủ 100% ma trận thực nghiệm Engine v2** |
 
 ---

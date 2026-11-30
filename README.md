@@ -8,7 +8,7 @@ Kho lưu trữ tổng hợp toàn bộ bài tập, tài liệu quản lý, mã n
 
 - **Bài toán:** Dự báo thời gian hành trình còn lại đến khi cập cảng (`Target_Hours`, đơn vị giờ) đối với tàu hàng (`Cargo`, VesselType `70-79`) và tàu chở dầu (`Tanker`, VesselType `80-89`) tại vùng biển Hoa Kỳ năm 2025.
 - **Dữ liệu sử dụng:**
-  - **NOAA AIS 2025 (Full Year, Q1-Q4):** `320,776,922` bản ghi thô trước chia (`pre-split`); `256,935,254` bản ghi thô sau chia (`01_ban_tho_18_thuoc_tinh`: `209,615,498` train + `47,319,756` test); và `92,681,850` bản ghi đã chuẩn hóa (`02_ban_nen_tang_22_thuoc_tinh` / `03_ban_tien_xu_ly_27_thuoc_tinh`: `68,489,376` train + `24,192,474` test).
+  - **NOAA AIS 2025 (Full Year, Q1-Q4):** `320,776,922` bản ghi thô gốc (`pre-split`) -> `208,622,888` bản ghi thô sau chia quý (`01_ban_tho_18_thuoc_tinh`: `161,303,132` Q1-Q3 + `47,319,756` Q4) -> `96,998,859` bản ghi đã chuẩn hóa (`03_ban_tien_xu_ly_27_thuoc_tinh`: `72,806,385` Q1-Q3 + `24,192,474` Q4).
   - **NOAA RTMA 2025 Sidecar:** Dữ liệu thời tiết hàng hải phục vụ Module 4 (`M4_RTMA`).
 - **7 Mô hình đối sánh:** `LightGBM`, `XGBoost`, `CatBoost`, `Bi-LSTM`, `TFT`, `PatchTST`, `ST-GNN`.
 - **Giao thức đánh giá (Engine v2 - 3-Fold Expanding Window):**

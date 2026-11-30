@@ -33,7 +33,7 @@ conda activate ds317_maritime_env
 Mã nguồn gốc được duy trì tập trung tại [`02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/`](../../02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/) để tránh nhân bản trùng lặp trong quá trình phát triển:
 
 1. **Giai đoạn 1 - Tiền xử lý, Kiểm kê DAMA & Baseline Ridge ([`01_Pipeline_Tien_Xu_Ly_Va_BTVN/`](../../02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/01_Pipeline_Tien_Xu_Ly_Va_BTVN/)):**
-   - `DS317_01_Pipeline_Tien_Xu_Ly_Du_Lieu.ipynb`: Chuẩn hóa luồng thô 320.78M pre-split / 256.94M `RAW18` sang `Base22` và `Prep27` (`92.68M` dòng).
+   - `DS317_01_Pipeline_Tien_Xu_Ly_Du_Lieu.ipynb`: Chuẩn hóa luồng thô 320.78M pre-split -> `208,622,888` dòng `RAW_18` sang `Base22` và `PREP_27` (`96,998,859` dòng).
    - `DS317_02_Kham_Pha_Kiem_Ke_Chat_Luong.ipynb`: Kiểm kê DAMA 6 chiều và thống kê phân tầng `RAW18` vs `Prep27`.
    - `DS317_03_Kiem_Chung_Lua_Chon_Dac_Trung.ipynb`: Kiểm chứng đa cộng tuyến Pearson & chọn lọc đặc trưng.
    - `DS317_04_Huan_Luyen_Mo_Hinh_Co_So_Baseline.ipynb`: Đối chứng tuyến tính `Dummy` & `Ridge` trên `RAW_CC`.

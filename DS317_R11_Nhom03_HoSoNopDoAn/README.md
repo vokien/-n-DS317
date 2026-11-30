@@ -3,7 +3,7 @@
 Thư mục này tập hợp toàn diện các sản phẩm nghiệm thu cuối kỳ của **Nhóm 03** theo đúng cấu trúc 8 thư mục con quy định của học phần **DS317 - Khai phá dữ liệu trong doanh nghiệp**, Trường Đại học Công nghệ Thông tin (ĐHQG-HCM).
 
 - **Đề tài:** Dự báo thời điểm cập cảng của tàu biển thay thế ETA tự khai báo (*Prediction of Vessel Port Arrival Time Replacing Self-Reported ETA*)
-- **Dữ liệu nghiên cứu:** NOAA AIS 2025 (`256.94M` bản tin thô, `92.68M` bản ghi nền tảng) kết hợp thời tiết NOAA RTMA 2025.
+- **Dữ liệu nghiên cứu:** NOAA AIS 2025 (`208,622,888` bản ghi `RAW_18`, `96,998,859` bản ghi sạch `PREP_27`) kết hợp thời tiết NOAA RTMA 2025.
 - **Engine thực nghiệm:** Engine v2 chính thức (7 mô hình x 13 biến thể x 3-Fold Time-based Cross Validation).
 
 ---

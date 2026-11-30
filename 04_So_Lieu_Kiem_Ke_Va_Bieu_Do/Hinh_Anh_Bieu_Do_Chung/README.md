@@ -9,7 +9,7 @@ Thư mục này chứa toàn bộ các biểu đồ phân tích dữ liệu, b�
 | STT | Tên tệp tin | Định dạng | Dung lượng | Ý nghĩa và Vị trí sử dụng trong Báo cáo |
 | :-: | :--- | :---: | :-: | :--- |
 | 1 | `Hinh1_Phan_Phoi_Target_Hours.png` | PNG | ~258 KB | Biểu đồ phân phối biến mục tiêu `Target_Hours` (thể hiện phân phối lệch phải rõ rệt và lý do phân tầng 168 giờ). Sử dụng tại **Mục 3.2 Báo cáo**. |
-| 2 | `Hinh2_Scatter_Dist_vs_Target.png` | PNG | ~1.37 MB | Đồ thị phân tán giữa Cự ly đến bến (`Dist_To_Berth_NM`) và `Target_Hours` (minh họa tương quan tuyến tính mạnh $r = +0.50971$). Sử dụng tại **Mục 3.3 Báo cáo**. |
+| 2 | `Hinh2_Scatter_Dist_vs_Target.png` | PNG | ~1.37 MB | Đồ thị phân tán giữa Cự ly đến bến (`Dist_To_Berth_NM`) và `Target_Hours` (minh họa tương quan trên tập mẫu ban đầu; số liệu toàn cục chuẩn xem tại `02_DS317_02_Kham_Pha_DAMA_26_Dac_Trung/CORRELATION/`). Sử dụng tại **Mục 3.3 Báo cáo**. |
 | 3 | `Hinh3_Boxplot_SOG_Draft_Cargo_vs_Tanker.png` | PNG | ~177 KB | Biểu đồ hộp so sánh vận tốc $sog$ và mớn nước $draft$ giữa 2 nhóm tàu trọng điểm: Tàu chở hàng rời (Cargo) và Tàu chở dầu (Tanker). Sử dụng tại **Mục 3.4 Báo cáo**. |
 | 4 | `Hinh4_Mat_Do_Dia_Khong_Gian.png` | PNG | ~1.24 MB | Bản đồ nhiệt mật độ vị trí tàu biển NOAA AIS 2025 dọc bờ biển và các cụm cảng lớn của Hoa Kỳ. Sử dụng tại **Mục 3.1 Báo cáo**. |
 | 5 | `Hinh8_1_So_Do_Time_Based_Split.png` | PNG | ~704 KB | Sơ đồ kỹ thuật phân chia tập dữ liệu theo thời gian ($Time-based Split$): Q1-Q3 dùng cho Train/Val (K-Fold), Q4 dùng cho Holdout Test độc lập. Sử dụng tại **Mục 4.2 Báo cáo**. |

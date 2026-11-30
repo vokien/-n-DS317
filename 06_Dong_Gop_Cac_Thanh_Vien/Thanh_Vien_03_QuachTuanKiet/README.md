@@ -21,7 +21,7 @@
 ### 2.1. Đã có sẵn - KHÔNG phân công (chỉ sử dụng/trích dẫn)
 - Dữ liệu mẫu Demo (3,000 dòng, 39 cột): [`demo_sample_3000.csv`](../../DS317_R11_Nhom03_HoSoNopDoAn/04_Data/demo_sample_3000.csv), [`.parquet`](../../DS317_R11_Nhom03_HoSoNopDoAn/04_Data/demo_sample_3000.parquet).
 - Kiểm kê dữ liệu: [`Lab3_DS317.R11_Nhom03_DataInventory.xlsx`](../../01_Bai_Tap_Ve_Nha_Chinh_Thuc/BT3_Thuyet_Minh_De_Tai/Lab3_DS317.R11_Nhom03_DataInventory.xlsx).
-- Đo lường DAMA: [`06_.../DAMA/`](../../05_Output_Cac_Notebook/06_DS317_Tong_Hop_Xuat_So_Lieu_BTVN/DAMA/) (8 tệp), [`02_DS317_02_Kham_Pha_DAMA_26_Dac_Trung/`](../../05_Output_Cac_Notebook/02_DS317_02_Kham_Pha_DAMA_26_Dac_Trung/README.md) (30 tệp), từ điển RAW18/PREP27 trong `DICTIONARY/`.
+- Đo lường DAMA chuẩn hóa (bộ duy nhất): [`02_DS317_02_Kham_Pha_DAMA_26_Dac_Trung/`](../../05_Output_Cac_Notebook/02_DS317_02_Kham_Pha_DAMA_26_Dac_Trung/README.md) (29 tệp, gồm `dama_comparison_raw_vs_prep27.csv`, từ điển RAW18/PREP27 trong `DICTIONARY/` và tương quan trong `CORRELATION/`).
 - Báo cáo module M3: [`Bao_cao_Modules/`](../../03_Bao_Cao_Va_Ket_Qua_Thuc_Nghiem/Bao_cao_Modules/README.md).
 
 ---
