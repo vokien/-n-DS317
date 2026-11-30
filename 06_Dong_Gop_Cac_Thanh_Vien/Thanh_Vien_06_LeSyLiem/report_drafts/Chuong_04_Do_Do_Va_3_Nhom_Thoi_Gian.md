@@ -8,7 +8,7 @@
 
 ## 4.1. Bộ Độ đo Đánh giá Chung của Nhóm (Engine v2)
 
-Mỗi thử nghiệm đều được đánh giá qua **3 chu kỳ thời gian nối tiếp (`Folds`)**: `Fold_1 (Q1-Q2 -> Q3)`, `Fold_2 (Q1-Q3 -> Q4)`, `Fold_3 (Q1-Q4 -> Q5)`, rồi lấy trung bình để bảo đảm mô hình không bị "học tủ" theo một mùa. Bộ độ đo chung gồm 3 nhóm chính:
+Mỗi thử nghiệm đều được đánh giá qua **3 chu kỳ thời gian mở rộng (`Folds`)**: `Fold_1 (Train Q1 -> Eval Q2)`, `Fold_2 (Train Q1+Q2 -> Eval Q3)`, `Fold_3 (Train Q1+Q2+Q3 -> Eval Q4)`, rồi lấy trung bình để bảo đảm mô hình không bị "học tủ" theo một mùa. Bộ độ đo chung gồm 3 nhóm chính:
 
 | Nhóm đánh giá | Độ đo chính | Giải thích đơn giản và ý nghĩa thực tế |
 |---|---|---|
