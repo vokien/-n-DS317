@@ -37,7 +37,7 @@ def render_tab2_simulation_and_tracking(
     # Phan Simulation duoc tach rieng hoan toan vao Tab 2
     with st.container(border=True):
         st.markdown(f"**Thử nghiệm giả lập (What-if) cho tàu `{v_id}`**")
-        s1, s2, s3, s4, s5 = st.columns(5)
+        s1, s2, s3, s4, s5 = st.columns(5, vertical_alignment="bottom")
         sog_new = s1.slider("Vận tốc (hải lý/giờ)", 1.0, 35.0, float(np.clip(sog_orig, 1.0, 35.0)), 0.1, key=f"sim_sog_{selected_idx}")
         dist_new = s2.slider("Cự ly còn lại (hải lý)", 1.0, 2300.0, float(np.clip(dist_orig, 1.0, 2300.0)), 1.0, key=f"sim_dist_{selected_idx}")
         draft_new = s3.slider("Mớn nước (m)", 1.0, 22.0, float(np.clip(draft_orig, 1.0, 22.0)), 0.1, key=f"sim_draft_{selected_idx}")

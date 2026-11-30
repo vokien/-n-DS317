@@ -40,7 +40,7 @@ def _assign_berths_and_conflicts(
     df_pred: pd.DataFrame,
     berth_cfg: Dict[str, List[str]],
     turnaround_buf_h: float,
-    horizon_filter: str = "Tất cả tàu trong 7 ngày tới",
+    horizon_filter: str = "Tất cả (trong 7 ngày)",
     max_vessels: int = 12,
 ) -> pd.DataFrame:
     """Lap hang doi cap ben JIT theo 3 khung thoi gian va phat hien trung lich tren cung ben."""
@@ -53,7 +53,7 @@ def _assign_berths_and_conflicts(
     else:
         latest = df_pred.drop_duplicates(subset=["Vessel_Hash_ID"]).copy()
 
-    if horizon_filter == "Tất cả tàu trong 7 ngày tới":
+    if horizon_filter == "Tất cả (trong 7 ngày)":
         buckets: List[pd.DataFrame] = []
         per_group = max(3, max_vessels // 3)
         for h_grp in (
@@ -221,32 +221,40 @@ def render_tab1_dispatch(
         st.success(f"**Đúng kế hoạch:** Tàu `{v_id}` nằm trong biên an toàn tại **{berth_name}**, giữ nguyên lịch cập bến.")
 
     st.markdown("---")
-    c_p1, c_p2, c_p3, c_p4 = st.columns(4)
+    c_p1, c_p2, c_p3, c_p4 = st.columns(4, vertical_alignment="bottom")
     demurrage_rate = c_p1.number_input(
-        "Phí lưu tàu chậm bến (USD/ngày)",
+        "Phí lưu tàu (USD/ngày)",
         min_value=5000,
         max_value=120000,
         value=int(cfg["business"]["demurrage_usd_per_day_default"]),
         step=500,
-        help="Chi phí thuê/lưu tàu (Demurrage) trung bình khoảng 15,800 - 90,500 USD/ngày",
+        help="Chi phí thuê/lưu tàu chậm bến (Demurrage) trung bình 15,800 - 90,500 USD/ngày",
     )
     ilwu_rate = c_p2.number_input(
-        "Đơn giá nhân công bốc xếp (USD/giờ/người)",
+        "Giá bốc xếp (USD/giờ)",
         min_value=20.0,
         max_value=150.0,
         value=float(cfg["business"]["ilwu_labor_usd_per_hour"]),
         step=1.0,
-        help="Tham chiếu đơn giá công nhân cảng ILWU (56.85 USD/giờ/người)",
+        help="Đơn giá nhân công bốc xếp tham chiếu ILWU (56.85 USD/giờ/người)",
     )
-    gang_size = c_p3.number_input("Số công nhân / tổ bốc xếp", 4, 40, int(cfg["business"]["default_gang_size"]), 2)
+    gang_size = c_p3.number_input(
+        "Số công nhân / tổ",
+        4,
+        40,
+        int(cfg["business"]["default_gang_size"]),
+        2,
+        help="Số công nhân trong một tổ bốc xếp cầu tàu",
+    )
     h_filter = c_p4.selectbox(
-        "Lọc theo thời gian dự kiến cập bến",
+        "Khung thời gian đến",
         options=[
-            "Tất cả tàu trong 7 ngày tới",
+            "Tất cả (trong 7 ngày)",
             "Dưới 24 giờ (Sắp cập bến)",
             "24 - 72 giờ (Vùng duyên hải)",
             "3 - 7 ngày (Ngoài khơi)",
         ],
+        help="Lọc danh sách tàu theo thời gian dự kiến cập bến",
     )
 
     view_df = _assign_berths_and_conflicts(
