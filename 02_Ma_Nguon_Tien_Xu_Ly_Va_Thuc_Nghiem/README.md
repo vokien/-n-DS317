@@ -21,8 +21,8 @@ Hệ thống mã nguồn được tổ chức theo 3 tầng kiến trúc phục 
 
 | STT | Phân hệ mã nguồn | Số lượng Notebook | Mục đích & Đặc tính kỹ thuật | Output tương ứng trong `05_Output_Cac_Notebook/` |
 | :-: | :--- | :---: | :--- | :--- |
-| 1 | [`01_Pipeline_Tien_Xu_Ly_Va_BTVN/`](01_Pipeline_Tien_Xu_Ly_Va_BTVN/README.md) | 6 Notebook | Xử lý Big Data phân tán 2-Pass trên dữ liệu thô (256.94M dòng), tạo 3 phiên bản dữ liệu (Bản thô 18, Bản nền tảng 22, Bản tiền xử lý 27), kiểm toán 6 chiều DAMA, tích hợp thời tiết RTMA và xuất số liệu BTVN. | `01_...` đến `06_...` |
-| 2 | [`02_Runner_Song_Song_Chinh_Thuc_v2/`](02_Runner_Song_Song_Chinh_Thuc_v2/README.md) | 2 Notebook | **Engine v2 chính thức của đồ án**: Chạy song song 2 Runner huấn luyện 7 thuật toán (Ridge, RF, LightGBM, XGBoost, CatBoost, Bi-LSTM, Conformal) x 13 biến thể Ablation x 3-Fold Time-based Split. | `07_Runner_Song_Song_1_Baseline_M1_M2_M3/` & `08_Runner_Song_Song_2_M4_M5_M6_M7/` |
+| 1 | [`01_Pipeline_Tien_Xu_Ly_Va_BTVN/`](01_Pipeline_Tien_Xu_Ly_Va_BTVN/README.md) | 6 Notebook | Xử lý Big Data phân tán 2-Pass từ dữ liệu thô (`208,622,888` dòng `RAW_18` sau chia quý), tạo 3 phiên bản dữ liệu, kiểm toán 6 chiều DAMA (`96,998,859` dòng `PREP_27`), tích hợp thời tiết RTMA và xuất số liệu BTVN. | `01_...` đến `06_...` |
+| 2 | [`02_Runner_Song_Song_Chinh_Thuc_v2/`](02_Runner_Song_Song_Chinh_Thuc_v2/README.md) | 2 Notebook | **Engine v2 chính thức của đồ án**: Chạy song song 2 Runner huấn luyện 7 thuật toán (`LightGBM`, `XGBoost`, `CatBoost`, `Bi-LSTM`, `PatchTST`, `TFT`, `ST-GNN`) x 13 biến thể Ablation x 3-Fold Time-based Split. | `07_Runner_Song_Song_1_Baseline_M1_M2_M3/` & `08_Runner_Song_Song_2_M4_M5_M6_M7/` |
 | 3 | [`03_Notebook_Tach_Le_Tung_Module/`](03_Notebook_Tach_Le_Tung_Module/README.md) | 8 Notebook | Phân rã độc lập từng module (Baseline B0, M1 Lọc ngoại lai IQR, M2 Điền khuyết, M3 Tạo đặc trưng, M4 Thời tiết, M5 Chọn lọc MI, M6 Hàm mất mát bất đối xứng, M7 Phân cụm khoảng sai số) giúp các thành viên chạy thử nghiệm cô lập mà không cần chạy cả Runner lớn. | `09_Notebook_Tach_Le_Tung_Module/` |
 
 ---
@@ -30,18 +30,15 @@ Hệ thống mã nguồn được tổ chức theo 3 tầng kiến trúc phục 
 ## 3. Luồng Xử Lý Dữ Liệu Tổng Thể (End-to-End Pipeline)
 
 ```text
-[Dữ liệu thô NOAA AIS 2025: 256.94M dòng]
+[Dữ liệu thô NOAA AIS 2025: 208.62M dòng RAW_18 sau chia quý]
                │
-               ▼  (Pass 1: Deduplication, Filtering, Kinematics)
-[01_Pipeline: DS317_01] -> Tạo Bản Nền Tảng 22 cột (92.68M dòng sạch)
-               │
-               ▼  (Pass 2: Feature Engineering, Spatial Distances)
-[01_Pipeline: DS317_01] -> Tạo Bản Tiền Xử Lý 27 cột (92.68M dòng)
+               ▼  (Pass 1 & 2: Deduplication, Filtering, Feature Gen)
+[01_Pipeline: DS317_01] -> Tạo Bản Tiền Xử Lý PREP_27 (96.998.859 dòng)
                │
                ├────────────────────────────────────────┐
                ▼                                        ▼
-[01_Pipeline: DS317_02 & 06]              [01_Pipeline: DS317_05]
-Kiểm toán DAMA 6 chiều & Xuất số liệu     Tích hợp Thời tiết NOAA RTMA 2025
+[01_Pipeline: DS317_02]                    [01_Pipeline: DS317_05]
+Kiểm toán DAMA 6 chiều (DAMA_26_Dac_Trung) Tích hợp Thời tiết NOAA RTMA 2025
                │                                        │
                └───────────────────┬────────────────────┘
                                    │

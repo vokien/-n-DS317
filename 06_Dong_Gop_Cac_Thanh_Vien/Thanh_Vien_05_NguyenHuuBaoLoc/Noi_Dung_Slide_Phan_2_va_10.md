@@ -30,14 +30,14 @@
 | Trụ cột | Ý chính | Dùng ở đâu |
 |---|---|---|
 | **GBDT** (LightGBM, XGBoost, CatBoost) | Cây tăng cường gradient: mạnh trên dữ liệu bảng, xử lý được giá trị thiếu, huấn luyện nhanh | Mô hình lõi; kết hợp `log1p` (M5) đạt MAE thấp nhất tầng ≤ 168 h (21.64 h) |
-| **Chất lượng dữ liệu** (DAMA-DMBOK, ISO 8000) | Đo 6 chiều: đầy đủ, duy nhất, kịp thời, hợp lệ, chính xác, nhất quán | Kiểm toán 256.94 triệu dòng AIS thô |
+| **Chất lượng dữ liệu** (DAMA-DMBOK, ISO 8000) | Đo 6 chiều: đầy đủ, duy nhất, kịp thời, hợp lệ, chính xác, nhất quán | Kiểm toán `208.62` triệu dòng `RAW_18` (`97.00` triệu dòng `PREP_27`) |
 | **Loss bất đối xứng** | Phạt dự báo sớm nặng hơn dự báo trễ; mức tối ưu là phân vị τ = c_sớm / (c_sớm + c_trễ) | Module M6 |
 | **Conformal prediction** | Khoảng dự báo từ phân vị phần dư trên tập hiệu chỉnh; bảo đảm độ bao phủ khi dữ liệu hoán đổi được | Module M7 (PICP, MPIW) |
 
 **Hình đề xuất:** 4 ô biểu tượng (cây, khiên dữ liệu, cán cân lệch, dải khoảng tin cậy). Có thể thêm một hình nhỏ đường loss bất đối xứng hình chữ V lệch: nhánh trái (dự báo sớm) dốc gấp 2.5 lần nhánh phải.
 
 **Lời nói (khoảng 45 giây)**
-> "Đề tài dựa trên bốn trụ cột. Thứ nhất, các mô hình cây tăng cường gradient: chúng mạnh trên dữ liệu bảng như AIS, chịu được giá trị thiếu, và khi kết hợp biến đổi log ở M5, chúng cho sai số thấp nhất ở tầng dưới 7 ngày, khoảng 21.6 giờ. Thứ hai, khung chất lượng dữ liệu DAMA và ISO 8000, dùng để kiểm toán 6 chiều trên hơn 256 triệu dòng thô. Thứ ba, hàm mất mát bất đối xứng: với cảng, báo tàu đến sớm làm cầu bến và công nhân chờ không, nên lỗi này được phạt nặng hơn. Về lý thuyết, mức dự báo tối ưu là một phân vị phụ thuộc tỉ lệ chi phí. Thứ tư, conformal prediction, để biến dự báo điểm thành khoảng 90% có kiểm chứng độ bao phủ."
+> "Đề tài dựa trên bốn trụ cột. Thứ nhất, các mô hình cây tăng cường gradient: chúng mạnh trên dữ liệu bảng như AIS, chịu được giá trị thiếu, và khi kết hợp biến đổi log ở M5, chúng cho sai số thấp nhất ở tầng dưới 7 ngày, khoảng 21.6 giờ. Thứ hai, khung chất lượng dữ liệu DAMA và ISO 8000, dùng để kiểm toán 6 chiều trên hơn 208 triệu dòng thô RAW_18. Thứ ba, hàm mất mát bất đối xứng: với cảng, báo tàu đến sớm làm cầu bến và công nhân chờ không, nên lỗi này được phạt nặng hơn. Về lý thuyết, mức dự báo tối ưu là một phân vị phụ thuộc tỉ lệ chi phí. Thứ tư, conformal prediction, để biến dự báo điểm thành khoảng 90% có kiểm chứng độ bao phủ."
 
 **Nguồn:** [chen2016xgboost], [ke2017lightgbm], [prokhorenkova2018catboost], [dama2017dmbok], [iso2022data], [koenker1978regression], [newey1987asymmetric], [vovk2005algorithmic], [romano2019conformalized].
 

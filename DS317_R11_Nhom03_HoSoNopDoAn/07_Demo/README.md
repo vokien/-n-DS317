@@ -33,7 +33,7 @@ Thư mục này quản lý các sản phẩm phục vụ phần trình diễn tr
 
 Mã nguồn chính của ứng dụng được đặt tại [`DS317_R11_Nhom03_HoSoNopDoAn/03_SourceCode/app.py`](../03_SourceCode/) (hoặc chạy trực tiếp từ thư mục này):
 1. **Tab 1 - BI Monitoring & Giám sát CLDL DAMA 6 chiều:** Hiển thị scorecard 6 chiều chất lượng dữ liệu, biểu đồ radar đánh giá chất lượng trước vs sau tiền xử lý, bảng theo dõi Data Drift qua 4 Quý (Q1-Q4 năm 2025).
-2. **Tab 2 - Phân tích Phân phối & Không gian Hàng hải (EDA):** Tích hợp biểu đồ tương quan Pearson $r = +0.50971$, bản đồ nhiệt luồng tàu cập bến tại các cụm cảng lớn của Hoa Kỳ, phân tích tương quan vận tốc và mớn nước.
+2. **Tab 2 - Phân tích Phân phối & Không gian Hàng hải (EDA):** Tích hợp biểu đồ tương quan chuẩn DAMA (`Pearson r = +0.35068` full, `Spearman rho = +0.62287` mẫu), bản đồ nhiệt luồng tàu cập bến tại các cụm cảng lớn của Hoa Kỳ, phân tích tương quan vận tốc và mớn nước.
 3. **Tab 3 - Suy luận ETA Thời gian thực (Real-time Inference):**
    - Cho phép người dùng chọn chuyến tàu từ tập dữ liệu mẫu chuẩn (`04_Data/demo_sample_3000.csv`) hoặc tự điều chỉnh các tham số động học ($sog$, $heading$, $draft$, $dist\_to\_berth$).
    - Kết nối trực tiếp mô hình tốt nhất (CatBoost / XGBoost) để dự báo biến liên tục `Target_Hours`.

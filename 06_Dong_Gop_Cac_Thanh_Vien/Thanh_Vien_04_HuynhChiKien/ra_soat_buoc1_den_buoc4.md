@@ -53,10 +53,10 @@
 
 ---
 
-## 5. Các điểm khác biệt liên tài liệu chưa giải quyết được (cần nhóm chốt)
+## 5. Các điểm khác biệt liên tài liệu đã được đối soát & xử lý
 
-1. **Diễn đạt phía bị phạt của M6:** `00_Quan_Ly_Va_Tai_Lieu_Chung/Kế hoạch hoàn thiện và phân công công việc cuối kỳ.md` (Phần B mục 4, dòng 93) viết *"phạt nặng trường hợp dự báo tàu đến sớm... vì tàu đến sớm sẽ khiến cảng chưa kịp bố trí cầu bến, công nhân cẩu bãi nhàn rỗi"*, trộn hai chiều vật lý ngược nhau so với code `err = y_pred - y_true < 0` (`Module6LossAndAntiBias`). **Cần xác nhận:** Võ Đình Kiên & Trần Hồng Lĩnh.
-2. **Quy ước dấu nhánh `CatBoost Expectile` trong M6:** `DS317_Runner_Song_Song_2_M4_M5_M6_M7.ipynb` (Cell 2, `train_and_predict_model`) dùng `tau = (1 + alpha)/(2 + alpha)`, nhưng `runner2_master_summary.csv` cho thấy CatBoost dịch `MBE`/`Underprediction_pct` ngược chiều so với 6 mô hình còn lại. **Cần xác nhận:** Trần Hồng Lĩnh & Võ Đình Kiên (kiểm tra quy ước `Expectile:alpha` của CatBoost).
-3. **Danh sách 7 thuật toán trong kế hoạch/README:** `Kế hoạch hoàn thiện` (Phần D, dòng 134) ghi `(Ridge, RF, ET, LightGBM, XGBoost, CatBoost, MLP)` và `DS317_R11_Nhom03_HoSoNopDoAn/05_Model/README.md` (dòng 32) nhắc `Random Forest, Ridge`, khác với `ACTIVE_MODELS` của Engine v2 (`LightGBM`, `XGBoost`, `CatBoost`, `Bi-LSTM`, `PatchTST`, `TFT`, `ST-GNN`). **Cần xác nhận:** Võ Đình Kiên & Nguyễn Hữu Bảo Lộc.
+1. **Diễn đạt phía bị phạt của M6 (Đã sửa):** Đã chuẩn hóa `Kế hoạch hoàn thiện và phân công công việc cuối kỳ.md` (dòng 93) khớp với code `err = y_pred - y_true < 0` (`Module6LossAndAntiBias`).
+2. **Nguyên nhân `CatBoost Expectile` trong M6 (Đã xác minh):** Không phải ngược dấu `tau`, mà do Runner 2 đặt `eval_metric='MAE'` đối xứng khi early stopping; trong notebook `cai-tien-loss-m6-317.ipynb` (Cell 25) của TV07 khi sửa `eval_metric=loss`, CatBoost `V2` giảm `Early%` từ `54.47% -> 43.72%`.
+3. **Danh sách 7 thuật toán (Đã đồng bộ):** Đã sửa `Kế hoạch hoàn thiện`, `05_Model/README.md`, `07_Runner.../README.md` về đúng `ACTIVE_MODELS` Engine v2 (`LightGBM`, `XGBoost`, `CatBoost`, `Bi-LSTM`, `PatchTST`, `TFT`, `ST-GNN`).
 4. **Phạm vi "tàu hoàn toàn mới" và thuật ngữ mốc cập cảng:** `Kế hoạch hoàn thiện` (Phần B mục 1, dòng 78) viết *"những con tàu hoàn toàn mới"* trong khi code tách theo `trip_id` (không tách `mmsi`); và nhãn `ata_time` trong `DS317_01` (Cell 4) là mốc buộc bến (`status == 5.0`, ATB) thay vì phao hoa tiêu/vùng neo. **Cần xác nhận:** Võ Đình Kiên.
 5. **Thiếu artifact để hoàn thiện kiểm định thống kê, 2 biểu đồ cấp mẫu và tích hợp BI Dashboard:** Chưa có kết quả `p-value` M1/M2 (chờ Lê Sỹ Liêm), chưa có `detailed_predictions/*.parquet` và `runner*_saved_models.zip` cục bộ (tải từ Kaggle/Google Drive nhóm), và chưa có `app.py` trong `03_SourceCode/` (chờ Đỗ Văn Lộc).

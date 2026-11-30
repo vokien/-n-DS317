@@ -6,10 +6,10 @@ Thư mục này lưu trữ cấu trúc kết quả đầu ra từ notebook tiề
 
 ## 1. Mục Đích và Vai Trò Kỹ Thuật
 
-Notebook `DS317_01` thực hiện quy trình xử lý dữ liệu lớn (Big Data Pipeline) 2-Pass trên `256.94M` bản tin tàu biển NOAA AIS năm 2025. Thư mục này tổ chức kết quả theo 3 phiên bản dữ liệu tiến triển:
-1. **Bản thô 18 thuộc tính (`01_ban_tho_18_thuoc_tinh/`):** Dữ liệu sau khi trích xuất 18 trường thông tin chuẩn từ USCG NOAA AIS.
-2. **Bản nền tảng 22 thuộc tính (`02_ban_nen_tang_22_thuoc_tinh/`):** Dữ liệu sạch sau Pass 1 (khử trùng lặp 7 ngày, lọc neo đậu $status \notin \{1,5\}$, lọc trôi dạt $sog \ge 1.0$ kn, điền khuyết Group Median 3 cấp, bổ sung 4 biến động học). Đạt `92,681,850` bản ghi sạch.
-3. **Bản tiền xử lý 27 thuộc tính (`03_ban_tien_xu_ly_27_thuoc_tinh/`):** Dữ liệu hoàn chỉnh sau Pass 2 (tính toán cự ly hình học Haversine đến bến `Dist_To_Berth_NM`, trích xuất chu kỳ thời gian và thời điểm cập bến `ata_time`).
+Notebook `DS317_01` thực hiện quy trình xử lý dữ liệu lớn (Big Data Pipeline) 2-Pass từ `208.62M` bản tin `RAW_18` sau chia quý NOAA AIS năm 2025. Thư mục này tổ chức kết quả theo 3 phiên bản dữ liệu tiến triển:
+1. **Bản thô 18 thuộc tính (`01_ban_tho_18_thuoc_tinh/`):** Dữ liệu sau khi trích xuất 18 trường thông tin chuẩn từ USCG NOAA AIS (`208,622,888` dòng).
+2. **Bản nền tảng 22 thuộc tính (`02_ban_nen_tang_22_thuoc_tinh/`):** Dữ liệu sạch sau Pass 1 (khử trùng lặp 7 ngày, lọc neo đậu $status \notin \{1,5\}$, lọc trôi dạt $sog \ge 1.0$ kn, bổ sung 4 biến động học).
+3. **Bản tiền xử lý 27 thuộc tính (`03_ban_tien_xu_ly_27_thuoc_tinh/`):** Dữ liệu hoàn chỉnh sau Pass 2 (tính toán cự ly hình học Haversine đến bến `Dist_To_Berth_NM`, các biến tuần hoàn và thời điểm cập bến `ata_time`, đạt `96,998,859` bản ghi sạch `PREP_27`).
 
 ---
 

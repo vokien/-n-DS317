@@ -64,7 +64,7 @@ Bài tập về nhà/
 - **Sản phẩm chính:** Bản đề xuất đề tài [`DS317.R11_Nhom03_DeXuat.docx`](BT1_Xac_Dinh_Bai_Toan/DS317.R11_Nhom03_DeXuat.docx) (chuẩn mẫu quy định `<MãLớp>_<TênNhóm>_DeXuat`).
 
 ### [BT2 - Đo lường và giám sát độ đo chất lượng dữ liệu](BT2_Do_Luong_Chat_Luong_Du_Lieu/README.md)
-- **Nội dung:** Cài đặt tính 6 khía cạnh chất lượng dữ liệu theo chuẩn DAMA DMBOK và ISO 8000 ở mức hạt dữ liệu trên 256.94 triệu dòng thô NOAA AIS 2025 (và 92.68M dòng Bản Nền tảng 22); phân rã theo trục thời gian 4 Quý (Q1 - Q4) và trực quan hóa xu hướng chất lượng bằng biểu đồ.
+- **Nội dung:** Cài đặt tính 6 khía cạnh chất lượng dữ liệu theo chuẩn DAMA DMBOK và ISO 8000 ở mức hạt dữ liệu trên bộ chuẩn `DAMA_26_Dac_Trung` (`208,622,888` dòng thô `RAW_18` và `96,998,859` dòng `PREP_27`); phân rã theo trục thời gian 4 Quý (Q1 - Q4) và trực quan hóa xu hướng chất lượng bằng biểu đồ.
 - **Sản phẩm chính:** Báo cáo [`BT - Đo lường và giám sát độ đo chất lượng dữ liệu.docx`](BT2_Do_Luong_Chat_Luong_Du_Lieu/BT%20-%20%C4%90o%20l%C6%B0%E1%BB%9Dng%20v%C3%A0%20gi%C3%A1m%20s%C3%A1t%20%C4%91%E1%BB%99%20%C4%91o%20ch%E1%BA%A5t%20l%C6%B0%E1%BB%A3ng%20d%E1%BB%AF%20li%E1%BB%87u.docx) & [`.pdf`](BT2_Do_Luong_Chat_Luong_Du_Lieu/BT%20-%20%C4%90o%20l%C6%B0%E1%BB%9Dng%20v%C3%A0%20gi%C3%A1m%20s%C3%A1t%20%C4%91%E1%BB%99%20%C4%91o%20ch%E1%BA%A5t%20l%C6%B0%E1%BB%A3ng%20d%E1%BB%AF%20li%E1%BB%87u.pdf) và Notebook tính toán [`DS317 - Đo lường giám sát chất lượng 6 khía cạnh.ipynb`](BT2_Do_Luong_Chat_Luong_Du_Lieu/DS317%20-%20%C4%90o%20l%C6%B0%E1%BB%9Dng%20gi%C3%A1m%20s%C3%A1t%20ch%E1%BA%A5t%20l%C6%B0%E1%BB%A3ng%206%20kh%C3%ADa%20c%E1%BA%A1nh.ipynb).
 
 ### [BT3 - Thuyết minh đề tài (Ver 1)](BT3_Thuyet_Minh_De_Tai/README.md)

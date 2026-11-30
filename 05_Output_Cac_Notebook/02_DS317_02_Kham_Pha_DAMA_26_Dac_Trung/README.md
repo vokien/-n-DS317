@@ -45,7 +45,7 @@ Toàn bộ 29 tệp được tổ chức thành 7 phân nhóm chức năng:
 ### 3. Phân Nhóm EDA và Tương Quan (`EDA/` & `CORRELATION/` - 4 tệp CSV):
 - `eda_continuous_summary_statistics.csv`: Thống kê mô tả (Mean, Std, Median, IQR, Min, Max, Skewness, Kurtosis) của các biến liên tục.
 - `eda_categorical_distributions.csv`: Tần số và tỷ trọng của các nhóm tàu và trạng thái hành hải.
-- `pearson_correlation_matrix.csv`: Ma trận tương quan tuyến tính Pearson ghi nhận $r(Dist\_To\_Berth\_NM, Target\_Hours) = +0.50971$.
+- `CORRELATION/target_correlations_raw_vs_prep27.csv`: Ma trận tương quan với `Target_Hours`, ghi nhận `Dist_To_Berth_NM` tăng từ `Pearson r = +0.26336` lên `+0.35068` (`full`) và `Spearman rho = +0.27402` lên `+0.62287` (`sample 320,000`).
 - `spearman_rank_correlation_matrix.csv`: Ma trận tương quan phi tuyến Spearman.
 
 ### 4. Phân Nhóm Kiểm Định & Biểu Đồ (`VALIDATION/` & `CHARTS/` - 10 tệp):
