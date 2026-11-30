@@ -33,11 +33,11 @@
 ---
 
 ## 3. DANH MỤC SẢN PHẨM CẦN BÀN GIAO
-- [ ] Script `time_group_analysis.py`, bảng `time_group_metrics_by_fold.csv`, `time_group_metrics_summary.csv`, biểu đồ và bản nhận xét 3 nhóm thời gian.
-- [ ] Bảng kết quả kiểm định thống kê và `p-value` (`statistical_test_results.csv` hoặc `.xlsx`) chạy từ script có sẵn.
-- [ ] Bảng tính mô hình ROI (`Maritime_Logistics_ROI_Model.xlsx`).
-- [ ] Bản thảo Chương 4 và phần Module M7, kiểm định, nhóm thời gian trong Chương 5.
-- [ ] Nội dung Phần 6 và Phần 8 Slide gửi Trần Hồng Lĩnh.
+- [x] Script [`time_group_analysis.py`](time_group_analysis/time_group_analysis.py), notebook [`Kaggle_Step1_TimeGroup_Analysis.ipynb`](time_group_analysis/Kaggle_Step1_TimeGroup_Analysis.ipynb), bảng [`time_group_metrics_by_fold.csv`](time_group_analysis/time_group_metrics_by_fold.csv), [`time_group_metrics_summary.csv`](time_group_analysis/time_group_metrics_summary.csv), 3 biểu đồ PNG và bản nhận xét [`Nhan_Xet_3_Nhom_Thoi_Gian.md`](time_group_analysis/Nhan_Xet_3_Nhom_Thoi_Gian.md).
+- [x] Script [`run_statistical_tests.py`](statistical_tests/run_statistical_tests.py), notebook [`Kaggle_Step2_Statistical_Testing.ipynb`](statistical_tests/Kaggle_Step2_Statistical_Testing.ipynb) và bộ kết quả kiểm định Wilcoxon, Diebold-Mariano HAC, Paired Bootstrap 2,000 lần ([`statistical_test_results.csv`](statistical_tests/stat_test_results_bundle/statistical_test_results.csv), [`statistical_test_summary.csv`](statistical_tests/stat_test_results_bundle/statistical_test_summary.csv), [`statistical_test_results.xlsx`](statistical_tests/stat_test_results_bundle/statistical_test_results.xlsx)).
+- [x] Script [`build_roi_model.py`](roi_model/build_roi_model.py), bảng tính mô hình ROI [`Maritime_Logistics_ROI_Model.xlsx`](roi_model/Maritime_Logistics_ROI_Model.xlsx) và hướng dẫn đọc nhanh [`Huong_Dan_Doc_Mo_Hinh_ROI.md`](roi_model/Huong_Dan_Doc_Mo_Hinh_ROI.md).
+- [x] Bản thảo Chương 2, Chương 4 và Chương 5 ([`Chuong_02_Co_So_Toan_Hoc_M6_M7.md`](report_drafts/Chuong_02_Co_So_Toan_Hoc_M6_M7.md), [`Chuong_04_Do_Do_Va_3_Nhom_Thoi_Gian.md`](report_drafts/Chuong_04_Do_Do_Va_3_Nhom_Thoi_Gian.md), [`Chuong_05_M7_3Nhom_KiemDinh_ROI.md`](report_drafts/Chuong_05_M7_3Nhom_KiemDinh_ROI.md)).
+- [ ] Nội dung Phần 6 và Phần 8 Slide gửi Trần Hồng Lĩnh *(bổ sung ở đợt cập nhật kế tiếp)*.
 
 ---
 
