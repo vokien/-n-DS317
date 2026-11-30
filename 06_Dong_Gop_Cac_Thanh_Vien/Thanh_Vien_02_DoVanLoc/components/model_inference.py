@@ -168,20 +168,26 @@ def apply_training_preprocessing(df: pd.DataFrame) -> pd.DataFrame:
     """Chay dung pipeline tien xu ly nhu luc huan luyen: goc sin/cos, hinh hoc than vo va M3 EXP1_G1."""
     out = df.copy()
     if "cog" in out.columns:
-        cog_rad = np.radians(_num_array(out, "cog", 0.0))
-        out["cog_sin"] = np.sin(cog_rad).astype(np.float32)
-        out["cog_cos"] = np.cos(cog_rad).astype(np.float32)
+        cog_arr = _num_array(out, "cog", np.nan)
+        valid_cog = np.isfinite(cog_arr)
+        if valid_cog.any():
+            cog_rad = np.radians(np.where(valid_cog, cog_arr, 0.0))
+            out["cog_sin"] = np.where(valid_cog, np.sin(cog_rad), np.nan).astype(np.float32)
+            out["cog_cos"] = np.where(valid_cog, np.cos(cog_rad), np.nan).astype(np.float32)
     if "heading" in out.columns:
-        hdg_rad = np.radians(_num_array(out, "heading", 0.0))
-        out["heading_sin"] = np.sin(hdg_rad).astype(np.float32)
-        out["heading_cos"] = np.cos(hdg_rad).astype(np.float32)
+        hdg_arr = _num_array(out, "heading", np.nan)
+        valid_hdg = np.isfinite(hdg_arr)
+        if valid_hdg.any():
+            hdg_rad = np.radians(np.where(valid_hdg, hdg_arr, 0.0))
+            out["heading_sin"] = np.where(valid_hdg, np.sin(hdg_rad), np.nan).astype(np.float32)
+            out["heading_cos"] = np.where(valid_hdg, np.cos(hdg_rad), np.nan).astype(np.float32)
 
     if {"length", "width"}.issubset(out.columns):
-        l_arr = _num_array(out, "length", 200.0)
-        w_arr = _num_array(out, "width", 30.0)
+        l_arr = _num_array(out, "length", np.nan)
+        w_arr = _num_array(out, "width", np.nan)
         out["Area_Proxy"] = (l_arr * w_arr).astype(np.float32)
         if "draft" in out.columns:
-            d_arr = _num_array(out, "draft", 9.0)
+            d_arr = _num_array(out, "draft", np.nan)
             out["Volume_Proxy"] = (l_arr * w_arr * d_arr).astype(np.float32)
 
     lat_deg = _num_array(out, "latitude", 0.0)

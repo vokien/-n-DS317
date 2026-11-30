@@ -77,19 +77,22 @@ def prepare_ais_dataframe(df: pd.DataFrame) -> pd.DataFrame:
 
 @st.cache_data(show_spinner=False)
 def load_demo_dataset() -> Tuple[pd.DataFrame, str]:
-    """Nap bo du lieu mau demo_sample_3000 (uu tien Parquet vi toc do nhanh)."""
+    """Nap bo du lieu mau demo_sample_3000 (uu tien ban moi nhat trong Thanh_Vien_02_DoVanLoc/data/)."""
     root = find_repo_root()
+    app_dir = Path(__file__).resolve().parent.parent
     cfg = load_config()
-    pq_path = root / cfg["paths"]["demo_parquet"]
-    csv_path = root / cfg["paths"]["demo_csv"]
-
-    if pq_path.is_file():
-        df = pd.read_parquet(pq_path)
-        return prepare_ais_dataframe(df), str(pq_path.relative_to(root))
-    if csv_path.is_file():
-        df = pd.read_csv(csv_path)
-        return prepare_ais_dataframe(df), str(csv_path.relative_to(root))
-    raise FileNotFoundError("Khong tim thay demo_sample_3000.parquet hoac .csv trong 04_Data/!")
+    candidates = [
+        app_dir / cfg["paths"].get("local_demo_parquet", "data/demo_sample_3000.parquet"),
+        app_dir / cfg["paths"].get("local_demo_csv", "data/demo_sample_3000.csv"),
+        root / cfg["paths"]["demo_parquet"],
+        root / cfg["paths"]["demo_csv"],
+    ]
+    for fpath in candidates:
+        if not fpath.is_file():
+            continue
+        df = pd.read_parquet(fpath) if fpath.suffix == ".parquet" else pd.read_csv(fpath)
+        return prepare_ais_dataframe(df), str(fpath.relative_to(root))
+    raise FileNotFoundError("Khong tim thay demo_sample_3000.parquet hoac .csv!")
 
 
 def load_uploaded_ais(uploaded_file: Any) -> pd.DataFrame:

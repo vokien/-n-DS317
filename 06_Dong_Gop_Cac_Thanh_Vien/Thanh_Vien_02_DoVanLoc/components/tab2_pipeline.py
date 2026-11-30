@@ -46,21 +46,31 @@ def render_tab2_pipeline(
         k3.metric("Mớn nước (Draft)", f"{draft_val:.1f} m")
 
         pts = [{"Điểm": "Vị trí tàu", "lat": lat_val, "lon": lon_val}]
+        has_berth = False
         if {"berth_lat", "berth_lon"}.issubset(proc_row.columns):
             blat = proc_row["berth_lat"].iloc[0]
             blon = proc_row["berth_lon"].iloc[0]
             if pd.notna(blat) and pd.notna(blon):
                 pts.append({"Điểm": "Bến đích", "lat": float(blat), "lon": float(blon)})
+                has_berth = True
+        pts_df = pd.DataFrame(pts)
         fig_pos = px.scatter_map(
-            pd.DataFrame(pts),
+            pts_df,
             lat="lat",
             lon="lon",
             color="Điểm",
-            zoom=3.8,
+            zoom=3.8 if not has_berth else 4.2,
             height=330,
             color_discrete_map={"Vị trí tàu": "#0284c7", "Bến đích": "#ef4444"},
         )
-        fig_pos.update_traces(marker=dict(size=14))
+        if has_berth:
+            fig_pos.add_traces(
+                px.line_map(pts_df, lat="lat", lon="lon").update_traces(
+                    line=dict(width=2, color="#64748b"),
+                    showlegend=False,
+                ).data
+            )
+        fig_pos.update_traces(marker=dict(size=14), selector=dict(mode="markers"))
         fig_pos.update_layout(map_style="open-street-map", margin=dict(l=0, r=0, t=5, b=0))
         st.plotly_chart(fig_pos, width="stretch")
 

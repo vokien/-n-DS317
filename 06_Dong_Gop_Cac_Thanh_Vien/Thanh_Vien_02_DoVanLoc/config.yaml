@@ -6,6 +6,8 @@ app:
   layout: "wide"
 
 paths:
+  local_demo_parquet: "data/demo_sample_3000.parquet"
+  local_demo_csv: "data/demo_sample_3000.csv"
   demo_parquet: "DS317_R11_Nhom03_HoSoNopDoAn/04_Data/demo_sample_3000.parquet"
   demo_csv: "DS317_R11_Nhom03_HoSoNopDoAn/04_Data/demo_sample_3000.csv"
   dama_dir: "DS317_R11_Nhom03_HoSoNopDoAn/06_Results/DAMA_26_Dac_Trung"
