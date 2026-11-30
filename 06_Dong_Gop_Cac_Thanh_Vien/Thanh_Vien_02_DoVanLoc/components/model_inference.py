@@ -315,8 +315,8 @@ def predict_eta_hours(
             (res["Pred_Hours"] >= 24.0) & (res["Pred_Hours"] < 72.0),
             (res["Pred_Hours"] >= 72.0) & (res["Pred_Hours"] <= 168.0),
         ],
-        ["< 24h (Cận cảng)", "24h - 72h (Duyên hải)", "72h - 168h (Ngoài khơi)"],
-        default="> 168h (Đuôi dài)",
+        ["Dưới 24 giờ (Sắp cập bến)", "24 - 72 giờ (Vùng duyên hải)", "3 - 7 ngày (Ngoài khơi)"],
+        default="Trên 7 ngày (Hành trình dài)",
     )
     return res
 

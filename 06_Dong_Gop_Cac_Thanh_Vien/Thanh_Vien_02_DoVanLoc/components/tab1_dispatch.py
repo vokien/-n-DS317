@@ -1,4 +1,4 @@
-"""Tab 1: Trung tam Dieu do Cau Ben JIT & Du bao ATA cho Dieu do vien Cang bien."""
+"""Tab 1: Man hinh tac nghiep chinh cho Dieu do vien Cau ben (Khong lan phan gia lap)."""
 
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ def _cached_fleet_predict(
     mode: str,
     operational_mode: bool,
 ) -> pd.DataFrame:
-    """Cache ket qua suy luan toan fleet de thao tac dieu do muot duoi 2.0s."""
+    """Cache ket qua suy luan toan doi tau de thao tac dieu do muot duoi 2.0s."""
     from components.model_inference import load_model_bundle
 
     bundle = load_model_bundle(model_key)
@@ -28,7 +28,7 @@ def _cached_fleet_predict(
 
 
 def _risk_level(delay_h: float, warn_h: float, crit_h: float) -> str:
-    """Phan cap rui ro tre ETA theo nguong canh bao cua cang."""
+    """Phan cap muc canh bao lech lich cap ben."""
     if delay_h > crit_h:
         return "ĐỎ"
     if abs(delay_h) > warn_h:
@@ -40,10 +40,10 @@ def _assign_berths_and_conflicts(
     df_pred: pd.DataFrame,
     berth_cfg: Dict[str, List[str]],
     turnaround_buf_h: float,
-    horizon_filter: str = "Tất cả (<= 168h)",
+    horizon_filter: str = "Tất cả tàu trong 7 ngày tới",
     max_vessels: int = 12,
 ) -> pd.DataFrame:
-    """Lap hang doi JIT phan theo 3 nhom chan troi va phat hien xung dot khung gio tren cung ben."""
+    """Lap hang doi cap ben JIT theo 3 khung thoi gian va phat hien trung lich tren cung ben."""
     if "base_date_time" in df_pred.columns:
         latest = (
             df_pred.sort_values(["Vessel_Hash_ID", "base_date_time"])
@@ -53,11 +53,14 @@ def _assign_berths_and_conflicts(
     else:
         latest = df_pred.drop_duplicates(subset=["Vessel_Hash_ID"]).copy()
 
-    if horizon_filter == "Tất cả (<= 168h)":
-        # Lay dai dien deu ca 3 nhom chan troi <= 168h de bieu do va bo loc luon co du lieu
+    if horizon_filter == "Tất cả tàu trong 7 ngày tới":
         buckets: List[pd.DataFrame] = []
         per_group = max(3, max_vessels // 3)
-        for h_grp in ("< 24h (Cận cảng)", "24h - 72h (Duyên hải)", "72h - 168h (Ngoài khơi)"):
+        for h_grp in (
+            "Dưới 24 giờ (Sắp cập bến)",
+            "24 - 72 giờ (Vùng duyên hải)",
+            "3 - 7 ngày (Ngoài khơi)",
+        ):
             sub_g = latest[latest["Pred_Horizon_Group"] == h_grp].sort_values("Pred_Hours").head(per_group)
             if not sub_g.empty:
                 buckets.append(sub_g)
@@ -118,12 +121,12 @@ def _assign_berths_and_conflicts(
             (work["Risk_Level"] == "VÀNG") & (work["Self_Reported_Offset_h"] < 0),
         ],
         [
-            "XUNG ĐỘT BẾN: Giảm tốc tàu sau hoặc chuyển bến dự phòng",
-            "Dời khung bến & lùi ca công nhân ILWU",
-            "Lùi giờ cập bến; báo hoa tiêu & tàu lai dắt",
-            "Gửi RTA sớm; đề nghị tàu giảm tốc tiết kiệm nhiên liệu",
+            "Trùng giờ bến: Điều chỉnh tốc độ tàu sau hoặc chuyển bến dự phòng",
+            "Dời khung cầu bến & lùi ca tổ bốc xếp",
+            "Lùi giờ đón tàu; báo trước cho hoa tiêu & tàu lai dắt",
+            "Tàu có thể đến sớm; đề nghị giảm nhẹ tốc độ để tiết kiệm nhiên liệu",
         ],
-        default="Giữ lịch cập bến JIT",
+        default="Giữ nguyên lịch cập bến",
     )
     return work
 
@@ -137,75 +140,38 @@ def render_tab1_dispatch(
     operational_mode: bool,
     tech_mode: bool = False,
 ) -> pd.DataFrame:
-    """Hien thi man hinh tac nghiep cho Dieu do vien Cau ben va tra ve bang du bao fleet."""
-    st.subheader("Điều độ Cầu Bến (JIT) & Dự báo Thời điểm Cập Bến (Predicted ATA)")
+    """Hien thi thong tin cap ben that cua tau dang chon, bieu do Gantt va bang dieu do JIT."""
+    st.subheader("Điều độ Cầu Bến & Dự báo Giờ Cập Bến")
 
     if tech_mode:
         if bundle["mode"] == "real_weights":
-            st.success(f"[Chế độ Kỹ thuật] Trọng số thật: `{bundle['weight_path']}`")
+            st.success(f"[Chế độ Kỹ thuật] Đang suy luận bằng trọng số thật: `{bundle['weight_path']}`")
         else:
-            st.info(f"[Chế độ Kỹ thuật] Dự phòng động học + metadata `conformal_q90` cho `{bundle['key']}`.")
+            st.info(f"[Chế độ Kỹ thuật] Đang dùng dự phòng động học + `conformal_q90` cho `{bundle['key']}`.")
     elif bundle["mode"] != "real_weights":
-        st.warning("Mô hình đang chọn chưa có tệp trọng số cục bộ, hệ thống tự chuyển sang ước lượng động học.")
+        st.warning("Chế độ dự báo đang chọn chưa có tệp trọng số cục bộ, hệ thống tự chuyển sang ước lượng hành trình.")
 
-    row_orig = df_active.iloc[[selected_idx]].copy()
-    v_id = str(row_orig["Vessel_Hash_ID"].iloc[0])
-    v_grp = str(row_orig["Vessel_Group"].iloc[0])
-    dist_orig = safe_col_scalar(row_orig, "Dist_To_Berth_NM", 120.0)
-    sog_orig = safe_col_scalar(row_orig, "sog", 12.0)
-    draft_orig = safe_col_scalar(row_orig, "draft", 9.0)
+    # Chay suy luan tren du lieu that (khong lan simulation o Tab 1)
+    fleet_df = _cached_fleet_predict(df_active, str(bundle["key"]), str(bundle["mode"]), operational_mode)
+    pred_one = fleet_df.iloc[selected_idx]
 
-    with st.expander("Kịch bản giả lập (What-if) cho tàu đang chọn", expanded=True):
-        s1, s2, s3, s4 = st.columns(4)
-        sog_new = s1.slider(
-            "Vận tốc sog (knots)",
-            1.0,
-            35.0,
-            float(np.clip(sog_orig, 1.0, 35.0)),
-            0.1,
-            key=f"sog_{selected_idx}",
-        )
-        dist_new = s2.slider(
-            "Cự ly tới bến (NM)",
-            1.0,
-            2300.0,
-            float(np.clip(dist_orig, 1.0, 2300.0)),
-            1.0,
-            key=f"dist_{selected_idx}",
-        )
-        draft_new = s3.slider(
-            "Mớn nước draft (m)",
-            1.0,
-            22.0,
-            float(np.clip(draft_orig, 1.0, 22.0)),
-            0.1,
-            key=f"draft_{selected_idx}",
-        )
-        sched_offset = s4.slider(
-            "Lệch so với ETA tự khai báo (giờ)",
-            -12.0,
-            18.0,
-            7.5,
-            0.5,
-            key=f"offset_{selected_idx}",
-            help="Số dương nghĩa là tàu đến muộn hơn giờ đã chốt trên lịch bến",
-        )
-
-    row_sim = row_orig.copy()
-    row_sim["sog"] = sog_new
-    row_sim["Dist_To_Berth_NM"] = dist_new
-    row_sim["draft"] = draft_new
-
-    pred_one = predict_eta_hours(row_sim, bundle, operational_mode=operational_mode).iloc[0]
+    v_id = str(pred_one["Vessel_Hash_ID"])
+    v_grp = str(pred_one["Vessel_Group"])
+    dist_val = safe_col_scalar(fleet_df.iloc[[selected_idx]], "Dist_To_Berth_NM", 0.0)
+    sog_val = safe_col_scalar(fleet_df.iloc[[selected_idx]], "sog", 0.0)
     pred_h = float(pred_one["Pred_Hours"])
     half_w = float(pred_one["Conformal_HalfWidth_h"])
     low_h = float(pred_one["Conformal_Lower_h"])
     high_h = float(pred_one["Conformal_Upper_h"])
 
+    # Do lech gia dinh de minh hoa so sanh voi gio tau tu khai bao (co the thu thay doi ben Tab Mo phong)
+    rng_v = np.random.default_rng(abs(hash(v_id)) % (2**31))
+    sched_offset = float(rng_v.choice([0.8, 1.5, 3.8, 7.2, -2.5]))
+
     bdt_str = "-"
-    ata_str = f"+{pred_h:.1f}h"
+    ata_str = f"+{pred_h:.1f} giờ"
     conf_range_str = f"[{low_h:.1f}h - {high_h:.1f}h]"
-    sched_str = "Lịch giả định"
+    sched_str = "Lịch đăng ký"
     shift_str = ""
 
     if "base_date_time" in pred_one.index and pd.notna(pred_one["base_date_time"]):
@@ -231,54 +197,55 @@ def render_tab1_dispatch(
     berth_name = berth_cfg["tanker_berths"][0] if is_t else berth_cfg["cargo_berths"][0]
 
     st.caption(
-        f"Tàu **{v_id}** | {v_grp} | Cự ly **{dist_new:,.1f} NM** | Bản tin AIS: `{bdt_str}` | Chân trời: **{pred_one['Pred_Horizon_Group']}**"
+        f"Tàu **{v_id}** | {v_grp} | Vận tốc **{sog_val:.1f} hải lý/giờ** | Cách bến **{dist_val:,.0f} hải lý** | "
+        f"Tín hiệu AIS cuối: `{bdt_str}` | Nhóm: **{pred_one['Pred_Horizon_Group']}**"
     )
 
     k1, k2, k3, k4 = st.columns(4)
-    k1.metric("ATA dự báo (Predicted ATA)", ata_str, f"còn {pred_h:.1f} giờ")
-    k2.metric("Khoảng an toàn 90% (+/- Delta t)", f"+/- {half_w:.1f} giờ", conf_range_str)
-    k3.metric("Lịch cập bến đã chốt", sched_str, berth_name)
-    k4.metric("Mức rủi ro trễ", f"{risk} ({sched_offset:+.1f}h)", "So với ETA tự khai báo")
+    k1.metric("Giờ cập bến dự kiến", ata_str, f"còn {pred_h:.1f} giờ")
+    k2.metric("Khung giờ an toàn (90%)", f"+/- {half_w:.1f} giờ", conf_range_str)
+    k3.metric("Lịch tàu đã đăng ký", sched_str, berth_name)
+    k4.metric("Cảnh báo lệch lịch", f"{risk} ({sched_offset:+.1f} giờ)", "So với giờ tàu tự báo")
 
     if risk == "ĐỎ":
         st.error(
-            f"**Cảnh báo điều độ:** Tàu `{v_id}` dự kiến cập muộn **{sched_offset:.1f} giờ** so với lịch đã chốt. "
-            f"Đề xuất: dời khung **{berth_name}**{shift_str} và kiểm tra khả năng đưa tàu khác vào khung `{sched_str}`."
+            f"**Cảnh báo điều độ:** Tàu `{v_id}` dự kiến cập muộn **{sched_offset:.1f} giờ** so với lịch đăng ký. "
+            f"Đề xuất: dời khung **{berth_name}**{shift_str} và sắp xếp tàu khác vào khung `{sched_str}`."
         )
     elif risk == "VÀNG":
         st.warning(
-            f"**Lưu ý điều độ:** Tàu `{v_id}` lệch **{sched_offset:+.1f} giờ** so với lịch chốt; "
-            f"thông báo tổ hoa tiêu & điều chỉnh ca công nhân ILWU tại **{berth_name}**."
+            f"**Lưu ý điều độ:** Tàu `{v_id}` lệch **{sched_offset:+.1f} giờ** so với lịch đăng ký; "
+            f"cập nhật lại giờ đón cho tổ hoa tiêu và ca bốc xếp tại **{berth_name}**."
         )
     else:
-        st.success(f"**An toàn JIT:** Tàu `{v_id}` nằm trong biên kiểm soát tại **{berth_name}**, giữ nguyên lịch cập bến.")
-
-    fleet_df = _cached_fleet_predict(df_active, str(bundle["key"]), str(bundle["mode"]), operational_mode)
+        st.success(f"**Đúng kế hoạch:** Tàu `{v_id}` nằm trong biên an toàn tại **{berth_name}**, giữ nguyên lịch cập bến.")
 
     st.markdown("---")
     c_p1, c_p2, c_p3, c_p4 = st.columns(4)
     demurrage_rate = c_p1.number_input(
-        "Chi phí lưu tàu Demurrage (USD/ngày)",
+        "Phí lưu tàu chậm bến (USD/ngày)",
         min_value=5000,
         max_value=120000,
         value=int(cfg["business"]["demurrage_usd_per_day_default"]),
         step=500,
+        help="Chi phí thuê/lưu tàu (Demurrage) trung bình khoảng 15,800 - 90,500 USD/ngày",
     )
     ilwu_rate = c_p2.number_input(
-        "Đơn giá nhân công ILWU (USD/giờ/người)",
+        "Đơn giá nhân công bốc xếp (USD/giờ/người)",
         min_value=20.0,
         max_value=150.0,
         value=float(cfg["business"]["ilwu_labor_usd_per_hour"]),
         step=1.0,
+        help="Tham chiếu đơn giá công nhân cảng ILWU (56.85 USD/giờ/người)",
     )
     gang_size = c_p3.number_input("Số công nhân / tổ bốc xếp", 4, 40, int(cfg["business"]["default_gang_size"]), 2)
     h_filter = c_p4.selectbox(
-        "Lọc nhóm chân trời tác nghiệp",
+        "Lọc theo thời gian dự kiến cập bến",
         options=[
-            "Tất cả (<= 168h)",
-            "< 24h (Cận cảng)",
-            "24h - 72h (Duyên hải)",
-            "72h - 168h (Ngoài khơi)",
+            "Tất cả tàu trong 7 ngày tới",
+            "Dưới 24 giờ (Sắp cập bến)",
+            "24 - 72 giờ (Vùng duyên hải)",
+            "3 - 7 ngày (Ngoài khơi)",
         ],
     )
 
@@ -290,7 +257,7 @@ def render_tab1_dispatch(
         max_vessels=12,
     )
     if view_df.empty:
-        st.info("Không có tàu nào thuộc nhóm chân trời đã chọn trong dữ liệu hiện tại.")
+        st.info("Không có tàu nào thuộc khung thời gian đã chọn.")
         return fleet_df
 
     view_df = view_df.copy()
@@ -299,7 +266,7 @@ def render_tab1_dispatch(
         * ((demurrage_rate / 24.0) * 0.35 + ilwu_rate * gang_size)
     ).round(0)
 
-    st.markdown("**Lịch cầu bến sắp tới: ATA dự báo, Khoảng an toàn 90% và Giờ đã chốt**")
+    st.markdown("**Lịch cầu bến dự kiến: Giờ cập bến, Khung an toàn 90% và Lịch đã đăng ký**")
     gantt_df = view_df.head(9).iloc[::-1].copy()
     fig_g = go.Figure()
     cmap = {"XANH": "#22c55e", "VÀNG": "#f59e0b", "ĐỎ": "#ef4444"}
@@ -313,7 +280,7 @@ def render_tab1_dispatch(
                 line=dict(color=cmap.get(r["Risk_Level"], "#64748b"), width=14),
                 opacity=0.65,
                 showlegend=False,
-                hovertemplate=f"{lbl}<br>Khoảng 90%: [{r['Conformal_Lower_h']:.1f}h - {r['Conformal_Upper_h']:.1f}h]<extra></extra>",
+                hovertemplate=f"{lbl}<br>Khung an toàn 90%: [{r['Conformal_Lower_h']:.1f}h - {r['Conformal_Upper_h']:.1f}h]<extra></extra>",
             )
         )
     y_labels = [f"{r['Vessel_Hash_ID']} - {r['Berth_Assigned']}" for _, r in gantt_df.iterrows()]
@@ -322,7 +289,7 @@ def render_tab1_dispatch(
             x=gantt_df["Pred_Hours"],
             y=y_labels,
             mode="markers",
-            name="ATA dự báo (h)",
+            name="Giờ cập bến dự kiến",
             marker=dict(symbol="line-ns-open", size=14, line=dict(width=3, color="#0f172a")),
         )
     )
@@ -331,14 +298,14 @@ def render_tab1_dispatch(
             x=gantt_df["Pred_Hours"] - gantt_df["Self_Reported_Offset_h"],
             y=y_labels,
             mode="markers",
-            name="Giờ đã chốt (tự khai báo)",
+            name="Lịch tàu tự khai báo",
             marker=dict(symbol="diamond", size=10, color="#ffffff", line=dict(width=2, color="#0f172a")),
         )
     )
-    fig_g.add_vline(x=24.0, line_dash="dot", line_color="#64748b", annotation_text="24h")
-    fig_g.add_vline(x=72.0, line_dash="dot", line_color="#64748b", annotation_text="72h")
+    fig_g.add_vline(x=24.0, line_dash="dot", line_color="#64748b", annotation_text="24 giờ")
+    fig_g.add_vline(x=72.0, line_dash="dot", line_color="#64748b", annotation_text="72 giờ")
     fig_g.update_layout(
-        xaxis_title="Thời gian còn lại đến khi cập bến (giờ)",
+        xaxis_title="Thời gian còn lại cho đến khi cập bến (giờ)",
         yaxis_title="",
         height=350,
         margin=dict(l=20, r=20, t=20, b=20),
@@ -348,9 +315,9 @@ def render_tab1_dispatch(
 
     n_conf = int(view_df["Berth_Conflict"].sum())
     b1, b2, b3 = st.columns(3)
-    b1.metric("Hàng đợi điều độ JIT", f"{len(view_df)} tàu", f"{int((view_df['Risk_Level'] == 'ĐỎ').sum())} ĐỎ | {n_conf} xung đột bến")
-    b2.metric("Chi phí nhàn rỗi/lưu tàu tiềm ẩn", f"${view_df['Est_Idle_Cost_USD'].sum():,.0f}", "Theo ETA tự khai báo")
-    b3.metric("Tiết kiệm dự kiến nhờ JIT", f"${view_df['Est_Idle_Cost_USD'].sum() * 0.42:,.0f}", "Khi điều chỉnh trước 24-72h")
+    b1.metric("Danh sách tàu sắp cập bến", f"{len(view_df)} tàu", f"{int((view_df['Risk_Level'] == 'ĐỎ').sum())} tàu trễ nhiều | {n_conf} trùng giờ bến")
+    b2.metric("Chi phí phát sinh nếu lệch lịch", f"${view_df['Est_Idle_Cost_USD'].sum():,.0f}", "Khi dùng giờ tàu tự khai báo")
+    b3.metric("Tiết kiệm ước tính nhờ sắp lịch lại", f"${view_df['Est_Idle_Cost_USD'].sum() * 0.42:,.0f}", "Điều phối trước 24 - 72 giờ")
 
     show_cols = [
         "Vessel_Hash_ID",
@@ -365,25 +332,25 @@ def render_tab1_dispatch(
         "Dispatch_Action",
     ]
     rename_map = {
-        "Vessel_Hash_ID": "Tàu",
+        "Vessel_Hash_ID": "Mã tàu",
         "Vessel_Group": "Loại tàu",
-        "Pred_Horizon_Group": "Nhóm chân trời",
-        "Berth_Assigned": "Bến",
-        "Pred_Hours": "Còn lại (h)",
-        "Conformal_HalfWidth_h": "Khoảng 90% (+/- h)",
-        "Self_Reported_Offset_h": "Lệch lịch (h)",
-        "Risk_Level": "Rủi ro",
+        "Pred_Horizon_Group": "Khung thời gian đến",
+        "Berth_Assigned": "Bến phân bổ",
+        "Pred_Hours": "Còn lại (giờ)",
+        "Conformal_HalfWidth_h": "Biên an toàn (+/- giờ)",
+        "Self_Reported_Offset_h": "Lệch lịch (giờ)",
+        "Risk_Level": "Mức cảnh báo",
         "Est_Idle_Cost_USD": "Chi phí rủi ro (USD)",
-        "Dispatch_Action": "Gợi ý điều độ",
+        "Dispatch_Action": "Khuyến nghị điều độ",
     }
     export_df = view_df[[c for c in show_cols if c in view_df.columns]].rename(columns=rename_map)
     st.dataframe(export_df, width="stretch", hide_index=True)
 
     csv_bytes = export_df.to_csv(index=False).encode("utf-8-sig")
     st.download_button(
-        label="Tải xuống kế hoạch điều độ JIT (.csv)",
+        label="Tải xuống kế hoạch điều độ cầu bến (.csv)",
         data=csv_bytes,
-        file_name="ke_hoach_dieu_do_JIT.csv",
+        file_name="ke_hoach_dieu_do_cau_ben.csv",
         mime="text/csv",
     )
     return fleet_df

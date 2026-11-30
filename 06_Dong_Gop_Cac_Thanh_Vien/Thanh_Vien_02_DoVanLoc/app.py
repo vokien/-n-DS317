@@ -8,13 +8,13 @@ import streamlit as st
 from components.data_loader import load_config, load_demo_dataset, load_uploaded_ais
 from components.model_inference import list_available_model_keys, load_model_bundle
 from components.tab1_dispatch import render_tab1_dispatch
-from components.tab2_pipeline import render_tab2_pipeline
+from components.tab2_pipeline import render_tab2_simulation_and_tracking
 from components.tab3_monitoring import render_tab3_monitoring
 from components.tab4_eda_results import render_tab4_eda_results
 
 
 def main() -> None:
-    """Diem khoi chay chinh cua ung dung Berth Planning Center."""
+    """Diem khoi chay chinh cua ung dung Trung tam Dieu do Cau ben."""
     cfg = load_config()
     st.set_page_config(
         page_title=cfg["app"]["title"],
@@ -27,7 +27,7 @@ def main() -> None:
     st.caption(cfg["app"]["subtitle"])
 
     with st.sidebar:
-        st.header("Berth Planning Center")
+        st.header("Trung Tâm Điều Độ")
         source_mode = st.radio(
             "Nguồn dữ liệu tàu",
             options=["Đội tàu đang hành trình (Hệ thống AIS)", "Tải tệp bản tin AIS (.csv / .parquet)"],
@@ -50,11 +50,11 @@ def main() -> None:
         def _fmt_vessel(idx: int) -> str:
             row = df_active.loc[idx]
             d_val = pd.to_numeric(row.get("Dist_To_Berth_NM"), errors="coerce")
-            d_txt = f"{d_val:.0f} NM" if pd.notna(d_val) else "N/A"
+            d_txt = f"{d_val:.0f} hải lý" if pd.notna(d_val) else "N/A"
             return f"{row['Vessel_Hash_ID']} - {row['Vessel_Group']} ({d_txt})"
 
         selected_idx = st.selectbox(
-            "Chọn tàu cần điều độ",
+            "Chọn tàu cần theo dõi",
             options=unique_vessels["index"].tolist(),
             format_func=_fmt_vessel,
         )
@@ -64,7 +64,6 @@ def main() -> None:
             options=list(cfg["berth_profiles"].keys()),
         )
 
-        # Cong tac an cac chi tiet ky thuat/bao cao khoi giao dien dieu do vien
         st.markdown("---")
         tech_mode = st.toggle(
             "Chế độ Kỹ thuật / Đối soát Báo cáo",
@@ -73,15 +72,15 @@ def main() -> None:
         )
 
         model_key = st.selectbox(
-            "Mô hình dự báo ETA",
+            "Chế độ dự báo giờ cập bến",
             options=list_available_model_keys(),
             format_func=lambda k: cfg["models"]["candidates"][k]["tech_label" if tech_mode else "label"],
         )
 
         operational_mode = st.checkbox(
-            "Biên an toàn tác nghiệp (<= 168h)",
+            "Biên an toàn thực tế cho lập lịch (7 ngày tới)",
             value=True,
-            help="Tắt để xem khoảng dự báo toàn cục bao gồm cả tàu neo chờ dài ngày > 168h.",
+            help="Tắt để xem khoảng dự báo rộng toàn cục bao gồm cả tàu neo chờ dài ngày.",
         )
 
         bundle = load_model_bundle(model_key)
@@ -91,13 +90,13 @@ def main() -> None:
                 f"`{'Trọng số thật' if bundle['mode'] == 'real_weights' else 'Dự phòng động học'}`"
             )
         else:
-            st.caption("Định danh MMSI đã được mã hóa ẩn danh bảo mật.")
+            st.caption("Mã định danh tàu (MMSI) đã được mã hóa ẩn danh bảo mật.")
 
     tab1, tab2, tab3, tab4 = st.tabs([
-        "1. Điều độ Cầu Bến (JIT)",
-        "2. Theo dõi Hành trình & Sai số",
+        "1. Điều độ Cầu Bến (Chính)",
+        "2. Mô phỏng Kịch bản & Hành trình",
         "3. Giám sát Dữ liệu & Cảnh báo",
-        "4. Phân tích Đội tàu & Lưu lượng",
+        "4. Thống kê Đội tàu & Lưu lượng",
     ])
 
     with tab1:
@@ -112,11 +111,13 @@ def main() -> None:
         )
 
     with tab2:
-        render_tab2_pipeline(
+        render_tab2_simulation_and_tracking(
             df_active=df_active,
             df_pred=df_pred,
             selected_idx=int(selected_idx),
             bundle=bundle,
+            cfg=cfg,
+            operational_mode=operational_mode,
             tech_mode=tech_mode,
         )
 

@@ -1,8 +1,8 @@
 # Cau hinh Ung dung Trung Tam Dieu Do Cau Ben & Du Bao ETA Hang Hai
 
 app:
-  title: "Berth Planning Center - Điều Độ Cầu Bến & Dự Báo ETA"
-  subtitle: "Hệ thống Hỗ trợ Quyết định Cập bến Just-In-Time (AIS & Thời tiết Biển | Khoảng an toàn Conformal 90%)"
+  title: "Trung Tâm Điều Độ Cầu Bến & Dự Báo ETA"
+  subtitle: "Hệ thống Hỗ trợ Lập lịch Cầu bến Just-In-Time (Dữ liệu AIS & Thời tiết Biển | Độ tin cậy 90%)"
   layout: "wide"
 
 paths:
@@ -15,60 +15,60 @@ paths:
   model_dir: "DS317_R11_Nhom03_HoSoNopDoAn/05_Model"
 
 berth_profiles:
-  "Cảng 2 Bến (Bến 1 Cargo, Bến 2 Tanker)":
-    cargo_berths: ["Bến 1 (Cargo)"]
-    tanker_berths: ["Bến 2 (Tanker)"]
-  "Tổ hợp 4 Bến chuyên dụng (1A/1B Cargo, 2A/2B Tanker)":
-    cargo_berths: ["Bến 1A (Cargo)", "Bến 1B (Cargo)"]
-    tanker_berths: ["Bến 2A (Tanker)", "Bến 2B (Tanker)"]
+  "Cảng 2 Bến (Bến 1 Tàu hàng, Bến 2 Tàu dầu)":
+    cargo_berths: ["Bến 1 (Tàu hàng)"]
+    tanker_berths: ["Bến 2 (Tàu dầu)"]
+  "Tổ hợp 4 Bến chuyên dụng (1A/1B Tàu hàng, 2A/2B Tàu dầu)":
+    cargo_berths: ["Bến 1A (Tàu hàng)", "Bến 1B (Tàu hàng)"]
+    tanker_berths: ["Bến 2A (Tàu dầu)", "Bến 2B (Tàu dầu)"]
 
 models:
   default_key: "m5_st2_catboost"
   candidates:
     m5_st2_catboost:
-      label: "CatBoost Ngắn-Trung hạn (Tối ưu <= 168h)"
+      label: "Dự báo Ngắn-Trung hạn (Tối ưu tàu đến trong 7 ngày)"
       tech_label: "M5 ST2_mi12_log1p - CatBoost (LE_168h MAE 21.67h)"
       runner: "runner2"
       meta_rel: "08_Runner_Song_Song_2_M4_M5_M6_M7/parameters/m5_selection_st2_mi12_log1p_CatBoost_fold3_meta.json"
       weight_name: "m5_selection_st2_mi12_log1p_CatBoost_fold3.cbm"
       format: "catboost_cbm"
     m3_g1_xgboost:
-      label: "XGBoost Động học Hướng cảng"
+      label: "Dự báo theo Hướng tiếp cận cảng (XGBoost)"
       tech_label: "M3 EXP1_G1 - XGBoost (All MAE 110.12h)"
       runner: "runner1"
       meta_rel: "07_Runner_Song_Song_1_Baseline_M1_M2_M3/parameters/m3_features_exp1_g1_XGBoost_fold3_meta.json"
       weight_name: "m3_features_exp1_g1_XGBoost_fold3.json"
       format: "xgboost_json"
     m3_g1_catboost:
-      label: "CatBoost Động học Hướng cảng"
+      label: "Dự báo theo Hướng tiếp cận cảng (CatBoost)"
       tech_label: "M3 EXP1_G1 - CatBoost (All MAE 110.21h)"
       runner: "runner1"
       meta_rel: "07_Runner_Song_Song_1_Baseline_M1_M2_M3/parameters/m3_features_exp1_g1_CatBoost_fold3_meta.json"
       weight_name: "m3_features_exp1_g1_CatBoost_fold3.cbm"
       format: "catboost_cbm"
     m4_rtma_catboost:
-      label: "CatBoost Tích hợp Thời tiết Biển"
+      label: "Dự báo Kết hợp Thời tiết Biển (CatBoost)"
       tech_label: "M4 RTMA_32 - CatBoost (Q4 MAE 103.82h)"
       runner: "runner2"
       meta_rel: "08_Runner_Song_Song_2_M4_M5_M6_M7/parameters/m4_rtma_rtma_32_CatBoost_fold3_meta.json"
       weight_name: "m4_rtma_rtma_32_CatBoost_fold3.cbm"
       format: "catboost_cbm"
     m7_adaptive_catboost:
-      label: "CatBoost Biên an toàn Thích nghi"
+      label: "Dự báo kèm Biên an toàn theo vùng biển (CatBoost)"
       tech_label: "M7 Adaptive Conformal - CatBoost"
       runner: "runner2"
       meta_rel: "08_Runner_Song_Song_2_M4_M5_M6_M7/parameters/m7_intervals_m7_adaptive_CatBoost_fold3_meta.json"
       weight_name: "m7_intervals_m7_adaptive_CatBoost_fold3.cbm"
       format: "catboost_cbm"
     m6_v3_lightgbm:
-      label: "LightGBM Chống trễ Bất đối xứng"
+      label: "Dự báo Ưu tiên chống trễ tàu (LightGBM)"
       tech_label: "M6 AsymLoss V3 (w=3.5) - LightGBM"
       runner: "runner2"
       meta_rel: "08_Runner_Song_Song_2_M4_M5_M6_M7/parameters/m6_asymloss_v3_LightGBM_fold3_meta.json"
       weight_name: "m6_asymloss_v3_LightGBM_fold3.txt"
       format: "lightgbm_txt"
     ridge_baseline:
-      label: "Ridge Tuyến tính Cơ sở"
+      label: "Mô hình Tuyến tính Cơ sở (Ridge)"
       tech_label: "04 Baseline Ridge (Trọng số có sẵn trong repo)"
       runner: "ridge"
       meta_rel: "04_Baseline_Ridge/parameters/raw_baseline_metadata.json"

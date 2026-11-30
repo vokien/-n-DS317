@@ -37,16 +37,16 @@ def render_tab4_eda_results(df_active: pd.DataFrame, tech_mode: bool = False) ->
             st.plotly_chart(fig_c, width="stretch")
 
     with c2:
-        st.markdown("**Phân bổ mật độ tàu theo chân trời tiếp cận**")
+        st.markdown("**Phân bổ tàu theo thời gian dự kiến cập bến**")
         if not horizon_df.empty:
             ov = horizon_df[(horizon_df["scope"] == "Overall") & (horizon_df["version"] == "PREP_27")].copy()
             label_map = {
-                "H0_nonpos_or_nan": "Khác / 0h",
-                "H1_0_24h": "< 24h (Cận cảng)",
-                "H2_24_48h": "24h - 48h",
-                "H3_48_72h": "48h - 72h",
-                "H4_72_168h": "72h - 168h (Ngoài khơi)",
-                "H5_gt_168h": "> 168h (Viễn dương)",
+                "H0_nonpos_or_nan": "Khác / 0 giờ",
+                "H1_0_24h": "Dưới 24 giờ",
+                "H2_24_48h": "24 - 48 giờ",
+                "H3_48_72h": "48 - 72 giờ",
+                "H4_72_168h": "3 - 7 ngày",
+                "H5_gt_168h": "Trên 7 ngày",
             }
             ov["Nhóm"] = ov["horizon"].map(lambda x: label_map.get(x, x))
             fig_h = px.bar(
@@ -54,14 +54,14 @@ def render_tab4_eda_results(df_active: pd.DataFrame, tech_mode: bool = False) ->
                 x="Nhóm",
                 y="pct",
                 color_discrete_sequence=["#0284c7"],
-                labels={"Nhóm": "Chân trời tiếp cận", "pct": "Tỷ lệ lưu lượng (%)"},
+                labels={"Nhóm": "Thời gian dự kiến đến bến", "pct": "Tỷ lệ lưu lượng (%)"},
             )
             fig_h.update_layout(height=340, margin=dict(l=10, r=10, t=10, b=20))
             st.plotly_chart(fig_h, width="stretch")
 
     m1, m2 = st.columns([1.15, 1.0])
     with m1:
-        st.markdown("**Bản đồ phân bố đội tàu Cargo vs Tanker đang hoạt động**")
+        st.markdown("**Bản đồ phân bố tàu hàng & tàu dầu đang hoạt động**")
         if {"latitude", "longitude"}.issubset(df_active.columns):
             map_df = df_active.dropna(subset=["latitude", "longitude"]).head(1500)
         else:
@@ -76,7 +76,7 @@ def render_tab4_eda_results(df_active: pd.DataFrame, tech_mode: bool = False) ->
                 hover_data=[c for c in ["sog", "Dist_To_Berth_NM", "Target_Hours"] if c in map_df.columns],
                 zoom=2.6,
                 height=360,
-                color_discrete_map={"Cargo (70-79)": "#0284c7", "Tanker (80-89)": "#f97316"},
+                color_discrete_map={"Tàu hàng (70-79)": "#0284c7", "Tàu dầu (80-89)": "#f97316"},
             )
             fig_m.update_layout(map_style="open-street-map", margin=dict(l=0, r=0, t=10, b=0))
             st.plotly_chart(fig_m, width="stretch")

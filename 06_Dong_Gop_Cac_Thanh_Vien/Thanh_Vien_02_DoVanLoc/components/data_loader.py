@@ -59,18 +59,18 @@ def prepare_ais_dataframe(df: pd.DataFrame) -> pd.DataFrame:
     if "Is_Tanker" in out.columns:
         out["Vessel_Group"] = np.where(
             pd.to_numeric(out["Is_Tanker"], errors="coerce").fillna(0) > 0.5,
-            "Tanker (80-89)",
-            "Cargo (70-79)",
+            "Tàu dầu (80-89)",
+            "Tàu hàng (70-79)",
         )
     else:
-        out["Vessel_Group"] = "Cargo (70-79)"
+        out["Vessel_Group"] = "Tàu hàng (70-79)"
 
     if "Target_Hours" in out.columns:
         th = pd.to_numeric(out["Target_Hours"], errors="coerce")
         out["Horizon_Group"] = np.select(
             [th < 24.0, (th >= 24.0) & (th < 72.0), (th >= 72.0) & (th <= 168.0)],
-            ["< 24h (Cận cảng)", "24h - 72h (Duyên hải)", "72h - 168h (Ngoài khơi)"],
-            default="> 168h (Đuôi dài)",
+            ["Dưới 24 giờ (Sắp cập bến)", "24 - 72 giờ (Vùng duyên hải)", "3 - 7 ngày (Ngoài khơi)"],
+            default="Trên 7 ngày (Hành trình dài)",
         )
     return out
 

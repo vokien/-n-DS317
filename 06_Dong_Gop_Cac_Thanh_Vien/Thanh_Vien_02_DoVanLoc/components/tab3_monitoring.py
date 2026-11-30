@@ -85,20 +85,20 @@ def _compute_live_health_checks(
         ),
     })
 
-    # 5. Giam sat suy giam Accuracy theo Quy tu so lieu DAMA thuc te
+    # 5. Giam sat suy giam do chinh xac theo Quy tu so lieu thuc te
     if not prep_q.empty and "accuracy_kinematic_pct" in prep_q.columns:
         low_q = prep_q[prep_q["accuracy_kinematic_pct"] < 85.0]
         if not low_q.empty:
             q_list = ", ".join(f"{r['scope']} ({r['accuracy_kinematic_pct']:.1f}%)" for _, r in low_q.iterrows())
             checks.append({
-                "Hạng mục giám sát": "Biến động độ chính xác AIS theo mùa vụ",
+                "Hạng mục giám sát": "Tỷ lệ tàu di chuyển thực theo mùa vụ",
                 "Giá trị đo thực tế": f"Các quý dưới ngưỡng 85%: {q_list}",
                 "Trạng thái": "Lưu ý",
-                "Khuyến nghị vận hành": "Độ chính xác động học giảm ở giai đoạn biển động - ưu tiên sử dụng khoảng an toàn 90%.",
+                "Khuyến nghị vận hành": "Giai đoạn thời tiết xấu có nhiều tàu chạy chậm/neo chờ - nên ưu tiên khung giờ an toàn 90%.",
             })
         else:
             checks.append({
-                "Hạng mục giám sát": "Biến động độ chính xác AIS theo mùa vụ",
+                "Hạng mục giám sát": "Tỷ lệ tàu di chuyển thực theo mùa vụ",
                 "Giá trị đo thực tế": "Tất cả các quý >= 85%",
                 "Trạng thái": "Bình thường",
                 "Khuyến nghị vận hành": "Độ ổn định dữ liệu qua các quý đạt yêu cầu.",
@@ -203,9 +203,9 @@ def render_tab3_monitoring(
                     "completeness_rec_all_pct",
                 ],
                 format_func=lambda k: {
-                    "accuracy_kinematic_pct": "Độ chính xác động học >= 1.62 kn (%)",
-                    "pearson_dist_target_r": "Tương quan Cự ly - Thời gian cập bến (r)",
-                    "consistency_operational_pct": "Tỷ lệ tàu trong khung tác nghiệp <= 168h (%)",
+                    "accuracy_kinematic_pct": "Tỷ lệ bản tin tàu di chuyển thực (>= 1.62 hải lý/giờ) (%)",
+                    "pearson_dist_target_r": "Mức liên kết giữa Cự ly & Giờ đến bến (r)",
+                    "consistency_operational_pct": "Tỷ lệ tàu dự kiến cập bến trong 7 ngày (%)",
                     "completeness_rec_all_pct": "Độ đầy đủ bản tin (%)",
                 }[k],
             )
