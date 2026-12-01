@@ -19,7 +19,7 @@ Thư mục này lưu trữ toàn bộ 316 tệp kết quả (tổng dung lượn
 
 ## 2. Danh Mục 13 Biến Thể Thực Nghiệm Đảm Nhiệm
 
-Runner 1 đánh giá toàn diện 7 thuật toán học máy (Ridge, Random Forest, XGBoost, LightGBM, CatBoost, Bi-LSTM, Dummy) qua 13 biến thể thuộc chuỗi tiền xử lý:
+Runner 1 đánh giá toàn diện 7 thuật toán chính thức Engine v2 (`LightGBM`, `XGBoost`, `CatBoost`, `Bi-LSTM`, `PatchTST`, `TFT`, `ST-GNN`) qua 13 biến thể thuộc chuỗi tiền xử lý:
 
 | Phân hệ thực nghiệm | Ký hiệu biến thể | Tên biến thể | Số tệp CSV results | Mô tả kỹ thuật |
 | :--- | :---: | :--- | :---: | :--- |

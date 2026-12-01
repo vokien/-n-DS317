@@ -13,11 +13,11 @@ Kho lưu trữ được cấu trúc thành 11 thư mục con chuyên biệt, ph�
 ├── BENCHMARK_3_VERSIONS/      <- 18 bảng CSV so sánh hiệu năng 3 phiên bản (RAW18, Base22, Prep27)
 ├── BENCHMARK_DS317_04_RAW_CC/ <- 5 bảng CSV đối chuẩn với mô hình Baseline Ridge thô
 ├── COMMON/                    <- 1 bảng CSV metadata thực thi pipeline tổng hợp
-├── DAMA/                      <- 8 bảng CSV đo lường 6 chiều DAMA phân rã theo 4 Quý (Q1-Q4)
+├── DAMA/                      <- Bảng CSV lịch sử BTVN (đã loại bỏ dama_6_dimensions_summary.csv; dùng bộ chuẩn tại 02_DS317_02_Kham_Pha_DAMA_26_Dac_Trung/)
 ├── Hinh_Anh_Bieu_Do/          <- 12 tệp PNG biểu đồ chất lượng cao phục vụ BTVN & Báo cáo
 ├── IMPUTE_BENCHMARK/          <- 4 bảng CSV đánh giá trước và sau khi điền khuyết Group Median
 ├── RAW18_SPLIT/               <- 12 bảng CSV thống kê phân bố tập thô sau phân chia Time-based Split
-├── RAW_PRE_SPLIT/             <- 16 bảng CSV thống kê toàn diện dữ liệu thô 256.94M dòng
+├── RAW_PRE_SPLIT/             <- 16 bảng CSV thống kê dữ liệu thô pre-split (chú ý bộ DAMA hợp nhất chuẩn đặt tại 02_DS317_02_Kham_Pha_DAMA_26_Dac_Trung/)
 ├── REPORTS/                   <- 2 tệp báo cáo: Muc_6_5_6_6.md và run_manifest.json
 ├── TASK03_NO_DEST/            <- 12 bảng CSV đánh giá kịch bản không có thông tin cảng đến
 ├── TASK03_WITH_DEST/          <- 12 bảng CSV đánh giá kịch bản có thông tin cảng đến

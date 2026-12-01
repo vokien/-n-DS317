@@ -25,8 +25,8 @@
   "target_mode": "raw",
   "asym_alpha": 0.0,
   "conformal_q90": {
-    "q_low": -48.359618759155275,
-    "q_high": 977.1880120754237
+    "q_low": -49.199832916259766,
+    "q_high": 979.0798616409298
   },
   "model_file": "m5_selection_s1_mi16_raw_CatBoost_fold3.cbm",
   "model_format": "catboost_cbm",

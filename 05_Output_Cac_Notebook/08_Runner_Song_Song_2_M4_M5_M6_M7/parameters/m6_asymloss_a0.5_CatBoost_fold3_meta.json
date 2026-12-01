@@ -29,8 +29,8 @@
   "target_mode": "raw",
   "asym_alpha": 0.5,
   "conformal_q90": {
-    "q_low": -54.17041053771971,
-    "q_high": 975.9220541000346
+    "q_low": -60.41219940185546,
+    "q_high": 978.6236248970015
   },
   "model_file": "m6_asymloss_a0.5_CatBoost_fold3.cbm",
   "model_format": "catboost_cbm",

@@ -23,35 +23,35 @@ Thư mục này lưu trữ bộ dữ liệu mẫu chạy Demo/kiểm thử offli
 
 ### 2.1. Phần A - 27 Cột Chuẩn Tiền Xử Lý (`03_ban_tien_xu_ly_27_thuoc_tinh`)
 
-| STT | Tên cột | Kiểu PyArrow | Vai trò (X / ID / Target) | Ý nghĩa nghiệp vụ & Miền giá trị chuẩn (`Base22`/`Prep27` 92.68M dòng) |
+| STT | Tên cột | Kiểu PyArrow | Vai trò (X / ID / Target) | Ý nghĩa nghiệp vụ & Miền giá trị chuẩn (`PREP_27` `96,998,859` dòng) |
 | :-: | :--- | :--- | :--- | :--- |
-| 1 | `mmsi` | `int64` | ID (Cấm đưa vào $X$) | Mã nhận dạng di động hàng hải 9 chữ số (`205097000` - `720233000`) |
+| 1 | `mmsi` | `int64` | ID (Cấm đưa vào $X$) | Mã nhận dạng di động hàng hải 9 chữ số |
 | 2 | `trip_id` | `string` | ID (Cấm đưa vào $X$) | Định danh chuyến hành trình tách theo cập bến & biên quý |
 | 3 | `base_date_time` | `timestamp[us]` | Thời gian (Cấm vào $X$) | Mốc thời gian quan trắc bản tin AIS (UTC, năm 2025) |
-| 4 | `longitude` | `float32` | Đầu vào $X$ | Kinh độ WGS84 (`-166.64` đến `-65.00` độ) |
-| 5 | `latitude` | `float32` | Đầu vào $X$ | Vĩ độ WGS84 (`15.00` đến `53.58` độ) |
-| 6 | `sog` | `float32` | Đầu vào $X$ | Vận tốc tức thời trên mặt đất (`1.0` - `39.9` knots, mean `11.36`) |
-| 7 | `cog` | `float32` | Góc thô (Bỏ khỏi $X$) | Hướng di chuyển mặt đất (`0.0` - `359.9` độ; thay bằng `cog_sin/cos`) |
-| 8 | `heading` | `float32` | Góc thô (Bỏ khỏi $X$) | Hướng mũi tàu la bàn (`0.0` - `359.0` độ; thay bằng `heading_sin/cos`) |
+| 4 | `longitude` | `float32` | Đầu vào $X$ | Kinh độ WGS84 (`-166.64` đến `-65.00` độ, mean `-92.26`) |
+| 5 | `latitude` | `float32` | Đầu vào $X$ | Vĩ độ WGS84 (`15.00` đến `51.50` độ, mean `33.72`) |
+| 6 | `sog` | `float32` | Đầu vào $X$ | Vận tốc tức thời trên mặt đất (`1.0` - `39.9` knots, mean `11.11`, missing `0.0%`) |
+| 7 | `cog` | `float32` | Góc thô (Bỏ khỏi $X$) | Hướng di chuyển mặt đất (`0.0` - `359.9` độ; missing `0.0017%`; thay bằng `cog_sin/cos`) |
+| 8 | `heading` | `float32` | Góc thô (Bỏ khỏi $X$) | Hướng mũi tàu la bàn (`0.0` - `359.0` độ; missing `0.8258%`; thay bằng `heading_sin/cos`) |
 | 9 | `cog_sin` | `float32` | Đầu vào $X$ | $\sin(\text{radians}(\text{cog})) \in [-1, 1]$ |
 | 10 | `cog_cos` | `float32` | Đầu vào $X$ | $\cos(\text{radians}(\text{cog})) \in [-1, 1]$ |
 | 11 | `heading_sin` | `float32` | Đầu vào $X$ | $\sin(\text{radians}(\text{heading})) \in [-1, 1]$ |
 | 12 | `heading_cos` | `float32` | Đầu vào $X$ | $\cos(\text{radians}(\text{heading})) \in [-1, 1]$ |
-| 13 | `status` | `float32` | Đầu vào $X$ (Rời rạc) | Trạng thái hành hải (`0.0` - `13.0`, đã loại `1.0` neo & `5.0` buộc bến) |
-| 14 | `vessel_type` | `int32` | Đầu vào $X$ (Rời rạc) | Mã loại tàu ITU (`70-79`: Cargo, `80-89`: Tanker) |
-| 15 | `length` | `float32` | Đầu vào $X$ | Chiều dài thân tàu (`5.0` - `400.0` m, mean `213.49`, missing `0.0%`) |
-| 16 | `width` | `float32` | Đầu vào $X$ | Chiều rộng thân tàu (`3.0` - `61.0` m, mean `32.34`, missing `0.0%`) |
-| 17 | `draft` | `float32` | Đầu vào $X$ | Mớn nước tĩnh (`0.1` - `22.2` m, mean `9.02`, missing `0.0%`) |
-| 18 | `cargo` | `float32` | Đầu vào $X$ | Mã hàng hóa (`1.0` - `207.0`, tỷ lệ khuyết `0.5009%`) |
+| 13 | `status` | `float32` | Đầu vào $X$ (Rời rạc) | Trạng thái hành hải (`0.0` - `13.0`, đã loại `1.0` neo & `5.0` buộc bến, missing `0.0130%`) |
+| 14 | `vessel_type` | `int32` | Đầu vào $X$ (Rời rạc) | Mã loại tàu ITU (`70-89`, mean `74.49`, missing `0.0%`) |
+| 15 | `length` | `float32` | Đầu vào $X$ | Chiều dài thân tàu (`5.0` - `400.0` m, mean `208.45`, missing `0.3894%`) |
+| 16 | `width` | `float32` | Đầu vào $X$ | Chiều rộng thân tàu (`3.0` - `61.0` m, mean `31.67`, missing `1.0746%`) |
+| 17 | `draft` | `float32` | Đầu vào $X$ | Mớn nước tĩnh (`0.1` - `22.2` m, mean `8.86`, missing `0.8283%`) |
+| 18 | `cargo` | `float32` | Đầu vào $X$ | Mã hàng hóa (`1.0` - `207.0`, tỷ lệ khuyết `0.5074%`) |
 | 19 | `berth_lon` | `float32` | Đầu vào $X$ | Kinh độ bến cập đích (`-159.36` đến `-65.84` độ) |
-| 20 | `berth_lat` | `float32` | Đầu vào $X$ | Vĩ độ bến cập đích (`15.84` đến `49.69` độ) |
+| 20 | `berth_lat` | `float32` | Đầu vào $X$ | Vĩ độ bến cập đích (`15.84` đến `49.68` độ) |
 | 21 | `ata_time` | `timestamp[us]` | Nhãn (Cấm đưa vào $X$) | Mốc thời gian cập bến thực tế (Actual Time of Arrival) |
-| 22 | `Dist_To_Berth_NM` | `float32` | Đầu vào $X$ | Cự ly trắc địa Haversine tới bến đích (`0.0` - `2,300.0` NM) |
-| 23 | `Area_Proxy` | `float32` | Đầu vào $X$ | Diện tích mặt boong đại diện $\text{length} \times \text{width}$ (`36` - `24,400` $\text{m}^2$) |
-| 24 | `Volume_Proxy` | `float32` | Đầu vào $X$ | Thể tích thân vỏ đại diện $\text{length} \times \text{width} \times \text{draft}$ (`57.6` - `437,562` $\text{m}^3$) |
-| 25 | `Is_Tanker` | `int32` | Đầu vào $X$ (Rời rạc) | Cờ nhị phân loại tàu (`1`: Tanker `32.51%`, `0`: Cargo `67.49%`) |
-| 26 | `imputation_flag` | `int32` | Đầu vào $X$ (Rời rạc) | Cờ đánh dấu bản ghi đã qua điền khuyết Domain Imputation (`0` / `1`) |
-| 27 | `Target_Hours` | `float32` | Biến mục tiêu $y$ | Thời gian hành trình còn lại tới ATA (Train lọc `<= 168h`; Eval giữ gốc `max 2,124.64h`) |
+| 22 | `Dist_To_Berth_NM` | `float32` | Đầu vào $X$ | Cự ly trắc địa Haversine tới bến đích (`0.0` - `2,300.0` NM, median `143.82`) |
+| 23 | `Area_Proxy` | `float32` | Đầu vào $X$ | Diện tích mặt boong đại diện $\text{length} \times \text{width}$ (`36` - `24,400` $\text{m}^2$, missing `1.0746%`) |
+| 24 | `Volume_Proxy` | `float32` | Đầu vào $X$ | Thể tích thân vỏ đại diện $\text{length} \times \text{width} \times \text{draft}$ (`57.6` - `437,472` $\text{m}^3$, missing `1.9003%`) |
+| 25 | `Is_Tanker` | `int32` | Đầu vào $X$ (Rời rạc) | Cờ nhị phân loại tàu (`1`: Tanker `32.75%`, `0`: Cargo `67.25%`) |
+| 26 | `imputation_flag` | `int32` | Đầu vào $X$ (Rời rạc) | Cờ đánh dấu điền khuyết (`0`: `97.9848%`, `1`: `0.0296%`, `2`: `0.0852%`, `-1`: `1.9003%`) |
+| 27 | `Target_Hours` | `float32` | Biến mục tiêu $y$ | Thời gian hành trình còn lại tới ATA (median `41.96h`, max `2,146.36h`) |
 
 ### 2.2. Phần B - 12 Cột Thời Tiết NOAA RTMA 2025 (`weather_rtma_2025_sidecar`, Module M4)
 
@@ -74,22 +74,22 @@ Thư mục này lưu trữ bộ dữ liệu mẫu chạy Demo/kiểm thử offli
 
 ## 3. Tiêu Chuẩn Chất Lượng Dữ Liệu 6 Chiều DAMA-DMBOK
 
-Bảng đối chiếu chất lượng trích từ [`05_Output_Cac_Notebook/06_DS317_Tong_Hop_Xuat_So_Lieu_BTVN/DAMA/`](../../05_Output_Cac_Notebook/06_DS317_Tong_Hop_Xuat_So_Lieu_BTVN/DAMA/) (`RAW18`: `256,935,254` dòng vs `Base22/Prep27`: `92,681,850` dòng):
+Bảng đối chiếu chất lượng trích từ [`05_Output_Cac_Notebook/02_DS317_02_Kham_Pha_DAMA_26_Dac_Trung/DAMA/dama_comparison_raw_vs_prep27.csv`](../../05_Output_Cac_Notebook/02_DS317_02_Kham_Pha_DAMA_26_Dac_Trung/DAMA/dama_comparison_raw_vs_prep27.csv) (`RAW_18`: `208,622,888` dòng vs `PREP_27`: `96,998,859` dòng):
 
-| Chiều chất lượng DAMA | Bản thô `RAW18` (256.94M dòng) | Bản sạch `Base22/Prep27` (92.68M dòng) | Chênh lệch |
+| Chiều chất lượng DAMA | Bản thô `RAW_18` (`208.62M` dòng) | Bản sạch `PREP_27` (`97.00M` dòng) | Chênh lệch |
 | :--- | :---: | :---: | :---: |
-| **1. Tính đầy đủ (Completeness)** | `93.5626%` (bản ghi) / `99.5467%` (thuộc tính) | `100.00%` (0 ô khuyết ngoài `cargo` `0.5009%`) | `+6.44%` |
-| **2. Tính nhất quán (Consistency)** | `36.6940%` (`94,279,701` dòng đạt 4 ràng buộc) | `100.00%` (`92,681,850` dòng thỏa mãn) | `+63.31%` |
-| **3. Tính chính xác (Accuracy)** | `45.9011%` (`Pearson r = +0.2589`) | `92.7259%` (`Q1-Q3: 100%`, `Q4: 70.90%`, `r = +0.50971`) | `+46.82%` |
-| **4. Tính kịp thời (Timeliness)** | `64.9956%` (35.00% ngoài cửa sổ 168h) | `100.00%` (365/365 ngày, cửa sổ tác nghiệp) | `+35.00%` |
-| **5. Tính hợp lệ (Validity)** | `96.3052%` | `100.00%` (Khớp PyArrow schema & dải vật lý) | `+3.69%` |
-| **6. Tính duy nhất (Uniqueness)** | `99.7228%` (trùng `0.2772%` trạm bờ VHF) | `100.00%` (Khử trùng hoàn toàn theo `(mmsi, base_date_time)`) | `+0.28%` |
+| **1. Tính đầy đủ (Completeness - Record Non-Cargo / Field)** | `94.6955%` / `99.6181%` | `97.3901%` / `99.6937%` | `+2.6946%` / `+0.0756%` |
+| **2. Tính nhất quán (Consistency - Kinematic / `<=168h`)** | `51.1433%` / `40.3009%` | `99.9870%` / `81.1977%` | `+48.8437%` / `+40.8968%` |
+| **3. Tính chính xác (Accuracy - `v_implied >= 1.62kn`)** | `50.3233%` (`r = +0.26336`, `rho = +0.27402`) | `77.2877%` (`r = +0.35068`, `rho = +0.62287`) | `+26.9644%` |
+| **4. Tính kịp thời (Timeliness - Causal 2025 / `<=168h`)** | `99.9575%` / `71.9671%` | `100.0000%` / `81.2076%` | `+0.0425%` / `+9.2405%` |
+| **5. Tính hợp lệ (Validity - Physical Rules)** | `49.6629%` | `97.3901%` | `+47.7272%` |
+| **6. Tính duy nhất (Uniqueness - `MMSI+Timestamp`)** | `99.6558%` (`718,171` trùng) | `100.0000%` (`0` trùng) | `+0.3442%` |
 
 ---
 
 ## 4. Liên Kết Bộ Dữ Liệu Đầy Đủ Ngoài GitHub (Kaggle & Google Drive)
 
-Do giới hạn dung lượng tệp của GitHub (`100 MB`), toàn bộ dữ liệu thô (`320,776,922` dòng pre-split / `13.15 GB` nén gốc), `RAW18` (`256,935,254` dòng / `6.83 GB`), `Base22/Prep27` (`92,681,850` dòng / `3.47 - 3.95 GB`), và sidecar thời tiết RTMA 2025 được lưu trữ tại các nguồn chính thức sau:
+Do giới hạn dung lượng tệp của GitHub (`100 MB`), toàn bộ dữ liệu thô (`320,776,922` dòng pre-split / `13.15 GB` nén gốc), `RAW_18` (`208,622,888` dòng sau chia quý), `PREP_27` (`96,998,859` dòng), và sidecar thời tiết RTMA 2025 được lưu trữ tại các nguồn chính thức sau:
 
 - **Dataset NOAA AIS 2025 Full Year (Kaggle Dataset):**
   - `https://www.kaggle.com/datasets/kienvo134/noaa-ais-2025-full-year-tin-x-l-nn-tng`

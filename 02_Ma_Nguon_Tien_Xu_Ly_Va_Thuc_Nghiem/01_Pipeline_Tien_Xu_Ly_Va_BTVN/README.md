@@ -1,6 +1,6 @@
 # Phân Hệ Pipeline Tiền Xử Lý Dữ Liệu và BTVN (`01_Pipeline_Tien_Xu_Ly_Va_BTVN/`)
 
-Thư mục này chứa 6 Jupyter Notebook chịu trách nhiệm xử lý luồng dữ liệu lớn (Big Data Pipeline) từ tập dữ liệu thô NOAA AIS 2025 (`256.94M` bản ghi) cho đến khi hình thành các tập dữ liệu sạch chuẩn hóa, kiểm kê chất lượng DAMA 6 chiều, tích hợp thời tiết NOAA RTMA 2025 và xuất số liệu tổng hợp phục vụ các bài tập về nhà.
+Thư mục này chứa các Jupyter Notebook chịu trách nhiệm xử lý luồng dữ liệu lớn (Big Data Pipeline) từ tập dữ liệu thô NOAA AIS 2025 (`208,622,888` bản ghi `RAW_18` sau chia quý) cho đến khi hình thành tập dữ liệu sạch chuẩn hóa (`96,998,859` bản ghi `PREP_27`), kiểm kê chất lượng DAMA 6 chiều, tích hợp thời tiết NOAA RTMA 2025 và xuất số liệu tổng hợp.
 
 ---
 
@@ -8,8 +8,8 @@ Thư mục này chứa 6 Jupyter Notebook chịu trách nhiệm xử lý luồng
 
 | STT | Tên Notebook | Dung lượng | Mục đích & Chức năng xử lý | Output tương ứng trong `05_Output_Cac_Notebook/` |
 | :-: | :--- | :---: | :--- | :--- |
-| 1 | `DS317_01_Pipeline_Tien_Xu_Ly_Du_Lieu.ipynb` | ~111 KB | **Pipeline 2-Pass cốt lõi:**<br>- *Pass 1:* Khử trùng lặp trượt 7 ngày (`SlidingBatchDeduplicator`), lọc bỏ neo đậu ($status \notin \{1,5\}$, $sog \ge 1.0$), kiểm tra dải vật lý -> Tạo Bản Nền Tảng 22 cột (`92,681,850` dòng).<br>- *Pass 2:* Tính cự ly hình học đến bến (`Dist_To_Berth_NM`), các biến tuần hoàn thời gian -> Tạo Bản Tiền Xử Lý 27 cột. | `01_DS317_01_Pipeline_Tien_Xu_Ly/` |
-| 2 | `DS317_02_Kham_Pha_Kiem_Ke_Chat_Luong.ipynb` | ~76 KB | **Đo lường & Kiểm kê DAMA 6 chiều:** Đo định lượng Tính đầy đủ, Tính nhất quán, Tính chính xác ($r = +0.50971$), Tính kịp thời, Tính hợp lệ và Tính duy nhất trên 26 đặc trưng; trích xuất 6 biểu đồ phân phối và từ điển dữ liệu. | `02_DS317_02_Kham_Pha_DAMA_26_Dac_Trung/` (29 tệp) |
+| 1 | `DS317_01_Pipeline_Tien_Xu_Ly_Du_Lieu.ipynb` | ~111 KB | **Pipeline 2-Pass cốt lõi:**<br>- *Pass 1:* Khử trùng lặp trượt 7 ngày (`SlidingBatchDeduplicator`), lọc bỏ neo đậu ($status \notin \{1,5\}$, $sog \ge 1.0$), kiểm tra dải vật lý -> Tạo Bản Nền Tảng 22 cột.<br>- *Pass 2:* Tính cự ly hình học đến bến (`Dist_To_Berth_NM`), các biến tuần hoàn thời gian -> Tạo Bản Tiền Xử Lý 27 cột (`96,998,859` dòng `PREP_27`). | `01_DS317_01_Pipeline_Tien_Xu_Ly/` |
+| 2 | `DS317_02_Kham_Pha_Kiem_Ke_Chat_Luong.ipynb` | ~76 KB | **Đo lường & Kiểm kê DAMA 6 chiều:** Đo định lượng Tính đầy đủ, Tính nhất quán, Tính chính xác (`Pearson r = +0.35068` full, `Spearman rho = +0.62287` mẫu), Tính kịp thời, Tính hợp lệ và Tính duy nhất giữa `RAW_18` và `PREP_27`; trích xuất 6 biểu đồ và từ điển dữ liệu. | `02_DS317_02_Kham_Pha_DAMA_26_Dac_Trung/` (29 tệp) |
 | 3 | `DS317_03_Kiem_Chung_Lua_Chon_Dac_Trung.ipynb` | ~350 KB | **Kiểm chứng & Lựa chọn đặc trưng:** Thẩm định đa cộng tuyến qua chỉ số VIF, tính toán Mutual Information và phân tích tương quan Spearman/Pearson giữa các biến đầu vào và nhãn `Target_Hours`. | `03_DS317_03_Kiem_Chung_Dac_Trung/` |
 | 4 | `DS317_04_Huan_Luyen_Mo_Hinh_Co_So_Baseline.ipynb` | ~60 KB | **Mô hình cơ sở Baseline Ridge:** Huấn luyện mô hình Ridge Regression trên tập dữ liệu thô complete-case làm mốc đối chuẩn tối thiểu (Benchmark Baseline) cho toàn bộ đồ án. | `04_DS317_04_Baseline_Ridge/` (5 tệp) |
 | 5 | `DS317_05_Tich_Hop_Thoi_Tiet_RTMA_2025.ipynb` | ~56 KB | **Tích hợp thời tiết NOAA RTMA:** Ghép nối không gian - thời gian (Spatial KD-Tree trên lưới kinh vĩ độ và Nearest Timestamp trong phạm vi 1 giờ) giữa dữ liệu tàu AIS và dữ liệu tái phân tích thời tiết NOAA RTMA 2025 (gió $u/v$, nhiệt độ, áp suất). | `05_DS317_05_Thoi_Tiet_RTMA_2025/` |
@@ -25,8 +25,8 @@ Thư mục này chứa 6 Jupyter Notebook chịu trách nhiệm xử lý luồng
              ▼
 [DS317_01_Pipeline_Tien_Xu_Ly_Du_Lieu.ipynb]
    │
-   ├──> Pass 1: Deduplication + Kinematic Filter -> 02_ban_nen_tang_22_thuoc_tinh (92.68M dòng)
-   └──> Pass 2: Spatial Math + Feature Gen       -> 03_ban_tien_xu_ly_27_thuoc_tinh (92.68M dòng)
+   ├──> Pass 1: Deduplication + Kinematic Filter -> 02_ban_nen_tang_22_thuoc_tinh
+   └──> Pass 2: Spatial Math + Feature Gen       -> 03_ban_tien_xu_ly_27_thuoc_tinh (96,998,859 dòng PREP_27)
              │
              ├─────────────────────────────────────────────────┐
              ▼                                                 ▼

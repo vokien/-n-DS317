@@ -12,15 +12,14 @@ Xác lập hồ sơ "Thuyết minh đề tài" chính thức (Lab 3) nhằm cam 
 ## 2. Ứng dụng nội dung bài tập Chương 4 và Chương 5 vào Mục 5 "Kết quả nghiên cứu sơ khởi"
 
 ### Ứng dụng bài tập Chương 4 vào Mục 5.1: Báo cáo chất lượng dữ liệu 6 chiều DAMA
-- Trích xuất toàn bộ kết quả đo lường định lượng từ **BT2** trên `92,681,850` bản ghi sạch (`Base22`) và `256,935,254` bản ghi thô (`RAW18`):
-  - Bảng 5.3 (bộ số liệu chuẩn hóa trong [`05_Output_Cac_Notebook/06_DS317_Tong_Hop_Xuat_So_Lieu_BTVN/DAMA/`](../../05_Output_Cac_Notebook/06_DS317_Tong_Hop_Xuat_So_Lieu_BTVN/DAMA/dama_6_dimensions_by_quarter.csv)):
-    - `RAW18 (256.94M dòng)`: Completeness bản ghi `93.5626%` (thuộc tính `99.5467%`), Consistency `36.6940%`, Accuracy `45.9011%` (`r = +0.2589`), Timeliness `64.9956%`, Validity `96.3052%`, Uniqueness `99.7228%`.
-    - `Base22 (92.68M dòng)`: Completeness `100.0%` (0 ô khuyết ngoài cột `cargo`), Consistency `100.0%`, Accuracy `92.7259%` (`Q1-Q3: 100.0%`, `Q4: 70.9036%`, `r = +0.50971`), Timeliness `100.0%`, Validity `100.0%`, Uniqueness `100.0%`.
-  - Bảng 5.4: Giám sát phân rã 6 chiều chất lượng dữ liệu qua 4 Quý (Q1 - Q4 năm 2025) trên `RAW18` và `Base22`.
+- Trích xuất kết quả đo lường chuẩn hóa từ [`05_Output_Cac_Notebook/02_DS317_02_Kham_Pha_DAMA_26_Dac_Trung/`](../../05_Output_Cac_Notebook/02_DS317_02_Kham_Pha_DAMA_26_Dac_Trung/DAMA/dama_comparison_raw_vs_prep27.csv) trên `208,622,888` bản ghi thô (`RAW_18`) và `96,998,859` bản ghi sạch (`PREP_27`):
+  - `RAW_18 (208.62M dòng)`: Completeness bản ghi không tính cargo `94.6955%` (thuộc tính `99.6181%`), Consistency động học `51.1433%`, Accuracy `50.3233%` (`r = +0.26336`), Timeliness `<=168h` `71.9671%`, Validity `49.6629%`, Uniqueness `99.6558%`.
+  - `PREP_27 (97.00M dòng)`: Completeness bản ghi không tính cargo `97.3901%` (thuộc tính `99.6937%`), Consistency động học `99.9870%`, Accuracy `77.2877%` (`r = +0.35068` full, `Spearman rho = +0.62287` mẫu), Timeliness `<=168h` `81.2076%`, Validity `97.3901%`, Uniqueness `100.0000%`.
+  - Giám sát phân rã 6 chiều chất lượng dữ liệu qua 4 Quý (Q1 - Q4 năm 2025) trên `RAW_18` và `PREP_27`.
 
 ### Ứng dụng bài tập Chương 5 vào Mục 5.2: Phân tích khám phá dữ liệu nâng cao (EDA & BI)
-- Phân tích tương quan đa biến: ghi nhận `Pearson r(Dist_To_Berth_NM, Target_Hours) = +0.50971` trên `Base22` (`92,681,850` dòng sau chạy lại), tăng từ `+0.2589` trên `RAW18` (và đạt `r = +0.7772` trên tập mẫu lọc pre-split `90,586,699` dòng).
-- Đánh giá phân bố động học: Vận tốc tức thời $sog$ có trung vị 11.7 knots (chuẩn vận tốc kinh tế hàng hải).
+- Phân tích tương quan đa biến: ghi nhận `Dist_To_Berth_NM` với `Target_Hours` đạt `Pearson r = +0.35068` (full) và `Spearman rho = +0.62287` (mẫu `320,000` dòng trên `PREP_27`), tăng từ `r = +0.26336` và `rho = +0.27402` trên `RAW_18`.
+- Đánh giá phân bố động học: Vận tốc tức thời `sog` trên `PREP_27` có trung vị `11.5` knots (mean `11.11` knots).
 - Phân tích phân nhóm tàu: Đối chiếu sự khác biệt về kích thước thân vỏ, mớn nước $draft$ và vùng neo đậu giữa nhóm Tàu hàng rời (Bulk Cargo) và Tàu chở dầu (Tanker).
 - Trực quan hóa bản đồ nhiệt mật độ luồng tàu cập bến tại các cụm cảng lớn của Hoa Kỳ.
 

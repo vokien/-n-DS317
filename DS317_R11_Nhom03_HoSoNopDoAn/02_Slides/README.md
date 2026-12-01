@@ -18,9 +18,9 @@ Thư mục này lưu trữ bộ Slide trình chiếu phục vụ buổi báo cá
 
 | Phần | Nội dung trình bày trên Slide | Thời lượng dự kiến | Thành viên trình bày chính |
 | :---: | :--- | :---: | :--- |
-| **Phần 1** | **Giới thiệu Đề tài & Bối cảnh Nghiệp vụ:** Nỗi đau doanh nghiệp cảng biển (sai lệch ETA tự khai báo, chi phí lưu tàu $Demurrage$ 15,000 - 30,000 USD/ngày), mục tiêu giải pháp AI khách quan. | 1.5 phút | **Võ Đình Kiên** |
-| **Phần 2** | **Khảo sát SOTA & Cơ sở Lý thuyết:** Đối chuẩn 6 bài báo quốc tế, lựa chọn mô hình GBDT, chuẩn DAMA/ISO 8000, lý thuyết Conformal Prediction và Asymmetric Loss. | 1.5 phút | **Nguyễn Hữu Bảo Lộc** |
-| **Phần 3** | **Tài sản Dữ liệu & Kiểm toán 6 Chiều DAMA:** Minh chứng kiểm toán DAMA trên 256.94M dòng thô vs 92.68M dòng nền tảng, tương quan $r = +0.50971$, kiểm soát Data Drift 4 Quý. | 2.0 phút | **Quách Tuấn Kiệt** |
+| **Phần 1** | **Giới thiệu Đề tài & Bối cảnh Nghiệp vụ:** Nỗi đau doanh nghiệp cảng biển (sai lệch ETA tự khai báo, chi phí thuê tàu 15,800 - 90,500 USD/ngày, nhân công ILWU 56.85 USD/giờ/người tối thiểu 4 giờ = 227.40 USD/lượt, tổ 12 người), mục tiêu giải pháp AI khách quan. | 1.5 phút | **Võ Đình Kiên** |
+| **Phần 2** | **Khảo sát SOTA & Cơ sở Lý thuyết:** Đối chuẩn 6 bài báo quốc tế, lựa chọn 7 mô hình Engine v2 (`LightGBM`, `XGBoost`, `CatBoost`, `Bi-LSTM`, `PatchTST`, `TFT`, `ST-GNN`), chuẩn DAMA/ISO 8000, lý thuyết Conformal Prediction và Asymmetric Loss. | 1.5 phút | **Nguyễn Hữu Bảo Lộc** |
+| **Phần 3** | **Tài sản Dữ liệu & Kiểm toán 6 Chiều DAMA:** Minh chứng kiểm toán DAMA trên `208,622,888` dòng `RAW_18` vs `96,998,859` dòng `PREP_27`, Pearson $r = +0.35068$ (full) và Spearman $\rho = +0.62287$ (mẫu), kiểm soát Data Drift 4 Quý. | 2.0 phút | **Quách Tuấn Kiệt** |
 | **Phần 4** | **Kiến trúc Pipeline Tiền Xử Lý 2-Pass:** Quy trình xử lý dữ liệu lớn streaming PyArrow, khử trùng lặp 7 ngày, cơ chế Time-based Split ngăn chặn rò rỉ tương lai. | 1.5 phút | **Võ Đình Kiên** |
 | **Phần 5** | **Thiết Kế Chuỗi Thực Nghiệm Ablation 7 Module (M1-M7):** Thiết kế bài bản chuỗi nghiên cứu thành phần từ lọc ngoại lai, điền khuyết đến tích hợp thời tiết RTMA và hàm mất mát bất đối xứng. | 2.0 phút | **Huỳnh Chí Kiên & Trần Hồng Lĩnh** |
 | **Phần 6** | **Kết Quả Thực Nghiệm & Kiểm Định Thống Kê:** Kết quả Engine v2 (7 mô hình x 13 biến thể x 3 Fold); sự vượt trội của CatBoost ($MAE \approx 21.64h$ ở tầng $\le 168h$); kiểm định Wilcoxon/DM $p < 0.001$. | 2.5 phút | **Lê Sỹ Liêm** |

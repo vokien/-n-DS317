@@ -18,7 +18,7 @@ Dữ liệu mô hình được tổ chức phân tầng rõ ràng giữa "Tham s
 │   └── saved_models/                          <- Gói nén runner1_saved_models.zip (72.98 MB, 273 weights)
 ├── 08_Runner_Song_Song_2_M4_M5_M6_M7/         <- Phân hệ Runner 2
 │   ├── parameters/                            <- 274 tệp (273 file *_meta.json + parameters_summary.csv)
-│   └── saved_models/                          <- Gói nén runner2_saved_models.zip (74.40 MB, 273 weights)
+│   └── saved_models/                          <- Gói nén runner2_saved_models.zip (70.69 MB, 273 weights)
 └── README.md
 ```
 
@@ -29,8 +29,8 @@ Dữ liệu mô hình được tổ chức phân tầng rõ ràng giữa "Tham s
 | Phân hệ thực nghiệm | Số lượng tham số (`parameters/`) | Số lượng trọng số (`saved_models/`) | Định dạng lưu trữ | Mô hình đại diện |
 | :--- | :---: | :---: | :---: | :--- |
 | **Baseline Ridge** | 2 tệp | 2 tệp | `.joblib`, `.json`, `.csv` | Scikit-learn Ridge Regression & StandardScaler |
-| **Runner 1 (Baseline, M1, M2, M3)** | 274 tệp | 273 tệp (trong gói zip 72.98 MB) | `.cbm`, `.txt`, `.json`, `.pt`, `.joblib` | CatBoost, LightGBM, XGBoost, Random Forest, Ridge, Bi-LSTM |
-| **Runner 2 (M4, M5, M6, M7)** | 274 tệp | 273 tệp (trong gói zip 74.40 MB) | `.cbm`, `.txt`, `.json`, `.pt`, `.joblib` | CatBoost AsymLoss, XGBoost, LightGBM, Conformal Models |
+| **Runner 1 (Baseline, M1, M2, M3)** | 274 tệp | 273 tệp (trong gói zip 72.98 MB) | `.cbm`, `.txt`, `.json`, `.pt`, `.joblib` | LightGBM, XGBoost, CatBoost, Bi-LSTM, PatchTST, TFT, ST-GNN |
+| **Runner 2 (M4, M5, M6, M7)** | 274 tệp | 273 tệp (trong gói zip 70.69 MB) | `.cbm`, `.txt`, `.json`, `.pt`, `.joblib` | LightGBM, XGBoost, CatBoost, Bi-LSTM, PatchTST, TFT, ST-GNN (M4, M5, M6 AsymLoss, M7 Conformal) |
 | **TỔNG CỘNG** | **550 tệp** | **548 tệp trọng số** | - | **Đầy đủ 100% ma trận thực nghiệm Engine v2** |
 
 ---
@@ -40,7 +40,7 @@ Dữ liệu mô hình được tổ chức phân tầng rõ ràng giữa "Tham s
 - **Tham số cấu hình:** Toàn bộ 550 tệp JSON/CSV tham số (`*_meta.json`, `parameters_summary.csv`) được commit đầy đủ trên GitHub để bất kỳ ai cũng có thể đọc cấu hình và tái lập mô hình.
 - **Trọng số nhị phân lớn:**
   - Mô hình nhẹ Baseline Ridge (`ridge_raw_cc_model.joblib`) được lưu trực tiếp tại chỗ.
-  - Các tệp trọng số lớn của Runner 1 và Runner 2 được đóng gói trong 2 gói zip chuẩn mực (`runner1_saved_models.zip` 72.98 MB và `runner2_saved_models.zip` 74.40 MB). Cả 2 gói nén này đều nằm dưới ngưỡng 100 MB của GitHub và có thể tải trực tiếp từ thư mục `05_Output_Cac_Notebook/` hoặc tải từ Google Drive của nhóm:
+  - Các tệp trọng số lớn của Runner 1 và Runner 2 được đóng gói trong 2 gói zip chuẩn mực (`runner1_saved_models.zip` 72.98 MB và `runner2_saved_models.zip` 70.69 MB). Cả 2 gói nén này đều nằm dưới ngưỡng 100 MB của GitHub và có thể tải trực tiếp từ thư mục `05_Output_Cac_Notebook/` hoặc tải từ Google Drive của nhóm:
   - **Liên kết Google Drive chính thức:** [`Nhom_03.txt`](../../00_Quan_Ly_Va_Tai_Lieu_Chung/Nhom_03.txt)
 
 ---
