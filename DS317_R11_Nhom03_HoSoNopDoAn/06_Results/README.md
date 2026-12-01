@@ -35,9 +35,9 @@ Khi soạn thảo các mục phân tích trong Báo cáo Đồ án Cuối kỳ v
 
 - **Bảng tổng hợp đối chuẩn 7 mô hình:** Mở tệp `Runner_v2/runner2_master_summary.csv` và `Runner_v2/runner2_master_horizons.csv`.
 - **Số liệu mô hình tốt nhất trên tầng hữu dụng (`Runner_v2/runner2_master_summary.csv`):**
-  - Tầng $\le 168.0$ giờ (`LE_168h`): `XGBoost` (`M5_Selection T1_all20_log1p`) đạt $MAE = 21.6383h$, $RMSE = 37.1509h$, $R^2 = 0.1754$ ($MAE$ toàn cục `All` = `113.0314h`); `CatBoost` (`M5_Selection ST2_mi12_log1p`) đạt $MAE = 21.6709h$, $RMSE = 37.1783h$, $R^2 = 0.1747$ (`All MAE = 113.0094h`).
+  - Tầng $\le 168.0$ giờ (`LE_168h`): `XGBoost` (`M5_Selection T1_all20_log1p`) đạt $MAE = 21.6383h$, $RMSE = 37.1509h$, $R^2 = 0.1754$ ($MAE$ toàn cục `All` = `113.0314h`); `CatBoost` (`M5_Selection T1_all20_log1p`) đạt $MAE = 21.7041h$, $RMSE = 37.2420h$, $R^2 = 0.1712$ (`All MAE = 113.4404h`); `LightGBM` (`M5_Selection ST2_mi12_log1p`) đạt $MAE = 21.7363h$, $RMSE = 37.1702h$, $R^2 = 0.1747$.
 - **Số liệu kiểm định giả thuyết ý nghĩa thống kê:** Chạy script [`DS317_R11_Nhom03_HoSoNopDoAn/03_SourceCode/kiem_dinh_thong_ke_wilcoxon_dm.py`](../03_SourceCode/kiem_dinh_thong_ke_wilcoxon_dm.py) để xuất các giá trị $p-value$ so sánh với Baseline B0.
-- **Số liệu độ đo mất mát bất đối xứng (M6):** Tra cứu tại `Runner_v2/m6_asymloss_*_summary.csv` (trên `LightGBM`, tỷ lệ dự báo sớm `Underprediction_pct` giảm từ `48.89%` (`V0c`) xuống `41.17%` (`V3`) ở tầng `All` và từ `36.91%` xuống `27.71%` ở tầng `LE_168h`).
+- **Số liệu độ đo mất mát bất đối xứng (M6):** Tra cứu tại `Runner_v2/m6_asymloss_*_summary.csv` (trên `LightGBM`, `Underprediction_pct` giảm từ `48.89%` (`V0c`) xuống `41.17%` (`V3`) ở tầng `All` và `36.91% -> 27.71%` ở `LE_168h`; trên `CatBoost`, giảm từ `50.60%` (`V0c`) xuống `40.78%` (`V3`) ở `All` và `39.10% -> 27.52%` ở `LE_168h`).
 - **Số liệu độ phủ Conformal Prediction (M7):** Tra cứu tại `Runner_v2/m7_intervals_m7_adaptive_summary.csv` ghi nhận độ phủ thực tế $PICP_{90}$ ở tầng `LE_168h` đạt `88.78% - 89.07%` (PatchTST/Bi-LSTM/TFT; kiểm tra chi tiết 7 mô hình trong file CSV).
 
 ---

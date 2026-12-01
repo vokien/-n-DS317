@@ -21,8 +21,8 @@
   "target_mode": "log1p",
   "asym_alpha": 0.0,
   "conformal_q90": {
-    "q_low": -25.218193340301514,
-    "q_high": 1056.0192203521729
+    "q_low": -25.733898639678955,
+    "q_high": 1055.797852706909
   },
   "model_file": "m5_selection_st2_mi12_log1p_CatBoost_fold2.cbm",
   "model_format": "catboost_cbm",

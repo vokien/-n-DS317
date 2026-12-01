@@ -34,12 +34,13 @@
   - **RAW_18 (Dữ liệu thô sau chia quý):** `208,622,888` bản ghi | 18 thuộc tính (`161.30M` Train Q1-Q3 + `47.32M` Test Q4).
   - **PREP_27 (Sau tiền xử lý & đặc trưng):** `96,998,859` bản ghi | 27 thuộc tính (`72.81M` Train Q1-Q3 + `24.19M` Test Q4).
   - **Cấu trúc 4 Quý `PREP_27`:** Q1: `18,486,710` | Q2: `27,906,228` | Q3: `26,413,447` | Q4: `24,192,474` bản ghi.
-* **Đặc tính Kỹ thuật & Nhãn khách quan:**
-  - Nguồn **NOAA / Marine Cadastre** bao phủ đủ 365 ngày năm 2025 (Cargo `67.25%`, Tanker `32.75%` trong `PREP_27`).
-  - Nhãn `Target_Hours` trích từ mốc buộc bến thực tế `ata_time`, **không dùng ETA tự khai báo**.
+* **Phân loại Dữ liệu & Nhãn khách quan (Không dùng $\kappa$):**
+  - **Structured:** 100% đầu vào mô hình (`RAW_18`, `PREP_27`, `RTMA`) lưu chuẩn Apache Parquet (`schema-on-write`).
+  - **Semi-structured & Thô chuyên biệt:** Tệp CSV thô NOAA (`.csv.zst`), `556` tệp JSON metadata/log (`05_Model/`, `06_Results/`), và lưới thời tiết `RTMA` (`GRIB2 + .idx` trước khi bảng hóa). **Khẳng định KHÔNG dùng `Unstructured`.**
+  - **Ground Truth `Target_Hours` (hồi quy liên tục):** Tự sinh 100% tất định từ cảm biến AIS (`status == 5.0` & `sog < 0.5` kn, không dùng ETA tự khai báo); vì không gán nhãn thủ công bởi $\ge 2$ người đánh giá nên **không áp dụng hệ số đồng thuận `kappa`**, thay bằng kiểm chứng vật lý (`Consistency = 99.99%`, Spearman $\rho = +0.6229$).
 
 #### C. Speaker Notes (Lời thoại - ~35 giây)
-> *"Kính thưa Hội đồng và Thầy Cô, nền tảng thực nghiệm của đồ án được xây dựng trên bộ dữ liệu NOAA AIS 2025 chuẩn hóa. Từ 208.62 triệu bản ghi thô RAW_18 sau chia quý, pipeline tiền xử lý đã lọc sạch nhiễu neo đậu và bổ sung các biến động học để tạo thành gần 97.00 triệu bản ghi PREP_27 với 27 thuộc tính, phân bổ cân đối qua đủ 4 quý trong năm 2025 và không rò rỉ dữ liệu tương lai."*
+> *"Kính thưa Hội đồng và Thầy Cô, nền tảng thực nghiệm của đồ án được xây dựng trên bộ dữ liệu NOAA AIS 2025 chuẩn hóa. Toàn bộ dữ liệu đầu vào mô hình đều ở dạng có cấu trúc Parquet sau khi chuyển hóa từ CSV thô và lưới khí tượng GRIB2; nhóm dùng các tệp bán cấu trúc JSON cho metadata thực nghiệm và hoàn toàn không sử dụng dữ liệu phi cấu trúc. Từ 208.62 triệu bản ghi RAW_18, pipeline lọc sạch nhiễu neo đậu tạo thành gần 97.00 triệu bản ghi PREP_27, với nhãn Target_Hours tự sinh tất định từ tín hiệu buộc bến thực tế của cảm biến AIS nên không dùng hệ số đồng thuận kappa của gán nhãn thủ công."*
 
 #### D. Đường dẫn tệp hình ảnh minh họa
 - `05_Output_Cac_Notebook/02_DS317_02_Kham_Pha_DAMA_26_Dac_Trung/CHARTS/04_target_distribution_full_and_horizons.png`

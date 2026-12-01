@@ -21,7 +21,7 @@ pip install -r DS317_R11_Nhom03_HoSoNopDoAn/03_SourceCode/requirements.txt
 - Kho Git đã có sẵn trọng số thật của `04_Baseline_Ridge` (`ridge_raw_cc_model.joblib`).
 - Để chạy trọng số thật của **CatBoost / LightGBM / XGBoost** (`M3`, `M4`, `M5`, `M6`, `M7`), tải 2 gói nén từ Kaggle Output hoặc Google Drive nhóm (`00_Quan_Ly_Va_Tai_Lieu_Chung/Nhom_03.txt`):
   - `runner1_saved_models.zip` (72.98 MB)
-  - `runner2_saved_models.zip` (74.40 MB)
+  - `runner2_saved_models.zip` (70.69 MB)
 - Đặt 2 tệp `.zip` vào `05_Output_Cac_Notebook/` (ứng dụng sẽ tự động trích xuất và nạp trọng số `.cbm` / `.json` / `.txt` tương ứng).
 
 ---
