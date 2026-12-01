@@ -1,8 +1,8 @@
 # Cau hinh Ung dung Trung Tam Dieu Do Cau Ben & Du Bao ETA Hang Hai
 
 app:
-  title: "Trung Tâm Điều Độ Cầu Bến & Dự Báo ETA"
-  subtitle: "Hệ thống Hỗ trợ Lập lịch Cầu bến Just-In-Time (Dữ liệu AIS & Thời tiết Biển | Độ tin cậy 90%)"
+  title: "Trung Tâm Điều Độ Cầu Bến & Dự Báo Giờ Cập Bến"
+  subtitle: "Bảng điều phối lịch tàu cập bến & cảnh báo trễ giờ (Độ tin cậy 90%)"
   layout: "wide"
 
 paths:
@@ -26,49 +26,49 @@ models:
   default_key: "m5_st2_catboost"
   candidates:
     m5_st2_catboost:
-      label: "Dự báo Ngắn-Trung hạn (Tối ưu tàu đến trong 7 ngày)"
-      tech_label: "M5 ST2_mi12_log1p - CatBoost (LE_168h MAE 21.81h)"
+      label: "Chế độ Chuẩn (Tối ưu tàu đến trong 7 ngày)"
+      tech_label: "M5 ST2_mi12_log1p - CatBoost (LE_168h MAE 21.67h)"
       runner: "runner2"
       meta_rel: "08_Runner_Song_Song_2_M4_M5_M6_M7/parameters/m5_selection_st2_mi12_log1p_CatBoost_fold3_meta.json"
       weight_name: "m5_selection_st2_mi12_log1p_CatBoost_fold3.cbm"
       format: "catboost_cbm"
     m3_g1_xgboost:
-      label: "Dự báo theo Hướng tiếp cận cảng (XGBoost)"
+      label: "Chế độ Theo hướng tàu vào cảng (Nhanh)"
       tech_label: "M3 EXP1_G1 - XGBoost (All MAE 110.12h)"
       runner: "runner1"
       meta_rel: "07_Runner_Song_Song_1_Baseline_M1_M2_M3/parameters/m3_features_exp1_g1_XGBoost_fold3_meta.json"
       weight_name: "m3_features_exp1_g1_XGBoost_fold3.json"
       format: "xgboost_json"
     m3_g1_catboost:
-      label: "Dự báo theo Hướng tiếp cận cảng (CatBoost)"
+      label: "Chế độ Theo hướng tàu vào cảng (Ổn định)"
       tech_label: "M3 EXP1_G1 - CatBoost (All MAE 110.21h)"
       runner: "runner1"
       meta_rel: "07_Runner_Song_Song_1_Baseline_M1_M2_M3/parameters/m3_features_exp1_g1_CatBoost_fold3_meta.json"
       weight_name: "m3_features_exp1_g1_CatBoost_fold3.cbm"
       format: "catboost_cbm"
     m4_rtma_catboost:
-      label: "Dự báo Kết hợp Thời tiết Biển (CatBoost)"
-      tech_label: "M4 RTMA_32 - CatBoost (Q4 MAE 103.66h)"
+      label: "Chế độ Kết hợp Thời tiết Biển"
+      tech_label: "M4 RTMA_32 - CatBoost (Q4 MAE 103.82h)"
       runner: "runner2"
       meta_rel: "08_Runner_Song_Song_2_M4_M5_M6_M7/parameters/m4_rtma_rtma_32_CatBoost_fold3_meta.json"
       weight_name: "m4_rtma_rtma_32_CatBoost_fold3.cbm"
       format: "catboost_cbm"
     m7_adaptive_catboost:
-      label: "Dự báo kèm Biên an toàn theo vùng biển (CatBoost)"
+      label: "Chế độ An toàn cao theo vùng biển"
       tech_label: "M7 Adaptive Conformal - CatBoost"
       runner: "runner2"
       meta_rel: "08_Runner_Song_Song_2_M4_M5_M6_M7/parameters/m7_intervals_m7_adaptive_CatBoost_fold3_meta.json"
       weight_name: "m7_intervals_m7_adaptive_CatBoost_fold3.cbm"
       format: "catboost_cbm"
     m6_v3_lightgbm:
-      label: "Dự báo Ưu tiên chống trễ tàu (LightGBM)"
+      label: "Chế độ Ưu tiên chống trễ tàu"
       tech_label: "M6 AsymLoss V3 (w=3.5) - LightGBM"
       runner: "runner2"
       meta_rel: "08_Runner_Song_Song_2_M4_M5_M6_M7/parameters/m6_asymloss_v3_LightGBM_fold3_meta.json"
       weight_name: "m6_asymloss_v3_LightGBM_fold3.txt"
       format: "lightgbm_txt"
     ridge_baseline:
-      label: "Mô hình Tuyến tính Cơ sở (Ridge)"
+      label: "Chế độ Ước lượng cơ bản"
       tech_label: "04 Baseline Ridge (Trọng số có sẵn trong repo)"
       runner: "ridge"
       meta_rel: "04_Baseline_Ridge/parameters/raw_baseline_metadata.json"
@@ -81,7 +81,7 @@ business:
   demurrage_usd_per_day_default: 22500
   demurrage_usd_per_day_max: 90500
   ilwu_labor_usd_per_hour: 56.85
-  default_gang_size: 12
+  default_gang_size: 16
   delay_warn_hours: 2.0
   delay_critical_hours: 6.0
   berth_turnaround_buffer_hours: 4.0

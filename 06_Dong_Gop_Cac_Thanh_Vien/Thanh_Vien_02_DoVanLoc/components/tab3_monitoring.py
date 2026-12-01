@@ -30,13 +30,14 @@ def _compute_live_health_checks(
     else:
         miss_w = 100.0
     checks.append({
-        "Hạng mục giám sát": "Độ phủ dữ liệu thời tiết biển (RTMA)",
+        "Hạng mục giám sát": "🌦️ Dữ liệu Gió & Sóng",
+        "Giá trị ngắn": f"Thiếu {miss_w:.1f}%",
         "Giá trị đo thực tế": f"Thiếu {miss_w:.1f}% ({int(round(miss_w * n_rows / 100.0)):,}/{n_rows:,} dòng)",
         "Trạng thái": "Cảnh báo" if miss_w > 20.0 else "Bình thường",
         "Khuyến nghị vận hành": (
-            "Đang thiếu dữ liệu gió/sóng khu vực - hệ thống tự dùng giá trị thay thế an toàn."
+            "Thiếu gió/sóng — tự dùng giá trị dự phòng."
             if miss_w > 20.0
-            else "Đầy đủ biến gió cản & sóng biển để dự báo ETA."
+            else "Đủ dữ liệu thời tiết biển."
         ),
     })
 
@@ -46,13 +47,14 @@ def _compute_live_health_checks(
     else:
         miss_b = 100.0
     checks.append({
-        "Hạng mục giám sát": "Tọa độ bến cập đích (berth_lon/lat)",
+        "Hạng mục giám sát": "📍 Tọa độ Bến đích",
+        "Giá trị ngắn": f"Thiếu {miss_b:.1f}%",
         "Giá trị đo thực tế": f"Thiếu {miss_b:.1f}% bản tin",
         "Trạng thái": "Cảnh báo" if miss_b > 5.0 else "Bình thường",
         "Khuyến nghị vận hành": (
-            "Cần đồng bộ tọa độ bến cập đích để kích hoạt đầy đủ các biến hướng tâm bến."
+            "Cần bổ sung tọa độ bến cập đích."
             if miss_b > 5.0
-            else "Đã có đủ tọa độ bến đích cho toàn bộ đội tàu."
+            else "Đủ tọa độ bến cho toàn đội tàu."
         ),
     })
 
@@ -60,13 +62,14 @@ def _compute_live_health_checks(
     if "Pred_Hours" in df_pred.columns:
         gt168_pct = float((pd.to_numeric(df_pred["Pred_Hours"], errors="coerce") > 168.0).mean() * 100.0)
         checks.append({
-            "Hạng mục giám sát": "Tỷ trọng tàu viễn dương / neo chờ > 168h",
+            "Hạng mục giám sát": "⏳ Tàu chờ > 7 ngày",
+            "Giá trị ngắn": f"{gt168_pct:.1f}%",
             "Giá trị đo thực tế": f"{gt168_pct:.1f}% lưu lượng đang dự báo",
             "Trạng thái": "Lưu ý" if gt168_pct > 25.0 else "Bình thường",
             "Khuyến nghị vận hành": (
-                "Nhóm tàu chờ dài ngày chiếm tỷ trọng cao - nên lọc nhóm <= 168h khi xếp cầu bến."
+                "Tàu chờ dài ngày nhiều — nên lọc <= 7 ngày."
                 if gt168_pct > 25.0
-                else "Tỷ trọng tàu neo chờ nằm trong ngưỡng vận hành ổn định."
+                else "Tỷ lệ tàu chờ ở mức ổn định."
             ),
         })
 
@@ -75,13 +78,14 @@ def _compute_live_health_checks(
     bad_sog_pct = float(((sog_arr < 1.0) | (sog_arr > 40.0)).mean() * 100.0) if not sog_arr.empty else 0.0
     dup_cnt = int(df_active.duplicated(subset=["Vessel_Hash_ID", "base_date_time"]).sum()) if "base_date_time" in df_active.columns else 0
     checks.append({
-        "Hạng mục giám sát": "Tính hợp lệ động học & Trùng lặp AIS",
+        "Hạng mục giám sát": "📡 Tốc độ & Trùng lặp",
+        "Giá trị ngắn": f"Lỗi {bad_sog_pct:.1f}% | Trùng {dup_cnt}",
         "Giá trị đo thực tế": f"Lỗi vận tốc: {bad_sog_pct:.2f}% | Trùng lặp: {dup_cnt} dòng",
         "Trạng thái": "Cảnh báo" if (bad_sog_pct > 1.0 or dup_cnt > 0) else "Bình thường",
         "Khuyến nghị vận hành": (
-            "Phát hiện bản tin nhiễu tốc độ hoặc trùng mốc thời gian, cần lọc sạch trước khi lập lịch."
+            "Có tín hiệu nhiễu tốc độ hoặc trùng giờ."
             if (bad_sog_pct > 1.0 or dup_cnt > 0)
-            else "100% bản tin đạt chuẩn động học hành hải và duy nhất."
+            else "100% tín hiệu đạt chuẩn."
         ),
     })
 
@@ -91,17 +95,19 @@ def _compute_live_health_checks(
         if not low_q.empty:
             q_list = ", ".join(f"{r['scope']} ({r['accuracy_kinematic_pct']:.1f}%)" for _, r in low_q.iterrows())
             checks.append({
-                "Hạng mục giám sát": "Tỷ lệ tàu di chuyển thực theo mùa vụ",
+                "Hạng mục giám sát": "🌊 Ổn định theo mùa",
+                "Giá trị ngắn": f"{len(low_q)} quý < 85%",
                 "Giá trị đo thực tế": f"Các quý dưới ngưỡng 85%: {q_list}",
                 "Trạng thái": "Lưu ý",
-                "Khuyến nghị vận hành": "Giai đoạn thời tiết xấu có nhiều tàu chạy chậm/neo chờ - nên ưu tiên khung giờ an toàn 90%.",
+                "Khuyến nghị vận hành": "Mùa thời tiết xấu — ưu tiên khung an toàn 90%.",
             })
         else:
             checks.append({
-                "Hạng mục giám sát": "Tỷ lệ tàu di chuyển thực theo mùa vụ",
+                "Hạng mục giám sát": "🌊 Ổn định theo mùa",
+                "Giá trị ngắn": "Đạt >= 85%",
                 "Giá trị đo thực tế": "Tất cả các quý >= 85%",
                 "Trạng thái": "Bình thường",
-                "Khuyến nghị vận hành": "Độ ổn định dữ liệu qua các quý đạt yêu cầu.",
+                "Khuyến nghị vận hành": "Độ ổn định qua các quý đạt chuẩn.",
             })
 
     return checks
@@ -112,117 +118,178 @@ def render_tab3_monitoring(
     df_pred: pd.DataFrame,
     tech_mode: bool = False,
 ) -> None:
-    """Hien thi canh bao suc khoe du lieu thuc te, 6 chi so chat luong va xu huong theo quy."""
-    st.subheader("Giám sát Chất lượng Dữ liệu & Cảnh báo Vận hành")
+    """Hien thi canh bao suc khoe du lieu thuc te, the trang thai, bieu do Radar va xu huong theo quy."""
+    st.subheader("🚦 Giám sát Chất lượng Dữ liệu & Cảnh báo")
 
     tables = load_dama_tables()
     comp = tables.get("dama_comp", pd.DataFrame())
     prep_q = tables.get("dama_prep_q", pd.DataFrame())
     raw_q = tables.get("dama_raw_q", pd.DataFrame())
 
-    # 1. Canh bao thuc te tinh truc tiep tu du lieu dang nap
     checks = _compute_live_health_checks(df_active, df_pred, prep_q)
-    checks_df = pd.DataFrame(checks)
-    n_warn = int((checks_df["Trạng thái"] != "Bình thường").sum())
+    n_total = max(1, len(checks))
+    n_ok = sum(1 for c in checks if c["Trạng thái"] == "Bình thường")
+    ready_pct = round(100.0 * n_ok / n_total, 0)
 
-    if n_warn == 0:
-        st.success("Tình trạng dữ liệu đầu vào: **Ổn định (0 cảnh báo)** - sẵn sàng cho điều độ cầu bến.")
-    else:
-        st.warning(f"Phát hiện **{n_warn}/{len(checks_df)}** điểm cần lưu ý trên luồng dữ liệu đang nạp:")
-    st.dataframe(checks_df, width="stretch", hide_index=True)
+    # BUOC 1: TINH TRANG SUC KHOE DU LIEU HIEN TAI
+    with st.container(border=True):
+        st.markdown("#### 🩺 Bước 1: Kiểm tra nhanh sức khỏe dữ liệu ca trực")
+        g_col, msg_col = st.columns([1.0, 2.2], vertical_alignment="center")
+        with g_col:
+            st.markdown("**Độ sẵn sàng dữ liệu**")
+            fig_gauge = go.Figure(
+                go.Indicator(
+                    mode="gauge+number",
+                    value=ready_pct,
+                    number={"suffix": "%", "font": {"size": 30, "color": "#0f172a"}},
+                    domain={"x": [0.04, 0.96], "y": [0.05, 0.92]},
+                    gauge={
+                        "axis": {"range": [0, 100], "tickwidth": 1},
+                        "bar": {"color": "#22c55e" if ready_pct >= 80 else "#f59e0b"},
+                        "steps": [
+                            {"range": [0, 60], "color": "#fee2e2"},
+                            {"range": [60, 80], "color": "#fef3c7"},
+                            {"range": [80, 100], "color": "#dcfce7"},
+                        ],
+                    },
+                )
+            )
+            fig_gauge.update_layout(height=210, margin=dict(l=20, r=20, t=15, b=15))
+            st.plotly_chart(fig_gauge, width="stretch")
+
+        with msg_col:
+            if n_ok == len(checks):
+                st.success(f"🟢 **Ổn định ({n_ok}/{len(checks)} hạng mục đạt chuẩn)** — Sẵn sàng lập lịch cầu bến.")
+            else:
+                st.warning(f"🟡 **Cần lưu ý ({n_ok}/{len(checks)} hạng mục đạt chuẩn)** — Kiểm tra các thẻ màu vàng/đỏ bên dưới.")
+
+            cards = st.columns(len(checks))
+            for idx, chk in enumerate(checks):
+                icon = "🟢" if chk["Trạng thái"] == "Bình thường" else ("🔴" if chk["Trạng thái"] == "Cảnh báo" else "🟡")
+                with cards[idx]:
+                    with st.container(border=True):
+                        st.markdown(f"**{icon} {chk['Hạng mục giám sát']}**")
+                        st.markdown(f"### {chk['Giá trị ngắn']}")
+                        st.caption(chk["Khuyến nghị vận hành"])
 
     if comp.empty:
         return
 
-    st.markdown("---")
-    st.markdown("**Chỉ số Chất lượng Dữ liệu Đầu vào (Trước vs Sau làm sạch)**")
-    core_map = {
-        "Độ đầy đủ": "1a. Completeness (Record All)",
-        "Tính nhất quán": "2a. Consistency (Kinematic)",
-        "Độ chính xác": "3. Accuracy (Implied Spd >=1.62kn)",
-        "Tính kịp thời": "4b. Timeliness (168h Window)",
-        "Tính hợp lệ": "5. Validity (Physical Rules)",
-        "Tính duy nhất": "6. Uniqueness (MMSI+Timestamp)",
-    }
+    # BUOC 2: HIEU QUA LOC NHIEU & XU HUONG THEO QUY
+    with st.container(border=True):
+        st.markdown("#### 📈 Bước 2: Hiệu quả lọc nhiễu & Xu hướng 4 Quý")
+        core_map = {
+            "Độ đầy đủ": "1a. Completeness (Record All)",
+            "Tính nhất quán": "2a. Consistency (Kinematic)",
+            "Độ chính xác": "3. Accuracy (Implied Spd >=1.62kn)",
+            "Tính kịp thời": "4b. Timeliness (168h Window)",
+            "Tính hợp lệ": "5. Validity (Physical Rules)",
+            "Tính duy nhất": "6. Uniqueness (MMSI+Timestamp)",
+        }
 
-    cols = st.columns(6)
-    labels, raw_vals, prep_vals = [], [], []
-    for idx, (short_lbl, dim_key) in enumerate(core_map.items()):
-        row = comp[comp["dimension"] == dim_key]
-        if row.empty:
-            continue
-        r_v = float(row["raw18_pct"].iloc[0])
-        p_v = float(row["prep27_pct"].iloc[0])
-        d_v = float(row["delta_pct"].iloc[0])
-        cols[idx].metric(short_lbl, f"{p_v:.2f}%", f"+{d_v:.2f}% (Thô: {r_v:.2f}%)")
-        labels.append(short_lbl)
-        raw_vals.append(r_v)
-        prep_vals.append(p_v)
+        labels, raw_vals, prep_vals = [], [], []
+        for short_lbl, dim_key in core_map.items():
+            row = comp[comp["dimension"] == dim_key]
+            if row.empty:
+                continue
+            labels.append(short_lbl)
+            raw_vals.append(float(row["raw18_pct"].iloc[0]))
+            prep_vals.append(float(row["prep27_pct"].iloc[0]))
 
-    c_l, c_r = st.columns([1.0, 1.15])
-    with c_l:
-        st.markdown("**Biểu đồ Radar Chất lượng Dữ liệu**")
-        fig_r = go.Figure()
-        fig_r.add_trace(
-            go.Scatterpolar(
-                r=raw_vals + [raw_vals[0]],
-                theta=labels + [labels[0]],
-                fill="toself",
-                name="AIS Thô (RAW18)",
-                line_color="#ef4444",
-                opacity=0.6,
+        c_l, c_m, c_r = st.columns([1.0, 1.0, 1.1])
+        with c_l:
+            st.markdown("**Radar chất lượng 6 chiều**")
+            fig_r = go.Figure()
+            fig_r.add_trace(
+                go.Scatterpolar(
+                    r=raw_vals + [raw_vals[0]],
+                    theta=labels + [labels[0]],
+                    fill="toself",
+                    name="Dữ liệu gốc vệ tinh",
+                    line_color="#ef4444",
+                    opacity=0.55,
+                )
             )
-        )
-        fig_r.add_trace(
-            go.Scatterpolar(
-                r=prep_vals + [prep_vals[0]],
-                theta=labels + [labels[0]],
-                fill="toself",
-                name="AIS Đã làm sạch (PREP27)",
-                line_color="#0284c7",
-                opacity=0.75,
+            fig_r.add_trace(
+                go.Scatterpolar(
+                    r=prep_vals + [prep_vals[0]],
+                    theta=labels + [labels[0]],
+                    fill="toself",
+                    name="Dữ liệu đã lọc nhiễu",
+                    line_color="#0284c7",
+                    opacity=0.75,
+                )
             )
-        )
-        fig_r.update_layout(
-            polar=dict(radialaxis=dict(visible=True, range=[0, 105])),
-            height=370,
-            margin=dict(l=35, r=35, t=25, b=25),
-            legend=dict(orientation="h", yanchor="bottom", y=-0.18, x=0.1),
-        )
-        st.plotly_chart(fig_r, width="stretch")
+            fig_r.update_layout(
+                polar=dict(radialaxis=dict(visible=True, range=[0, 105])),
+                height=340,
+                margin=dict(l=30, r=30, t=25, b=25),
+                legend=dict(orientation="h", yanchor="bottom", y=-0.2, x=0.05),
+            )
+            st.plotly_chart(fig_r, width="stretch")
 
-    with c_r:
-        st.markdown("**Xu hướng Chất lượng & Độ ổn định qua 4 Quý**")
-        if not prep_q.empty:
-            m_col = st.selectbox(
-                "Chỉ số theo dõi theo quý",
-                options=[
-                    "accuracy_kinematic_pct",
-                    "pearson_dist_target_r",
-                    "consistency_operational_pct",
-                    "completeness_rec_all_pct",
-                ],
-                format_func=lambda k: {
-                    "accuracy_kinematic_pct": "Tỷ lệ bản tin tàu di chuyển thực (>= 1.62 hải lý/giờ) (%)",
-                    "pearson_dist_target_r": "Mức liên kết giữa Cự ly & Giờ đến bến (r)",
-                    "consistency_operational_pct": "Tỷ lệ tàu dự kiến cập bến trong 7 ngày (%)",
-                    "completeness_rec_all_pct": "Độ đầy đủ bản tin (%)",
-                }[k],
+        with c_m:
+            st.markdown("**So sánh Trước vs Sau lọc nhiễu (%)**")
+            bar_df = pd.DataFrame({
+                "Tiêu chí": labels * 2,
+                "Điểm (%)": raw_vals + prep_vals,
+                "Phiên bản": ["Trước lọc nhiễu"] * len(labels) + ["Sau lọc nhiễu"] * len(labels),
+            })
+            fig_b = px.bar(
+                bar_df,
+                x="Điểm (%)",
+                y="Tiêu chí",
+                color="Phiên bản",
+                barmode="group",
+                orientation="h",
+                text_auto=".1f",
+                color_discrete_map={"Trước lọc nhiễu": "#ef4444", "Sau lọc nhiễu": "#0284c7"},
             )
-            frames = [prep_q.assign(Version="Đã làm sạch")]
-            if not raw_q.empty and m_col in raw_q.columns:
-                frames.append(raw_q.assign(Version="Dữ liệu thô"))
-            fig_d = px.line(
-                pd.concat(frames, ignore_index=True),
-                x="scope",
-                y=m_col,
-                color="Version",
-                markers=True,
-                color_discrete_map={"Đã làm sạch": "#0284c7", "Dữ liệu thô": "#ef4444"},
-                labels={"scope": "Quý 2025", m_col: "Giá trị"},
+            fig_b.update_layout(
+                xaxis=dict(range=[0, 112]),
+                yaxis_title="",
+                height=340,
+                margin=dict(l=10, r=10, t=25, b=20),
+                legend=dict(orientation="h", yanchor="bottom", y=-0.2, x=0.05),
             )
-            fig_d.update_layout(height=305, margin=dict(l=15, r=15, t=15, b=20))
-            st.plotly_chart(fig_d, width="stretch")
+            st.plotly_chart(fig_b, width="stretch")
+
+        with c_r:
+            st.markdown("**Xu hướng ổn định qua 4 Quý**")
+            if not prep_q.empty:
+                m_col = st.selectbox(
+                    "Chọn chỉ số theo dõi",
+                    options=[
+                        "accuracy_kinematic_pct",
+                        "pearson_dist_target_r",
+                        "consistency_operational_pct",
+                        "completeness_rec_all_pct",
+                    ],
+                    format_func=lambda k: {
+                        "accuracy_kinematic_pct": "Tỷ lệ tàu đang di chuyển ổn định (%)",
+                        "pearson_dist_target_r": "Độ tin cậy dự báo theo cự ly",
+                        "consistency_operational_pct": "Tỷ lệ tàu cập bến trong 7 ngày (%)",
+                        "completeness_rec_all_pct": "Độ đầy đủ tín hiệu (%)",
+                    }[k],
+                )
+                frames = [prep_q.assign(Version="Đã lọc nhiễu")]
+                if not raw_q.empty and m_col in raw_q.columns:
+                    frames.append(raw_q.assign(Version="Dữ liệu gốc"))
+                fig_d = px.line(
+                    pd.concat(frames, ignore_index=True),
+                    x="scope",
+                    y=m_col,
+                    color="Version",
+                    markers=True,
+                    color_discrete_map={"Đã lọc nhiễu": "#0284c7", "Dữ liệu gốc": "#ef4444"},
+                    labels={"scope": "Quý 2025", m_col: "Giá trị"},
+                )
+                fig_d.update_layout(
+                    height=265,
+                    margin=dict(l=15, r=15, t=15, b=20),
+                    legend=dict(orientation="h", yanchor="bottom", y=-0.28, x=0.05),
+                )
+                st.plotly_chart(fig_d, width="stretch")
 
     if tech_mode:
         st.markdown("---")
