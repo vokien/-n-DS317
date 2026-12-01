@@ -27,7 +27,7 @@ models:
   candidates:
     m5_st2_catboost:
       label: "Dự báo Ngắn-Trung hạn (Tối ưu tàu đến trong 7 ngày)"
-      tech_label: "M5 ST2_mi12_log1p - CatBoost (LE_168h MAE 21.67h)"
+      tech_label: "M5 ST2_mi12_log1p - CatBoost (LE_168h MAE 21.81h)"
       runner: "runner2"
       meta_rel: "08_Runner_Song_Song_2_M4_M5_M6_M7/parameters/m5_selection_st2_mi12_log1p_CatBoost_fold3_meta.json"
       weight_name: "m5_selection_st2_mi12_log1p_CatBoost_fold3.cbm"
@@ -48,7 +48,7 @@ models:
       format: "catboost_cbm"
     m4_rtma_catboost:
       label: "Dự báo Kết hợp Thời tiết Biển (CatBoost)"
-      tech_label: "M4 RTMA_32 - CatBoost (Q4 MAE 103.82h)"
+      tech_label: "M4 RTMA_32 - CatBoost (Q4 MAE 103.66h)"
       runner: "runner2"
       meta_rel: "08_Runner_Song_Song_2_M4_M5_M6_M7/parameters/m4_rtma_rtma_32_CatBoost_fold3_meta.json"
       weight_name: "m4_rtma_rtma_32_CatBoost_fold3.cbm"

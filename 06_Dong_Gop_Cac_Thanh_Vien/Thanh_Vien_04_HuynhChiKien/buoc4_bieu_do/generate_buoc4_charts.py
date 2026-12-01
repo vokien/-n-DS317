@@ -433,7 +433,7 @@ def make_fig4_m6_m7_specialized() -> None:
         ('LightGBM', '#16A34A', '^', '-'),
         ('XGBoost', '#7C3AED', 'D', '-'),
         ('Bi-LSTM', '#64748B', 'v', '-.'),
-        ('CatBoost', '#DC2626', 'X', '--'),  # Expectile opposite behavior highlighted
+        ('CatBoost', '#DC2626', 'X', '--'),  # Expectile loss matched eval_metric
     ]
 
     print('\n=== FIG 4 DATA: M6 V0c vs V3 ===')
@@ -461,7 +461,7 @@ def make_fig4_m6_m7_specialized() -> None:
     ax.grid(True, linestyle='--', alpha=0.4, color='#94A3B8')
     ax.spines['top'].set_visible(False)
     ax.spines['right'].set_visible(False)
-    ax.legend(fontsize=8.1, ncol=2, loc='upper left', frameon=True, facecolor='white')
+    ax.legend(fontsize=8.1, ncol=2, loc='upper right', frameon=True, facecolor='white')
 
     # Panel B: M6 Underprediction_pct
     ax = axes[0, 1]

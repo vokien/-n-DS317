@@ -41,8 +41,8 @@
   "target_mode": "raw",
   "asym_alpha": 0.0,
   "conformal_q90": {
-    "q_low": -76.46207885742187,
-    "q_high": 76.67794036865233
+    "q_low": -67.29892349243164,
+    "q_high": 78.1902847290039
   },
   "model_file": "m4_rtma_rtma_32_CatBoost_fold1.cbm",
   "model_format": "catboost_cbm",

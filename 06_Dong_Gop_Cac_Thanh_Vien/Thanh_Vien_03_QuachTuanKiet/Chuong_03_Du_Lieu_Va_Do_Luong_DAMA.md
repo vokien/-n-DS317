@@ -30,11 +30,39 @@ Tập dữ liệu nền tảng của đề tài được trích xuất từ Hệ
 | :---: | :--- | :--- | :--- | :--- | :---: |
 | **1** | **Nguồn gốc**<br>*(Provenance)* | Dữ liệu được thu thập từ đâu? Cơ quan nào công bố? Có giấy phép sử dụng hợp pháp không? | Nguồn mở uy tín, công khai, có điều khoản cấp phép rõ ràng cho nghiên cứu học thuật. | • Cơ quan công bố: NOAA & BOEM.<br>• Nền tảng: Marine Cadastre AIS Portal.<br>• Thu thập: Mạng lưới trạm bờ VHF của Tuần duyên Hoa Kỳ (USCG).<br>• Giấy phép: U.S. Public Domain / Open Data Policy. | **ĐẠT** |
 | **2** | **Quy mô**<br>*(Volume / Scale)* | Số lượng bản ghi? Số lượng thuộc tính? Chu kỳ quan trắc? | Đủ quy mô chuỗi thời gian lớn cho chia tập theo thời gian. | • Chu kỳ quan trắc: 365/365 ngày năm 2025 (01/01/2025 - 31/12/2025).<br>• Tập thô sau chia quý (`RAW_18`, `SPLIT_POST_QUARTERS`): **208,622,888 bản ghi** (`161,303,132` Train Q1-Q3 + `47,319,756` Test Q4).<br>• Tập tiền xử lý hoàn chỉnh (`PREP_27`): **96,998,859 bản ghi** (`72,806,385` Train Q1-Q3 + `24,192,474` Test Q4). | **ĐẠT** |
-| **3** | **Cấu trúc**<br>*(Structure)* | Dữ liệu có cấu trúc không? Định dạng lưu trữ là gì? | Cấu trúc bảng rõ ràng, định dạng tối ưu cho xử lý streaming. | • Dạng dữ liệu: Chuỗi thời gian địa không gian có cấu trúc.<br>• Đơn vị phân tích: Một quan trắc AIS của tàu thương mại tại thời điểm $t$ trong chuyến đi `trip_id`.<br>• Định dạng lưu trữ: Apache Parquet (kiểu PyArrow tối ưu bộ nhớ). | **ĐẠT** |
-| **4** | **Nhãn dữ liệu**<br>*(Ground Truth)* | Biến mục tiêu là gì? Cơ chế gán nhãn có khách quan không? | Nhãn khách quan, không dùng ETA tự khai báo để huấn luyện. | • Biến mục tiêu: `Target_Hours = (ata_time - base_date_time) / 3600`.<br>• Nhãn khách quan `ata_time`: Thời điểm buộc bến thực tế (`status == 5.0`, `sog < 0.5` kn).<br>• Tuyệt đối không dùng ETA tự khai báo làm đặc trưng đầu vào hay nhãn. | **ĐẠT** |
+| **3** | **Cấu trúc**<br>*(Structure)* | Dữ liệu có cấu trúc không? Định dạng lưu trữ là gì? | Cấu trúc bảng rõ ràng, định dạng tối ưu cho xử lý streaming. | - Dạng dữ liệu đầu vào mô hình: 100% **Structured** (chuỗi thời gian địa không gian dạng bảng, `schema-on-write` PyArrow cố định trên Apache Parquet cho `RAW_18`, `PREP_27`, `RTMA`).<br>- Bổ sung phân loại **Semi-structured** & **Unstructured** chi tiết tại Mục 3.1.1 (khẳng định không dùng `Unstructured`). | **ĐẠT** |
+| **4** | **Nhãn dữ liệu**<br>*(Ground Truth)* | Biến mục tiêu là gì? Cơ chế gán nhãn có khách quan không? | Nhãn khách quan, không dùng ETA tự khai báo để huấn luyện. | - Biến mục tiêu hồi quy liên tục: `Target_Hours = (ata_time - base_date_time) / 3600` (giờ).<br>- Nhãn `ata_time` tự sinh 100% tất định từ cảm biến AIS khi buộc bến thực tế (`status == 5.0` & `sog < 0.5` kn); không gán nhãn thủ công nên không dùng hệ số `kappa` (Mục 3.1.2). | **ĐẠT** |
 | **5** | **Mức hạt dữ liệu**<br>*(Granularity)* | Tần suất lấy mẫu thời gian và không gian? | Phù hợp bài toán hồi quy chuỗi thời gian. | • Tần suất phát sóng AIS động học: 2 - 10 giây/bản ghi khi hành trình.<br>• Dòng dữ liệu được gom nhóm theo từng chuyến đi `trip_id` độc lập theo thời gian. | **ĐẠT** |
 | **6** | **Chất lượng vệ sinh**<br>*(Cleanliness)* | Dữ liệu có được kiểm tra và lọc nhiễu/trùng lặp không? | Quy trình tiền xử lý rõ ràng, bảo toàn tính toàn vẹn vật lý. | • Khử trùng lặp 100% (`718,171` dòng trùng đa trạm bờ ở `RAW_18` về `0` ở `PREP_27`).<br>• Loại bỏ hoàn toàn trạng thái neo đậu tĩnh (`status = 1`: 15.57%, `status = 5`: 23.63%) ở `PREP_27`. | **ĐẠT** |
 | **7** | **Pháp lý & Đạo đức**<br>*(Privacy / Ethics)* | Dữ liệu có tuân thủ quy định bảo vệ dữ liệu không? | Tuân thủ pháp luật, ẩn danh định danh tàu. | • Dữ liệu AIS công khai theo công ước SOLAS (IMO).<br>• Demo & báo cáo áp dụng cơ chế băm `MMSI` -> `Vessel_Hash_ID`, tuân thủ Luật BV dữ liệu cá nhân 91/2025/QH15 và Luật Dữ liệu 60/2024/QH15. | **ĐẠT** |
+
+---
+
+### 3.1.1. Phân loại 3 dạng dữ liệu trong hệ thống (Structured / Semi-structured / Unstructured)
+
+Theo chuẩn phân loại dữ liệu của giáo trình Chương 3 (*Có cấu trúc*, *Bán cấu trúc*, *Phi cấu trúc* và lưu ý ranh giới chuyển hóa sang dạng bảng), toàn bộ tài sản dữ liệu và artifact kỹ thuật của đề tài được phân định như sau:
+
+| Nhóm dữ liệu | Định nghĩa & Đặc trưng | Đại diện thực tế trong đồ án | Vai trò trong pipeline & Ghi chú chuyển hóa |
+| :--- | :--- | :--- | :--- |
+| **1. Có cấu trúc**<br>*(Structured)* | Dữ liệu dạng bảng hàng-cột cố định, tuân theo lược đồ xác định trước (*schema-on-write*). | - Dữ liệu AIS chuẩn hóa tại **3 phiên bản** (`RAW_18`, `BASE_22`, `PREP_27`) lưu định dạng **Apache Parquet** với PyArrow schema cố định.<br>- Các bảng dữ liệu thời tiết sau khi nội suy không-thời gian (`RTMA_32` / sidecar Parquet). | **100% dữ liệu đầu vào huấn luyện và suy luận của 7 mô hình Engine v2 đều ở dạng Structured (Parquet).** |
+| **2. Bán cấu trúc**<br>*(Semi-structured)* | Dữ liệu tự mô tả bằng khóa-giá trị, thẻ/metadata hoặc phân tách bản ghi chưa ép kiểu bảng quan hệ cứng. | - **Tệp nguồn thô ban đầu:** Nhật ký CSV nén NOAA `ais-YYYY-MM-DD.csv.zst` (tệp phân tách trường) và tệp mẫu `demo_sample_3000.csv`.<br>- **Artifact JSON/log/metadata thực nghiệm:** `547` tệp `.json` cấu hình/tham số trong `05_Model/`, `9` tệp `.json` trong `06_Results/`, cùng `config.yaml` của Demo.<br>- **Dữ liệu lưới thời tiết thô `RTMA 2025`:** Định dạng nhị phân chuyên biệt `GRIB2` kèm chỉ mục văn bản `.idx` (mang cấu trúc Section 3/4 tự mô tả theo tag WMO **trước khi bảng hóa**). | - `CSV.zst` thô được giải nén, chuẩn hóa kiểu dữ liệu và đóng gói thành bảng `Structured` Parquet ngay tại `DS317_01`.<br>- Lưới thời tiết thô `RTMA (GRIB2 + .idx)` được giải mã theo Byte-Range, chiếu tọa độ và nội suy thành các cột `Structured` trong bảng sidecar Parquet.<br>- Các tệp `.json`/`.yaml` phục vụ nhật ký thực nghiệm, tái lập mô hình và cấu hình Demo. |
+| **3. Phi cấu trúc**<br>*(Unstructured)* | Văn bản tự do, hình ảnh, âm thanh, video không có lược đồ tiền định. | **Không sử dụng.** *(Các tệp `.png`/`.pdf` trong `CHARTS/` chỉ là đầu ra trực quan hóa để báo cáo, không phải dữ liệu đầu vào).* | **Khẳng định tuyệt đối không sử dụng dữ liệu `Unstructured`** trong quá trình huấn luyện hay suy luận dự báo ETA. |
+
+---
+
+### 3.1.2. Cơ chế thiết lập Ground Truth và lý do không dùng hệ số đồng thuận $\kappa$ (Kappa)
+
+Trong Bước 3 của Pipeline khai phá dữ liệu, giáo trình DS317 quy định đo hệ số đồng thuận **Cohen's $\kappa$** hoặc **Fleiss' $\kappa$** ($\kappa = (p_o - p_e)/(1 - p_e)$) khi bài toán có nhãn **phân loại rời rạc** được gán thủ công bởi từ $2$ người đánh giá (*annotators*) hoặc hệ thống gán nhãn độc lập trở lên nhằm kiểm soát nhiễu nhãn.
+
+Đề tài này **không sử dụng hệ số đồng thuận $\kappa$** vì $2$ căn cứ phương pháp luận rõ ràng:
+1. **Bản chất biến mục tiêu là hồi quy liên tục:** Đầu ra cần dự báo là thời gian hành trình còn lại `Target_Hours = (ata_time - base_date_time) / 3600` (đơn vị giờ, giá trị thực không âm), không phải bài toán phân loại rời rạc theo các lớp cảm tính.
+2. **Nhãn tự sinh 100% tất định từ cảm biến vật lý AIS:** Thời điểm cập bến thực tế `ata_time` (ATB - *Actual Time of Berthing*) được trích xuất tự động bằng thuật toán 2 lượt (`Pass 1 - Pass 2`) trong `DS317_01_Pipeline_Tien_Xu_Ly_Du_Lieu.ipynb` dựa trên **quy tắc trạng thái cơ học trực tiếp của cảm biến AIS** (`status == 5.0` [Moored - buộc bến] kết hợp `sog < 0.5` kn, kèm lọc chống phân mảnh `Anti-Overfragmentation` khi tàu dịch chuyển ngắn tại cảng). Hoàn toàn **không có khâu gán nhãn thủ công bởi con người**, do đó không tồn tại ma trận nhầm lẫn giữa nhiều người đánh giá để tính $\kappa$. Không dùng `ETA` tự khai báo của thuyền trưởng làm nhãn hay đầu vào.
+
+**Cơ chế kiểm chứng độ tin cậy Ground Truth thay thế $\kappa$ đã thực hiện trên Bộ B:**
+- **Khử trùng lặp đa trạm thu VHF:** Khử toàn bộ `718,171` bản ghi trùng `(MMSI, base_date_time)`, đưa `Uniqueness` từ `99.6558%` lên `100.0000%`.
+- **Loại bỏ nhiễu neo/buộc bến (`status = 1, 5`):** Loại sạch `39.1962%` bản ghi tĩnh ở `RAW_18` về `0.0%` ở `PREP_27`, nâng `Consistency (Kinematic)` từ `51.1433%` lên `99.9870%`.
+- **Kiểm soát nhân quả & vận tốc hợp lệ:** Đảm bảo `Timeliness (2025 Causal) = 100.0000%` (không vượt ranh giới quý/chuyến) và lọc `v_implied >= 1.62 kn` trên tập nền `Q1_PURE` (`Accuracy = 100.0000%`).
+- **Kiểm chứng đơn điệu vật lý với cự ly tới bến:** Tương quan thứ hạng Spearman giữa `Dist_To_Berth_NM` và `Target_Hours` tăng từ `+0.27402` (`RAW_18`) lên **`+0.62287`** (`PREP_27`), xác nhận nhãn `Target_Hours` phản ánh nhất quán tiến trình tiếp cận cầu cảng thực tế.
 
 ---
 
@@ -101,6 +129,20 @@ Hệ thống từ điển dữ liệu được thống nhất theo **Bộ `DAMA_
 | 23 | `Target_Hours` | 96,998,859 | 0 | 0.0000% | 0.0 - 2,146.36 h | 133.51 h | 41.96 h |
 
 *(Bổ sung 4 cột định danh/thời gian không khuyết: `mmsi`, `trip_id`, `base_date_time`, `ata_time`. Lưu ý: ở tập `PREP_27`, Q1 được điền khuyết sạch thân vỏ theo quý huấn luyện, còn Q2-Q4 giữ nguyên bản chất thiếu gốc để tránh rò rỉ dữ liệu và giao cho Module M2 xử lý theo từng fold Expanding Window.)*
+
+### 3.2.3. Quy chuẩn chống rò rỉ trong Từ điển Dữ liệu (`Thời điểm biết giá trị` & Ý nghĩa khi thiếu)
+
+Nhằm đáp ứng yêu cầu kiểm soát rò rỉ thời gian (*temporal leakage*) và rò rỉ mục tiêu (*target leakage*) của giáo trình Chương 3, **Bảng 3.3b** bổ sung kiểu dữ liệu PyArrow, **thời điểm biết giá trị (*Time of Availability*)** và quy tắc xử lý ô khuyết cho toàn bộ `27` thuộc tính trong `PREP_27`:
+
+#### Bảng 3.3b: Phân loại thời điểm biết giá trị (Time of Availability) và vai trò chống rò rỉ trên `PREP_27`
+
+| Nhóm thuộc tính | Danh sách cột (`PyArrow dtype`) | Thời điểm biết giá trị (*Time of Availability*) | Ý nghĩa khi thiếu (`NaN`) & Xử lý chống rò rỉ | Vai trò trong mô hình |
+| :--- | :--- | :--- | :--- | :--- |
+| **Định danh & Trục thời gian** | `mmsi` (`int64`), `base_date_time` (`timestamp[us]`) | **Tại thời điểm $t$** phát tín hiệu AIS (real-time). | `0.0000%` khuyết. Chỉ dùng định danh khóa ghép `groupby`/`sort`; không đưa `mmsi` thô làm đặc trưng. | Khóa nhóm & chia tập theo thời gian |
+| **Động học hành hải tức thời** | `latitude`, `longitude`, `sog` (`float32`), `cog`, `cog_sin`, `cog_cos`, `heading`, `heading_sin`, `heading_cos`, `status` (`float32`) | **Tại thời điểm $t$** do cảm biến GPS/con quay phát về qua trạm bờ VHF. | Khuyết ngẫu nhiên do nhiễu gói tin VHF (`heading`: `0.83%`, `cog`: `0.0017%`, `status`: `0.013%`). M2 điền khuyết trong từng fold huấn luyện (`fit` trên Train). | **Đặc trưng đầu vào hợp lệ tại $t$** |
+| **Tĩnh học thân vỏ & Hàng hóa** | `vessel_type` (`int32`), `length`, `width`, `draft`, `cargo` (`float32`), `Area_Proxy`, `Volume_Proxy` (`float32`), `Is_Tanker` (`int32`) | **Trước hoặc tại $t$** (khai báo AIS Type 5 trước/đầu chuyến đi). | Khuyết cấu trúc theo loại tàu/chuyến (`draft`: `0.83%`, `width`: `1.07%`). Điền theo giá trị phổ biến/trung vị phân tầng theo `mmsi`/`vessel_type` trên Train; giữ cờ `imputation_flag` (`int32`). | **Đặc trưng đầu vào hợp lệ tại $t$** |
+| **Thông tin tuyến & Cảng đích** | `trip_id` (`string`), `berth_lon`, `berth_lat`, `Dist_To_Berth_NM` (`float32`) | **Tại thời điểm $t$ theo bài toán định tuyến cảng đích đã biết** (tọa độ cầu cảng đến cố định của chuyến đi). | `0.0000%` khuyết. Được tách ranh giới `Zero Quarter-Boundary Crossing` để không có chuyến cắt ngang giữa tập Train quá khứ và Eval tương lai. | `berth_*`, `Dist_To_Berth_NM`: Đầu vào; `trip_id`: Khóa tách fold |
+| **Biến mục tiêu hậu nghiệm** | `ata_time` (`timestamp[us]`), `Target_Hours` (`float32`) | **Chỉ biết SAU khi tàu buộc bến tại $t = \text{ata\_time}$** (*hậu nghiệm / post-event*). | `0.0000%` khuyết. **TUYỆT ĐỐI CẤM đưa vào đặc trưng đầu vào** hay hàm tính đặc trưng nội bộ ở bước suy luận; chỉ dùng làm Ground Truth để huấn luyện và đánh giá. | **Biến mục tiêu (`y`)** |
 
 ---
 
