@@ -25,6 +25,7 @@ Thư mục này đóng vai trò là trung tâm quản trị chiến lược, đi
 | 7 | `TongQuan_RelatedWork_ETA_6BaiBao_v2.xlsx` | Excel | ~46 KB | Ma trận tổng hợp, phân tích và so sánh 6 công trình nghiên cứu SOTA quốc tế về bài toán dự báo ETA hàng hải (phương pháp, tập dữ liệu, độ đo, kết quả). |
 | 8 | `Nguon_tham_khao_tien_xu_ly_va_baseline.txt` | Text | ~338 B | Danh mục liên kết tài liệu tham khảo kỹ thuật tiền xử lý dữ liệu AIS và mô hình baseline. |
 | 9 | `Nhom_03.txt` | Text | ~84 B | Liên kết Google Drive lưu trữ tập trung dữ liệu lớn, tài nguyên chia sẻ và mô hình nén của Nhóm 03. |
+| 10 | `Tổng hợp phân công và sản phẩm của 7 thành viên.md` | Markdown | ~56 KB | Bảng tổng hợp đầy đủ yêu cầu phân công qua các giai đoạn, sản phẩm thực tế đã có trên workspace và phần còn thiếu của 7 thành viên. |
 
 ---
 
