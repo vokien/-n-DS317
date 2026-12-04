@@ -24,7 +24,7 @@
 ### 2. Nhóm tiêu chí Kỹ thuật, Biểu đồ & Học thuật chuyên sâu (Sẵn sàng triển khai từ dữ liệu có sẵn)
 
 1. **Kiểm định ý nghĩa thống kê chính thức (Statistical Significance Testing) & Phân rã Thống kê 3 Nhóm Chân trời:**
-   - **Hiện trạng:** Đã có số liệu chi tiết qua 3 Fold của 7 mô hình và 13 biến thể trong `05_Output_Cac_Notebook/07_Runner_Song_Song_1_Baseline_M1_M2_M3/results/` và `08_Runner_Song_Song_2_M4_M5_M6_M7/results/`.
+   - **Hiện trạng:** Đã có số liệu chi tiết qua 3 Fold của 7 mô hình và 26 biến thể (`13` biến thể trong `05_Output_Cac_Notebook/07_Runner_Song_Song_1_Baseline_M1_M2_M3/results/` và `13` biến thể trong `08_Runner_Song_Song_2_M4_M5_M6_M7/results/`).
    - **Yêu cầu hoàn thiện:** Thực hiện kiểm định `Wilcoxon signed-rank test`, `Diebold-Mariano test` hoặc `Paired Bootstrap` (2,000 lần lặp) kèm tính toán giá trị `p-value` so sánh giữa Baseline B0 và các mô hình tốt nhất (CatBoost, XGBoost, LightGBM, M6 Asymmetric, M7 Conformal). Đồng thời, tính toán kiểm định thống kê và xây dựng Bảng quy đổi giá trị kinh tế / Business ROI cảng biển phân rã chi tiết theo 3 nhóm chân trời thời gian (`< 24h`, `24h - 72h`, `72h - 168h`). Phụ trách: **Lê Sỹ Liêm** (độc lập phụ trách toàn bộ).
 2. **Biểu đồ Chương 4 & Chương 5 chuẩn Engine v2 (`DPI >= 300`) Phân rã theo 3 Nhóm Chân trời:**
    - **Hiện trạng:** Thư mục `06_DS317_Tong_Hop_Xuat_So_Lieu_BTVN/Hinh_Anh_Bieu_Do/` và `02_DS317_02.../CHARTS/` đã có 30 biểu đồ chuẩn cho EDA và BTVN.

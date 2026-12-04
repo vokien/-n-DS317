@@ -21,11 +21,11 @@ Thư mục này là kho dữ liệu thực nghiệm trung tâm của toàn bộ 
 
 | Phân hệ kết quả | Số lượng tệp | Định dạng | Nội dung chính và Vai trò trong Báo cáo |
 | :--- | :---: | :---: | :--- |
-| **`Baseline_Ridge/`** | 1 tệp | CSV | `benchmark_results_raw_complete_case.csv`: Mốc đối chuẩn tối thiểu trên tập dữ liệu thô ($MAE = 43.12h$, $RMSE = 88.54h$). Trích dẫn tại **Mục 5.1 Báo cáo**. |
-| **`Runner_v2/`** | **84 tệp** | CSV | **Trọng tâm của đồ án (Engine v2):** Bao gồm đầy đủ kết quả của 7 mô hình x 13 biến thể x 3 Fold từ cả Runner 1 (42 CSV: `00_baseline_*`, `m1_*`, `m2_*`, `m3_*`, `runner1_master_*`) và Runner 2 (42 CSV: `m4_*`, `m5_*`, `m6_*`, `m7_*`, `runner2_master_*`). Trích dẫn tại **Mục 5.2 - 5.5 Báo cáo**. |
+| **`Baseline_Ridge/`** | 1 tệp | CSV | `benchmark_results_raw_complete_case.csv`: Mốc đối chuẩn tối thiểu trên tập dữ liệu thô (`Dummy_Median_RawCC`: $MAE = 152.09h$, $RMSE = 288.99h$; `Ridge_Alpha1_RawCC`: $MAE = 175.34h$, $RMSE = 280.74h$, $N_{\text{test}} = 44,348,487$). Trích dẫn tại **Mục 5.1 Báo cáo**. |
+| **`Runner_v2/`** | **84 tệp** | CSV | **Trọng tâm của đồ án (Engine v2):** Bao gồm đầy đủ kết quả của 7 mô hình x 26 biến thể x 3 Fold (13 biến thể/Runner) từ cả Runner 1 (42 CSV: `00_baseline_*`, `m1_*`, `m2_*`, `m3_*`, `runner1_master_*`) và Runner 2 (42 CSV: `m4_*`, `m5_*`, `m6_*`, `m7_*`, `runner2_master_*`). Trích dẫn tại **Mục 5.2 - 5.5 Báo cáo**. |
 | **`DAMA_26_Dac_Trung/`** | **29 tệp** | CSV / PNG | Bảng tổng hợp điểm 6 chiều DAMA (`DAMA/dama_comparison_raw_vs_prep27.csv`), từ điển 27 thuộc tính (`DICTIONARY/`), tương quan Pearson $r = +0.35068$ full & Spearman $\rho = +0.62287$ mẫu (`CORRELATION/`), kiểm định ràng buộc (`VALIDATION/`) và 6 biểu đồ (`CHARTS/`). Trích dẫn tại **Chương 3 Báo cáo** và tích hợp trên Web Demo. |
-| **`BTVN_TongHop/`** | **102 tệp** | CSV / PNG / MD | 60 bảng CSV đối chuẩn 3 phiên bản dữ liệu (`RAW18`, `Base22`, `Prep27`), 24 biểu đồ PNG trực quan hóa, và báo cáo kiểm toán tổng hợp. Trích dẫn tại **BTVN BT1-BT5 và Phụ lục Báo cáo**. |
-| **TỔNG CỘNG** | **216 tệp** | - | **Số liệu minh bạch, chuẩn xác, sẵn sàng kiểm tra chéo 100%** |
+| **`BTVN_TongHop/`** | **86 tệp** | CSV / PNG / JSON / MD | 52 bảng CSV đối chuẩn 3 phiên bản dữ liệu (`RAW18`, `Base22`, `Prep27`) (đã dọn 7 CSV DAMA Bộ A cũ), 24 biểu đồ PNG trực quan hóa, 8 tệp JSON, 2 tệp MD (`DAMA/README.md` và `REPORTS/Muc_6_5_6_6.md`). Trích dẫn tại **BTVN BT1-BT5 và Phụ lục Báo cáo**. |
+| **TỔNG CỘNG** | **200 tệp** | - | **158 CSV, 30 PNG, 9 JSON, 2 MD, 1 TXT trong 4 phân hệ (chưa tính README gốc thư mục)** |
 
 ---
 

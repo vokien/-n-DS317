@@ -4,7 +4,7 @@ Thư mục này tập hợp toàn diện các sản phẩm nghiệm thu cuối k
 
 - **Đề tài:** Dự báo thời điểm cập cảng của tàu biển thay thế ETA tự khai báo (*Prediction of Vessel Port Arrival Time Replacing Self-Reported ETA*)
 - **Dữ liệu nghiên cứu:** NOAA AIS 2025 (`208,622,888` bản ghi `RAW_18`, `96,998,859` bản ghi sạch `PREP_27`) kết hợp thời tiết NOAA RTMA 2025.
-- **Engine thực nghiệm:** Engine v2 chính thức (7 mô hình x 13 biến thể x 3-Fold Time-based Cross Validation).
+- **Engine thực nghiệm:** Engine v2 chính thức (7 mô hình x 26 biến thể x 3-Fold Time-based Cross Validation: Runner 1 gồm 13 biến thể, Runner 2 gồm 13 biến thể; chưa tính 5 biến thể M8 bổ sung).
 
 ---
 
@@ -17,7 +17,7 @@ Thư mục này tập hợp toàn diện các sản phẩm nghiệm thu cuối k
 | 3 | [`03_SourceCode/`](03_SourceCode/README.md) | Toàn bộ mã nguồn, script kiểm định thống kê, `requirements.txt`, `environment.yml` | **Võ Đình Kiên** | [`03_SourceCode/README.md`](03_SourceCode/README.md) |
 | 4 | [`04_Data/`](04_Data/README.md) | Dữ liệu mẫu demo (`demo_sample_3000.*`), từ điển 39 thuộc tính, liên kết dữ liệu lớn | **Quách Tuấn Kiệt** | [`04_Data/README.md`](04_Data/README.md) |
 | 5 | [`05_Model/`](05_Model/README.md) | Hệ thống tham số cấu hình (`parameters/`), siêu tham số và trọng số mô hình (`saved_models/`) | **Võ Đình Kiên & Trần Hồng Lĩnh** | [`05_Model/README.md`](05_Model/README.md) |
-| 6 | [`06_Results/`](06_Results/README.md) | 216 bảng CSV số liệu thực nghiệm đo lỗi, ma trận tương quan, kiểm toán DAMA và biểu đồ | **Lê Sỹ Liêm & Huỳnh Chí Kiên** | [`06_Results/README.md`](06_Results/README.md) |
+| 6 | [`06_Results/`](06_Results/README.md) | 200 tệp kết quả thực nghiệm (158 CSV, 30 PNG, 9 JSON, 2 MD, 1 TXT) gồm số liệu thực nghiệm, ma trận tương quan, kiểm toán DAMA và biểu đồ | **Lê Sỹ Liêm & Huỳnh Chí Kiên** | [`06_Results/README.md`](06_Results/README.md) |
 | 7 | [`07_Demo/`](07_Demo/README.md) | Kịch bản demo, video quay màn hình dự phòng ($\le 3$ phút) và ảnh chụp các tab chức năng | **Đỗ Văn Lộc** | [`07_Demo/README.md`](07_Demo/README.md) |
 | 8 | [`08_QuanLyNhom/`](08_QuanLyNhom/README.md) | Bảng phân công & đánh giá đóng góp %, nhật ký thực nghiệm, biên bản họp, đạo đức AI | **Võ Đình Kiên & Đỗ Văn Lộc** | [`08_QuanLyNhom/README.md`](08_QuanLyNhom/README.md) |
 

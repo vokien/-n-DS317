@@ -99,9 +99,9 @@ Bảng dưới đây tổng hợp kết quả đã ghi nhận từ các lượt 
 | **Baseline B0 (`LE_168h`)** | 7 mô hình (`y_true <= 168h`, ~78.61% tập Eval) | MAE `23.78h - 24.94h`, `PICP_90` `92.71% - 93.87%` | Dự báo hành trình ngắn/trung bình ổn định, độ phủ cao |
 | **M3 - Tạo đặc trưng** | `EXP1_G1` (`XGBoost`) | MAE `110.12h`, RMSE `267.11h`, `R2 = 0.0610` | Đạt MAE toàn tập thấp nhất toàn hệ thống |
 | **M4 - Thời tiết RTMA** | `RTMA_32` (`TFT`) | MAE `110.85h`, RMSE `268.39h`, `PICP_90 = 87.25%` | Thời tiết giúp cải thiện mạnh `TFT` so với B0 (`114.47h`) |
-| **M5 - Chọn lọc & `log1p`** | `T1_all20_log1p` (`XGBoost`), `ST2_mi12_log1p` (`CatBoost`) | `LE_168h` MAE `21.64h` (`XGBoost`), `21.67h` (`CatBoost`) | Giảm sai số tầng ngắn hạn xuống mức thấp nhất hệ thống |
+| **M5 - Chọn lọc & `log1p`** | `T1_all20_log1p` (`XGBoost`, `CatBoost`), `ST2_mi12_log1p` (`LightGBM`) | `LE_168h` MAE `21.64h` (`XGBoost`), `21.70h` (`CatBoost`), `21.74h` (`LightGBM`) (`ST2` CatBoost: `21.81h`) | Giảm sai số tầng ngắn hạn xuống mức thấp nhất hệ thống |
 | **M6 - Mất mát bất đối xứng** | `V3` (`TFT`) | `AsymCost_w2_5 = 173,123.40`, `Underprediction = 44.52%` | Giảm phạt trễ so với `V0c` (`182,932.49`, `56.56%`) và B0 (`188,214.14`) |
-| **M7 - Khoảng tin cậy thích nghi** | `M7_Adaptive` (7 mô hình) | `MPIW = 688.93h - 697.61h`, `PICP_90 = 83.91% - 84.48%` | Thu hẹp bề rộng khoảng tin cậy so với B0 (`730.71h - 738.32h`) |
+| **M7 - Khoảng tin cậy thích nghi** | `M7_Adaptive` (7 mô hình) | `MPIW = 688.93h - 697.61h`, `PICP_90 = 83.98% - 84.48%` | Thu hẹp bề rộng khoảng tin cậy so với B0 (`730.71h - 738.32h`) |
 
 ---
 
