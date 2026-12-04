@@ -34,8 +34,7 @@ DS317_DoAn_Nhom03_TongHop/
 │   └── BT5_Gom_Nhom_Va_Ngoai_Lai/
 ├── 02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/
 │   ├── 01_Pipeline_Tien_Xu_Ly_Va_BTVN/        # Notebooks DS317_01..05 & tổng hợp số liệu BTVN
-│   ├── 02_Runner_Song_Song_Chinh_Thuc_v2/     # 2 Runner song song chính thức chạy Engine v2
-│   └── 03_Notebook_Tach_Le_Tung_Module/       # 8 Notebook tách lẻ độc lập (00_Baseline + M1..M7)
+│   └── 03_Notebook_Tach_Le_Tung_Module/       # 9 Notebook tách lẻ độc lập chạy 3 seed (00_Baseline + M1..M8, *_3Seeds.ipynb)
 ├── 03_Bao_Cao_Va_Ket_Qua_Thuc_Nghiem/
 │   ├── Tong_Hop_Ket_Qua_Thuc_Nghiem_Ablation_7_Module.md
 │   └── Bao_cao_Modules/                       # Báo cáo chi tiết các module (M3, M5, M6)
@@ -46,9 +45,9 @@ DS317_DoAn_Nhom03_TongHop/
 │   ├── dong_bo_ho_so_nop.py                   # Kiểm kê & đồng bộ file nhẹ sang hồ sơ nộp đồ án
 │   ├── 01_DS317_01_Pipeline_Tien_Xu_Ly/ ... 05_DS317_05_Thoi_Tiet_RTMA_2025/
 │   ├── 06_DS317_Tong_Hop_Xuat_So_Lieu_BTVN/   # 102 file kiểm kê DAMA, benchmark & waterfall hiện có
-│   ├── 07_Runner_Song_Song_1_Baseline_M1_M2_M3/  # 42 CSV kết quả + saved_models/ + detailed_predictions/
-│   ├── 08_Runner_Song_Song_2_M4_M5_M6_M7/        # 42 CSV kết quả + saved_models/ + detailed_predictions/
-│   └── 09_Notebook_Tach_Le_Tung_Module/       # Khung lưu output cho 8 notebook tách lẻ (00_Baseline + M1..M7)
+│   ├── 07_Runner_Song_Song_1_Baseline_M1_M2_M3/  # 42 CSV kết quả + saved_models/ + detailed_predictions/ (1-seed lịch sử)
+│   ├── 08_Runner_Song_Song_2_M4_M5_M6_M7/        # 42 CSV kết quả + saved_models/ + detailed_predictions/ (1-seed lịch sử)
+│   └── 09_Notebook_Tach_Le_Tung_Module/       # Kho lưu output cho 9 notebook tách lẻ (00_Baseline + M1..M8)
 └── DS317_R11_Nhom03_HoSoNopDoAn/              # Khung 8 thư mục nộp đồ án chuẩn môn học DS317
 ```
 
@@ -82,20 +81,16 @@ Nếu chạy cục bộ trên máy cá nhân, thành viên cần đồng bộ c�
 
 1. **Tiền xử lý & Kiểm kê dữ liệu (tham khảo):**
    - Chạy lần lượt các notebook trong `02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/01_Pipeline_Tien_Xu_Ly_Va_BTVN/` (`DS317_01` đến `DS317_05`).
-2. **Chạy toàn bộ thực nghiệm chính thức (Khuyến nghị trên Kaggle GPU T4 x2):**
-   - Mở 2 session Kaggle song song và chạy hai notebook trong `02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/02_Runner_Song_Song_Chinh_Thuc_v2/`:
-     - `DS317_Runner_Song_Song_1_Baseline_M1_M2_M3.ipynb` -> xuất `runner1_results.zip`, `saved_models/` và `detailed_predictions/`.
-     - `DS317_Runner_Song_Song_2_M4_M5_M6_M7.ipynb` -> xuất `runner2_results.zip`, `saved_models/` và `detailed_predictions/`.
-3. **Chạy hoặc kiểm thử riêng từng Module:**
-   - Sử dụng các notebook trong `02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/03_Notebook_Tach_Le_Tung_Module/` (`DS317_Thuc_Nghiem_00_Baseline.ipynb` và `DS317_Thuc_Nghiem_M1..M7_*.ipynb`), thuận tiện khi thành viên phụ trách module cần tái lập hoặc tinh chỉnh độc lập.
-4. **Lưu trữ tập trung output & đồng bộ hồ sơ nộp đồ án:**
+2. **Chạy thực nghiệm từng Module (Khuyến nghị trên Kaggle GPU T4):**
+   - Chạy các notebook 3-seed trong `02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/03_Notebook_Tach_Le_Tung_Module/` (`DS317_Thuc_Nghiem_00_Baseline_3Seeds.ipynb` và `DS317_Thuc_Nghiem_M1..M8_*_3Seeds.ipynb`). Mỗi notebook tự động chạy `SEEDS = [42, 100, 999]`, tính `Mean +/- Std` và đóng gói `*_results_3seeds.zip`.
+3. **Lưu trữ tập trung output & đồng bộ hồ sơ nộp đồ án:**
    - Sau khi các notebook chạy xong trên Kaggle, giải nén và đặt output vào đúng thư mục đích trong [`05_Output_Cac_Notebook/`](05_Output_Cac_Notebook/README.md), sau đó kiểm tra bằng `python 05_Output_Cac_Notebook/dong_bo_ho_so_nop.py --dry-run` trước khi đồng bộ sang `DS317_R11_Nhom03_HoSoNopDoAn/`.
 
 ---
 
-## 5. Tóm Tắt Kết Quả Nổi Bật (Engine v2)
+## 5. Tóm Tắt Kết Quả Nổi Bật (Engine v2 - 1-Seed Lịch Sử)
 
-Chi tiết đầy đủ cho toàn bộ 182 cặp biến thể - mô hình được trình bày tại:
+Bảng dưới đây tổng hợp kết quả đã ghi nhận từ các lượt chạy 1-seed Engine v2 lưu trữ tại [`05_Output_Cac_Notebook/07_Runner_Song_Song_1_Baseline_M1_M2_M3/`](05_Output_Cac_Notebook/07_Runner_Song_Song_1_Baseline_M1_M2_M3/README.md) và [`05_Output_Cac_Notebook/08_Runner_Song_Song_2_M4_M5_M6_M7/`](05_Output_Cac_Notebook/08_Runner_Song_Song_2_M4_M5_M6_M7/README.md). Chi tiết đầy đủ cho toàn bộ 182 cặp biến thể - mô hình được trình bày tại:
 - [Báo cáo tổng hợp Ablation 7 Module](03_Bao_Cao_Va_Ket_Qua_Thuc_Nghiem/Tong_Hop_Ket_Qua_Thuc_Nghiem_Ablation_7_Module.md)
 
 | Hạng mục / Module | Biến thể & Mô hình tiêu biểu | Chỉ số nổi bật (Trung bình 3 Fold) | Ý nghĩa kỹ thuật |
