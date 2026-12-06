@@ -4,24 +4,26 @@ Thư mục này là trung tâm kỹ thuật và mã nguồn tính toán toàn di
 
 ---
 
-## 1. Cấu Trúc Tổng Thể 2 Phân Hệ Mã Nguồn
+## 1. Cấu Trúc Tổng Thể 3 Phân Hệ Mã Nguồn
 
-Hệ thống mã nguồn được tổ chức theo 2 phân hệ chính:
+Hệ thống mã nguồn được tổ chức theo 3 phân hệ chính:
 
 ```text
 02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/
-├── 01_Pipeline_Tien_Xu_Ly_Va_BTVN/        <- 6 Notebook tiền xử lý dữ liệu lớn, kiểm kê DAMA & BTVN
-└── 03_Notebook_Tach_Le_Tung_Module/       <- 9 Notebook thực nghiệm Engine v2 chạy 3 seed (Mean +/- Std)
+├── 01_Pipeline_Tien_Xu_Ly_Va_BTVN/               <- 6 Notebook tiền xử lý dữ liệu lớn, kiểm kê DAMA & BTVN
+├── 03_Notebook_Tach_Le_Tung_Module/              <- 9 Notebook thực nghiệm Engine v2 chạy 3 seed (Mean +/- Std)
+└── 04_Ket_Hop_Module_Va_Lam_Giau_3Seeds/         <- 2 Notebook đối chứng làm giàu & kết hợp module (3 seeds)
 ```
 
 ---
 
-## 2. Bảng Mô Tả Chi Tiết 2 Phân Hệ
+## 2. Bảng Mô Tả Chi Tiết 3 Phân Hệ
 
 | STT | Phân hệ mã nguồn | Số lượng Notebook | Mục đích & Đặc tính kỹ thuật | Output tương ứng trong `05_Output_Cac_Notebook/` |
 | :-: | :--- | :---: | :--- | :--- |
 | 1 | [`01_Pipeline_Tien_Xu_Ly_Va_BTVN/`](01_Pipeline_Tien_Xu_Ly_Va_BTVN/README.md) | 6 Notebook | Xử lý Big Data phân tán 2-Pass từ dữ liệu thô (`208,622,888` dòng `RAW_18` sau chia quý), tạo 3 phiên bản dữ liệu, kiểm toán 6 chiều DAMA (`96,998,859` dòng `PREP_27`), tích hợp thời tiết RTMA và xuất số liệu BTVN. | `01_...` đến `06_...` |
 | 2 | [`03_Notebook_Tach_Le_Tung_Module/`](03_Notebook_Tach_Le_Tung_Module/README.md) | 9 Notebook | **Engine v2 tách lẻ chạy 3 seed (`SEEDS = [42, 100, 999]`, `Mean +/- Std`)**: gồm `Baseline B0` và 8 module (`M1`..`M8`), huấn luyện 7 mô hình (`LightGBM`, `XGBoost`, `CatBoost`, `Bi-LSTM`, `PatchTST`, `TFT`, `ST-GNN`) x 3-Fold Time-based Split. | `09_Notebook_Tach_Le_Tung_Module/` (kết quả 1-seed lịch sử lưu tại `07_...` & `08_...`) |
+| 3 | [`04_Ket_Hop_Module_Va_Lam_Giau_3Seeds/`](04_Ket_Hop_Module_Va_Lam_Giau_3Seeds/README.md) | 2 Notebook | Đối chứng không làm giàu vs làm giàu (`EXP0..EXP4`) và kết hợp đồng thời các module cải tiến (`C0..C3`) qua 3 seed (`42, 100, 999`), kèm Common-Rows & Trip-Wilcoxon Holm. | `10_Ket_Hop_Module_Va_Lam_Giau_3Seeds/` |
 
 ---
 

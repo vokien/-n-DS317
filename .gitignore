@@ -46,6 +46,7 @@ runner*_saved_models.zip
 runner*_results.zip
 ds317_02_eda_dama_results.zip
 *_v2_results.zip
+05_Output_Cac_Notebook/**/*_3seeds*.zip
 
 # 4. Python & Jupyter runtime caches
 __pycache__/
