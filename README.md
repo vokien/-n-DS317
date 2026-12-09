@@ -11,11 +11,11 @@ Kho lưu trữ tổng hợp toàn bộ bài tập, tài liệu quản lý, mã n
   - **NOAA AIS 2025 (Full Year, Q1-Q4):** `320,776,922` bản ghi thô gốc (`pre-split`) -> `208,622,888` bản ghi thô sau chia quý (`01_ban_tho_18_thuoc_tinh`: `161,303,132` Q1-Q3 + `47,319,756` Q4) -> `96,998,859` bản ghi đã chuẩn hóa (`03_ban_tien_xu_ly_27_thuoc_tinh`: `72,806,385` Q1-Q3 + `24,192,474` Q4).
   - **NOAA RTMA 2025 Sidecar:** Dữ liệu thời tiết hàng hải phục vụ Module 4 (`M4_RTMA`).
 - **7 Mô hình đối sánh:** `LightGBM`, `XGBoost`, `CatBoost`, `Bi-LSTM`, `TFT`, `PatchTST`, `ST-GNN`.
-- **Giao thức đánh giá (Engine v2 - 3-Fold Expanding Window):**
+- **Giao thức đánh giá (Engine v2.1 - Chuẩn 3 Seeds `[42, 100, 999]` × 3-Fold Expanding Window, Zero Leakage):**
   - Fold 1: Train `Q1` -> Eval `Q2`
   - Fold 2: Train `Q1+Q2` -> Eval `Q3`
   - Fold 3: Train `Q1+Q2+Q3` -> Eval `Q4`
-  - Tổng cộng **26 thí nghiệm** x **7 mô hình** = **182 cặp biến thể - mô hình** (**546 lượt chạy/fold**) hoàn tất trên Kaggle GPU `Tesla T4 x2`, chấm điểm tách biệt tầng `All`, `LE_168h` (`<= 168h`) và `GT_168h` (`> 168h`).
+  - Tách rời `80% Fit / 10% Val_ES / 10% Val_Cal` theo `trip_id`, khôi phục NaN gốc `Q1`; **`49/49` notebook xuất model** (`2,268` lượt kiểm toán parity), **`24` lượt TreeSHAP toàn tập ~3.48M dòng Fold 3** và **`21,924` dòng kiểm định Wilcoxon (`35` cặp đối chứng × `7` mô hình × `9` lượt × `6` tầng: `All`, `LE_168h`, `H1..H4`)**.
 
 ---
 
@@ -35,20 +35,23 @@ DS317_DoAn_Nhom03_TongHop/
 ├── 02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/
 │   ├── 01_Pipeline_Tien_Xu_Ly_Va_BTVN/        # Notebooks DS317_01..05 & tổng hợp số liệu BTVN
 │   ├── 03_Notebook_Tach_Le_Tung_Module/       # 9 Notebook tách lẻ độc lập chạy 3 seed (00_Baseline + M1..M8, *_3Seeds.ipynb)
-│   └── 04_Ket_Hop_Module_Va_Lam_Giau_3Seeds/  # 2 Notebook đối chứng M8 & kết hợp tích lũy C0..C3 (3 seeds)
+│   ├── 04_Ket_Hop_Module_Va_Lam_Giau_3Seeds/  # 2 Notebook đối chứng M8 & kết hợp tích lũy C0..C3 (3 seeds)
+│   ├── 05_Notebook_Xuat_Model_3Seeds/         # 49 Notebook xuất tham số, trọng số Fold 3 & detailed_predictions 3-seed
+│   └── 06_Notebook_SHAP_Va_Kiem_Dinh_3Seeds/  # 11 Notebook TreeSHAP (~3.48M dòng, 24 lượt) & Wilcoxon (35 cặp x 9 lượt)
 ├── 03_Bao_Cao_Va_Ket_Qua_Thuc_Nghiem/
 │   ├── Tong_Hop_Ket_Qua_Thuc_Nghiem_Ablation_7_Module.md
-│   └── Bao_cao_Modules/                       # Báo cáo chi tiết các module (M3, M5, M6)
+│   └── Bao_cao_Modules/                       # Báo cáo chi tiết các module (M3, M5, M6 chuẩn 3-seed)
 ├── 04_So_Lieu_Kiem_Ke_Va_Bieu_Do/
 │   └── Hinh_Anh_Bieu_Do_Chung/                # Biểu đồ EDA, trực quan hóa & thống kê nhận xét
-├── 05_Output_Cac_Notebook/                    # Kho tập trung output (8 thư mục con + script kéo & đồng bộ)
+├── 05_Output_Cac_Notebook/                    # Kho tập trung output (9 thư mục con + script kéo & đồng bộ)
 │   ├── README.md                              # Bảng ánh xạ notebook -> thư mục output & quy tắc Git
 │   ├── keo_artifacts_kaggle_3seeds.py         # Kéo chọn lọc artifacts 49/49 notebook 3-seed từ Kaggle
 │   ├── dong_bo_ho_so_nop.py                   # Kiểm kê & đồng bộ file nhẹ sang hồ sơ nộp đồ án
 │   ├── 01_DS317_01_Pipeline_Tien_Xu_Ly/ ... 05_DS317_05_Thoi_Tiet_RTMA_2025/
 │   ├── 06_DS317_Tong_Hop_Xuat_So_Lieu_BTVN/   # 108 file kiểm kê DAMA, benchmark & waterfall
 │   ├── 09_Notebook_Tach_Le_Tung_Module/       # Kết quả 3-seed tách lẻ (00_Baseline + M1..M8)
-│   └── 10_Ket_Hop_Module_Va_Lam_Giau_3Seeds/  # Kết quả 3-seed làm giàu (EXP0..EXP4) & kết hợp (C0..C3)
+│   ├── 10_Ket_Hop_Module_Va_Lam_Giau_3Seeds/  # Kết quả 3-seed làm giàu (EXP0..EXP4) & kết hợp (C0..C3)
+│   └── 11_Phan_Tich_Bo_Sung_3Seeds/           # SHAP 3.48M, Wilcoxon 35 cặp x 9 lượt, PSI/JSD, BT5 clustering, ROI Excel, charts 300 DPI
 └── DS317_R11_Nhom03_HoSoNopDoAn/              # Khung 8 thư mục nộp đồ án chuẩn môn học DS317
 ```
 
@@ -66,7 +69,7 @@ Do giới hạn dung lượng tệp của GitHub (cảnh báo từ 50 MB và ch�
 
 **Lưu ý ngoại lệ:** Tệp mẫu thực nghiệm BT5 `01_Bai_Tap_Ve_Nha_Chinh_Thuc/BT5_Gom_Nhom_Va_Ngoai_Lai/Ket_Qua_Thuc_Nghiem/ais_sample_clustering_outlier.parquet` (`1.55 MB`) vẫn được giữ nguyên trong repo.
 
-Khi chạy trên **Kaggle Notebook**, các Runner v2 tự động tìm dữ liệu tại các đường dẫn đầu vào sau:
+Khi chạy trên **Kaggle Notebook**, các notebook thực nghiệm **Engine v2.1 (3 seeds)** tự động tìm dữ liệu tại các đường dẫn đầu vào sau:
 - **Bộ dữ liệu AIS Parquet:**
   - `/kaggle/input/noaa-ais-2025-full-year-tin-x-l-nn-tng`
   - `/kaggle/input/datasets/kienvo134/` (tìm đệ quy `/kaggle/input/**/{version_name}/q1.parquet` và `/kaggle/input/**/01_ban_tho_18_thuoc_tinh/q1.parquet`)

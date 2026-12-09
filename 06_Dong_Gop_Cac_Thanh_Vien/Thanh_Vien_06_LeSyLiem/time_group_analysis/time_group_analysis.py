@@ -9,7 +9,7 @@ Thiet ke chay tron ven tren Kaggle Notebook (hoac CLI):
 - Che do 'runner1': Chay 4 thi nghiem dau + doi soat + ve bieu do.
 - Che do 'runner2': Chay 4 thi nghiem cuoi + doi soat + ve bieu do
   (tu dong gop voi runner1 neu tim thay file CSV runner1 trong input).
-- Che do 'both'   : Chay ca Runner 1 & Runner 2, tu dong gop CSV, doi soat
+- Che do 'both'   : Chay ca Nhóm cơ sở/M1-M3 & Nhóm M4-M8/Combined, tu dong gop CSV, doi soat
   khop N voi runner*_master_horizons.csv va ve tron bo bieu do DPI >= 300.
 """
 
@@ -50,7 +50,7 @@ MODELS_ORDER = (
 )
 
 SLUG_TO_EXP_VAR: dict[str, tuple[str, str]] = {
-    # Runner 1: Baseline, M1, M2, M3
+    # Nhóm cơ sở/M1-M3: Baseline, M1, M2, M3
     "00_baseline_b0": ("00_Baseline", "B0"),
     "m1_outlier_m1_a": ("M1_Outlier", "m1_a"),
     "m1_outlier_m1_b": ("M1_Outlier", "m1_b"),
@@ -64,7 +64,7 @@ SLUG_TO_EXP_VAR: dict[str, tuple[str, str]] = {
     "m3_features_exp4_g4": ("M3_Features", "EXP4_G4"),
     "m3_features_exp5_g5": ("M3_Features", "EXP5_G5"),
     "m3_features_exp6_all": ("M3_Features", "EXP6_ALL"),
-    # Runner 2: M4, M5, M6, M7
+    # Nhóm M4-M8/Combined: M4, M5, M6, M7
     "m4_rtma_rtma_32": ("M4_RTMA", "RTMA_32"),
     "m5_selection_s1_mi16_raw": ("M5_Selection", "S1_mi16_raw"),
     "m5_selection_s2_mi12_raw": ("M5_Selection", "S2_mi12_raw"),
@@ -113,7 +113,7 @@ def resolve_pred_dir(pred_dir: str | Path, runner_tag: str = "") -> Path:
         if len(hits) > 1:
             tag_l = runner_tag.lower()
             is_r2 = "2" in tag_l or "cu-i" in tag_l
-            # Uu tien nhan dien bang noi dung file pred dac trung cua Runner 1 vs Runner 2
+            # Uu tien nhan dien bang noi dung file pred dac trung cua Nhóm cơ sở/M1-M3 vs Nhóm M4-M8/Combined
             marker_glob = "pred_m4_*.parquet" if is_r2 else "pred_00_baseline_b0_*.parquet"
             for hit in hits:
                 if any(hit.glob(marker_glob)):
@@ -821,7 +821,7 @@ def merge_and_verify_runners(
     master_horizons_csvs: list[str | Path] | None = None,
     make_charts: bool = True,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Gop CSV Runner 1 + Runner 2, doi soat voi master_horizons va ve bieu do."""
+    """Gop CSV Nhóm cơ sở/M1-M3 + Nhóm M4-M8/Combined, doi soat voi master_horizons va ve bieu do."""
     out_path = Path(output_dir)
     out_path.mkdir(parents=True, exist_ok=True)
 
@@ -906,8 +906,8 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
         default=None,
         help="Danh sach exp_id tuy chon (mac dinh: tat ca).",
     )
-    parser.add_argument("--r1-csv", type=Path, help="File by_fold CSV Runner 1.")
-    parser.add_argument("--r2-csv", type=Path, help="File by_fold CSV Runner 2.")
+    parser.add_argument("--r1-csv", type=Path, help="File by_fold CSV Nhóm cơ sở/M1-M3.")
+    parser.add_argument("--r2-csv", type=Path, help="File by_fold CSV Nhóm M4-M8/Combined.")
     parser.add_argument(
         "--horizons-csvs",
         nargs="+",

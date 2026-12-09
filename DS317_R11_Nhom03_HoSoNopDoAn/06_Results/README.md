@@ -9,9 +9,10 @@ Thư mục này là kho dữ liệu thực nghiệm trung tâm của toàn bộ 
 ```text
 06_Results/
 ├── Baseline_Ridge/        <- 1 bảng CSV đo lỗi của mô hình cơ sở Baseline Ridge
-├── Engine_v2_1_3Seeds/    <- 596 tệp (102.39 MB): kết quả chính thức Engine v2.1 3-seed (09_Modules, 10_Combined_Enrichment, parity & inventory)
+├── Engine_v2_1_3Seeds/    <- 813 tệp (341.64 MB): 09_Modules, 10_Combined_Enrichment, 11_Phan_Tich_Bo_Sung_3Seeds (216 tệp: shap_3m/ 177 tệp, wilcoxon 35 cặp x 9 lượt, bt5_clustering/ 16 tệp, PSI/JSD, DAMA theo quý + fig7, ổn định 9 lượt, 4 tầng Fold 3, charts 300 DPI, ROI Excel), error cases, parity & inventory
 ├── DAMA_26_Dac_Trung/     <- 29 tệp số liệu & biểu đồ kiểm toán 6 chiều chất lượng dữ liệu DAMA
 ├── BTVN_TongHop/          <- 99 tệp (2.40 MB) bảng biểu, biểu đồ kiểm kê dữ liệu 3 phiên bản & BTVN
+├── experiment_log.csv     <- Nhật ký thực nghiệm tổng hợp 303 dòng (chuẩn 3-seed)
 └── README.md
 ```
 
@@ -22,10 +23,11 @@ Thư mục này là kho dữ liệu thực nghiệm trung tâm của toàn bộ 
 | Phân hệ kết quả | Số lượng tệp | Định dạng | Nội dung chính và Vai trò trong Báo cáo |
 | :--- | :---: | :---: | :--- |
 | **`Baseline_Ridge/`** | 1 tệp | CSV | `benchmark_results_raw_complete_case.csv`: Mốc đối chuẩn tối thiểu trên tập dữ liệu thô (`Dummy_Median_RawCC`: $MAE = 152.09h$, $RMSE = 288.99h$; `Ridge_Alpha1_RawCC`: $MAE = 175.34h$, $RMSE = 280.74h$, $N_{\text{test}} = 44,348,487$). Trích dẫn tại **Mục 5.1 Báo cáo**. |
-| **`Engine_v2_1_3Seeds/`** | **596 tệp (102.39 MB)** | CSV / MD / TXT | **Trọng tâm của đồ án (Engine v2.1 - 3 Seeds `42, 100, 999`):** Gồm `09_Modules/` (**449 tệp, 18.01 MB** cho `00_Baseline` + `M1`..`M8`), `10_Combined_Enrichment/` (**144 tệp, 83.23 MB** cho `Lam_Giau_3Seeds` + `Ket_Hop_Module_3Seeds` `C0..C3`), kèm `parameters_summary_3seeds.csv`, `parity_audit_cpu_vs_gpu_3seeds.csv` (2,268 lượt, đầy đủ 49/49 notebook) và `pull_inventory_49_notebooks.md`. Đối chiếu với [`Tong_Hop_Ket_Qua_Thuc_Nghiem_Ablation_7_Module.md`](../../03_Bao_Cao_Va_Ket_Qua_Thuc_Nghiem/Tong_Hop_Ket_Qua_Thuc_Nghiem_Ablation_7_Module.md). |
+| **`Engine_v2_1_3Seeds/`** | **813 tệp (341.64 MB)** | CSV / MD / TXT / PNG / PDF / XLSX | **Trọng tâm của đồ án (Engine v2.1 - 3 Seeds `42, 100, 999`):** Gồm `09_Modules/` (`00_Baseline` + `M1`..`M8`), `10_Combined_Enrichment/` (`Lam_Giau_3Seeds` + `Ket_Hop_Module_3Seeds` `C0..C3`), `11_Phan_Tich_Bo_Sung_3Seeds/` (**216 tệp, 239.24 MB**: `shap_3m/` 24 lượt trên ~3.48M dòng, `wilcoxon_full_35variants_9runs_6horizons.csv` 21,924 dòng & `wilcoxon_summary_9runs_35variants.csv` 2,436 nhóm, `bt5_clustering/` 16 tệp, PSI/JSD, DAMA theo quý + `fig7`, M5 3-seed, ổn định 9 lượt, 4 tầng Fold 3, biểu đồ `charts/`, `Maritime_Logistics_ROI_Model_3Seeds.xlsx`), kèm `error_analysis_case_studies_3seeds_fold3.csv` (20 chuyến), `parameters_summary_3seeds.csv`, `parity_audit_cpu_vs_gpu_3seeds.csv` (2,268 lượt, `49/49` notebook) và `pull_inventory_49_notebooks.md`. Đối chiếu với [`Tong_Hop_Ket_Qua_Thuc_Nghiem_Ablation_7_Module.md`](../../03_Bao_Cao_Va_Ket_Qua_Thuc_Nghiem/Tong_Hop_Ket_Qua_Thuc_Nghiem_Ablation_7_Module.md). |
+| **`experiment_log.csv`** | **1 tệp (303 dòng)** | CSV | Nhật ký thực nghiệm tổng hợp chuẩn hóa (từ `Baseline_Ridge` đến `M1..M8`, `Lam_Giau_3Seeds`, `C0..C3`), dùng làm nguồn trực tiếp cho Tab 4 Demo Streamlit. |
 | **`DAMA_26_Dac_Trung/`** | **29 tệp** | CSV / PNG | Bảng tổng hợp điểm 6 chiều DAMA (`DAMA/dama_comparison_raw_vs_prep27.csv`), từ điển 27 thuộc tính (`DICTIONARY/`), tương quan Pearson $r = +0.35068$ full & Spearman $\rho = +0.62287$ mẫu (`CORRELATION/`), kiểm định ràng buộc (`VALIDATION/`) và 6 biểu đồ (`CHARTS/`). Trích dẫn tại **Chương 3 Báo cáo** và tích hợp trên Web Demo. |
 | **`BTVN_TongHop/`** | **99 tệp (2.40 MB)** | CSV / PNG / JSON / MD | Toàn bộ bảng đối chuẩn 3 phiên bản dữ liệu (`RAW18`, `Base22`, `Prep27`), 24 biểu đồ PNG trực quan hóa, JSON metadata và báo cáo `DAMA/README.md`, `REPORTS/Muc_6_5_6_6.md`. Trích dẫn tại **BTVN BT1-BT5 và Phụ lục Báo cáo**. |
-| **TỔNG CỘNG** | **725 tệp (105.38 MB)** | - | **Chưa tính `README.md`; 100% dưới ngưỡng 95 MB/file cho GitHub** |
+| **TỔNG CỘNG** | **943 tệp (344.75 MB)** | - | **Chưa tính `README.md`; 100% dưới ngưỡng 95 MB/file cho GitHub** |
 
 ---
 

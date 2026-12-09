@@ -3,7 +3,7 @@
 - **Thành viên thực hiện:** Huỳnh Chí Kiên (MSSV: `24520880`, nhóm `DS317.R11` - Nhóm 03)
 - **Nhánh làm việc:** `feature/huynhchikien`
 - **Thư mục rà soát:** `06_Dong_Gop_Cac_Thanh_Vien/Thanh_Vien_04_HuynhChiKien/`
-- **Phương pháp rà soát:** Đọc trực tiếp toàn bộ sản phẩm Bước 1-4, ghép độc lập lại 7 tệp `*_folds.csv` của Runner 1, đối chiếu `runner1_master_summary.csv`, `runner2_master_summary.csv`, `m1_common_rows_comparison.csv`, `table_6_1_mask_recover.csv`, mã nguồn `DS317_01_Pipeline_Tien_Xu_Ly_Du_Lieu.ipynb`, `DS317_Runner_Song_Song_1_Baseline_M1_M2_M3.ipynb`, `DS317_Runner_Song_Song_2_M4_M5_M6_M7.ipynb`, chạy lại `generate_buoc4_charts.py`, kiểm tra PNG `300 DPI` và tính hợp lệ PDF.
+- **Phương pháp rà soát:** Đọc trực tiếp toàn bộ sản phẩm Bước 1-4, ghép độc lập lại 7 tệp `*_folds.csv` của Engine v2.1 (3 seeds).1, đối chiếu `runner1_master_summary.csv`, `runner2_master_summary.csv`, `m1_common_rows_comparison.csv`, `table_6_1_mask_recover.csv`, mã nguồn `DS317_01_Pipeline_Tien_Xu_Ly_Du_Lieu.ipynb`, `DS317_Runner_Song_Song_1_Baseline_M1_M2_M3.ipynb`, `DS317_Runner_Song_Song_2_M4_M5_M6_M7.ipynb`, chạy lại `generate_buoc4_charts.py`, kiểm tra PNG `300 DPI` và tính hợp lệ PDF.
 
 ---
 
@@ -13,7 +13,7 @@
 | :--- | :---: | :--- | :--- |
 | Ghép độc lập 7 tệp `*_folds.csv` theo `(Model, Fold, Eval_Q)` so với `buoc1_b0_m1_m2.csv` | **Đạt** | Ghép lại độc lập đạt đúng `378` dòng (`6` biến thể × `7` mô hình × `3` fold × `3` tầng), `0` khóa trùng theo `(Variant, Model, Fold, Eval_Q, Stratum)`, `0` dòng không ghép được. Sai số cực đại `MAE`/`Delta_MAE` `< 3.6e-15`; khớp 100% `B0_N`, `Variant_N`, `Delta_N`, `B0_Source_CSV`, `Variant_Source_CSV`. | Không cần sửa `buoc1_b0_m1_m2.csv`. |
 | Đối soát dòng mẫu `CatBoost / m1_a / Q2 / LE_168h` với 2 CSV gốc | **Đạt** | `00_baseline_b0_folds.csv`: `26.24699465697357h` (`2,799,536` dòng); `m1_outlier_m1_a_folds.csv`: `25.603931540065254h` (`2,781,687` dòng); `Delta_MAE = -0.643063116908316h`, `Delta_N = -17,849`. Khớp 100%. | Không cần sửa. |
-| Phạm vi cột `Common_Rows` và chuẩn gạch ngang ASCII trong `buoc1_kiem_ke_nguon.md` | **Đã sửa** | `compare_m1_common_rows` (`Runner 1`, Cell 2) xác nhận `Common_Rows` là số dòng toàn tập giao (`All`), không tách riêng tầng. Rà soát phát hiện `buoc1_kiem_ke_nguon.md` còn `2` en-dash và `6` em-dash. | Đã sửa tối thiểu `buoc1_kiem_ke_nguon.md` (bổ sung xác nhận phạm vi `Common_Rows` và thay toàn bộ en-dash/em-dash về `-` ASCII). |
+| Phạm vi cột `Common_Rows` và chuẩn gạch ngang ASCII trong `buoc1_kiem_ke_nguon.md` | **Đã sửa** | `compare_m1_common_rows` (`Engine v2.1 (3 seeds).1`, Cell 2) xác nhận `Common_Rows` là số dòng toàn tập giao (`All`), không tách riêng tầng. Rà soát phát hiện `buoc1_kiem_ke_nguon.md` còn `2` en-dash và `6` em-dash. | Đã sửa tối thiểu `buoc1_kiem_ke_nguon.md` (bổ sung xác nhận phạm vi `Common_Rows` và thay toàn bộ en-dash/em-dash về `-` ASCII). |
 | Kiểm kê artifact cho bước sau (`runner2_master_summary.csv`, `detailed_predictions`, trọng số, test SHAP) | **Chờ xác minh / bổ sung từ Kaggle** | `runner2_master_summary.csv` đã có (`91 × 54`). Các tệp `detailed_predictions/*.parquet`, `runner1_saved_models.zip`, `runner2_saved_models.zip`, `q1..q4.parquet` vẫn chưa có trong workspace cục bộ (bị `.gitignore` chặn). | Cần tải từ Kaggle Output / Google Drive nhóm khi triển khai bước residual và SHAP. |
 
 ---
@@ -23,9 +23,9 @@
 | Hạng mục | Đạt / Đã sửa / Chờ xác minh | Bằng chứng | Tệp đã sửa hoặc việc còn thiếu |
 | :--- | :---: | :--- | :--- |
 | Mốc buộc bến `ata_time`, công thức `Target_Hours`, quy đổi ETA và 2-Pass Rolling Stream | **Đạt** | Khớp 100% `DS317_01_Pipeline_Tien_Xu_Ly_Du_Lieu.ipynb` Cell 4 (`status == 5.0`, `sog < 0.5` kn, `30min`, `moored_points >= 2`, `pd.merge_asof(..., direction='forward')`, `Target_Hours = (ata_time - base_date_time)/3600`, `ETA_hat = t_obs + y_hat`). | Đã đánh dấu mục cần nhóm thống nhất thuật ngữ ATB vs Pilot Station. |
-| Expanding Window 3 Folds, khóa tách chuyến `trip_id`, `Dual InnerVal` và tập fit tiền xử lý | **Đạt** | Khớp `DS317_01` Cell 6 & 8 (`Q1_PURE..Q4_PURE`, loại Crossing Trips, fit tĩnh chỉ trên `Q1_PURE`) và `Runner 1/2` Cell 2 (`EXPANDING_FOLDS`, `split_train_inner_val_by_trip` 15% trip theo `max(ata_time)`, `ValClean` Early Stopping, `ValCal` thô cho M7, `m2..m5.fit` chỉ trên `df_fit`). | Đã đánh dấu điểm khác biệt cách diễn đạt "con tàu hoàn toàn mới" ở `Kế hoạch hoàn thiện` dòng 78 (thực chất là `trip_id` mới, `mmsi` có thể lặp ở quý khác). |
+| Expanding Window 3 Folds, khóa tách chuyến `trip_id`, `Dual InnerVal` và tập fit tiền xử lý | **Đạt** | Khớp `DS317_01` Cell 6 & 8 (`Q1_PURE..Q4_PURE`, loại Crossing Trips, fit tĩnh chỉ trên `Q1_PURE`) và `Engine v2.1 (3 seeds).1/2` Cell 2 (`EXPANDING_FOLDS`, `split_train_inner_val_by_trip` 15% trip theo `max(ata_time)`, `ValClean` Early Stopping, `ValCal` thô cho M7, `m2..m5.fit` chỉ trên `df_fit`). | Đã đánh dấu điểm khác biệt cách diễn đạt "con tàu hoàn toàn mới" ở `Kế hoạch hoàn thiện` dòng 78 (thực chất là `trip_id` mới, `mmsi` có thể lặp ở quý khác). |
 | Danh sách 7 mô hình, thiết kế Ablation M1-M7 và ranh giới 3 nhóm chân trời | **Đạt** | Khớp `ACTIVE_MODELS` (`LightGBM`, `XGBoost`, `CatBoost`, `Bi-LSTM`, `PatchTST`, `TFT`, `ST-GNN`). Ghi rõ ranh giới `24h` và `72h` chưa có trong `evaluate_horizon_stratified` và là **quy ước đề xuất**. | Đã đánh dấu lệch danh sách thuật toán cũ ở `Kế hoạch hoàn thiện` dòng 134 và `05_Model/README.md` dòng 32. |
-| Dấu residual, phía bị phạt M6 và tách mô tả hàm mục tiêu `CatBoost Expectile` khỏi quan sát CSV | **Đã sửa** | `Module6LossAndAntiBias` (`Runner 2`, Cell 2) dùng `err = y_pred - y_true`, phạt $w = 1 + \alpha$ khi `err < 0` (Underprediction). Đã tách rõ phần thiết kế hàm `Expectile:alpha={tau}` trong `train_and_predict_model` khỏi phần quan sát kết quả CSV ngược chiều ở Bảng 2.6. | Đã sửa tối thiểu `buoc2_chuong4.md` (Mục 4.5.2). Chờ nhóm xác nhận lại câu diễn đạt M6 ở `Kế hoạch hoàn thiện` dòng 93 và quy ước dấu `Expectile:alpha` của CatBoost. |
+| Dấu residual, phía bị phạt M6 và tách mô tả hàm mục tiêu `CatBoost Expectile` khỏi quan sát CSV | **Đã sửa** | `Module6LossAndAntiBias` (`Engine v2.1 (3 seeds).1`, Cell 2) dùng `err = y_pred - y_true`, phạt $w = 1 + \alpha$ khi `err < 0` (Underprediction). Đã tách rõ phần thiết kế hàm `Expectile:alpha={tau}` trong `train_and_predict_model` khỏi phần quan sát kết quả CSV ngược chiều ở Bảng 2.6. | Đã sửa tối thiểu `buoc2_chuong4.md` (Mục 4.5.2). Chờ nhóm xác nhận lại câu diễn đạt M6 ở `Kế hoạch hoàn thiện` dòng 93 và quy ước dấu `Expectile:alpha` của CatBoost. |
 | Sơ đồ kiến trúc và trạng thái tích hợp BI Dashboard | **Đạt** | `DS317_R11_Nhom03_HoSoNopDoAn/03_SourceCode/` và `07_Demo/` chưa có `app.py`; sơ đồ Mermaid trong `buoc2_chuong4.md` ghi rõ là điểm kết nối dự kiến (chưa xác minh tích hợp). | Chờ Đỗ Văn Lộc hoàn thiện `app.py` để xác minh tích hợp thực tế. |
 
 ---
@@ -41,7 +41,7 @@
 
 ---
 
-## 4. Bảng tổng hợp kết quả rà soát Bước 4 - Biểu đồ Engine v2
+## 4. Bảng tổng hợp kết quả rà soát Bước 4 - Biểu đồ Engine v2.1 (3 seeds)
 
 | Hạng mục | Đạt / Đã sửa / Chờ xác minh | Bằng chứng | Tệp đã sửa hoặc việc còn thiếu |
 | :--- | :---: | :--- | :--- |
@@ -56,7 +56,7 @@
 ## 5. Các điểm khác biệt liên tài liệu đã được đối soát & xử lý
 
 1. **Diễn đạt phía bị phạt của M6 (Đã sửa):** Đã chuẩn hóa `Kế hoạch hoàn thiện và phân công công việc cuối kỳ.md` (dòng 93) khớp với code `err = y_pred - y_true < 0` (`Module6LossAndAntiBias`).
-2. **Nguyên nhân `CatBoost Expectile` trong M6 (Đã xác minh & đã vá ở Runner 2):** Không phải ngược dấu `tau`, mà do Runner 2 bản cũ đặt `eval_metric='MAE'` đối xứng khi early stopping; sau khi sửa `eval_metric=loss_fn` và chạy lại Runner 2 (`runner2_master_summary.csv`), `CatBoost Expectile` đã hết ngược chiều (`50.60% -> 40.78%` All, `39.10% -> 27.52%` LE_168h).
-3. **Danh sách 7 thuật toán (Đã đồng bộ):** Đã sửa `Kế hoạch hoàn thiện`, `05_Model/README.md`, `07_Runner.../README.md` về đúng `ACTIVE_MODELS` Engine v2 (`LightGBM`, `XGBoost`, `CatBoost`, `Bi-LSTM`, `PatchTST`, `TFT`, `ST-GNN`).
+2. **Nguyên nhân `CatBoost Expectile` trong M6 (Đã xác minh & đã vá ở Engine v2.1 (3 seeds).1):** Không phải ngược dấu `tau`, mà do Engine v2.1 (3 seeds).1 bản cũ đặt `eval_metric='MAE'` đối xứng khi early stopping; sau khi sửa `eval_metric=loss_fn` và chạy lại Engine v2.1 (3 seeds).1 (`runner2_master_summary.csv`), `CatBoost Expectile` đã hết ngược chiều (`50.60% -> 40.78%` All, `39.10% -> 27.52%` LE_168h).
+3. **Danh sách 7 thuật toán (Đã đồng bộ):** Đã sửa `Kế hoạch hoàn thiện`, `05_Model/README.md`, `09_Notebook_Tach_Le_Tung_Module/README.md` về đúng `ACTIVE_MODELS` Engine v2.1 (3 seeds) (`LightGBM`, `XGBoost`, `CatBoost`, `Bi-LSTM`, `PatchTST`, `TFT`, `ST-GNN`).
 4. **Phạm vi "tàu hoàn toàn mới" và thuật ngữ mốc cập cảng:** `Kế hoạch hoàn thiện` (Phần B mục 1, dòng 78) viết *"những con tàu hoàn toàn mới"* trong khi code tách theo `trip_id` (không tách `mmsi`); và nhãn `ata_time` trong `DS317_01` (Cell 4) là mốc buộc bến (`status == 5.0`, ATB) thay vì phao hoa tiêu/vùng neo. **Cần xác nhận:** Võ Đình Kiên.
 5. **Thiếu artifact để hoàn thiện kiểm định thống kê, 2 biểu đồ cấp mẫu và tích hợp BI Dashboard:** Chưa có kết quả `p-value` M1/M2 (chờ Lê Sỹ Liêm), chưa có `detailed_predictions/*.parquet` và `runner*_saved_models.zip` cục bộ (tải từ Kaggle/Google Drive nhóm), và chưa có `app.py` trong `03_SourceCode/` (chờ Đỗ Văn Lộc).

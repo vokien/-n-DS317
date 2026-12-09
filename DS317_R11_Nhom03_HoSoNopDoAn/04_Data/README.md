@@ -8,14 +8,11 @@ Thư mục này lưu trữ bộ dữ liệu mẫu chạy Demo/kiểm thử offli
 
 | Thuộc tính tệp | `demo_sample_3000.csv` | `demo_sample_3000.parquet` |
 | :--- | :--- | :--- |
-| **Nguồn trích xuất** | [`ais_sample_clustering_outlier.parquet`](../../01_Bai_Tap_Ve_Nha_Chinh_Thuc/BT5_Gom_Nhom_Va_Ngoai_Lai/Ket_Qua_Thuc_Nghiem/ais_sample_clustering_outlier.parquet) (25,000 bản tin AIS 2025 thực tế) | Cùng nguồn trích xuất (nén `zstd`) |
-| **Quy mô mẫu** | `3,000` dòng x `39` cột (`485` tàu `mmsi` độc nhất) | `3,000` dòng x `39` cột (`485` tàu `mmsi` độc nhất) |
-| **Phân tầng thực tế** | `34.27%` Tanker (`Is_Tanker=1`), `84.73%` hành trình `Target_Hours <= 168h` | Khớp 100% CSV |
-| **Dung lượng & Thời gian nạp** | `732,391` bytes (~`0.70 MB`), nạp ~`0.03s` | `190,057` bytes (~`0.18 MB`), nạp ~`0.02s` |
-| **Điều kiện lọc sạch** | `1.0 <= sog <= 40.0`, `status not in {1.0, 5.0}`, `heading` & `cargo` không khuyết | Khớp 100% CSV |
-
-> **Lưu ý tính trung thực dữ liệu (Schema Placeholders):**
-> Tập nguồn BT5 chứa đầy đủ tọa độ, động học, kích thước thân vỏ, `Dist_To_Berth_NM` và `Target_Hours` thực tế, nhưng chưa kèm 2 cột tọa độ bến (`berth_lon`, `berth_lat`) và 12 cột thời tiết RTMA (`rtma_*`). Để bảo đảm **không giả lập số liệu**, bộ mẫu hiện tại đặt `berth_lon = NaN`, `berth_lat = NaN`, `rtma_domain = 0`, `weather_missing_flag = 1`, và 10 biến liên tục `rtma_TMP_C..rtma_crosswind_knots = NaN` (khớp cơ chế xử lý missing của Engine v2). Sau khi Nhóm trưởng chạy lại Kaggle và trích lát cắt 3,000 dòng từ `03_ban_tien_xu_ly_27_thuoc_tinh/q4.parquet` + `weather_rtma_2025_sidecar/test.parquet`, hai tệp này sẽ được thay thế bằng bản có đầy đủ tọa độ bến và giá trị RTMA thực tế.
+| **Nguồn trích xuất** | Lát cắt kiểm thử sạch **Quý 4/2025** (`2025-10-01` đến `2025-11-03`, đồng bộ SHA-256 với bản Demo) | Cùng nguồn trích xuất (nén `zstd`) |
+| **Quy mô mẫu** | `3,000` dòng x `39` cột (`1,250` `mmsi`, `1,950` `trip_id`) | `3,000` dòng x `39` cột (`1,250` `mmsi`, `1,950` `trip_id`) |
+| **Phân tầng thực tế** | `28.53%` Tanker (`Is_Tanker=1`), `100.00%` hành trình `Target_Hours <= 168h` (median `42.43h`), `100%` có đủ `berth_lon/lat` & 12 biến RTMA (`weather_missing_flag=0`) | Khớp 100% CSV |
+| **Dung lượng & Thời gian nạp** | `1,024,445` bytes (~`0.98 MB`), nạp ~`0.03s` | `349,592` bytes (~`0.33 MB`), nạp ~`0.02s` |
+| **Điều kiện chống rò rỉ** | Hoàn toàn thuộc tập `Eval` Quý 4 (không lẫn dữ liệu `Fit` Quý 1–3) | Khớp 100% CSV |
 
 ---
 

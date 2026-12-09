@@ -1,11 +1,9 @@
-"""Tien xu ly nhu luc huan luyen, nap trong so mo hinh va suy luan ETA kem Conformal 90%."""
+"""Tien xu ly nhu luc huan luyen, nap trong so 3-seed va suy luan ETA kem Conformal 90%."""
 
 from __future__ import annotations
 
 import json
-import tempfile
 import warnings
-import zipfile
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -14,7 +12,7 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
-from components.data_loader import find_repo_root, load_config
+from components.data_loader import load_config, resolve_repo_path
 
 RIDGE_FEATURES: List[str] = [
     "Dist_To_Berth_NM",
@@ -26,78 +24,43 @@ RIDGE_FEATURES: List[str] = [
 ]
 
 
-def _resolve_weight_path(root: Path, cfg: Dict[str, Any], candidate: Dict[str, Any]) -> Optional[Path]:
-    """Tim tep trong so trong 05_Model/ hoac 05_Output_Cac_Notebook/."""
-    runner = candidate["runner"]
+def _resolve_meta_path(cfg: Dict[str, Any], candidate: Dict[str, Any]) -> Optional[Path]:
+    """Tim tep metadata JSON trong 05_Model/Engine_v2_1_3Seeds/ hoac 04_Baseline_Ridge/."""
+    base_key = "ridge_dir" if candidate["format"] == "sklearn_joblib" else "model_dir"
+    base_rel = cfg["paths"][base_key]
+    p = resolve_repo_path(f"{base_rel}/{candidate['meta_rel']}")
+    return p if p.is_file() else None
+
+
+def _resolve_weight_path(cfg: Dict[str, Any], candidate: Dict[str, Any]) -> Optional[Path]:
+    """Tim tep trong so 3-seed trong 05_Model/Engine_v2_1_3Seeds/ hoac saved_models/ cuc bo."""
     wname = candidate["weight_name"]
-    if runner == "ridge":
-        p = root / cfg["paths"]["model_dir"] / "04_Baseline_Ridge" / "saved_models" / wname
+    if candidate["format"] == "sklearn_joblib":
+        ridge_base = cfg["paths"]["ridge_dir"]
+        p = resolve_repo_path(f"{ridge_base}/{candidate['weight_rel']}")
         return p if p.is_file() else None
 
-    sub = (
-        "07_Runner_Song_Song_1_Baseline_M1_M2_M3"
-        if runner == "runner1"
-        else "08_Runner_Song_Song_2_M4_M5_M6_M7"
-    )
-    for d in (
-        root / "05_Output_Cac_Notebook" / sub / "saved_models",
-        root / cfg["paths"]["model_dir"] / sub / "saved_models",
-        Path(__file__).resolve().parent.parent / "saved_models",
-    ):
-        p = d / wname
-        if p.is_file():
-            return p
-    return None
+    model_base = cfg["paths"]["model_dir"]
+    p1 = resolve_repo_path(f"{model_base}/{candidate['weight_rel']}")
+    if p1.is_file():
+        return p1
 
-
-def _extract_weight_from_zip_if_present(root: Path, cfg: Dict[str, Any], candidate: Dict[str, Any]) -> Optional[Path]:
-    """Tu dong giai nen rieng tep trong so can thiet neu nguoi dung da dat file zip Kaggle vao repo."""
-    runner = candidate["runner"]
-    if runner not in ("runner1", "runner2"):
-        return None
-    zip_name = f"{runner}_saved_models.zip"
-    sub = (
-        "07_Runner_Song_Song_1_Baseline_M1_M2_M3"
-        if runner == "runner1"
-        else "08_Runner_Song_Song_2_M4_M5_M6_M7"
-    )
-    target_dir = Path(tempfile.gettempdir()) / "ds317_saved_models_cache" / sub
-    wname = candidate["weight_name"]
-    cached_file = target_dir / wname
-    if cached_file.is_file():
-        return cached_file
-    for zpath in (
-        root / "05_Output_Cac_Notebook" / zip_name,
-        root / "05_Output_Cac_Notebook" / sub / "saved_models" / zip_name,
-        root / cfg["paths"]["model_dir"] / sub / "saved_models" / zip_name,
-        root.parent / zip_name,
-    ):
-        if not zpath.is_file():
-            continue
-        with zipfile.ZipFile(zpath, "r") as zf:
-            matches = [m for m in zf.namelist() if m.endswith("/" + wname) or m == wname]
-            if not matches:
-                continue
-            target_dir.mkdir(parents=True, exist_ok=True)
-            with zf.open(matches[0]) as src, open(cached_file, "wb") as dst:
-                dst.write(src.read())
-            return cached_file
-    return None
+    p_local = Path(__file__).resolve().parent.parent / "saved_models" / wname
+    return p_local if p_local.is_file() else None
 
 
 @st.cache_resource(show_spinner=False)
 def load_model_bundle(model_key: str) -> Dict[str, Any]:
-    """Nap metadata JSON va trong so mo hinh (hoac bao thieu tep nhi phan minh bach)."""
-    root = find_repo_root()
+    """Nap metadata JSON va trong so mo hinh 3-seed (hoac bao fallback minh bach)."""
     cfg = load_config()
     candidate = cfg["models"]["candidates"][model_key]
-    meta_path = root / cfg["paths"]["model_dir"] / candidate["meta_rel"]
+    meta_path = _resolve_meta_path(cfg, candidate)
     meta: Dict[str, Any] = {}
-    if meta_path.is_file():
+    if meta_path is not None:
         with open(meta_path, "r", encoding="utf-8") as f:
             meta = json.load(f)
 
-    wpath = _resolve_weight_path(root, cfg, candidate) or _extract_weight_from_zip_if_present(root, cfg, candidate)
+    wpath = _resolve_weight_path(cfg, candidate)
     model_obj: Any = None
     scaler_obj: Any = None
     load_error: Optional[str] = None
@@ -116,7 +79,8 @@ def load_model_bundle(model_key: str) -> Dict[str, Any]:
             elif fmt == "lightgbm_txt":
                 import lightgbm as lgb
 
-                model_obj = lgb.Booster(model_file=str(wpath))
+                model_str = Path(wpath).read_text(encoding="utf-8")
+                model_obj = lgb.Booster(model_str=model_str)
                 mode = "real_weights"
             elif fmt == "xgboost_json":
                 import xgboost as xgb
@@ -165,7 +129,7 @@ def _num_array(df: pd.DataFrame, col: str, default: float = np.nan) -> np.ndarra
 
 
 def apply_training_preprocessing(df: pd.DataFrame) -> pd.DataFrame:
-    """Chay dung pipeline tien xu ly nhu luc huan luyen: goc sin/cos, hinh hoc than vo va M3 EXP1_G1."""
+    """Chay dung pipeline tien xu ly nhu luc huan luyen: goc sin/cos va hinh hoc than vo."""
     out = df.copy()
     if "cog" in out.columns:
         cog_arr = _num_array(out, "cog", np.nan)
@@ -247,7 +211,7 @@ def compute_conformal_bounds(
         q_high_arr = np.full(len(yp), q_high, dtype=np.float64)
 
     if operational_mode:
-        # Bien do an toan tac nghiep LE_168h (tham chieu M7 theo chang cu ly & sai so ~21.67h)
+        # Bien do tac nghiep LE_168h (tham chieu sai so 3-seed ~21.72h)
         dist = _num_array(df, "Dist_To_Berth_NM", 100.0)
         half_w = np.clip(0.10 * yp + 2.5 + 0.008 * dist, 2.5, 36.0)
         lower = np.maximum(0.0, yp - half_w)
@@ -287,8 +251,11 @@ def predict_eta_hours(
             else:
                 y_pred = np.asarray(bundle["model"].predict(x_df), dtype=np.float64)
 
+        if meta.get("is_custom_objective"):
+            y_pred = y_pred + float(meta.get("init_score_base") or 0.0)
         if meta.get("target_mode") == "log1p":
-            y_pred = np.expm1(np.clip(y_pred, -1.0, 10.0))
+            smear = float(meta.get("smearing_factor") or 1.0)
+            y_pred = np.expm1(np.clip(y_pred, -1.0, 10.0)) * smear
         y_pred = np.maximum(0.25, y_pred)
     else:
         dist = _num_array(enriched, "Dist_To_Berth_NM", 120.0)
@@ -319,4 +286,3 @@ def predict_eta_hours(
         default="Trên 7 ngày (Hành trình dài)",
     )
     return res
-

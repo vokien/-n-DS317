@@ -582,3 +582,103 @@ Dựa trên bằng chứng định lượng 3 hạt giống (`SEEDS = [42, 100, 
    - **Nhánh dự báo toàn dải hành trình (`All`):** Giữ nhãn gốc với **`C2_Plus_M4_M8`**, dẫn đầu bởi **`CatBoost`** (`MAE_All = 106.1229 ± 4.2787h`, `R2_All = 0.0619`, `AsymCost = 169,832.40`) và **`XGBoost`** (`106.4498 ± 3.6860h`).
 4. **Tầng Mất mát Bất đối xứng (`M6`):** Dùng `Asymmetric Squared Loss` / `CatBoost Expectile` đồng bộ `eval_metric` (`V1_a1.0`–`V2_a1.5` khi cân bằng chi phí chờ bến & độ chính xác ngắn hạn; `V3_a2.5` trên `ST-GNN`/`CatBoost`/`TFT` khi ưu tiên tối đa chống trễ cầu bến, cắt `Underprediction_pct` xuống `40.73%–56.05%`).
 5. **Tầng Khoảng Tin cậy Thích ứng (`M7_Adaptive` + `Val_Cal` 10%):** Áp dụng chuẩn 8 cụm (`4` chặng cự ly × `2` nhóm `Is_Tanker`) giúp thu hẹp `MPIW` **`77.6h - 87.0h`** (`1,028.8h–1,041.6h` xuống còn `948.4h–956.3h`) mà vẫn giữ `PICP_90` toàn cục **`>= 90.90%`** (`LE_168h` **`92.97%–93.67%`**).
+---
+
+## PHẦN 5: KIỂM ĐỊNH WILCOXON TOÀN DIỆN (35 CẶP × 9 LƯỢT), SHAP (~3.48M DÒNG) & PHÂN TÍCH ROI (3 SEEDS)
+
+### 5.1. Kiểm định Ý nghĩa Thống kê Toàn diện 35 Biến thể × 7 Mô hình × 9 Lượt (`wilcoxon_summary_9runs_35variants.csv`)
+
+- **Phạm vi thực chứng:** Toàn bộ **35 biến thể đối chứng** (cả 35/35 cặp Engine v2.1 từ `M1`..`M8`, `EXP1..EXP4` và `C1..C3`) × **7 mô hình** × **9 lượt chạy (3 Folds × 3 Seeds)** × **6 tầng phân rã (`All`, `LE_168h`, `H1_LE_24h`, `H2_24_72h`, `H3_72_168h`, `H4_GT_168h`)**, tổng cộng **`21,924` dòng chi tiết** trong [`wilcoxon_full_35variants_9runs_6horizons.csv`](../05_Output_Cac_Notebook/11_Phan_Tich_Bo_Sung_3Seeds/wilcoxon_full_35variants_9runs_6horizons.csv) và **`2,436` nhóm tổng hợp (`100% N_Runs = 9`)** trong [`wilcoxon_summary_9runs_35variants.csv`](../05_Output_Cac_Notebook/11_Phan_Tich_Bo_Sung_3Seeds/wilcoxon_summary_9runs_35variants.csv).
+- **Phương pháp:** Kiểm định ghép cặp Wilcoxon signed-rank **theo chuyến (`Trip_p_holm`)** để loại trừ phụ thuộc tự tương quan chuỗi thời gian trong cùng hành trình, song song đối chiếu cấp dòng (`Row_p_holm`), hiệu chỉnh đa giả thuyết **Holm-Bonferroni** qua 9 lượt.
+
+| Biến thể đối chứng | Độ đo | Tầng | Mô hình | $\Delta$ TB (9 lượt) | Win Rate (Trip) | Median $p_{\text{Holm}}$ (Trip) | Sig (Trip) | Median $p_{\text{Holm}}$ (Row) | Sig (Row) |
+| :--- | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `M3_Features/EXP1_G1_Berth` | `abs_err` | `LE_168h` | TFT | -1.0018 | 56.49% | 2.06e-11 | 6/9 | 0.00e+00 | 8/9 |
+| `M3_Features/EXP1_G1_Berth` | `abs_err` | `LE_168h` | PatchTST | -0.9527 | 54.36% | 4.80e-10 | 8/9 | 0.00e+00 | 9/9 |
+| `M3_Features/EXP6_ALL_Combined` | `abs_err` | `LE_168h` | XGBoost | -1.0246 | 59.04% | 2.77e-23 | 8/9 | 0.00e+00 | 9/9 |
+| `M3_Features/EXP6_ALL_Combined` | `abs_err` | `LE_168h` | Bi-LSTM | -0.8392 | 57.02% | 4.65e-11 | 8/9 | 0.00e+00 | 9/9 |
+| `M4_RTMA/RTMA_32` | `abs_err` | `All` | TFT | -3.1730 | 47.60% | 1.00e+00 | 3/9 | 0.00e+00 | 9/9 |
+| `M4_RTMA/RTMA_32` | `abs_err` | `All` | ST-GNN | -0.7992 | 46.65% | 5.87e-10 | 7/9 | 0.00e+00 | 9/9 |
+| `M5_Selection/ST1_mi16_log1p` | `abs_err` | `LE_168h` | CatBoost | -2.6578 | 66.66% | 5.94e-81 | 9/9 | 0.00e+00 | 9/9 |
+| `M5_Selection/ST1_mi16_log1p` | `abs_err` | `LE_168h` | XGBoost | -2.5451 | 66.42% | 1.09e-71 | 9/9 | 0.00e+00 | 9/9 |
+| `M5_Selection/T1_all20_log1p` | `abs_err` | `LE_168h` | CatBoost | -2.6646 | 66.40% | 6.56e-76 | 9/9 | 0.00e+00 | 9/9 |
+| `M5_Selection/T1_all20_log1p` | `abs_err` | `LE_168h` | LightGBM | -2.5133 | 66.38% | 6.46e-78 | 9/9 | 0.00e+00 | 9/9 |
+| `M6_AsymLoss/V3_a2.5` | `asym_cost_w2_5` | `All` | TFT | -10.7385 | 50.52% | 9.48e-09 | 6/9 | 0.00e+00 | 9/9 |
+| `M6_AsymLoss/V3_a2.5` | `asym_cost_w2_5` | `All` | PatchTST | -9.5077 | 64.68% | 2.94e-35 | 9/9 | 0.00e+00 | 9/9 |
+| `M7_Intervals/M7_Adaptive` | `mpiw_hours` | `LE_168h` | ST-GNN | -108.7839 | 78.77% | 1.12e-208 | 9/9 | 0.00e+00 | 9/9 |
+| `M7_Intervals/M7_Adaptive` | `mpiw_hours` | `LE_168h` | ST-GNN | -108.7839 | 78.77% | 1.12e-208 | 9/9 | 0.00e+00 | 9/9 |
+| `M8_Enrichment/EXP2_TH2b_C10` | `abs_err` | `All` | Bi-LSTM | -2.0880 | 57.61% | 1.55e-24 | 7/9 | 0.00e+00 | 9/9 |
+| `M8_Enrichment/EXP2_TH2b_C10` | `abs_err` | `All` | CatBoost | -2.0878 | 62.28% | 8.07e-53 | 9/9 | 0.00e+00 | 9/9 |
+| `Combined_Modules/C2_Plus_M4_M8` | `abs_err` | `All` | ST-GNN | -3.6731 | 57.04% | 4.46e-43 | 7/9 | 0.00e+00 | 9/9 |
+| `Combined_Modules/C2_Plus_M4_M8` | `abs_err` | `All` | CatBoost | -3.1367 | 62.32% | 7.90e-51 | 9/9 | 0.00e+00 | 9/9 |
+| `Combined_Modules/C3_Full_Log1p` | `abs_err` | `LE_168h` | XGBoost | -3.3831 | 70.14% | 5.97e-99 | 9/9 | 0.00e+00 | 9/9 |
+| `Combined_Modules/C3_Full_Log1p` | `abs_err` | `LE_168h` | CatBoost | -3.3751 | 70.63% | 1.00e-107 | 9/9 | 0.00e+00 | 9/9 |
+| `Combined_Modules/C3_Full_Log1p` | `abs_err` | `H1_LE_24h` | ST-GNN | -2.8418 | 81.20% | 2.73e-218 | 9/9 | 0.00e+00 | 9/9 |
+| `Combined_Modules/C3_Full_Log1p` | `abs_err` | `H1_LE_24h` | CatBoost | -2.5503 | 86.16% | 4.74e-270 | 9/9 | 0.00e+00 | 9/9 |
+
+- *Ghi chú Ground Truth (`ata_time`):* Nhãn mục tiêu `Target_Hours = ata_time - base_date_time` được xác định **tất định theo vật lý** từ dấu thời gian tàu đi vào vùng neo/cập bến thực tế trong AIS, không gán nhãn chủ quan bởi con người, nên hệ số đồng thuận liên chú thích (Cohen's $\kappa$) là Không áp dụng (N/A).
+
+### 5.2. Giải thích Mô hình SHAP Toàn tập Eval Fold 3 (~3.48M dòng, `shap_3m/`)
+
+- **Phạm vi thực chứng:** Khắc phục giới hạn lấy mẫu nhỏ, nhóm đã chạy **TreeSHAP toàn bộ ~3.48 triệu dòng Eval Fold 3 (Q4, Seed 42)** cho **12 cấu hình chủ chốt × 2 mô hình (`CatBoost` CPU + `XGBoost` CUDA GPU) = `24/24` lượt hoàn tất** trong [`shap_3m/`](../05_Output_Cac_Notebook/11_Phan_Tich_Bo_Sung_3Seeds/shap_3m/shap_additivity_check_all12_2models.csv).
+- **Kiểm định tính cộng tính (`additivity_check`):**
+  - `CatBoost` đạt sai số cộng tính tuyệt đối từ `1.33e-14` đến `3.30e-12` trên **`12/12` cấu hình** (`PASS 100%`).
+  - `XGBoost` nhánh `log1p` (`M5_T1`, `M5_ST2`, `C3`) đạt `PASS 3/3` (`max_err = 8.41e-6..1.79e-5`); nhánh `raw` trên GPU `float32` có sai số trung bình rất nhỏ (`mean_err = 3.33e-5..7.62e-5`), `max_err = 9.22e-4..2.45e-3` ở các mẫu đuôi cực đại $>1,500$h do độ chính xác đơn `float32`.
+
+#### Top-5 Đặc trưng Quan trọng Nhất (`Mean |SHAP|`) ở Các Cấu hình Chủ chốt
+| Cấu hình | Mô hình | Đơn vị SHAP | Top-5 Đặc trưng dẫn đầu (`Mean |SHAP|`) |
+| :--- | :--- | :---: | :--- |
+| `B0` | CatBoost | `hours` | `Dist_To_Berth_NM` (53.964), `berth_lon` (8.678), `draft` (5.849), `longitude` (5.746), `latitude` (4.912) |
+| `B0` | XGBoost | `hours` | `Dist_To_Berth_NM` (54.316), `sog` (5.451), `draft` (4.606), `berth_lon` (3.915), `berth_lat` (3.520) |
+| `M3_EXP6_ALL` | CatBoost | `hours` | `Dist_To_Berth_NM` (23.039), `log_dist_to_berth` (15.404), `eta_kinematic_hours` (7.912), `v_closing` (6.496), `eta_closing_hours` (5.954) |
+| `M3_EXP6_ALL` | XGBoost | `hours` | `log_dist_to_berth` (23.523), `Dist_To_Berth_NM` (18.960), `eta_closing_hours` (6.432), `eta_kinematic_hours` (5.776), `block_draft_ratio` (4.554) |
+| `C2` | CatBoost | `hours` | `Dist_To_Berth_NM` (22.016), `log_dist_to_berth` (14.247), `eta_kinematic_prior` (8.396), `eta_closing_hours` (6.040), `v_closing` (5.374) |
+| `C2` | XGBoost | `hours` | `Dist_To_Berth_NM` (23.634), `log_dist_to_berth` (16.662), `eta_kinematic_prior` (6.930), `eta_closing_hours` (5.962), `block_draft_ratio` (4.041) |
+| `C3` | CatBoost | `log1p_hours` | `log_dist_to_berth` (0.355), `Dist_To_Berth_NM` (0.292), `eta_kinematic_prior` (0.205), `eta_closing_hours` (0.200), `v_closing` (0.049) |
+| `C3` | XGBoost | `log1p_hours` | `Dist_To_Berth_NM` (0.386), `eta_kinematic_prior` (0.285), `log_dist_to_berth` (0.280), `eta_closing_hours` (0.118), `berth_lat` (0.041) |
+
+#### Bảng Tổng hợp Kiểm định Cộng tính Toàn bộ 24 Lượt SHAP (~3.48M dòng)
+| Cấu hình | Mô hình | Số biến | Đơn vị | Số dòng Eval | MAE Tái lập | Max Err | Mean Err | Trạng thái |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| `B0` | CatBoost | 20 | `hours` | 3,482,238 | 103.6154h | 1.85e-12 | 6.86e-14 | PASS |
+| `B0` | XGBoost | 20 | `hours` | 3,482,238 | 104.5600h | 1.82e-03 | 5.91e-05 | FLOAT32_TAIL (<2.5e-3) |
+| `C1` | CatBoost | 40 | `hours` | 3,477,993 | 101.2110h | 3.30e-12 | 5.18e-14 | PASS |
+| `C1` | XGBoost | 40 | `hours` | 3,477,993 | 101.2538h | 1.33e-03 | 4.58e-05 | FLOAT32_TAIL (<2.5e-3) |
+| `C2` | CatBoost | 57 | `hours` | 3,477,993 | 101.6442h | 2.16e-12 | 4.20e-14 | PASS |
+| `C2` | XGBoost | 57 | `hours` | 3,477,993 | 101.6108h | 9.22e-04 | 3.33e-05 | FLOAT32_TAIL (<2.5e-3) |
+| `C3` | CatBoost | 57 | `log1p_hours` | 3,477,993 | 102.7755h | 1.33e-14 | 9.88e-16 | PASS |
+| `C3` | XGBoost | 57 | `log1p_hours` | 3,477,993 | 102.5615h | 8.41e-06 | 6.37e-07 | PASS |
+| `M3_EXP6_ALL` | CatBoost | 40 | `hours` | 3,482,238 | 101.1278h | 2.27e-12 | 5.54e-14 | PASS |
+| `M3_EXP6_ALL` | XGBoost | 40 | `hours` | 3,482,238 | 101.2647h | 2.45e-03 | 3.42e-05 | FLOAT32_TAIL (<2.5e-3) |
+| `M4_RTMA_32` | CatBoost | 32 | `hours` | 3,482,238 | 104.1814h | 2.05e-12 | 7.75e-14 | PASS |
+| `M4_RTMA_32` | XGBoost | 32 | `hours` | 3,482,238 | 104.9361h | 2.41e-03 | 6.26e-05 | FLOAT32_TAIL (<2.5e-3) |
+| `M5_ST2` | CatBoost | 12 | `log1p_hours` | 3,482,238 | 104.3563h | 1.51e-14 | 1.27e-15 | PASS |
+| `M5_ST2` | XGBoost | 12 | `log1p_hours` | 3,482,238 | 104.1054h | 1.79e-05 | 1.50e-06 | PASS |
+| `M5_T1` | CatBoost | 20 | `log1p_hours` | 3,482,238 | 104.4692h | 1.55e-14 | 1.55e-15 | PASS |
+| `M5_T1` | XGBoost | 20 | `log1p_hours` | 3,482,238 | 103.9261h | 1.66e-05 | 1.56e-06 | PASS |
+| `M6_V2` | CatBoost | 20 | `hours` | 3,482,238 | 108.4624h | 1.48e-12 | 3.62e-14 | PASS |
+| `M6_V2` | XGBoost | 20 | `hours` | 3,482,238 | 105.2238h | 1.96e-03 | 7.23e-05 | FLOAT32_TAIL (<2.5e-3) |
+| `M6_V3` | CatBoost | 20 | `hours` | 3,482,238 | 109.1755h | 1.48e-12 | 4.87e-14 | PASS |
+| `M6_V3` | XGBoost | 20 | `hours` | 3,482,238 | 106.8662h | 1.12e-03 | 4.54e-05 | FLOAT32_TAIL (<2.5e-3) |
+| `M8_EXP2_C10` | CatBoost | 25 | `hours` | 3,482,238 | 102.5821h | 1.82e-12 | 5.74e-14 | PASS |
+| `M8_EXP2_C10` | XGBoost | 25 | `hours` | 3,482,238 | 102.6321h | 1.09e-03 | 3.69e-05 | FLOAT32_TAIL (<2.5e-3) |
+| `M8_EXP4_Clean` | CatBoost | 50 | `hours` | 3,482,238 | 102.3602h | 2.16e-12 | 6.16e-14 | PASS |
+| `M8_EXP4_Clean` | XGBoost | 50 | `hours` | 3,482,238 | 102.1415h | 1.83e-03 | 7.62e-05 | FLOAT32_TAIL (<2.5e-3) |
+
+### 5.3. Quy đổi Giá trị Kinh tế & Phân tích ROI (3 Seeds — `Maritime_Logistics_ROI_Model_3Seeds.xlsx`)
+
+Nguồn thực chứng từ [`Maritime_Logistics_ROI_Model_3Seeds.xlsx`](../05_Output_Cac_Notebook/11_Phan_Tich_Bo_Sung_3Seeds/Maritime_Logistics_ROI_Model_3Seeds.xlsx) (kịch bản chuẩn `Base`: `2,400` lượt tàu/năm, tỷ trọng tàu dầu `32.41%`, đơn giá lưu tàu bình quân gia quyền `\$33,032.56/ngày`, nhân công cảng ILWU `\$56.85/giờ-công`):
+
+| Đòn bẩy Giá trị (Value Lever) | Cơ cấu áp dụng | Chênh lệch kỹ thuật | Lượt hưởng lợi/năm | Đơn giá quy đổi | Giá trị gộp (USD/năm) |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| 1a. C3 XGBoost: Giảm chờ nhân công ILWU (<24h) | Cận cảng H1 (<=24h) | 1.9986 | 813.6 | \$170.55 | **\$277,313.47** |
+| 1b. C3 XGBoost: Giảm chờ hoa tiêu/tàu lai (<24h) | Cận cảng H1 (<=24h) | 1.9986 | 813.6 | \$97.50 | **\$158,534.53** |
+| 1c. C3 XGBoost: Tối ưu ca trực STS (24-72h) | Duyên hải H2 (24-72h) | 2.6151 | 661.0 | \$170.55 | **\$294,819.18** |
+| 1d. C3 XGBoost: Slow-steaming giảm demurrage (72-168h) | Ngoài khơi H3 (72-168h) | 3.1263 | 451.9 | \$137.64 | **\$194,444.87** |
+| 2. M6 V3_a2.5 CatBoost: Giảm rủi ro trễ cầu (Net Underpred) | Giảm % Underpred vs V0c | 0.0918 | 2,400.0 | \$900.00 | **\$198,344.88** |
+| 3. M7_Adaptive CatBoost: Thu hẹp đệm tin cậy PI90 (MPIW) | Thu hẹp MPIW trên LE_168h | 80.4717 | 1,926.5 | \$6.00 | **\$930,155.39** |
+
+- **Tổng giá trị kinh tế gộp / năm (Gross Benefit):** **`\$2,053,612.32` USD**
+- **Chi phí triển khai & vận hành MLOps / năm:** **`\$150,000.00` USD**
+- **Lợi ích ròng hàng năm (Net Benefit):** **`\$1,903,612.32` USD**
+- **Tỷ suất hoàn vốn (ROI):** **`1,269.07%`** (thời gian hoàn vốn: **`0.88` tháng**)

@@ -29,4 +29,4 @@ Notebook `DS317_03` thực hiện thẩm định thống kê chuyên sâu trên 
 ## 3. Phân Công Trách Nhiệm
 
 - **Nguyễn Hữu Bảo Lộc:** Trực tiếp phân tích kết quả kiểm chứng đặc trưng, làm cơ sở xây dựng Module M5 (Lựa chọn đặc trưng qua MI & log1p).
-- **Võ Đình Kiên:** Thẩm định kết quả VIF để cấu hình danh sách đặc trưng đầu vào trong Runner 1 và Runner 2.
+- **Võ Đình Kiên:** Thẩm định kết quả VIF để cấu hình danh sách đặc trưng đầu vào chuẩn Engine v2.1 (3 seeds `42, 100, 999`).

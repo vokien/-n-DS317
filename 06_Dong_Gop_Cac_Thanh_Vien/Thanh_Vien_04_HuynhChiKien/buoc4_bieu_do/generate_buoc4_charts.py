@@ -17,8 +17,8 @@ from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 # =============================================================================
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parents[2]
-R1_DIR = REPO_ROOT / '05_Output_Cac_Notebook' / '07_Runner_Song_Song_1_Baseline_M1_M2_M3' / 'results'
-R2_DIR = REPO_ROOT / '05_Output_Cac_Notebook' / '08_Runner_Song_Song_2_M4_M5_M6_M7' / 'results'
+R1_DIR = REPO_ROOT / '05_Output_Cac_Notebook' / '09_Notebook_Tach_Le_Tung_Module'
+R2_DIR = REPO_ROOT / '05_Output_Cac_Notebook' / '10_Ket_Hop_Module_Va_Lam_Giau_3Seeds'
 OUT_DIR = SCRIPT_DIR
 
 plt.rcParams.update({

@@ -17,28 +17,21 @@ Thư mục này quản lý các sản phẩm phục vụ phần trình diễn tr
 
 ```text
 07_Demo/
-├── Kich_Ban_Demo_Va_Huong_Dan.md          <- Kịch bản thuyết trình demo & tài liệu hướng dẫn
-├── DS317_R11_Nhom03_Demo_Video.mp4        <- Video quay màn hình dự phòng (thời lượng <= 3 phút)
-├── screenshots/                           <- Bộ ảnh chụp các tab chức năng chính trên Demo
-│   ├── tab1_bi_monitoring_dama.png
-│   ├── tab2_distribution_eda.png
-│   ├── tab3_realtime_eta_inference.png
-│   └── tab4_berth_dispatch_recommendation.png
+├── HDSD_Demo_Streamlit.md                 <- Hướng dẫn cài đặt và vận hành Web Demo 3-Seed
+├── Kich_Ban_Demo_3_Phut.md                <- Kịch bản trình diễn 4 bước (<= 3 phút)
+├── DS317_R11_Nhom03_Demo_Video.mp4        <- Video quay màn hình dự phòng (bổ sung trước bảo vệ)
 └── README.md
 ```
 
 ---
 
-## 3. Kiến Trúc Ứng Dụng Web Demo Streamlit
+## 3. Kiến Trúc Ứng Dụng Web Demo Streamlit (`03_SourceCode/demo_app/app.py`)
 
-Mã nguồn chính của ứng dụng được đặt tại [`DS317_R11_Nhom03_HoSoNopDoAn/03_SourceCode/app.py`](../03_SourceCode/) (hoặc chạy trực tiếp từ thư mục này):
-1. **Tab 1 - BI Monitoring & Giám sát CLDL DAMA 6 chiều:** Hiển thị scorecard 6 chiều chất lượng dữ liệu, biểu đồ radar đánh giá chất lượng trước vs sau tiền xử lý, bảng theo dõi Data Drift qua 4 Quý (Q1-Q4 năm 2025).
-2. **Tab 2 - Phân tích Phân phối & Không gian Hàng hải (EDA):** Tích hợp biểu đồ tương quan chuẩn DAMA (`Pearson r = +0.35068` full, `Spearman rho = +0.62287` mẫu), bản đồ nhiệt luồng tàu cập bến tại các cụm cảng lớn của Hoa Kỳ, phân tích tương quan vận tốc và mớn nước.
-3. **Tab 3 - Suy luận ETA Thời gian thực (Real-time Inference):**
-   - Cho phép người dùng chọn chuyến tàu từ tập dữ liệu mẫu chuẩn (`04_Data/demo_sample_3000.csv`) hoặc tự điều chỉnh các tham số động học ($sog$, $heading$, $draft$, $dist\_to\_berth$).
-   - Kết nối trực tiếp mô hình tốt nhất (CatBoost / XGBoost) để dự báo biến liên tục `Target_Hours`.
-   - Hiển thị khoảng tin cậy an toàn $90\%$ Conformal Prediction ($\pm \Delta t$).
-4. **Tab 4 - Hỗ trợ Quyết định Điều độ Cầu Bến (Decision Support):** So sánh giữa ETA tự khai báo của tàu và ETA dự báo bởi mô hình AI; cảnh báo nguy cơ trễ tàu, tính toán chi phí lưu bến tiềm ẩn ($Demurrage$) và khuyến nghị xếp lịch hoa tiêu, tàu lai dắt.
+Mã nguồn đóng gói đồng bộ tại [`../03_SourceCode/demo_app/app.py`](../03_SourceCode/demo_app/) (gốc phát triển tại [`06_Dong_Gop_Cac_Thanh_Vien/Thanh_Vien_02_DoVanLoc/`](../../06_Dong_Gop_Cac_Thanh_Vien/Thanh_Vien_02_DoVanLoc/app.py)), chạy trên **8 mô hình trọng số thật** (`7` mô hình 3-Seed `M5/M4/M7/M6/B0` + `Ridge` cơ sở):
+1. **Tab 1 - Điều độ Cầu Bến (Chính):** Nạp dữ liệu AIS Quý 4 (`04_Data/demo_sample_3000.parquet`), chọn tàu (ẩn danh `Vessel_Hash_ID`), hiển thị ETA dự báo, khung giờ an toàn Conformal 90%, cảnh báo trễ cầu, biểu đồ Gantt & chi phí ILWU/Demurrage.
+2. **Tab 2 - Mô phỏng Kịch bản & Hành trình (What-if):** Điều chỉnh `sog`, cự ly, gió biển RTMA -> chạy lại pipeline tiền xử lý và dự báo thời gian thực trên bản đồ tuyến tàu.
+3. **Tab 3 - Giám sát CLDL & Trôi phân phối (PSI / JSD):** 5 cảnh báo sức khỏe luồng AIS, Radar 6 chiều DAMA-DMBOK (`RAW18 -> PREP27`), xu hướng 4 Quý, **giám sát `PSI` (> 0.25) / `JSD`**, 4 chế độ lỗi (`F1–F4`) và chiến lược tái huấn luyện Champion–Challenger.
+4. **Tab 4 - Thống kê Đội tàu & Đối soát Báo cáo (`tech_mode`):** Yếu tố tương quan ETA, phân bổ thời gian, bản đồ tàu hàng/dầu và bảng đối soát `06_Results/experiment_log.csv` (303 dòng 3-seed).
 
 ---
 
@@ -55,7 +48,7 @@ pip install streamlit plotly pandas numpy joblib catboost
 Từ thư mục gốc dự án, thực thi lệnh:
 
 ```bash
-streamlit run DS317_R11_Nhom03_HoSoNopDoAn/03_SourceCode/app.py
+python -m streamlit run DS317_R11_Nhom03_HoSoNopDoAn/03_SourceCode/demo_app/app.py
 ```
 
 Ứng dụng sẽ tự động mở trên trình duyệt tại địa chỉ: `http://localhost:8501`. Thời gian nạp dữ liệu mẫu và mô hình được tối ưu hóa tải trong vòng dưới 2.0 giây.

@@ -20,13 +20,13 @@
 3. **Chủ trì và tổng hợp Chương 5** (tiếp nhận từ Trần Hồng Lĩnh để giảm tải cho Lĩnh); tự viết phần **Module M4 (RTMA)**.
 4. **Báo cáo rủi ro Big Data** khi xử lý 320.78 triệu dòng thô NOAA AIS 2025 (OOM RAM, tràn đĩa đệm, tín hiệu gián đoạn, trôi dạt thời tiết mùa đông).
 5. **Tổng biên tập Báo cáo 7 chương và đóng gói ZIP** `DS317_R11_Nhom03.zip`; duyệt học thuật nội dung Slide (Slide do Trần Hồng Lĩnh làm toàn bộ, Kiên không làm slide).
-6. **Hỗ trợ Kaggle:** là người đã chạy 2 Runner; sẵn sàng hỗ trợ dữ liệu và môi trường cho các thành viên khi thực hiện tác vụ trên Kaggle.
+6. **Hỗ trợ Kaggle & Kiểm định:** là người đã vận hành hệ thống **Engine v2.1 (3 Seeds `42, 100, 999`)** (`49` notebook xuất model, `24` lượt SHAP `~3.48M` dòng và `5` shard Wilcoxon `35` cặp × `9` lượt); sẵn sàng hỗ trợ dữ liệu và môi trường cho các thành viên.
 - **Lưu ý chạy trên Kaggle:** `detailed_predictions/*.parquet` bị `.gitignore` và chưa có trong workspace; mọi tác vụ cần dữ liệu này phải chạy trên Kaggle, không chạy nặng trên máy cá nhân.
 
 ### 2.1. Đã có sẵn - KHÔNG phân công (chỉ sử dụng/trích dẫn)
 - Môi trường `requirements.txt`, `environment.yml`: [`03_SourceCode/requirements.txt`](../../DS317_R11_Nhom03_HoSoNopDoAn/03_SourceCode/requirements.txt).
 - Script đồng bộ: [`dong_bo_ho_so_nop.py`](../../05_Output_Cac_Notebook/dong_bo_ho_so_nop.py) (chỉ vận hành, không phải xây mới).
-- Số liệu Runner: [`07_.../results/`](../../05_Output_Cac_Notebook/07_Runner_Song_Song_1_Baseline_M1_M2_M3/results/), [`08_.../results/`](../../05_Output_Cac_Notebook/08_Runner_Song_Song_2_M4_M5_M6_M7/results/); số liệu M4 đã có trong [`Tong_Hop_..._Ablation_7_Module.md`](../../03_Bao_Cao_Va_Ket_Qua_Thuc_Nghiem/Tong_Hop_Ket_Qua_Thuc_Nghiem_Ablation_7_Module.md).
+- Số liệu thực nghiệm chuẩn 3-seed: [`09_Notebook_Tach_Le_Tung_Module/`](../../05_Output_Cac_Notebook/09_Notebook_Tach_Le_Tung_Module/README.md), [`10_Ket_Hop_Module_Va_Lam_Giau_3Seeds/`](../../05_Output_Cac_Notebook/10_Ket_Hop_Module_Va_Lam_Giau_3Seeds/README.md), [`11_Phan_Tich_Bo_Sung_3Seeds/`](../../05_Output_Cac_Notebook/11_Phan_Tich_Bo_Sung_3Seeds/), [`experiment_log.csv`](../../05_Output_Cac_Notebook/experiment_log.csv) và [`Tong_Hop_..._Ablation_7_Module.md`](../../03_Bao_Cao_Va_Ket_Qua_Thuc_Nghiem/Tong_Hop_Ket_Qua_Thuc_Nghiem_Ablation_7_Module.md).
 
 ---
 

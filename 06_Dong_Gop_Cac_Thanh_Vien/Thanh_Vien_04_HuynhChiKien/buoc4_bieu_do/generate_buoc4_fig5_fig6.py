@@ -17,14 +17,14 @@ REPO_ROOT = SCRIPT_DIR.parents[2]
 PQ_PATH = (
     REPO_ROOT
     / '05_Output_Cac_Notebook'
-    / '07_Runner_Song_Song_1_Baseline_M1_M2_M3'
+    / '09_Notebook_Tach_Le_Tung_Module' / '00_Baseline'
     / 'detailed_predictions'
     / 'b0_catboost_3folds_preds.parquet'
 )
 B0_CSV_PATH = (
     REPO_ROOT
     / '05_Output_Cac_Notebook'
-    / '07_Runner_Song_Song_1_Baseline_M1_M2_M3'
+    / '09_Notebook_Tach_Le_Tung_Module' / '00_Baseline'
     / 'results'
     / '00_baseline_b0_folds.csv'
 )
