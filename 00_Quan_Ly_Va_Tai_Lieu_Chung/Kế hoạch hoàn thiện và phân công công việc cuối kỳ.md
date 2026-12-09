@@ -24,7 +24,7 @@
 ### 2. Nhóm tiêu chí Kỹ thuật, Biểu đồ & Học thuật chuyên sâu (Sẵn sàng triển khai từ dữ liệu có sẵn)
 
 1. **Kiểm định ý nghĩa thống kê chính thức (Statistical Significance Testing) & Phân rã Thống kê 3 Nhóm Chân trời:**
-   - **Hiện trạng:** Đã có số liệu chi tiết qua 3 Fold của 7 mô hình và 13 biến thể trong `05_Output_Cac_Notebook/07_Runner_Song_Song_1_Baseline_M1_M2_M3/results/` và `08_Runner_Song_Song_2_M4_M5_M6_M7/results/`.
+   - **Hiện trạng:** Đã có số liệu chi tiết qua 3 Fold của 7 mô hình và 26 biến thể (`13` biến thể trong `05_Output_Cac_Notebook/07_Runner_Song_Song_1_Baseline_M1_M2_M3/results/` và `13` biến thể trong `08_Runner_Song_Song_2_M4_M5_M6_M7/results/`).
    - **Yêu cầu hoàn thiện:** Thực hiện kiểm định `Wilcoxon signed-rank test`, `Diebold-Mariano test` hoặc `Paired Bootstrap` (2,000 lần lặp) kèm tính toán giá trị `p-value` so sánh giữa Baseline B0 và các mô hình tốt nhất (CatBoost, XGBoost, LightGBM, M6 Asymmetric, M7 Conformal). Đồng thời, tính toán kiểm định thống kê và xây dựng Bảng quy đổi giá trị kinh tế / Business ROI cảng biển phân rã chi tiết theo 3 nhóm chân trời thời gian (`< 24h`, `24h - 72h`, `72h - 168h`). Phụ trách: **Lê Sỹ Liêm** (độc lập phụ trách toàn bộ).
 2. **Biểu đồ Chương 4 & Chương 5 chuẩn Engine v2 (`DPI >= 300`) Phân rã theo 3 Nhóm Chân trời:**
    - **Hiện trạng:** Thư mục `06_DS317_Tong_Hop_Xuat_So_Lieu_BTVN/Hinh_Anh_Bieu_Do/` và `02_DS317_02.../CHARTS/` đã có 30 biểu đồ chuẩn cho EDA và BTVN.
@@ -65,7 +65,7 @@ Các thành viên nhóm cần nắm vững 4 nguyên nhân khoa học và kỹ t
 |   LAB 3 (Thuyết minh ban đầu)                   |   ENGINE V2 (Hệ thống thực nghiệm chuẩn hóa)          |
 |   - Chia ngẫu nhiên / Cửa sổ hẹp                |   - Out-of-Time Walk-Forward 3 Folds                  |
 |   - Dữ liệu bị cắt cúp: Target <= 168h          |   - Toàn dải hành trình liên tục (Full Voyage)        |
-|   - Dummy MAE = 27.23h (Mẫu nhỏ, gần bờ)        |   - Dummy MAE All = 129.20h - 156.47h                 |
+|   - Dummy MAE = 27.23h (Mẫu nhỏ, gần bờ)        |   - Dummy MAE All = 128.11h - 154.32h                 |
 |   - MAE 15.79h chiếm > 58% dải mục tiêu         |   - Phân tầng LE_168h MAE = 21.64h - 24.94h (~13%)    |
 |   - Tồn tại rò rỉ dữ liệu (Temporal Leakage)    |   - Triệt tiêu 100% rò rỉ dữ liệu (Zero Leakage)      |
 |   - Tối ưu L2 MSE đối xứng thông thường         |   - Tối ưu Custom Asymmetric Loss (Phạt sớm w=2.5)    |
@@ -80,7 +80,7 @@ Các thành viên nhóm cần nắm vững 4 nguyên nhân khoa học và kỹ t
 ### 2. Chân trời dự báo, Mốc nhãn ATB & Hiện tượng Cắt cúp Cửa sổ (Prediction Horizon & Truncation Bias)
 
 - **Ở Lab 3:** Dữ liệu bị gọt giũa và cắt cúp cứng trong cửa sổ ngắn ($0 < \text{Target\_Hours} \le 168\text{h}$), trong đó các bản tin hành trình ngắn gần bờ chiếm tỷ trọng áp đảo. Bằng chứng rõ nhất là mô hình ngây thơ Dummy Regressor ở Lab 3 chỉ có $MAE = 27.23\text{h}$ (trung vị của tập dữ liệu chỉ quanh 25-30h). Do đó, sai số `15.79h` thực chất chiếm tới hơn **58%** giá trị trung vị của tập dữ liệu đó. *(Lưu ý thuật ngữ: nhãn mục tiêu `ata_time` trong toàn bộ pipeline `DS317_01` sinh từ sự kiện tàu **buộc bến thực tế ATB - Actual Time of Berthing** khi `status == 5.0` & `sog < 0.5` kn tại cầu cảng đích, **không phải** mốc qua trạm hoa tiêu `Pilot Station` hay thả neo chờ bến `status == 1.0`).*
-- **Ở Engine v2:** Nhóm giữ nguyên **toàn dải chân trời hành trình liên tục (Full Voyage Horizon)** không cắt cúp nhân tạo, bao gồm cả các hành trình xa khơi vượt đại dương hàng nghìn hải lý (chân trời dự báo lên đến hàng trăm giờ, Dummy MAE toàn cục lên tới `129.20h - 156.47h`). Trong mã nguồn Runner v2, hàm đánh giá chuẩn chia thành **3 tầng (`All`, `LE_168h`, `GT_168h`)**; khi phân tầng đánh giá chuyên biệt trên nhóm $\le 168\text{h}$ (`LE_168h`, chiếm 78.61% tập kiểm thử Q4 và được `TV06` phân tích bổ sung theo **3 nhóm điều độ `< 24h`, `24h - 72h`, `72h - 168h`**), các tàu phân bố đều từ 0 đến 168 giờ với cự ly hàng trăm hải lý ngoài biển mở. Mức sai số `21.64h - 24.94h` trên `LE_168h` chỉ chiếm **12.8% - 14.8%** chân trời dự báo, phản ánh năng lực dự báo thực chiến và có độ tin cậy vượt trội trong điều độ cầu bến.
+- **Ở Engine v2:** Nhóm giữ nguyên **toàn dải chân trời hành trình liên tục (Full Voyage Horizon)** không cắt cúp nhân tạo, bao gồm cả các hành trình xa khơi vượt đại dương hàng nghìn hải lý (chân trời dự báo lên đến hàng trăm giờ, Dummy MAE toàn cục lên tới `128.11h - 154.32h`). Trong mã nguồn Runner v2, hàm đánh giá chuẩn chia thành **3 tầng (`All`, `LE_168h`, `GT_168h`)**; khi phân tầng đánh giá chuyên biệt trên nhóm $\le 168\text{h}$ (`LE_168h`, chiếm 78.61% tập kiểm thử Q4 và được `TV06` phân tích bổ sung theo **3 nhóm điều độ `< 24h`, `24h - 72h`, `72h - 168h`**), các tàu phân bố đều từ 0 đến 168 giờ với cự ly hàng trăm hải lý ngoài biển mở. Mức sai số `21.64h - 24.94h` trên `LE_168h` chỉ chiếm **12.8% - 14.8%** chân trời dự báo, phản ánh năng lực dự báo thực chiến và có độ tin cậy vượt trội trong điều độ cầu bến.
 
 #### Chuẩn Thuật Ngữ Thống Nhất Khi Bảo Vệ (3 Điểm Guardrails)
 

@@ -1,6 +1,6 @@
 # Kết Quả Đầu Ra: Khám Phá Dữ Liệu và Đo Lường DAMA 26 Đặc Trưng (`02_DS317_02_Kham_Pha_DAMA_26_Dac_Trung/`)
 
-Thư mục này chứa toàn bộ 29 tệp kết quả (tổng dung lượng ~0.59 MB) được trích xuất từ gói `ds317_02_eda_dama_results.zip` sau khi thực thi notebook [`DS317_02_Kham_Pha_Kiem_Ke_Chat_Luong.ipynb`](../../02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/01_Pipeline_Tien_Xu_Ly_Va_BTVN/DS317_02_Kham_Pha_Kiem_Ke_Chat_Luong.ipynb).
+Thư mục này chứa toàn bộ 29 tệp kết quả (tổng dung lượng ~0.59 MB) thu được sau khi thực thi notebook [`DS317_02_Kham_Pha_Kiem_Ke_Chat_Luong.ipynb`](../../02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/01_Pipeline_Tien_Xu_Ly_Va_BTVN/DS317_02_Kham_Pha_Kiem_Ke_Chat_Luong.ipynb).
 
 ---
 

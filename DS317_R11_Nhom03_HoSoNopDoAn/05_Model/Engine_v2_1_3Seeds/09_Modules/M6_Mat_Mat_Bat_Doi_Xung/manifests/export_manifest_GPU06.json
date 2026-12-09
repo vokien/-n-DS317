@@ -1,0 +1,2471 @@
+{
+  "notebook_id": "GPU06",
+  "notebook_slug": "export_gpu06_m6_v2_a20_v3",
+  "member": "Trần Hồng Lĩnh",
+  "device_group": "gpu",
+  "seeds": [
+    42,
+    100,
+    999
+  ],
+  "models": [
+    "Bi-LSTM",
+    "PatchTST",
+    "TFT",
+    "ST-GNN"
+  ],
+  "variants": [
+    [
+      "M6_AsymLoss",
+      "V2_a1.5"
+    ],
+    [
+      "M6_AsymLoss",
+      "A2.0_a2.0"
+    ],
+    [
+      "M6_AsymLoss",
+      "V3_a2.5"
+    ]
+  ],
+  "counts": {
+    "saved_models": 108,
+    "parameters": 135,
+    "detailed_predictions": 135,
+    "execution_flags": 108
+  },
+  "total_files": 486,
+  "total_mb": 6967.358,
+  "files": [
+    {
+      "path": "detailed_predictions/seed_100/eval_meta_m6_asymloss_a2.0_a2.0_Fold_1.parquet",
+      "bytes": 61121553,
+      "sha256": "1826d727d45be76d245b08cb7c87c1255c33028c6eef4146d10d6f6df7c71055"
+    },
+    {
+      "path": "detailed_predictions/seed_100/eval_meta_m6_asymloss_a2.0_a2.0_Fold_2.parquet",
+      "bytes": 59722244,
+      "sha256": "959c26311d5f14360aa419c66197853ec8ad64efb6addae4842a3cff09edb95a"
+    },
+    {
+      "path": "detailed_predictions/seed_100/eval_meta_m6_asymloss_a2.0_a2.0_Fold_3.parquet",
+      "bytes": 55483266,
+      "sha256": "bbe7573bfc61b852f33b09222f15fa32f5058664921b6c5150de08667a80075a"
+    },
+    {
+      "path": "detailed_predictions/seed_100/eval_meta_m6_asymloss_v2_a1.5_Fold_1.parquet",
+      "bytes": 61121553,
+      "sha256": "1826d727d45be76d245b08cb7c87c1255c33028c6eef4146d10d6f6df7c71055"
+    },
+    {
+      "path": "detailed_predictions/seed_100/eval_meta_m6_asymloss_v2_a1.5_Fold_2.parquet",
+      "bytes": 59722244,
+      "sha256": "959c26311d5f14360aa419c66197853ec8ad64efb6addae4842a3cff09edb95a"
+    },
+    {
+      "path": "detailed_predictions/seed_100/eval_meta_m6_asymloss_v2_a1.5_Fold_3.parquet",
+      "bytes": 55483266,
+      "sha256": "bbe7573bfc61b852f33b09222f15fa32f5058664921b6c5150de08667a80075a"
+    },
+    {
+      "path": "detailed_predictions/seed_100/eval_meta_m6_asymloss_v3_a2.5_Fold_1.parquet",
+      "bytes": 61121553,
+      "sha256": "1826d727d45be76d245b08cb7c87c1255c33028c6eef4146d10d6f6df7c71055"
+    },
+    {
+      "path": "detailed_predictions/seed_100/eval_meta_m6_asymloss_v3_a2.5_Fold_2.parquet",
+      "bytes": 59722244,
+      "sha256": "959c26311d5f14360aa419c66197853ec8ad64efb6addae4842a3cff09edb95a"
+    },
+    {
+      "path": "detailed_predictions/seed_100/eval_meta_m6_asymloss_v3_a2.5_Fold_3.parquet",
+      "bytes": 55483266,
+      "sha256": "bbe7573bfc61b852f33b09222f15fa32f5058664921b6c5150de08667a80075a"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m6_asymloss_a2.0_a2.0_Fold_1_Bi-LSTM.parquet",
+      "bytes": 54593703,
+      "sha256": "d92e7122c4cd7cfc6e44bef6f0874bf90dea8676fd25cf337c5d34a57f5ef748"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m6_asymloss_a2.0_a2.0_Fold_1_PatchTST.parquet",
+      "bytes": 54025163,
+      "sha256": "55a2a8fc53565a80f46bec34670e516f7490fdf1687ac02b4f5ca336e1e8abac"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m6_asymloss_a2.0_a2.0_Fold_1_ST-GNN.parquet",
+      "bytes": 54477787,
+      "sha256": "2514e8d6b93dd4b22c01369730fc6157d757ad87e86edafbfd6ca350e8e87f37"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m6_asymloss_a2.0_a2.0_Fold_1_TFT.parquet",
+      "bytes": 53738732,
+      "sha256": "19b914c816c76394490c8a5768fee93747ffefa8cbbf244b1105df9440952b3a"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m6_asymloss_a2.0_a2.0_Fold_2_Bi-LSTM.parquet",
+      "bytes": 53308891,
+      "sha256": "4c7703c10f47a309fae75d520fd38a7fb6553bf165d2880bf648e2d07fcffd04"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m6_asymloss_a2.0_a2.0_Fold_2_PatchTST.parquet",
+      "bytes": 53082879,
+      "sha256": "678324830089def62cd6d61abdc65eee906c843babb130ca53911ee3163727eb"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m6_asymloss_a2.0_a2.0_Fold_2_ST-GNN.parquet",
+      "bytes": 52845232,
+      "sha256": "0111fdf169e3da9cc8dd0e0e5db9fe4b46e1eb4cb3ffda7ed98c27a536626c69"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m6_asymloss_a2.0_a2.0_Fold_2_TFT.parquet",
+      "bytes": 52471064,
+      "sha256": "5263e5d3ef54082b164710358216c6fbc4a24954df8f31fd674870f9eacde272"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m6_asymloss_a2.0_a2.0_Fold_3_Bi-LSTM.parquet",
+      "bytes": 48697490,
+      "sha256": "79da7ef13299c2fbfea692c2e63aafa02c22969fb6abc4313ca897d713fce1b8"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m6_asymloss_a2.0_a2.0_Fold_3_PatchTST.parquet",
+      "bytes": 48643134,
+      "sha256": "3a3a9634894f05661bce126e14869e99e840a52b88c4ecf9c0f59b1d5a797bdc"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m6_asymloss_a2.0_a2.0_Fold_3_ST-GNN.parquet",
+      "bytes": 48204401,
+      "sha256": "90ba2ee57c560d821e61453e41b1b9ff8f0907d6b56412edc5b08e7c50517196"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m6_asymloss_a2.0_a2.0_Fold_3_TFT.parquet",
+      "bytes": 47875589,
+      "sha256": "88462610c04cb2011f3382c3aea96216f6af3147c9584abb75d1420c6e90bcc0"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m6_asymloss_v2_a1.5_Fold_1_Bi-LSTM.parquet",
+      "bytes": 54143781,
+      "sha256": "ace2fc5ca44695b5ea6d862a7a96377a7466f882b265de04e82e1f6ddaae8b3a"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m6_asymloss_v2_a1.5_Fold_1_PatchTST.parquet",
+      "bytes": 54999685,
+      "sha256": "132c0e71444ce65f4d355294e274853ecd222e8a53458478cca14f5d0970f1a0"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m6_asymloss_v2_a1.5_Fold_1_ST-GNN.parquet",
+      "bytes": 54701474,
+      "sha256": "24eff616cf3e810aa5b0c244ad71dc092c8a8b18222019a4e109ef184bcaecb2"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m6_asymloss_v2_a1.5_Fold_1_TFT.parquet",
+      "bytes": 54248055,
+      "sha256": "84c48ee442bea918d0f140e8fc8d02e447e3633c690f69773d199fab8adea462"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m6_asymloss_v2_a1.5_Fold_2_Bi-LSTM.parquet",
+      "bytes": 53895896,
+      "sha256": "90b5a7b4f0c084f620e3e1746db2f8cebde87c1b91c1bfe11cf7ceed2ac4847b"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m6_asymloss_v2_a1.5_Fold_2_PatchTST.parquet",
+      "bytes": 53452943,
+      "sha256": "f38e0feefc0296fb4cfeba367e761c83d5b2bae28adb7e825445845fbcb348f2"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m6_asymloss_v2_a1.5_Fold_2_ST-GNN.parquet",
+      "bytes": 53111222,
+      "sha256": "26b0003e3571ebff97d2f0c12fd4ec79d49d4a31a3387a4acd388a2160ad28ed"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m6_asymloss_v2_a1.5_Fold_2_TFT.parquet",
+      "bytes": 52941432,
+      "sha256": "d884fcd630ce4f43fe163737793a31bca5d5fdece2e2fc316f903004c60fe99c"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m6_asymloss_v2_a1.5_Fold_3_Bi-LSTM.parquet",
+      "bytes": 48738368,
+      "sha256": "330df902200a722bf37086f0cfb121d234b6955f9a1d69681d12440a19131e76"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m6_asymloss_v2_a1.5_Fold_3_PatchTST.parquet",
+      "bytes": 48140048,
+      "sha256": "ef3ed1e81ee8d835fb0efaa5c5d9ae742ac4baa117978a0cffb9c5af00b9ba9d"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m6_asymloss_v2_a1.5_Fold_3_ST-GNN.parquet",
+      "bytes": 48234631,
+      "sha256": "976316dc504c5c0c51d20a32a5825b5252b5ff91c239649136cb86b7cbe12876"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m6_asymloss_v2_a1.5_Fold_3_TFT.parquet",
+      "bytes": 47987009,
+      "sha256": "36f9fb5204a03ac4fe3490599ed1154795501721c12514a2b364d2f77cfa61ff"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m6_asymloss_v3_a2.5_Fold_1_Bi-LSTM.parquet",
+      "bytes": 53987678,
+      "sha256": "bf3dd24f9c65f4c0b2e4f1a776fa112ba4c9dd912e88e0532f52d62b0c739a5a"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m6_asymloss_v3_a2.5_Fold_1_PatchTST.parquet",
+      "bytes": 54748382,
+      "sha256": "176b399fa54aef04a9828ec25014ed18cf3b32b7215639979e035a5339fae5f5"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m6_asymloss_v3_a2.5_Fold_1_ST-GNN.parquet",
+      "bytes": 54577464,
+      "sha256": "1686256fd1fa4956d3bb7e108b6d193a8676ed1ae834185542bd286ee4454c47"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m6_asymloss_v3_a2.5_Fold_1_TFT.parquet",
+      "bytes": 54105289,
+      "sha256": "f6fa40f89a535f0d02be00c16d89c1db9fb2c00437907291a3834b90a69e2ff9"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m6_asymloss_v3_a2.5_Fold_2_Bi-LSTM.parquet",
+      "bytes": 53216489,
+      "sha256": "5ffc9e0191729419ced6e418d7ab709f513209115ce99a329f5e18503d104275"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m6_asymloss_v3_a2.5_Fold_2_PatchTST.parquet",
+      "bytes": 52880822,
+      "sha256": "d78435d4ee715d3e79727116dc70287dcec1ffada114fd28e779c4e29c524f32"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m6_asymloss_v3_a2.5_Fold_2_ST-GNN.parquet",
+      "bytes": 52906690,
+      "sha256": "c77752b4c060f1fa75a2205dadf91467fd99111e46ef626554964b8a1b6fe10d"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m6_asymloss_v3_a2.5_Fold_2_TFT.parquet",
+      "bytes": 52490764,
+      "sha256": "da9a600361e56adafb6ff1cda61928aa6f83c8608a4aef862e01e4ae783df431"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m6_asymloss_v3_a2.5_Fold_3_Bi-LSTM.parquet",
+      "bytes": 48484159,
+      "sha256": "4b37fadbdafbd8f81c8e1065399abe101bd72e6f4a8673abb70a8d9508ef15a0"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m6_asymloss_v3_a2.5_Fold_3_PatchTST.parquet",
+      "bytes": 48338297,
+      "sha256": "de0bd97bfd7bbd4ebd6a21842c2107aeef177365e05d46b6f31fefeb5d92278d"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m6_asymloss_v3_a2.5_Fold_3_ST-GNN.parquet",
+      "bytes": 48621307,
+      "sha256": "9ea3af9395f1a1587264da121aa8028909f0051b71c8b4f7205e6a0eb4fde5e5"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m6_asymloss_v3_a2.5_Fold_3_TFT.parquet",
+      "bytes": 47818958,
+      "sha256": "474cb553c84e35a932fb9c04b35dd2490d9fef29c6c2e6095a9372ce20de7e2b"
+    },
+    {
+      "path": "detailed_predictions/seed_42/eval_meta_m6_asymloss_a2.0_a2.0_Fold_1.parquet",
+      "bytes": 60146978,
+      "sha256": "4963defc22b98a4875d95c02ff4dd3d99d24353b7eb07d5bdc6e386da8b2e233"
+    },
+    {
+      "path": "detailed_predictions/seed_42/eval_meta_m6_asymloss_a2.0_a2.0_Fold_2.parquet",
+      "bytes": 61302914,
+      "sha256": "7b7b35e5c375d9c84253feef9d3becd72c239d82bf52453b7a418f784330263c"
+    },
+    {
+      "path": "detailed_predictions/seed_42/eval_meta_m6_asymloss_a2.0_a2.0_Fold_3.parquet",
+      "bytes": 59126968,
+      "sha256": "1af60b9e24a734f0add1f7052619e6a99a8df88e0c67bcf75c7d4c5108442010"
+    },
+    {
+      "path": "detailed_predictions/seed_42/eval_meta_m6_asymloss_v2_a1.5_Fold_1.parquet",
+      "bytes": 60146978,
+      "sha256": "4963defc22b98a4875d95c02ff4dd3d99d24353b7eb07d5bdc6e386da8b2e233"
+    },
+    {
+      "path": "detailed_predictions/seed_42/eval_meta_m6_asymloss_v2_a1.5_Fold_2.parquet",
+      "bytes": 61302914,
+      "sha256": "7b7b35e5c375d9c84253feef9d3becd72c239d82bf52453b7a418f784330263c"
+    },
+    {
+      "path": "detailed_predictions/seed_42/eval_meta_m6_asymloss_v2_a1.5_Fold_3.parquet",
+      "bytes": 59126968,
+      "sha256": "1af60b9e24a734f0add1f7052619e6a99a8df88e0c67bcf75c7d4c5108442010"
+    },
+    {
+      "path": "detailed_predictions/seed_42/eval_meta_m6_asymloss_v3_a2.5_Fold_1.parquet",
+      "bytes": 60146978,
+      "sha256": "4963defc22b98a4875d95c02ff4dd3d99d24353b7eb07d5bdc6e386da8b2e233"
+    },
+    {
+      "path": "detailed_predictions/seed_42/eval_meta_m6_asymloss_v3_a2.5_Fold_2.parquet",
+      "bytes": 61302914,
+      "sha256": "7b7b35e5c375d9c84253feef9d3becd72c239d82bf52453b7a418f784330263c"
+    },
+    {
+      "path": "detailed_predictions/seed_42/eval_meta_m6_asymloss_v3_a2.5_Fold_3.parquet",
+      "bytes": 59126968,
+      "sha256": "1af60b9e24a734f0add1f7052619e6a99a8df88e0c67bcf75c7d4c5108442010"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m6_asymloss_a2.0_a2.0_Fold_1_Bi-LSTM.parquet",
+      "bytes": 54106495,
+      "sha256": "e270d4649a298bbd3e1ea6aa2c5f2c009f81adb5428c98bb0929410174f35a16"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m6_asymloss_a2.0_a2.0_Fold_1_PatchTST.parquet",
+      "bytes": 53432559,
+      "sha256": "224fac22d8f0bfee9d427650acbe46486366b1c7cd1b5004c751b39eb9087234"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m6_asymloss_a2.0_a2.0_Fold_1_ST-GNN.parquet",
+      "bytes": 53398131,
+      "sha256": "5f036db5d67715db007c742333db904202ec1de193ede0e75422473ed3ad1d10"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m6_asymloss_a2.0_a2.0_Fold_1_TFT.parquet",
+      "bytes": 52911567,
+      "sha256": "19909e4be1f0b66ace90f8a79bd5989d74afb8dc65108b04d164a480bdc2d556"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m6_asymloss_a2.0_a2.0_Fold_2_Bi-LSTM.parquet",
+      "bytes": 55758192,
+      "sha256": "f0e9d008beb4e1db5b0da1a16c98d079fb273f88c18bb6443b426b50c9ab08a6"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m6_asymloss_a2.0_a2.0_Fold_2_PatchTST.parquet",
+      "bytes": 55562643,
+      "sha256": "0425a104b0a024ae34d74e1f56d795e23bf3b488e446035e5db3b5f4a482b8c2"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m6_asymloss_a2.0_a2.0_Fold_2_ST-GNN.parquet",
+      "bytes": 55668618,
+      "sha256": "b2fddc0fd771982979ca5fd4b07540f368d79e3407e12aea9aa3ecfcd18495c8"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m6_asymloss_a2.0_a2.0_Fold_2_TFT.parquet",
+      "bytes": 55631088,
+      "sha256": "d9be1dd0c904c7d329c4ea7e2465beff03a2241873a60de3609998512b041e84"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m6_asymloss_a2.0_a2.0_Fold_3_Bi-LSTM.parquet",
+      "bytes": 51706365,
+      "sha256": "4989adf0343d4101f738c7c3752ca00ee7edd293f67a395be77963f66edce166"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m6_asymloss_a2.0_a2.0_Fold_3_PatchTST.parquet",
+      "bytes": 51723779,
+      "sha256": "8a8eacb055f37f4fd8626838918356a83aade0289c9935e40c076b47995fccc4"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m6_asymloss_a2.0_a2.0_Fold_3_ST-GNN.parquet",
+      "bytes": 50768749,
+      "sha256": "89ddf6e99cd5cfd8894b3faabf06f7890d654f178b2d1b97b34b4a1f81139881"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m6_asymloss_a2.0_a2.0_Fold_3_TFT.parquet",
+      "bytes": 51733595,
+      "sha256": "adc672d6aaa097d1a50f91ce42942b88e62466cb74525763e8b40c4b9cadd6f8"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m6_asymloss_v2_a1.5_Fold_1_Bi-LSTM.parquet",
+      "bytes": 53906399,
+      "sha256": "3291550a27367f753337bd8438f76f4b8fa429ac46f505a8027eff62e3dc9c7a"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m6_asymloss_v2_a1.5_Fold_1_PatchTST.parquet",
+      "bytes": 52867769,
+      "sha256": "95960f8d7dcd0cd8bac8fb075c71b24f5b3d13ed161935f794786a05b5ad8bce"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m6_asymloss_v2_a1.5_Fold_1_ST-GNN.parquet",
+      "bytes": 53527699,
+      "sha256": "2cf19721e8077f32568e543f209c0d15a4b63b2e2fab595ac8cdb033eeb5577c"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m6_asymloss_v2_a1.5_Fold_1_TFT.parquet",
+      "bytes": 52806174,
+      "sha256": "9009d958d563c2bcf78c6b2d323e38e00a9661d688bf91c598818e24e316fa24"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m6_asymloss_v2_a1.5_Fold_2_Bi-LSTM.parquet",
+      "bytes": 56545452,
+      "sha256": "efebfbd76a7cf26e167de643cbc2299dda658ac4778bc08400c04de89656aa6c"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m6_asymloss_v2_a1.5_Fold_2_PatchTST.parquet",
+      "bytes": 55803690,
+      "sha256": "8a547dbc548b4b1e1dea1f6e66911fe0b91cc57d1c603a2ddf93d3509cc621e4"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m6_asymloss_v2_a1.5_Fold_2_ST-GNN.parquet",
+      "bytes": 55935541,
+      "sha256": "f60572c798bb6129dce1d7b6c3fbd4e0890edeb27d3425584089309a6f4ce076"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m6_asymloss_v2_a1.5_Fold_2_TFT.parquet",
+      "bytes": 55843115,
+      "sha256": "4505b1a2ea7ccb771210e5e6ae3cbbe41a062f824ab9eecc63159366edee120b"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m6_asymloss_v2_a1.5_Fold_3_Bi-LSTM.parquet",
+      "bytes": 52021739,
+      "sha256": "5cf7ce69fec8f8c165be883a2a21a93ef6f253337365ef586680167371b7f2d8"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m6_asymloss_v2_a1.5_Fold_3_PatchTST.parquet",
+      "bytes": 51844077,
+      "sha256": "72574698d2f0aefadff0dabb80f312f8ba64f825767e7a885dce7664dcd1cd1a"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m6_asymloss_v2_a1.5_Fold_3_ST-GNN.parquet",
+      "bytes": 51818753,
+      "sha256": "2592c76bd1e3e4de2bf63e2aaee708bd5c5bf586b383f2f2c58266522bd37625"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m6_asymloss_v2_a1.5_Fold_3_TFT.parquet",
+      "bytes": 51745656,
+      "sha256": "4a4ab862203b6fde315e515bcf867cf36eee54a02a921ecfd6a23d906c7371fa"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m6_asymloss_v3_a2.5_Fold_1_Bi-LSTM.parquet",
+      "bytes": 53933060,
+      "sha256": "b7e6cb1590880a767564816b936f86cd333db50c102850f74c218a321b8c1c1c"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m6_asymloss_v3_a2.5_Fold_1_PatchTST.parquet",
+      "bytes": 54079719,
+      "sha256": "a1830315b285fe17709f5b9d16cc1e0a9c147582306605265016cc4ab6aaf5be"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m6_asymloss_v3_a2.5_Fold_1_ST-GNN.parquet",
+      "bytes": 53712881,
+      "sha256": "5f4574bcc7cc6ab1095028068e12f0c5e99bfd64553b5c8cb7582317b6bc2582"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m6_asymloss_v3_a2.5_Fold_1_TFT.parquet",
+      "bytes": 53526437,
+      "sha256": "6e770dd91f21fe454af2c8c9ec859556fc8872a57d7048fe5581e5c670056834"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m6_asymloss_v3_a2.5_Fold_2_Bi-LSTM.parquet",
+      "bytes": 55255908,
+      "sha256": "54866bc05b3044b112edb301bd68c68808d6347de5b1c5eff3e375431be59d31"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m6_asymloss_v3_a2.5_Fold_2_PatchTST.parquet",
+      "bytes": 56020461,
+      "sha256": "6442f79c2f2d7e54a3800661107f7339df9f598899ad3d61c70f8714fc188d91"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m6_asymloss_v3_a2.5_Fold_2_ST-GNN.parquet",
+      "bytes": 55455697,
+      "sha256": "13871a2b1b77768cc40c8a64e0c42999c64b30d89680d9c5a9d3483f8b6671cc"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m6_asymloss_v3_a2.5_Fold_2_TFT.parquet",
+      "bytes": 56512511,
+      "sha256": "db79776a2c4cacb0f9ea969ccdfe87589d247795267372fe24ee4b39ff8d3cb7"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m6_asymloss_v3_a2.5_Fold_3_Bi-LSTM.parquet",
+      "bytes": 51637040,
+      "sha256": "19e69f33afef8545b159e73fbd26a87603ff2578add34d76bb2ed92a4d0f8a59"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m6_asymloss_v3_a2.5_Fold_3_PatchTST.parquet",
+      "bytes": 51404316,
+      "sha256": "0e3dc87fc0abb91cb870ae31ed0cb30cafc72bcc1c54d6b649ecb829b17a7e35"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m6_asymloss_v3_a2.5_Fold_3_ST-GNN.parquet",
+      "bytes": 51001753,
+      "sha256": "c0d15d2d857dc30784001987fe39e1091ccf69b9d115c0aecee427d26ddd4eaf"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m6_asymloss_v3_a2.5_Fold_3_TFT.parquet",
+      "bytes": 51175834,
+      "sha256": "99d8403e58ed62f998a82c0ce00f621bb332f29d72c9d3d51ccf3eee81789c51"
+    },
+    {
+      "path": "detailed_predictions/seed_999/eval_meta_m6_asymloss_a2.0_a2.0_Fold_1.parquet",
+      "bytes": 60764911,
+      "sha256": "906e4e330052dbf648eab8aceca0d61b5ff95f0324a87099a2ae29c85f95f6da"
+    },
+    {
+      "path": "detailed_predictions/seed_999/eval_meta_m6_asymloss_a2.0_a2.0_Fold_2.parquet",
+      "bytes": 57291443,
+      "sha256": "aac411e385cffa8a4afc5b9ce3411f49f158eed17454e7dcf5ba2c5889ccb8c0"
+    },
+    {
+      "path": "detailed_predictions/seed_999/eval_meta_m6_asymloss_a2.0_a2.0_Fold_3.parquet",
+      "bytes": 58613318,
+      "sha256": "ec743779adb4ac53f5ec347e18d784770f9c8df7c4bbab025b35ff9e37ad88f2"
+    },
+    {
+      "path": "detailed_predictions/seed_999/eval_meta_m6_asymloss_v2_a1.5_Fold_1.parquet",
+      "bytes": 60764911,
+      "sha256": "906e4e330052dbf648eab8aceca0d61b5ff95f0324a87099a2ae29c85f95f6da"
+    },
+    {
+      "path": "detailed_predictions/seed_999/eval_meta_m6_asymloss_v2_a1.5_Fold_2.parquet",
+      "bytes": 57291443,
+      "sha256": "aac411e385cffa8a4afc5b9ce3411f49f158eed17454e7dcf5ba2c5889ccb8c0"
+    },
+    {
+      "path": "detailed_predictions/seed_999/eval_meta_m6_asymloss_v2_a1.5_Fold_3.parquet",
+      "bytes": 58613318,
+      "sha256": "ec743779adb4ac53f5ec347e18d784770f9c8df7c4bbab025b35ff9e37ad88f2"
+    },
+    {
+      "path": "detailed_predictions/seed_999/eval_meta_m6_asymloss_v3_a2.5_Fold_1.parquet",
+      "bytes": 60764911,
+      "sha256": "906e4e330052dbf648eab8aceca0d61b5ff95f0324a87099a2ae29c85f95f6da"
+    },
+    {
+      "path": "detailed_predictions/seed_999/eval_meta_m6_asymloss_v3_a2.5_Fold_2.parquet",
+      "bytes": 57291443,
+      "sha256": "aac411e385cffa8a4afc5b9ce3411f49f158eed17454e7dcf5ba2c5889ccb8c0"
+    },
+    {
+      "path": "detailed_predictions/seed_999/eval_meta_m6_asymloss_v3_a2.5_Fold_3.parquet",
+      "bytes": 58613318,
+      "sha256": "ec743779adb4ac53f5ec347e18d784770f9c8df7c4bbab025b35ff9e37ad88f2"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m6_asymloss_a2.0_a2.0_Fold_1_Bi-LSTM.parquet",
+      "bytes": 54199105,
+      "sha256": "effc1ff61b0078e390101bfb89a8113f4ab691a6cbdc8139bc2f6a23ea66d6a1"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m6_asymloss_a2.0_a2.0_Fold_1_PatchTST.parquet",
+      "bytes": 54032131,
+      "sha256": "4b2c0a073423db6d9dbb18d18f974192a5eb952500ada89ea36d3f9bc7177913"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m6_asymloss_a2.0_a2.0_Fold_1_ST-GNN.parquet",
+      "bytes": 54239816,
+      "sha256": "80df7aaf49fb56862165b76ce95c897d20d32f55f1e5ce214f942d01c66dd869"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m6_asymloss_a2.0_a2.0_Fold_1_TFT.parquet",
+      "bytes": 53239114,
+      "sha256": "427a4e3944bf6a729d90e447ba02c98d9cbaf5c7a8ba5839950e754c1a5bb491"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m6_asymloss_a2.0_a2.0_Fold_2_Bi-LSTM.parquet",
+      "bytes": 50428860,
+      "sha256": "a3c825990809d74cc0417565d0c8f54f12e4094c09ed43347f7d9ec37a359d03"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m6_asymloss_a2.0_a2.0_Fold_2_PatchTST.parquet",
+      "bytes": 50355584,
+      "sha256": "7e4b2abcf812cd6d26651b712b97faed8bd7bc5304576780c942209846788f1f"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m6_asymloss_a2.0_a2.0_Fold_2_ST-GNN.parquet",
+      "bytes": 51177606,
+      "sha256": "937b482121892f02a317b6699ff34c9e4a26936a20a10ff853c32769133bef80"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m6_asymloss_a2.0_a2.0_Fold_2_TFT.parquet",
+      "bytes": 50127177,
+      "sha256": "c9d3c61c7fe81107378bd6a60e1e770862c141d6a508a09806b3550a0b074c98"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m6_asymloss_a2.0_a2.0_Fold_3_Bi-LSTM.parquet",
+      "bytes": 52463072,
+      "sha256": "728180e0a13668083ca2fa1041070d5b78bec57a3b80194355015a719b949f0f"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m6_asymloss_a2.0_a2.0_Fold_3_PatchTST.parquet",
+      "bytes": 50840961,
+      "sha256": "a1d61705a7915a5a534ae9d7bab27f695b25794f9303447b64cdf215122ef7a8"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m6_asymloss_a2.0_a2.0_Fold_3_ST-GNN.parquet",
+      "bytes": 51463683,
+      "sha256": "f5f9499c0d30d270b679178a20e0fb4244671618eda9d1e4940df55a629fa675"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m6_asymloss_a2.0_a2.0_Fold_3_TFT.parquet",
+      "bytes": 50795416,
+      "sha256": "9959e7f8d033efaa909b98ec1122175ca89979b2e5c8bf9555f233bbbb8ca7a4"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m6_asymloss_v2_a1.5_Fold_1_Bi-LSTM.parquet",
+      "bytes": 54670403,
+      "sha256": "7268b09ddd6e59eae99179aa867ae601c14ae480c9c6eda5974468fc9f231a81"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m6_asymloss_v2_a1.5_Fold_1_PatchTST.parquet",
+      "bytes": 53875980,
+      "sha256": "ead6e450630b0cf52b68991e484ce041f7e5b3d3d6df26930662a48909b0a4b9"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m6_asymloss_v2_a1.5_Fold_1_ST-GNN.parquet",
+      "bytes": 54376279,
+      "sha256": "f0bc897964f6ee319b19eab646e06c348857dc33ee7a38b6725a15951881f4a9"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m6_asymloss_v2_a1.5_Fold_1_TFT.parquet",
+      "bytes": 53192802,
+      "sha256": "7db4751a38ceb133500dbce226f640ff720fff183b7f2c73a2e5f304f840de23"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m6_asymloss_v2_a1.5_Fold_2_Bi-LSTM.parquet",
+      "bytes": 50172902,
+      "sha256": "3559c87c1b6f7f6e7b88be7eb92cabd70e6412361a6d5159776800437fd40f94"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m6_asymloss_v2_a1.5_Fold_2_PatchTST.parquet",
+      "bytes": 49963444,
+      "sha256": "238634d3846e57b0e3f0f0b4e158c713283f2761d7461860a860a5b7ecf58346"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m6_asymloss_v2_a1.5_Fold_2_ST-GNN.parquet",
+      "bytes": 50785431,
+      "sha256": "d51a73f7b0aaff476c7bac5830ed1b2b968dec64855cb4c59dee32a254f82e0c"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m6_asymloss_v2_a1.5_Fold_2_TFT.parquet",
+      "bytes": 50631795,
+      "sha256": "7a0be127497b7f72f84552b6f425e24a7de19760bb51ed9ab064fe61b476ac6a"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m6_asymloss_v2_a1.5_Fold_3_Bi-LSTM.parquet",
+      "bytes": 52112918,
+      "sha256": "759fc0b29363b99f029e078bdcdb7efe888a3555f8bea31dbdb9e18848f777f3"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m6_asymloss_v2_a1.5_Fold_3_PatchTST.parquet",
+      "bytes": 52416282,
+      "sha256": "ff0ea8d68c58b5bf21a6a63d8a63cf8f05964d2a71e86f97a798d2101bd85582"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m6_asymloss_v2_a1.5_Fold_3_ST-GNN.parquet",
+      "bytes": 51579658,
+      "sha256": "20af175058cd2afec6dd4e01fd3dd73dfe927b89d526bbc9139cf45604d14126"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m6_asymloss_v2_a1.5_Fold_3_TFT.parquet",
+      "bytes": 51572193,
+      "sha256": "4bdcdf1212c8cd6cacbb7d1a23ccae3ff0fa38e6692515dc2ceef2e129491c8d"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m6_asymloss_v3_a2.5_Fold_1_Bi-LSTM.parquet",
+      "bytes": 54517660,
+      "sha256": "120c21cc7973438daf44d0d99fd8aea99a4815021fa16dc627cacc0ba4948690"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m6_asymloss_v3_a2.5_Fold_1_PatchTST.parquet",
+      "bytes": 53605084,
+      "sha256": "e8b00856c1119e71bd77dc51e5ec0e4ac42b6e0986c7d7733e142815cb32f489"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m6_asymloss_v3_a2.5_Fold_1_ST-GNN.parquet",
+      "bytes": 54008017,
+      "sha256": "9cb20b60da4cff84f0450c7ce2e05fe200dea7180616f849aee4d70e98def4ee"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m6_asymloss_v3_a2.5_Fold_1_TFT.parquet",
+      "bytes": 53539138,
+      "sha256": "424493668c6fa1e9a947c3360d97f37074df86742e253d5571fda7bc4edb33de"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m6_asymloss_v3_a2.5_Fold_2_Bi-LSTM.parquet",
+      "bytes": 51043810,
+      "sha256": "eba97dc48dac2091d8f33f7ff8d732c4fcd7ec7dc9b07ece959a4171d5b30832"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m6_asymloss_v3_a2.5_Fold_2_PatchTST.parquet",
+      "bytes": 50273475,
+      "sha256": "1b145afbaf5d84ba801e779190db419f91420853aaa40d1d132e04ace0aae680"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m6_asymloss_v3_a2.5_Fold_2_ST-GNN.parquet",
+      "bytes": 50349256,
+      "sha256": "aa1db24ca527d3e1790f867ee6a8439ac6f47dceb3029495c9640116839b2989"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m6_asymloss_v3_a2.5_Fold_2_TFT.parquet",
+      "bytes": 50980265,
+      "sha256": "aebe6325ca35e3003a41ae399302ddc66fdb2c5d543efcf47de4f96889083522"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m6_asymloss_v3_a2.5_Fold_3_Bi-LSTM.parquet",
+      "bytes": 51557611,
+      "sha256": "29a0e26264b27ae1c7c72142690a2c349672ce6a4eb366bda0aa4b39cb9fe6ce"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m6_asymloss_v3_a2.5_Fold_3_PatchTST.parquet",
+      "bytes": 51102940,
+      "sha256": "221e4d5c5b0343b5236846f5231c0e731401812c18f7795675a279e1f29f17de"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m6_asymloss_v3_a2.5_Fold_3_ST-GNN.parquet",
+      "bytes": 51383672,
+      "sha256": "aa5b88dcd23b6dd7472c11d7a1ac53e80585aab138e7fc3667accea456eb684f"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m6_asymloss_v3_a2.5_Fold_3_TFT.parquet",
+      "bytes": 51424825,
+      "sha256": "169c18038c1d67218640f6afe32711f781f834e40e080a5f38f1065d616237a5"
+    },
+    {
+      "path": "execution_flags/seed_100/m6_asymloss_a2.0_a2.0_Fold_1_Bi-LSTM.done",
+      "bytes": 58,
+      "sha256": "912be422e336d65099d971d75afd6d4eb641291a95294e41006d8b160888690d"
+    },
+    {
+      "path": "execution_flags/seed_100/m6_asymloss_a2.0_a2.0_Fold_1_PatchTST.done",
+      "bytes": 59,
+      "sha256": "b8aff6821fda607b92801f7ddacedbb4a9c0a6e54e6bd12abd71227f513aa001"
+    },
+    {
+      "path": "execution_flags/seed_100/m6_asymloss_a2.0_a2.0_Fold_1_ST-GNN.done",
+      "bytes": 57,
+      "sha256": "08eea7ea9daa54ef44d2379137ba0550ddbe23e8e68432fa69ac8dbde97aa58d"
+    },
+    {
+      "path": "execution_flags/seed_100/m6_asymloss_a2.0_a2.0_Fold_1_TFT.done",
+      "bytes": 54,
+      "sha256": "78543aed3403eb44fe12ff92cfdb88e592a68b80be6c99cc178374d8b74bc230"
+    },
+    {
+      "path": "execution_flags/seed_100/m6_asymloss_a2.0_a2.0_Fold_2_Bi-LSTM.done",
+      "bytes": 58,
+      "sha256": "f884c1a98693d0b4cb642475f2afdf3c3c6ecb71e054ec746e63bd38f2cd6567"
+    },
+    {
+      "path": "execution_flags/seed_100/m6_asymloss_a2.0_a2.0_Fold_2_PatchTST.done",
+      "bytes": 59,
+      "sha256": "cccbaa33f92ba96c302eeb4cb3ba818059d4addf0846c79d247ebd0cc92089ca"
+    },
+    {
+      "path": "execution_flags/seed_100/m6_asymloss_a2.0_a2.0_Fold_2_ST-GNN.done",
+      "bytes": 57,
+      "sha256": "10d33e196e06ace085b9aa8c66aed85004c7a71c443bbec388c5243a37ebce32"
+    },
+    {
+      "path": "execution_flags/seed_100/m6_asymloss_a2.0_a2.0_Fold_2_TFT.done",
+      "bytes": 54,
+      "sha256": "f1e9efb55488277372c1bcc47145df08fe62eafd6812bb50e2ecab247812b2c7"
+    },
+    {
+      "path": "execution_flags/seed_100/m6_asymloss_a2.0_a2.0_Fold_3_Bi-LSTM.done",
+      "bytes": 58,
+      "sha256": "92e797464d2f6b612349c98c3e7c8457356d08d056498b3b5f760f32af488b92"
+    },
+    {
+      "path": "execution_flags/seed_100/m6_asymloss_a2.0_a2.0_Fold_3_PatchTST.done",
+      "bytes": 59,
+      "sha256": "735ba791808ebf2aa0f323fe20af06b0bd046d42c1cfab62f9fe83d9c1e26d5b"
+    },
+    {
+      "path": "execution_flags/seed_100/m6_asymloss_a2.0_a2.0_Fold_3_ST-GNN.done",
+      "bytes": 57,
+      "sha256": "d9be0b2cdd8c33caef160b6dac717012ef875a1ffba925a6a681fccbc5082f06"
+    },
+    {
+      "path": "execution_flags/seed_100/m6_asymloss_a2.0_a2.0_Fold_3_TFT.done",
+      "bytes": 54,
+      "sha256": "cd70a2c8b7ad672b6ef7cc39b60e9bd28d96a7c82b07db2ea186d84bdb6aa40a"
+    },
+    {
+      "path": "execution_flags/seed_100/m6_asymloss_v2_a1.5_Fold_1_Bi-LSTM.done",
+      "bytes": 56,
+      "sha256": "27bf0facf960d15cd4972cb310ee2f9b0dc409356fc9e9093a428a64f0c068c4"
+    },
+    {
+      "path": "execution_flags/seed_100/m6_asymloss_v2_a1.5_Fold_1_PatchTST.done",
+      "bytes": 56,
+      "sha256": "0d0c36381e88314a397e9c4620654f34ef42d8bd75e47fc5144d25583d05f203"
+    },
+    {
+      "path": "execution_flags/seed_100/m6_asymloss_v2_a1.5_Fold_1_ST-GNN.done",
+      "bytes": 54,
+      "sha256": "658166486fbf3c3007b9894d57872306f7e0a0c8b4dd3a062960152ad51e0fcc"
+    },
+    {
+      "path": "execution_flags/seed_100/m6_asymloss_v2_a1.5_Fold_1_TFT.done",
+      "bytes": 52,
+      "sha256": "6d17b69b44f2c0076324087114351dd84ea3a1cf781170cbf09ccbcf2c6fa349"
+    },
+    {
+      "path": "execution_flags/seed_100/m6_asymloss_v2_a1.5_Fold_2_Bi-LSTM.done",
+      "bytes": 56,
+      "sha256": "507c9a37055e8dfa2848d5e15dc6d2097ace72e6471e703da8528197dcef4e7c"
+    },
+    {
+      "path": "execution_flags/seed_100/m6_asymloss_v2_a1.5_Fold_2_PatchTST.done",
+      "bytes": 57,
+      "sha256": "0d136635f89629514897dfac5bbcb03d87aae5b7f114d92334cab06269376425"
+    },
+    {
+      "path": "execution_flags/seed_100/m6_asymloss_v2_a1.5_Fold_2_ST-GNN.done",
+      "bytes": 54,
+      "sha256": "28844d4d3833b3e6a16f0fd0decaa4a36b2456d6a9e789bbb84bf59d4ae388f8"
+    },
+    {
+      "path": "execution_flags/seed_100/m6_asymloss_v2_a1.5_Fold_2_TFT.done",
+      "bytes": 52,
+      "sha256": "6f4ddf5e03c29ae93c4d399b3e08f2eb4eeee130052764fc521fc4ab2c38e4ea"
+    },
+    {
+      "path": "execution_flags/seed_100/m6_asymloss_v2_a1.5_Fold_3_Bi-LSTM.done",
+      "bytes": 56,
+      "sha256": "8e2952791d3791f7b6e3589b4eccdb8c8eca8b7080a3cb853db1f27089407a0b"
+    },
+    {
+      "path": "execution_flags/seed_100/m6_asymloss_v2_a1.5_Fold_3_PatchTST.done",
+      "bytes": 57,
+      "sha256": "e551106ef78858686ea587def1939212c06c868d028287d4a3d02bf3bffa1ff1"
+    },
+    {
+      "path": "execution_flags/seed_100/m6_asymloss_v2_a1.5_Fold_3_ST-GNN.done",
+      "bytes": 55,
+      "sha256": "6e0f66aa4f28e958bcf85fea8675b7c293986321a557cda04c09c169a6dbdd21"
+    },
+    {
+      "path": "execution_flags/seed_100/m6_asymloss_v2_a1.5_Fold_3_TFT.done",
+      "bytes": 52,
+      "sha256": "be9e371fb09384e7600ce1f2d162f485a6e53e6ce675a3165e8b8a6db1918675"
+    },
+    {
+      "path": "execution_flags/seed_100/m6_asymloss_v3_a2.5_Fold_1_Bi-LSTM.done",
+      "bytes": 56,
+      "sha256": "2ebae4344d3d592c3371c07b80397ad04d8d5525604be280127d03659ff3b158"
+    },
+    {
+      "path": "execution_flags/seed_100/m6_asymloss_v3_a2.5_Fold_1_PatchTST.done",
+      "bytes": 56,
+      "sha256": "87a92eb48b0685d66cf203232f8ab156a6cc000967d8e8b1388aba470155db68"
+    },
+    {
+      "path": "execution_flags/seed_100/m6_asymloss_v3_a2.5_Fold_1_ST-GNN.done",
+      "bytes": 55,
+      "sha256": "0ebc171826f28ea29c7c88e63d2c77b0d3e76cd75b6b1a45c28b20cd1d06a40a"
+    },
+    {
+      "path": "execution_flags/seed_100/m6_asymloss_v3_a2.5_Fold_1_TFT.done",
+      "bytes": 52,
+      "sha256": "3bac5e23ce50ae748fc5cebf84cb6af38976804b53a2cf4f9d18dffc43a52957"
+    },
+    {
+      "path": "execution_flags/seed_100/m6_asymloss_v3_a2.5_Fold_2_Bi-LSTM.done",
+      "bytes": 56,
+      "sha256": "45a381692f8542047ce21683cca43174a5e28255a6e96079aa3482caf6067ffd"
+    },
+    {
+      "path": "execution_flags/seed_100/m6_asymloss_v3_a2.5_Fold_2_PatchTST.done",
+      "bytes": 57,
+      "sha256": "743de2fe00ca205bbba7750037564ba4ef80192467dba672963a7260d06e10cd"
+    },
+    {
+      "path": "execution_flags/seed_100/m6_asymloss_v3_a2.5_Fold_2_ST-GNN.done",
+      "bytes": 55,
+      "sha256": "a01d929bed54987292a923dfee6a1a45fff18cf222ce486a8b80179822d7c24e"
+    },
+    {
+      "path": "execution_flags/seed_100/m6_asymloss_v3_a2.5_Fold_2_TFT.done",
+      "bytes": 52,
+      "sha256": "7f6f3bc90bda234b6c4c388e17e1bef9ecfc41fe1f4f5afdc36b77d198c61781"
+    },
+    {
+      "path": "execution_flags/seed_100/m6_asymloss_v3_a2.5_Fold_3_Bi-LSTM.done",
+      "bytes": 56,
+      "sha256": "f92fedbad77ed94ddd23f9ac30a73e2b044b0df8e0cea7112946450139e675c5"
+    },
+    {
+      "path": "execution_flags/seed_100/m6_asymloss_v3_a2.5_Fold_3_PatchTST.done",
+      "bytes": 57,
+      "sha256": "7aa005283a5c6c1ad747c2c1e48784b3d9198284b9c68889ca771f8f018ff86f"
+    },
+    {
+      "path": "execution_flags/seed_100/m6_asymloss_v3_a2.5_Fold_3_ST-GNN.done",
+      "bytes": 55,
+      "sha256": "9e2ffeca1276fe80fe8c38124029adac83929ec04a598f7ba8accb4926ef186a"
+    },
+    {
+      "path": "execution_flags/seed_100/m6_asymloss_v3_a2.5_Fold_3_TFT.done",
+      "bytes": 52,
+      "sha256": "f71b5aad6f571bae6d39aa8b5c4677f7ac0acc7f41caf5310c1e7d4e4bc14e32"
+    },
+    {
+      "path": "execution_flags/seed_42/m6_asymloss_a2.0_a2.0_Fold_1_Bi-LSTM.done",
+      "bytes": 57,
+      "sha256": "0cfa7428b2e0c0c9af3cf9de87686ec38cc6dcccaa1ad4b37c161a8e77ecdeda"
+    },
+    {
+      "path": "execution_flags/seed_42/m6_asymloss_a2.0_a2.0_Fold_1_PatchTST.done",
+      "bytes": 58,
+      "sha256": "dfa45f01fa9c82c38fec5f5751df8225297556dac22682526bca8cf7e278afad"
+    },
+    {
+      "path": "execution_flags/seed_42/m6_asymloss_a2.0_a2.0_Fold_1_ST-GNN.done",
+      "bytes": 55,
+      "sha256": "a86e6016582fa020279755b29d5a104a727dc5cc59baeb7f524fb7a4a22fe7bd"
+    },
+    {
+      "path": "execution_flags/seed_42/m6_asymloss_a2.0_a2.0_Fold_1_TFT.done",
+      "bytes": 53,
+      "sha256": "2856b2efaa3b70b4ed3f003db8d83ae06c46e6b7b408cb3aa4aa9f6f06332e15"
+    },
+    {
+      "path": "execution_flags/seed_42/m6_asymloss_a2.0_a2.0_Fold_2_Bi-LSTM.done",
+      "bytes": 57,
+      "sha256": "c9db16ff25b97d7f5c16d4c76f3d433ff439ad4eaa7a20cff36cad2ccb4f5bbf"
+    },
+    {
+      "path": "execution_flags/seed_42/m6_asymloss_a2.0_a2.0_Fold_2_PatchTST.done",
+      "bytes": 58,
+      "sha256": "1016eeba4f440d24ad9992730d6a1eb6eef15d57d4ba0ba65da38d8d37cc1ba7"
+    },
+    {
+      "path": "execution_flags/seed_42/m6_asymloss_a2.0_a2.0_Fold_2_ST-GNN.done",
+      "bytes": 56,
+      "sha256": "a92857bf896d837f3aaaf63594189fb739cdc0595eaa812542301622571fbd0f"
+    },
+    {
+      "path": "execution_flags/seed_42/m6_asymloss_a2.0_a2.0_Fold_2_TFT.done",
+      "bytes": 53,
+      "sha256": "140e43e3f264ef172347375eb46adfa90bbb32511869f6793574783e858f9347"
+    },
+    {
+      "path": "execution_flags/seed_42/m6_asymloss_a2.0_a2.0_Fold_3_Bi-LSTM.done",
+      "bytes": 57,
+      "sha256": "d66732909f76c4c10620342afcf1fb9b6695ea4176680cf5bf1685ad3c56e6cd"
+    },
+    {
+      "path": "execution_flags/seed_42/m6_asymloss_a2.0_a2.0_Fold_3_PatchTST.done",
+      "bytes": 58,
+      "sha256": "e1f7b0efdd1aba1cce882e0cd5f7f4e7d1732af55719723feb422dd9abbf3679"
+    },
+    {
+      "path": "execution_flags/seed_42/m6_asymloss_a2.0_a2.0_Fold_3_ST-GNN.done",
+      "bytes": 56,
+      "sha256": "d938f9da45d2d68a968491bb5f2693f0ccaae9a4882bafaed83939cd759fbafc"
+    },
+    {
+      "path": "execution_flags/seed_42/m6_asymloss_a2.0_a2.0_Fold_3_TFT.done",
+      "bytes": 53,
+      "sha256": "70fae4fa58c3e92f60329d28b3711fa55bc5b76ea1f37cbd35cbe58a1516c700"
+    },
+    {
+      "path": "execution_flags/seed_42/m6_asymloss_v2_a1.5_Fold_1_Bi-LSTM.done",
+      "bytes": 55,
+      "sha256": "b668c8c69f55e09957ddd9319c27f46fac4b60960ef9971e0eeaac43f0dd832d"
+    },
+    {
+      "path": "execution_flags/seed_42/m6_asymloss_v2_a1.5_Fold_1_PatchTST.done",
+      "bytes": 55,
+      "sha256": "83576972c4315be013acb95aab0fbf0ab540adc919e48b73bdfedf426b138189"
+    },
+    {
+      "path": "execution_flags/seed_42/m6_asymloss_v2_a1.5_Fold_1_ST-GNN.done",
+      "bytes": 54,
+      "sha256": "67b5f052b30ef712f12f8a74e236528dc0f5403f03c27ca512d04e5295c22639"
+    },
+    {
+      "path": "execution_flags/seed_42/m6_asymloss_v2_a1.5_Fold_1_TFT.done",
+      "bytes": 51,
+      "sha256": "072bd7b39866770d51f9eed847044e3ce6ff374c2c43a81912d9350eea20b78d"
+    },
+    {
+      "path": "execution_flags/seed_42/m6_asymloss_v2_a1.5_Fold_2_Bi-LSTM.done",
+      "bytes": 55,
+      "sha256": "cafa81c3a940becab47ea7abeff388c137d95f19bbcd23aa22fa79ac25304cd8"
+    },
+    {
+      "path": "execution_flags/seed_42/m6_asymloss_v2_a1.5_Fold_2_PatchTST.done",
+      "bytes": 56,
+      "sha256": "d251cb3a60eacf373b16c43d67ca71a42b949f7678a1cf1b9babd0cb97f4b318"
+    },
+    {
+      "path": "execution_flags/seed_42/m6_asymloss_v2_a1.5_Fold_2_ST-GNN.done",
+      "bytes": 53,
+      "sha256": "c0a05dae6aa5cd60d133652064dc676f19b3631ffdd887ec2ab6c0dab2d9e7e6"
+    },
+    {
+      "path": "execution_flags/seed_42/m6_asymloss_v2_a1.5_Fold_2_TFT.done",
+      "bytes": 51,
+      "sha256": "dfb68ca78eb547b759abc97411ee980081b956121b873d848074b921790bdc6b"
+    },
+    {
+      "path": "execution_flags/seed_42/m6_asymloss_v2_a1.5_Fold_3_Bi-LSTM.done",
+      "bytes": 54,
+      "sha256": "031acf723446b370fa14f50ba4e67c1ea98bb128527d447fded610dea88487f6"
+    },
+    {
+      "path": "execution_flags/seed_42/m6_asymloss_v2_a1.5_Fold_3_PatchTST.done",
+      "bytes": 55,
+      "sha256": "e3b92ee22018fa0519e2315fa0daf5b62136e0b7598ea5241dd5c4f46ea6d2a6"
+    },
+    {
+      "path": "execution_flags/seed_42/m6_asymloss_v2_a1.5_Fold_3_ST-GNN.done",
+      "bytes": 54,
+      "sha256": "a108bab294ec3be709971cdfd1ffe839abd631d426248176c7a76f3c8d643956"
+    },
+    {
+      "path": "execution_flags/seed_42/m6_asymloss_v2_a1.5_Fold_3_TFT.done",
+      "bytes": 51,
+      "sha256": "f7f39e6a1159e6971d508906c1189f0311c44c8f94cddac836e9c725e8328949"
+    },
+    {
+      "path": "execution_flags/seed_42/m6_asymloss_v3_a2.5_Fold_1_Bi-LSTM.done",
+      "bytes": 55,
+      "sha256": "3b6148d6a366a9734c2e63a9137f2c58810d04e3fb8cd9186db8397b5a3f5029"
+    },
+    {
+      "path": "execution_flags/seed_42/m6_asymloss_v3_a2.5_Fold_1_PatchTST.done",
+      "bytes": 56,
+      "sha256": "52b6e2b10c6f474264c4daf851b77efe0d81f383f6622d2ccffcfa43e0201ff7"
+    },
+    {
+      "path": "execution_flags/seed_42/m6_asymloss_v3_a2.5_Fold_1_ST-GNN.done",
+      "bytes": 54,
+      "sha256": "ef8347f31b8cb513f52ee632725f1fac579c3296f46626f133a06e29fb8000ca"
+    },
+    {
+      "path": "execution_flags/seed_42/m6_asymloss_v3_a2.5_Fold_1_TFT.done",
+      "bytes": 50,
+      "sha256": "a1145e61ea5f3bc3d5094538a46c5645608574cffecc777e75c38ac3f6883e65"
+    },
+    {
+      "path": "execution_flags/seed_42/m6_asymloss_v3_a2.5_Fold_2_Bi-LSTM.done",
+      "bytes": 55,
+      "sha256": "459d65542eef748dff59db386f399738a9ae6bc856d97d5631e5ef04a131cbbe"
+    },
+    {
+      "path": "execution_flags/seed_42/m6_asymloss_v3_a2.5_Fold_2_PatchTST.done",
+      "bytes": 56,
+      "sha256": "acdec919e302af5f36c56d06b6bbda1aa794a249f91d7d5ee48ee05e659ef7e9"
+    },
+    {
+      "path": "execution_flags/seed_42/m6_asymloss_v3_a2.5_Fold_2_ST-GNN.done",
+      "bytes": 54,
+      "sha256": "7b3a55c22e20a26b885997c150a85e9b56174abc2d47f9de4550b49f4cd1f39d"
+    },
+    {
+      "path": "execution_flags/seed_42/m6_asymloss_v3_a2.5_Fold_2_TFT.done",
+      "bytes": 51,
+      "sha256": "2c7735b41a731c35a1b62c6ae5bee487ed1437300b235f03b6895965bc19dff8"
+    },
+    {
+      "path": "execution_flags/seed_42/m6_asymloss_v3_a2.5_Fold_3_Bi-LSTM.done",
+      "bytes": 55,
+      "sha256": "30f4ded05782906f80bf922dfedf473683e1b4533963fe6e79f08ad8a3704813"
+    },
+    {
+      "path": "execution_flags/seed_42/m6_asymloss_v3_a2.5_Fold_3_PatchTST.done",
+      "bytes": 56,
+      "sha256": "271f0034a013e938f19df32cab5684c63d7174000aa84ad80245593de318b06b"
+    },
+    {
+      "path": "execution_flags/seed_42/m6_asymloss_v3_a2.5_Fold_3_ST-GNN.done",
+      "bytes": 54,
+      "sha256": "579800ad35c6f1b91ab3ef924a9679e17fd03d56bc2190d4ddb8a8fb94b2d111"
+    },
+    {
+      "path": "execution_flags/seed_42/m6_asymloss_v3_a2.5_Fold_3_TFT.done",
+      "bytes": 51,
+      "sha256": "bf594c59c63a558002f047d50da22762a8f2be5a15153a40c22a4405edb6bd72"
+    },
+    {
+      "path": "execution_flags/seed_999/m6_asymloss_a2.0_a2.0_Fold_1_Bi-LSTM.done",
+      "bytes": 58,
+      "sha256": "948dbd367a6ec4923a5db850dba8ab25d4c7c607f035b902c6462de62012760e"
+    },
+    {
+      "path": "execution_flags/seed_999/m6_asymloss_a2.0_a2.0_Fold_1_PatchTST.done",
+      "bytes": 59,
+      "sha256": "d6f85eb9c5d223ea1c2552780205bd2877a7e464dd349f00e03e7b148c4f89c8"
+    },
+    {
+      "path": "execution_flags/seed_999/m6_asymloss_a2.0_a2.0_Fold_1_ST-GNN.done",
+      "bytes": 57,
+      "sha256": "9d3b3f7b76e184ac8a2281f7f49f7c3ffc8aeb54954460e3eea6cd2d01f80955"
+    },
+    {
+      "path": "execution_flags/seed_999/m6_asymloss_a2.0_a2.0_Fold_1_TFT.done",
+      "bytes": 54,
+      "sha256": "31a50ad95b9b18e07371f09892fab6ec4249141c8b235731a7bb451482d0af09"
+    },
+    {
+      "path": "execution_flags/seed_999/m6_asymloss_a2.0_a2.0_Fold_2_Bi-LSTM.done",
+      "bytes": 58,
+      "sha256": "3700dab41a882f0b59841a4db4bfbde2309714f481fb9d0f6f57074bf395070d"
+    },
+    {
+      "path": "execution_flags/seed_999/m6_asymloss_a2.0_a2.0_Fold_2_PatchTST.done",
+      "bytes": 59,
+      "sha256": "5270f26db74a9fddd04f150217049c944d102ff023041501c765eff6dd2b507a"
+    },
+    {
+      "path": "execution_flags/seed_999/m6_asymloss_a2.0_a2.0_Fold_2_ST-GNN.done",
+      "bytes": 57,
+      "sha256": "9eef2f88472d9a6236dd0eef6cf9cd06734dabf0bdc6599fd59c029efc58e926"
+    },
+    {
+      "path": "execution_flags/seed_999/m6_asymloss_a2.0_a2.0_Fold_2_TFT.done",
+      "bytes": 53,
+      "sha256": "de0e325dd490d653ea8b2ca8cdc9b9074c2a74832b99123f81cbf1cdf5330b84"
+    },
+    {
+      "path": "execution_flags/seed_999/m6_asymloss_a2.0_a2.0_Fold_3_Bi-LSTM.done",
+      "bytes": 57,
+      "sha256": "18bf71780e4fd090922f652c9acd0adaa8d0b22f9a75e2b555723e867faa3346"
+    },
+    {
+      "path": "execution_flags/seed_999/m6_asymloss_a2.0_a2.0_Fold_3_PatchTST.done",
+      "bytes": 59,
+      "sha256": "f3b507f7f5e4f63e6af5882157a03d2f4c5a6ded7ba6959d39ecb12459c5538d"
+    },
+    {
+      "path": "execution_flags/seed_999/m6_asymloss_a2.0_a2.0_Fold_3_ST-GNN.done",
+      "bytes": 57,
+      "sha256": "95b35fc8ecb3d7c4ba534e62e537a00c57986e48354a2750e08913a071af4746"
+    },
+    {
+      "path": "execution_flags/seed_999/m6_asymloss_a2.0_a2.0_Fold_3_TFT.done",
+      "bytes": 54,
+      "sha256": "01fd91c89d0312de3d9b5613ce795bb89abd39baa55da85539cff24527f6a373"
+    },
+    {
+      "path": "execution_flags/seed_999/m6_asymloss_v2_a1.5_Fold_1_Bi-LSTM.done",
+      "bytes": 56,
+      "sha256": "a15526e5a850619a4c20dfe034d6d7679ae6fc060620454b35eb161d643ac670"
+    },
+    {
+      "path": "execution_flags/seed_999/m6_asymloss_v2_a1.5_Fold_1_PatchTST.done",
+      "bytes": 57,
+      "sha256": "e114e1fd5f867e50924c9b094bd31e78925e064360c8ad29282dbed12ff8b3ee"
+    },
+    {
+      "path": "execution_flags/seed_999/m6_asymloss_v2_a1.5_Fold_1_ST-GNN.done",
+      "bytes": 55,
+      "sha256": "bd52c2cf0b96b0555984b4f96dfb7678ff37cc511b6e66732a28cb14965f9062"
+    },
+    {
+      "path": "execution_flags/seed_999/m6_asymloss_v2_a1.5_Fold_1_TFT.done",
+      "bytes": 52,
+      "sha256": "3d15e647eb7bd59d070dc3628995c4feec9d403507d01eaf446f7b8950f2890b"
+    },
+    {
+      "path": "execution_flags/seed_999/m6_asymloss_v2_a1.5_Fold_2_Bi-LSTM.done",
+      "bytes": 56,
+      "sha256": "3a81029a057796ac38db8356f3caa4b0c9a26cb3db8a65a24f89285f81a83e51"
+    },
+    {
+      "path": "execution_flags/seed_999/m6_asymloss_v2_a1.5_Fold_2_PatchTST.done",
+      "bytes": 57,
+      "sha256": "237e3689916b75a2bae71bb7abf36c55d74ab949181487ab283a29e7c5ea3ba9"
+    },
+    {
+      "path": "execution_flags/seed_999/m6_asymloss_v2_a1.5_Fold_2_ST-GNN.done",
+      "bytes": 55,
+      "sha256": "f15df7cf49f82a336ec40cc48a2966309fd1c4cefd8e4f59fc0dbd32a8d2bdf8"
+    },
+    {
+      "path": "execution_flags/seed_999/m6_asymloss_v2_a1.5_Fold_2_TFT.done",
+      "bytes": 52,
+      "sha256": "4a6cd468fcf2ba844d02ed1c643e697020a828a2dd91b32a409672b88b89d8bd"
+    },
+    {
+      "path": "execution_flags/seed_999/m6_asymloss_v2_a1.5_Fold_3_Bi-LSTM.done",
+      "bytes": 56,
+      "sha256": "eba846640b03665220adaa89b72753eb55a7223598fc979a0c70763d37fa685c"
+    },
+    {
+      "path": "execution_flags/seed_999/m6_asymloss_v2_a1.5_Fold_3_PatchTST.done",
+      "bytes": 57,
+      "sha256": "6335a26a19c2a3f951ca739b36b8b84c17357c13e90294962fdece50e0c06769"
+    },
+    {
+      "path": "execution_flags/seed_999/m6_asymloss_v2_a1.5_Fold_3_ST-GNN.done",
+      "bytes": 55,
+      "sha256": "553353d994fab42c8223119028225c459de8fe4fe263f27cf85084d73fbe4c2b"
+    },
+    {
+      "path": "execution_flags/seed_999/m6_asymloss_v2_a1.5_Fold_3_TFT.done",
+      "bytes": 52,
+      "sha256": "9f2f0bd8256afce7b5237ade6096896fb7ad7248b48ce890d467350e5e5817b4"
+    },
+    {
+      "path": "execution_flags/seed_999/m6_asymloss_v3_a2.5_Fold_1_Bi-LSTM.done",
+      "bytes": 56,
+      "sha256": "fd018c2d92d6e0555c34753de40ab368ad701cf9d0b83ada2667a96626e02347"
+    },
+    {
+      "path": "execution_flags/seed_999/m6_asymloss_v3_a2.5_Fold_1_PatchTST.done",
+      "bytes": 57,
+      "sha256": "576c934fc4d1dfca034eaa18191f325a36a0fbd941144098cad4c5f9cad33026"
+    },
+    {
+      "path": "execution_flags/seed_999/m6_asymloss_v3_a2.5_Fold_1_ST-GNN.done",
+      "bytes": 55,
+      "sha256": "2fab10ae2b3b187ed291f95baeebbb25a20108d3c0778a0f55ad1cf90452ec39"
+    },
+    {
+      "path": "execution_flags/seed_999/m6_asymloss_v3_a2.5_Fold_1_TFT.done",
+      "bytes": 52,
+      "sha256": "d184136f25f2b2496007c3a7ea404a235639c7714b099fd8cd236858177cc1e6"
+    },
+    {
+      "path": "execution_flags/seed_999/m6_asymloss_v3_a2.5_Fold_2_Bi-LSTM.done",
+      "bytes": 56,
+      "sha256": "741c9acb1ff7dd5a7c129506762248aa02981cdf27ec3f4e68eff449db50d43e"
+    },
+    {
+      "path": "execution_flags/seed_999/m6_asymloss_v3_a2.5_Fold_2_PatchTST.done",
+      "bytes": 57,
+      "sha256": "005592c760db29eb4aa8cf304701193c2f472d0a7b63fc9a8c42131cb849cba4"
+    },
+    {
+      "path": "execution_flags/seed_999/m6_asymloss_v3_a2.5_Fold_2_ST-GNN.done",
+      "bytes": 55,
+      "sha256": "5ada6511b405a3068a9a21ad7adac090a919cf8cb61c129fe8630910d5f76fbb"
+    },
+    {
+      "path": "execution_flags/seed_999/m6_asymloss_v3_a2.5_Fold_2_TFT.done",
+      "bytes": 52,
+      "sha256": "3dad0e1b43aea414433dd954eef9cc2495e9fe8eb8bdd3dea3ae4935194357d2"
+    },
+    {
+      "path": "execution_flags/seed_999/m6_asymloss_v3_a2.5_Fold_3_Bi-LSTM.done",
+      "bytes": 56,
+      "sha256": "8aceeeb35d1c1d7c3db526224140ed79760fe18d0ce5ab8acc3fa6549739aed1"
+    },
+    {
+      "path": "execution_flags/seed_999/m6_asymloss_v3_a2.5_Fold_3_PatchTST.done",
+      "bytes": 57,
+      "sha256": "6c4718f6c289ce300264908c7fd723336ae1b4cc7116d9d76a8d285452904dad"
+    },
+    {
+      "path": "execution_flags/seed_999/m6_asymloss_v3_a2.5_Fold_3_ST-GNN.done",
+      "bytes": 55,
+      "sha256": "267b76489479f2eec6d486f29af04690b9d736315d9c0895f750597440ced439"
+    },
+    {
+      "path": "execution_flags/seed_999/m6_asymloss_v3_a2.5_Fold_3_TFT.done",
+      "bytes": 52,
+      "sha256": "8cdab4ebbd5dbae70551c982c34c8201e78abcd2cb88ea6c413106063ae1a04b"
+    },
+    {
+      "path": "parameters/seed_100/m6_asymloss_a2.0_a2.0_Fold_1_Bi-LSTM_meta.json",
+      "bytes": 4855,
+      "sha256": "9124d12f0374b66a302f5064b821f4282d7aa12a37162aeec5fb3125df144ae0"
+    },
+    {
+      "path": "parameters/seed_100/m6_asymloss_a2.0_a2.0_Fold_1_PatchTST_meta.json",
+      "bytes": 4859,
+      "sha256": "47b2e0de5568a434f56490001f45ed3b77a208116a1d4abc0c9c825db2e8758b"
+    },
+    {
+      "path": "parameters/seed_100/m6_asymloss_a2.0_a2.0_Fold_1_ST-GNN_meta.json",
+      "bytes": 4851,
+      "sha256": "d53a358e4a86e2c5a8dbc77db9afe4e2242e5bea5e262cc9b3335ceb3e78d8a9"
+    },
+    {
+      "path": "parameters/seed_100/m6_asymloss_a2.0_a2.0_Fold_1_TFT_meta.json",
+      "bytes": 4838,
+      "sha256": "6d9a5cce54f1613bf97cc2f23eb1c4443f79d1f6dac9e0e1bfb297d812b64ad2"
+    },
+    {
+      "path": "parameters/seed_100/m6_asymloss_a2.0_a2.0_Fold_1_preprocessors.joblib",
+      "bytes": 21653,
+      "sha256": "b839839a051cf2128b4bbd60441d14da1ad6f7e25a7002c596894acd710df630"
+    },
+    {
+      "path": "parameters/seed_100/m6_asymloss_a2.0_a2.0_Fold_2_Bi-LSTM_meta.json",
+      "bytes": 4892,
+      "sha256": "7f1b08a9dc0a66c507818f5b9a23a6e7e8ad1a67b28b6b661819d6709f36bd98"
+    },
+    {
+      "path": "parameters/seed_100/m6_asymloss_a2.0_a2.0_Fold_2_PatchTST_meta.json",
+      "bytes": 4895,
+      "sha256": "e45025b6d94579aec67e0404daed780c360644a0bb741e4f4fcb359e0459dc87"
+    },
+    {
+      "path": "parameters/seed_100/m6_asymloss_a2.0_a2.0_Fold_2_ST-GNN_meta.json",
+      "bytes": 4888,
+      "sha256": "930e51da94103d3c11d75f11d1eeae8315cfc3a3dab82378faef5481e41a978f"
+    },
+    {
+      "path": "parameters/seed_100/m6_asymloss_a2.0_a2.0_Fold_2_TFT_meta.json",
+      "bytes": 4876,
+      "sha256": "aaaff74a816af0b86be000108a214903cd3e8b4ff78a6dc50004395a90091afb"
+    },
+    {
+      "path": "parameters/seed_100/m6_asymloss_a2.0_a2.0_Fold_2_preprocessors.joblib",
+      "bytes": 36343,
+      "sha256": "8fff2fa2588dca7d7b7890c4aa08f4271fcbeeb7cbc9a4b1500a3acfdc8ac348"
+    },
+    {
+      "path": "parameters/seed_100/m6_asymloss_a2.0_a2.0_Fold_3_Bi-LSTM_meta.json",
+      "bytes": 4897,
+      "sha256": "942ab23bfe60f5c58ad259df8227edf9c5e4d909c5e3f068469502aeb725ce60"
+    },
+    {
+      "path": "parameters/seed_100/m6_asymloss_a2.0_a2.0_Fold_3_PatchTST_meta.json",
+      "bytes": 4901,
+      "sha256": "a1abe0bb4565eb9ea98ba76bf9f9c48e38bd65c0268fc00fbba04f60533f558f"
+    },
+    {
+      "path": "parameters/seed_100/m6_asymloss_a2.0_a2.0_Fold_3_ST-GNN_meta.json",
+      "bytes": 4892,
+      "sha256": "85267e3a794e5ac0b0dcf217d636ac1b825a1fd00629fd0644b7677eaf601cb1"
+    },
+    {
+      "path": "parameters/seed_100/m6_asymloss_a2.0_a2.0_Fold_3_TFT_meta.json",
+      "bytes": 4879,
+      "sha256": "59cf4b349edf386283db61cda26c3432ec54c30ce042e766b0ad906bc85f884e"
+    },
+    {
+      "path": "parameters/seed_100/m6_asymloss_a2.0_a2.0_Fold_3_preprocessors.joblib",
+      "bytes": 45681,
+      "sha256": "c55941903c80c1241799e3bc33ab3fd51ff5a511de91bd423a1cd3217c7c9b9c"
+    },
+    {
+      "path": "parameters/seed_100/m6_asymloss_v2_a1.5_Fold_1_Bi-LSTM_meta.json",
+      "bytes": 4844,
+      "sha256": "cc075e67fd3914dc215934610b3e7ecdd69050adfc1999795e973f18257bef76"
+    },
+    {
+      "path": "parameters/seed_100/m6_asymloss_v2_a1.5_Fold_1_PatchTST_meta.json",
+      "bytes": 4844,
+      "sha256": "00748a0b0803a618e14b2228af93daed8ebae24c3c2d13f51d069a2e4ad9e87c"
+    },
+    {
+      "path": "parameters/seed_100/m6_asymloss_v2_a1.5_Fold_1_ST-GNN_meta.json",
+      "bytes": 4838,
+      "sha256": "a57bdcc3f47d388353c8f55e7231a4f6f0674591c612c9e836b81957db4341cd"
+    },
+    {
+      "path": "parameters/seed_100/m6_asymloss_v2_a1.5_Fold_1_TFT_meta.json",
+      "bytes": 4826,
+      "sha256": "a58bef9abaa123bcb99bcaa761f3df492887dbbd2a80eef39a432227a3ddfe03"
+    },
+    {
+      "path": "parameters/seed_100/m6_asymloss_v2_a1.5_Fold_1_preprocessors.joblib",
+      "bytes": 21651,
+      "sha256": "1678effa841537d7566e21e11fda589e2cc49d0e808844bedf318da7cf705b35"
+    },
+    {
+      "path": "parameters/seed_100/m6_asymloss_v2_a1.5_Fold_2_Bi-LSTM_meta.json",
+      "bytes": 4881,
+      "sha256": "700e73aa78d45bd9aa1a7630148be3d446b452534850e7cc19cc07716669a4e3"
+    },
+    {
+      "path": "parameters/seed_100/m6_asymloss_v2_a1.5_Fold_2_PatchTST_meta.json",
+      "bytes": 4884,
+      "sha256": "4c9bb5a91ea09647061bf5058a8d513482d5d23dc67143b5800dcab3598a955d"
+    },
+    {
+      "path": "parameters/seed_100/m6_asymloss_v2_a1.5_Fold_2_ST-GNN_meta.json",
+      "bytes": 4874,
+      "sha256": "fd0c1d3e0a2edfa43e734619a49580fd0e1cdb02a02aa53535859e155f88e015"
+    },
+    {
+      "path": "parameters/seed_100/m6_asymloss_v2_a1.5_Fold_2_TFT_meta.json",
+      "bytes": 4864,
+      "sha256": "4777045ddb0c2aec95d5e2c7814d405dfcb3241fafb7bdc3d6d3a1b17f830dbc"
+    },
+    {
+      "path": "parameters/seed_100/m6_asymloss_v2_a1.5_Fold_2_preprocessors.joblib",
+      "bytes": 36343,
+      "sha256": "2fd4821decdc1e4f1ff40890d0ba4defc6929ca7c9b2ffe7cdee0e0923cfdc96"
+    },
+    {
+      "path": "parameters/seed_100/m6_asymloss_v2_a1.5_Fold_3_Bi-LSTM_meta.json",
+      "bytes": 4885,
+      "sha256": "5c880e8254dba52c2d4e66ba004a33db3f6897d49d3db624905584096935fad1"
+    },
+    {
+      "path": "parameters/seed_100/m6_asymloss_v2_a1.5_Fold_3_PatchTST_meta.json",
+      "bytes": 4887,
+      "sha256": "17c037f424eaf217d95f5ec776dfaa4f21c2ae8576c2abba259d393a69e2fe8c"
+    },
+    {
+      "path": "parameters/seed_100/m6_asymloss_v2_a1.5_Fold_3_ST-GNN_meta.json",
+      "bytes": 4878,
+      "sha256": "df7fe9847c1a7276c8801e38792dd5bb9db0fe19075b5902233aa806c133a6bc"
+    },
+    {
+      "path": "parameters/seed_100/m6_asymloss_v2_a1.5_Fold_3_TFT_meta.json",
+      "bytes": 4867,
+      "sha256": "93e9f1a8ba2a31b14cd4da274bf6bf472fc4ea0c41952cf12b6a47950ee89571"
+    },
+    {
+      "path": "parameters/seed_100/m6_asymloss_v2_a1.5_Fold_3_preprocessors.joblib",
+      "bytes": 45677,
+      "sha256": "0706f1be066979a02a1030002d21a00179af2f383260136fb04bbe3da6680604"
+    },
+    {
+      "path": "parameters/seed_100/m6_asymloss_v3_a2.5_Fold_1_Bi-LSTM_meta.json",
+      "bytes": 4843,
+      "sha256": "3b81fadce3c147a6f63e2f26fb17e15d5a226d00a5ee28190cb76f665d1dcf3c"
+    },
+    {
+      "path": "parameters/seed_100/m6_asymloss_v3_a2.5_Fold_1_PatchTST_meta.json",
+      "bytes": 4847,
+      "sha256": "7d0fd8a5fde2d80a0dfde8ad1081531ac8452399a4aa03c77e3d5aef045f9b93"
+    },
+    {
+      "path": "parameters/seed_100/m6_asymloss_v3_a2.5_Fold_1_ST-GNN_meta.json",
+      "bytes": 4840,
+      "sha256": "a13e8cdf50669f75c35e7f5621116dd06093f341c016cc9207c3c1ae5d9c2a67"
+    },
+    {
+      "path": "parameters/seed_100/m6_asymloss_v3_a2.5_Fold_1_TFT_meta.json",
+      "bytes": 4828,
+      "sha256": "f5650fdc1ceb70628c3198a612e1dea4cebd60df164cc0cc2013d18febcb20bc"
+    },
+    {
+      "path": "parameters/seed_100/m6_asymloss_v3_a2.5_Fold_1_preprocessors.joblib",
+      "bytes": 21651,
+      "sha256": "49f26b9f7384a9d982253490962665f234e6a143c3f476e87ba60048c8e95e72"
+    },
+    {
+      "path": "parameters/seed_100/m6_asymloss_v3_a2.5_Fold_2_Bi-LSTM_meta.json",
+      "bytes": 4879,
+      "sha256": "25ea27bd2cf9879a17472859d98a98d8e9fcfa999488ee0a4e54a6049d8c5c1a"
+    },
+    {
+      "path": "parameters/seed_100/m6_asymloss_v3_a2.5_Fold_2_PatchTST_meta.json",
+      "bytes": 4883,
+      "sha256": "3520cda49705c980ebe1e5a63e16a4167c20c995da4a098e531d4b9d1d4f4ab0"
+    },
+    {
+      "path": "parameters/seed_100/m6_asymloss_v3_a2.5_Fold_2_ST-GNN_meta.json",
+      "bytes": 4875,
+      "sha256": "0173dc842fd8258be4c6de859bd6d61158335d6284aecd9f9030514cfa37d411"
+    },
+    {
+      "path": "parameters/seed_100/m6_asymloss_v3_a2.5_Fold_2_TFT_meta.json",
+      "bytes": 4864,
+      "sha256": "5bca412a1a1898e50ee00a85035796eb952b15d843e38fe842a143d624ac3e0c"
+    },
+    {
+      "path": "parameters/seed_100/m6_asymloss_v3_a2.5_Fold_2_preprocessors.joblib",
+      "bytes": 36343,
+      "sha256": "1f1d277c3520125193d3a4b448e631a6a9c131f6a257883ff4c7f7799965b073"
+    },
+    {
+      "path": "parameters/seed_100/m6_asymloss_v3_a2.5_Fold_3_Bi-LSTM_meta.json",
+      "bytes": 4884,
+      "sha256": "5e28de6e99e4a4b24a9de2360eef6fd1be4f9fa5b87b42082fb275d227b9fef7"
+    },
+    {
+      "path": "parameters/seed_100/m6_asymloss_v3_a2.5_Fold_3_PatchTST_meta.json",
+      "bytes": 4888,
+      "sha256": "0fe8430cd4770eb4463f55ee32b4e4ba24310f74d5525c0ff745b120164c568e"
+    },
+    {
+      "path": "parameters/seed_100/m6_asymloss_v3_a2.5_Fold_3_ST-GNN_meta.json",
+      "bytes": 4877,
+      "sha256": "95d1906265bc7a9c1e5bf426153a2384327ed1466e893e5e5634a915a368199f"
+    },
+    {
+      "path": "parameters/seed_100/m6_asymloss_v3_a2.5_Fold_3_TFT_meta.json",
+      "bytes": 4868,
+      "sha256": "52f05bd6c540fcb3c5074d05c4388231150229d2de4614c93b0b5234c16bbb58"
+    },
+    {
+      "path": "parameters/seed_100/m6_asymloss_v3_a2.5_Fold_3_preprocessors.joblib",
+      "bytes": 45677,
+      "sha256": "1d9f9f216e1175c60a06c2f77fc94f8ed48110368980352919c652a24cdc07f2"
+    },
+    {
+      "path": "parameters/seed_42/m6_asymloss_a2.0_a2.0_Fold_1_Bi-LSTM_meta.json",
+      "bytes": 4866,
+      "sha256": "e599f114acfd6a0435dc1c2109bb6faa2cd21f075901a7337459fd3ebe3ef23a"
+    },
+    {
+      "path": "parameters/seed_42/m6_asymloss_a2.0_a2.0_Fold_1_PatchTST_meta.json",
+      "bytes": 4871,
+      "sha256": "b5852b4ed60427473a348a4fac49513c6239a10ae3cd106c98acd7c5a6ba2c08"
+    },
+    {
+      "path": "parameters/seed_42/m6_asymloss_a2.0_a2.0_Fold_1_ST-GNN_meta.json",
+      "bytes": 4860,
+      "sha256": "ca67c632521cc084fa8b97c8b162d6d7a552332ddbbe03861d1c48e4cbe89283"
+    },
+    {
+      "path": "parameters/seed_42/m6_asymloss_a2.0_a2.0_Fold_1_TFT_meta.json",
+      "bytes": 4850,
+      "sha256": "369a4a54369ab0ccdf28d61f9bd235ad8ead6cbe4852c11fcac2edbeeff4230e"
+    },
+    {
+      "path": "parameters/seed_42/m6_asymloss_a2.0_a2.0_Fold_1_preprocessors.joblib",
+      "bytes": 21935,
+      "sha256": "4c1d95ee63c95020bf43671b7bccde82529f486a5cd345cddc9d212e2264f12c"
+    },
+    {
+      "path": "parameters/seed_42/m6_asymloss_a2.0_a2.0_Fold_2_Bi-LSTM_meta.json",
+      "bytes": 4868,
+      "sha256": "718adc47a22a72f9c5d0b7a459a92ee912ef29f34f01b6cc5ec58d2a1905ba86"
+    },
+    {
+      "path": "parameters/seed_42/m6_asymloss_a2.0_a2.0_Fold_2_PatchTST_meta.json",
+      "bytes": 4871,
+      "sha256": "bbfb939bbea55a46323de5bf239544f6a1a49744a343e1a228685b819ba8983c"
+    },
+    {
+      "path": "parameters/seed_42/m6_asymloss_a2.0_a2.0_Fold_2_ST-GNN_meta.json",
+      "bytes": 4863,
+      "sha256": "74b1875d4bad456cf929b2ed46c56fb91c8ca1cc03bb67e6a5fbb9ec3c5659eb"
+    },
+    {
+      "path": "parameters/seed_42/m6_asymloss_a2.0_a2.0_Fold_2_TFT_meta.json",
+      "bytes": 4853,
+      "sha256": "dcfb0228f7dca464547c4d70dbc1fe3b149eb9c7e421806eda325fd4d4f85b9a"
+    },
+    {
+      "path": "parameters/seed_42/m6_asymloss_a2.0_a2.0_Fold_2_preprocessors.joblib",
+      "bytes": 36866,
+      "sha256": "af878da62fc28ad000d66837c599c4ef639523681feaa20db6b9dfe5f42a1bfa"
+    },
+    {
+      "path": "parameters/seed_42/m6_asymloss_a2.0_a2.0_Fold_3_Bi-LSTM_meta.json",
+      "bytes": 4898,
+      "sha256": "434c6d42c24b9179bf62949f565a3767c815f90a0591bc9cc6fef48531a21e6a"
+    },
+    {
+      "path": "parameters/seed_42/m6_asymloss_a2.0_a2.0_Fold_3_PatchTST_meta.json",
+      "bytes": 4903,
+      "sha256": "c846590a732de6b5a916566c156ff06e9537f71071dc532ee63b158265b4e583"
+    },
+    {
+      "path": "parameters/seed_42/m6_asymloss_a2.0_a2.0_Fold_3_ST-GNN_meta.json",
+      "bytes": 4895,
+      "sha256": "beff1cb5be7b5df8113936d8d32ca9a8539afe57a69e7548f45cbc494ba1c80e"
+    },
+    {
+      "path": "parameters/seed_42/m6_asymloss_a2.0_a2.0_Fold_3_TFT_meta.json",
+      "bytes": 4884,
+      "sha256": "7d58e4e0e8856040cd0b0b51bfb86c959a0582303f0dccf6ca773c25793eb976"
+    },
+    {
+      "path": "parameters/seed_42/m6_asymloss_a2.0_a2.0_Fold_3_preprocessors.joblib",
+      "bytes": 46006,
+      "sha256": "a55bd9e26083ad2e0970116481faab5e001f68a878abec32cad05ce0b1cfc530"
+    },
+    {
+      "path": "parameters/seed_42/m6_asymloss_v2_a1.5_Fold_1_Bi-LSTM_meta.json",
+      "bytes": 4853,
+      "sha256": "00051ed15f0cbd186173179059259cdd84631fcbe3126a8ca31d18fa01bb920c"
+    },
+    {
+      "path": "parameters/seed_42/m6_asymloss_v2_a1.5_Fold_1_PatchTST_meta.json",
+      "bytes": 4858,
+      "sha256": "86fad3e3a52543e5b57ac7a730cac9c97bb774305327491e03d128a41b33df6e"
+    },
+    {
+      "path": "parameters/seed_42/m6_asymloss_v2_a1.5_Fold_1_ST-GNN_meta.json",
+      "bytes": 4850,
+      "sha256": "bb8584a924646674c446deccbd93a1ec5c69e8a5a235c759383d76703b9d6197"
+    },
+    {
+      "path": "parameters/seed_42/m6_asymloss_v2_a1.5_Fold_1_TFT_meta.json",
+      "bytes": 4834,
+      "sha256": "3f639ea5182a5883f862e3bcf9f3e5f30a49fef6ebb6ced31189b9e397056791"
+    },
+    {
+      "path": "parameters/seed_42/m6_asymloss_v2_a1.5_Fold_1_preprocessors.joblib",
+      "bytes": 21935,
+      "sha256": "772bd28e3bb002da10582c1d99b716bf856a6de6a7fcf5c2a91d6096d81dc292"
+    },
+    {
+      "path": "parameters/seed_42/m6_asymloss_v2_a1.5_Fold_2_Bi-LSTM_meta.json",
+      "bytes": 4855,
+      "sha256": "b8ec9eaa9e93ea0d016ee347f2201306cbad178985f5f8c201fc7d56d9b9705b"
+    },
+    {
+      "path": "parameters/seed_42/m6_asymloss_v2_a1.5_Fold_2_PatchTST_meta.json",
+      "bytes": 4858,
+      "sha256": "9e625780fb7d88d83528c900255c64e20216bc3dc4025756ceae3350a7536486"
+    },
+    {
+      "path": "parameters/seed_42/m6_asymloss_v2_a1.5_Fold_2_ST-GNN_meta.json",
+      "bytes": 4851,
+      "sha256": "8119c54eafa09620f7a891094c5ecfb797c8130746941e7fdf7f16349aab22fb"
+    },
+    {
+      "path": "parameters/seed_42/m6_asymloss_v2_a1.5_Fold_2_TFT_meta.json",
+      "bytes": 4840,
+      "sha256": "bb450019cb4e399e3c5fd9d502c2e41821fde8aa8b077e60682bf072c80b0018"
+    },
+    {
+      "path": "parameters/seed_42/m6_asymloss_v2_a1.5_Fold_2_preprocessors.joblib",
+      "bytes": 36865,
+      "sha256": "d2180e4898b0714484497a40ee5c7dbcccd1cfce56fa92448159007b3673bc76"
+    },
+    {
+      "path": "parameters/seed_42/m6_asymloss_v2_a1.5_Fold_3_Bi-LSTM_meta.json",
+      "bytes": 4886,
+      "sha256": "54c328798d1135dd41deedf85ddac2ad27bb3230b774f7293e886f158916aaff"
+    },
+    {
+      "path": "parameters/seed_42/m6_asymloss_v2_a1.5_Fold_3_PatchTST_meta.json",
+      "bytes": 4889,
+      "sha256": "e464e865d1a45cceb8e967394c115d76c819d0373015ed01686584846927c4dd"
+    },
+    {
+      "path": "parameters/seed_42/m6_asymloss_v2_a1.5_Fold_3_ST-GNN_meta.json",
+      "bytes": 4882,
+      "sha256": "7d64e5698a4d9bc9b0997ae042723363c2604196b7965cd1025aa2b24f082820"
+    },
+    {
+      "path": "parameters/seed_42/m6_asymloss_v2_a1.5_Fold_3_TFT_meta.json",
+      "bytes": 4872,
+      "sha256": "7553af3877e6ed8d4cde02989a4b52217faabc3d5b53e6b249a55932e8d85684"
+    },
+    {
+      "path": "parameters/seed_42/m6_asymloss_v2_a1.5_Fold_3_preprocessors.joblib",
+      "bytes": 46002,
+      "sha256": "12b891d43bdeded988ef978586bd09785b7d1dc9a44d92ec721d1c8712d0e8c6"
+    },
+    {
+      "path": "parameters/seed_42/m6_asymloss_v3_a2.5_Fold_1_Bi-LSTM_meta.json",
+      "bytes": 4854,
+      "sha256": "f5e337b72025b2c116cec91866d7fc9e58f7e07ebf1d322d9009865753ee212e"
+    },
+    {
+      "path": "parameters/seed_42/m6_asymloss_v3_a2.5_Fold_1_PatchTST_meta.json",
+      "bytes": 4859,
+      "sha256": "6850d6d37e4f660bfbe05cdd51818baad8454642959e450c7dd3169d70b173ca"
+    },
+    {
+      "path": "parameters/seed_42/m6_asymloss_v3_a2.5_Fold_1_ST-GNN_meta.json",
+      "bytes": 4848,
+      "sha256": "aa6b013fcedb9e3ba9b19f9562088e2d424a709ed2ec727bcb3b8bb115c3fea2"
+    },
+    {
+      "path": "parameters/seed_42/m6_asymloss_v3_a2.5_Fold_1_TFT_meta.json",
+      "bytes": 4837,
+      "sha256": "81f48635680cc1480d2d3d828f04f7899a2be55f4338eb71571fc5e1ca415f82"
+    },
+    {
+      "path": "parameters/seed_42/m6_asymloss_v3_a2.5_Fold_1_preprocessors.joblib",
+      "bytes": 21935,
+      "sha256": "4077165588b644d7f2ec1de8e183dedcafdee7909cdd471d1e22c17acc04b7e5"
+    },
+    {
+      "path": "parameters/seed_42/m6_asymloss_v3_a2.5_Fold_2_Bi-LSTM_meta.json",
+      "bytes": 4856,
+      "sha256": "6a98f02b9c0b9ad0c48d11de3012444b1dc10101687e0a07f20db5dc1ac02198"
+    },
+    {
+      "path": "parameters/seed_42/m6_asymloss_v3_a2.5_Fold_2_PatchTST_meta.json",
+      "bytes": 4860,
+      "sha256": "df3b5b03c580555da8ea4f1ed22330954c5253d26909368e8d035bd78cd072a2"
+    },
+    {
+      "path": "parameters/seed_42/m6_asymloss_v3_a2.5_Fold_2_ST-GNN_meta.json",
+      "bytes": 4850,
+      "sha256": "6af951bc05ff47e8bb40291978c949fb12fc92119982646d408ed6d0279de560"
+    },
+    {
+      "path": "parameters/seed_42/m6_asymloss_v3_a2.5_Fold_2_TFT_meta.json",
+      "bytes": 4839,
+      "sha256": "cd761181ed39379aa192462957ad313bb381fbfbc319d27b67b6ca0bd37c2fdf"
+    },
+    {
+      "path": "parameters/seed_42/m6_asymloss_v3_a2.5_Fold_2_preprocessors.joblib",
+      "bytes": 36865,
+      "sha256": "6f626e93b65080d8268152171b3c7b0173e5e8615d93f63abd646d0026287f95"
+    },
+    {
+      "path": "parameters/seed_42/m6_asymloss_v3_a2.5_Fold_3_Bi-LSTM_meta.json",
+      "bytes": 4887,
+      "sha256": "95c9a383295cc87676c6454329bcac9f67c34334f6e6ac4fefb27cfb3d4c20ee"
+    },
+    {
+      "path": "parameters/seed_42/m6_asymloss_v3_a2.5_Fold_3_PatchTST_meta.json",
+      "bytes": 4892,
+      "sha256": "619cd94fd4cbed6d9df4394e282c244968b89695d3e4c1dbd41390d13fc3495d"
+    },
+    {
+      "path": "parameters/seed_42/m6_asymloss_v3_a2.5_Fold_3_ST-GNN_meta.json",
+      "bytes": 4882,
+      "sha256": "8dd40026dc64e4a833213ef16d12a2978e23747a3b271c961f82bdca07f11d78"
+    },
+    {
+      "path": "parameters/seed_42/m6_asymloss_v3_a2.5_Fold_3_TFT_meta.json",
+      "bytes": 4869,
+      "sha256": "c62a0850c8dd7bacef326ea9d5a1f2734e9c58126ade0c8776e4f6e299fcb785"
+    },
+    {
+      "path": "parameters/seed_42/m6_asymloss_v3_a2.5_Fold_3_preprocessors.joblib",
+      "bytes": 46002,
+      "sha256": "f61258629a14440e796c67aaa4b05af4af60952264ae5e56040f2fd95d3ed700"
+    },
+    {
+      "path": "parameters/seed_999/m6_asymloss_a2.0_a2.0_Fold_1_Bi-LSTM_meta.json",
+      "bytes": 4872,
+      "sha256": "e0c1b45478eae2eec29b3f98f6911099f7e12012b37167fd277001af38c90003"
+    },
+    {
+      "path": "parameters/seed_999/m6_asymloss_a2.0_a2.0_Fold_1_PatchTST_meta.json",
+      "bytes": 4877,
+      "sha256": "e5cad437a15d797e818de98fb3f5f8aa76e3ddc685be9db1fedcbbf1daf3069d"
+    },
+    {
+      "path": "parameters/seed_999/m6_asymloss_a2.0_a2.0_Fold_1_ST-GNN_meta.json",
+      "bytes": 4868,
+      "sha256": "b2141b3c1cdf818f504706964f519e77f4eba8789929c58a17439d2d0dd8e5e0"
+    },
+    {
+      "path": "parameters/seed_999/m6_asymloss_a2.0_a2.0_Fold_1_TFT_meta.json",
+      "bytes": 4857,
+      "sha256": "80624524e47c657c8a80c7166a26e40a0fb2057f73d2e73b264d9e3732829e7c"
+    },
+    {
+      "path": "parameters/seed_999/m6_asymloss_a2.0_a2.0_Fold_1_preprocessors.joblib",
+      "bytes": 21872,
+      "sha256": "2cfdd9fc59435fd443003b9fbecc75143aa0055f9d29f1297df0216cf36062af"
+    },
+    {
+      "path": "parameters/seed_999/m6_asymloss_a2.0_a2.0_Fold_2_Bi-LSTM_meta.json",
+      "bytes": 4899,
+      "sha256": "b6f59a1614e1264a481e1ae52029e1afbc2a9bc22a610fc51e4bc3c775563c15"
+    },
+    {
+      "path": "parameters/seed_999/m6_asymloss_a2.0_a2.0_Fold_2_PatchTST_meta.json",
+      "bytes": 4900,
+      "sha256": "bf710f7ff2413f1ce611faa6fcb48f9c49c3497853c3a0822739d132f0c2aea9"
+    },
+    {
+      "path": "parameters/seed_999/m6_asymloss_a2.0_a2.0_Fold_2_ST-GNN_meta.json",
+      "bytes": 4893,
+      "sha256": "ca75abc0c4b12525b99b33042228b8edadde47b61c9fc8ec2bbbc13ceb2a5659"
+    },
+    {
+      "path": "parameters/seed_999/m6_asymloss_a2.0_a2.0_Fold_2_TFT_meta.json",
+      "bytes": 4882,
+      "sha256": "6ea804e7c37d09eb181f52a544291aa6cfd5fb08a58f988069feb3fbd8867dca"
+    },
+    {
+      "path": "parameters/seed_999/m6_asymloss_a2.0_a2.0_Fold_2_preprocessors.joblib",
+      "bytes": 36624,
+      "sha256": "da7c3a4358ee9366ddff276686a5ad8e9c5a82b45c5348b34b80586045ec1648"
+    },
+    {
+      "path": "parameters/seed_999/m6_asymloss_a2.0_a2.0_Fold_3_Bi-LSTM_meta.json",
+      "bytes": 4906,
+      "sha256": "ccfea58aa12b6917f1dbce1727cebd4c9702b4e8be2555c00105f0ec6ea4c0c9"
+    },
+    {
+      "path": "parameters/seed_999/m6_asymloss_a2.0_a2.0_Fold_3_PatchTST_meta.json",
+      "bytes": 4906,
+      "sha256": "22c567dada871cdef4511d8f433fbc33aab1c1a90a25db1ef5e9f1d63cd3d37a"
+    },
+    {
+      "path": "parameters/seed_999/m6_asymloss_a2.0_a2.0_Fold_3_ST-GNN_meta.json",
+      "bytes": 4902,
+      "sha256": "1d520695321fe0e388d423e1c9599a30c785e13572677c0bbc298f61c797aced"
+    },
+    {
+      "path": "parameters/seed_999/m6_asymloss_a2.0_a2.0_Fold_3_TFT_meta.json",
+      "bytes": 4889,
+      "sha256": "f46bc073514ffd5b958c8ad46d846d73b0509077f925955ab10789bcdd0c9482"
+    },
+    {
+      "path": "parameters/seed_999/m6_asymloss_a2.0_a2.0_Fold_3_preprocessors.joblib",
+      "bytes": 45209,
+      "sha256": "89d314079e2553d0b16fab2df69d40708f1a1b87b9f5c957dbd73203228a7be1"
+    },
+    {
+      "path": "parameters/seed_999/m6_asymloss_v2_a1.5_Fold_1_Bi-LSTM_meta.json",
+      "bytes": 4860,
+      "sha256": "10a439aae364a7e0a1f5fe9e16f4262d29a337999291cfafaac95f3def29b2f0"
+    },
+    {
+      "path": "parameters/seed_999/m6_asymloss_v2_a1.5_Fold_1_PatchTST_meta.json",
+      "bytes": 4862,
+      "sha256": "938e922c8fc4cef19439670e8280c5212fab5686d24668eb91d4608a831635cb"
+    },
+    {
+      "path": "parameters/seed_999/m6_asymloss_v2_a1.5_Fold_1_ST-GNN_meta.json",
+      "bytes": 4857,
+      "sha256": "ab37e4ebc8c2adfbbf959237d8901d22d6cee68aac2ae5c121f4b2350f1688df"
+    },
+    {
+      "path": "parameters/seed_999/m6_asymloss_v2_a1.5_Fold_1_TFT_meta.json",
+      "bytes": 4846,
+      "sha256": "580080d53a045d3b2a003b81935faa5f86a542b9b8bed40cc365e38fb3c66674"
+    },
+    {
+      "path": "parameters/seed_999/m6_asymloss_v2_a1.5_Fold_1_preprocessors.joblib",
+      "bytes": 21872,
+      "sha256": "96367ece328a04a6802e20d03afa4b21051a450913d6e1e384f7cd126b83e003"
+    },
+    {
+      "path": "parameters/seed_999/m6_asymloss_v2_a1.5_Fold_2_Bi-LSTM_meta.json",
+      "bytes": 4883,
+      "sha256": "f26c29aee4f75eddb1f7cf3ceb15e633ac9d531bcf15760e718bcae66777f8df"
+    },
+    {
+      "path": "parameters/seed_999/m6_asymloss_v2_a1.5_Fold_2_PatchTST_meta.json",
+      "bytes": 4890,
+      "sha256": "7adf8c3b4f0ad4548878c483923c083c902a654d71d6cf216f194e5022393cfa"
+    },
+    {
+      "path": "parameters/seed_999/m6_asymloss_v2_a1.5_Fold_2_ST-GNN_meta.json",
+      "bytes": 4883,
+      "sha256": "8bf21172a436f1dbc3ace4cc3f9e944beceebc17eb7852e3212ad96a818a2c23"
+    },
+    {
+      "path": "parameters/seed_999/m6_asymloss_v2_a1.5_Fold_2_TFT_meta.json",
+      "bytes": 4870,
+      "sha256": "04be83cb657a24a0d4ebe094780d0f57a92b1faba09e99ca2c4dabd63eec1aea"
+    },
+    {
+      "path": "parameters/seed_999/m6_asymloss_v2_a1.5_Fold_2_preprocessors.joblib",
+      "bytes": 36626,
+      "sha256": "5826abdb0a4bdf20c15f68c1d192192a3d16e1596a25ed7db678b074cbe6ef9e"
+    },
+    {
+      "path": "parameters/seed_999/m6_asymloss_v2_a1.5_Fold_3_Bi-LSTM_meta.json",
+      "bytes": 4895,
+      "sha256": "e07ec5f93bab3c5789a32b2aa6099fc76615d80112701e2211203f4a11ac3827"
+    },
+    {
+      "path": "parameters/seed_999/m6_asymloss_v2_a1.5_Fold_3_PatchTST_meta.json",
+      "bytes": 4896,
+      "sha256": "f9f7c60f2f9c0967932c65e7226289f427d10ca7e06c6d4814a1d140ce8baa66"
+    },
+    {
+      "path": "parameters/seed_999/m6_asymloss_v2_a1.5_Fold_3_ST-GNN_meta.json",
+      "bytes": 4889,
+      "sha256": "fac42e283649df23a8c8da43404c347e936fda728d809caef3fbd2b50fc3559c"
+    },
+    {
+      "path": "parameters/seed_999/m6_asymloss_v2_a1.5_Fold_3_TFT_meta.json",
+      "bytes": 4877,
+      "sha256": "1fb206a61dec14408019ea3bcebbc5af39dfa391c21c77fe4bb295ffc88267ff"
+    },
+    {
+      "path": "parameters/seed_999/m6_asymloss_v2_a1.5_Fold_3_preprocessors.joblib",
+      "bytes": 45206,
+      "sha256": "1a89bad4ba8ec57db39f15d0c1f5b7f96ef8459687fbe21d51e0727abf35b8d6"
+    },
+    {
+      "path": "parameters/seed_999/m6_asymloss_v3_a2.5_Fold_1_Bi-LSTM_meta.json",
+      "bytes": 4863,
+      "sha256": "2322b0b22c2b586da380210fe8fc58a01098e3c0b631a0eabaf2bd43356bb032"
+    },
+    {
+      "path": "parameters/seed_999/m6_asymloss_v3_a2.5_Fold_1_PatchTST_meta.json",
+      "bytes": 4863,
+      "sha256": "398f0880aee9755e6b2ccbd809d2c1383269a633fbc9a152b4c2847d5cca0602"
+    },
+    {
+      "path": "parameters/seed_999/m6_asymloss_v3_a2.5_Fold_1_ST-GNN_meta.json",
+      "bytes": 4857,
+      "sha256": "051dec2b38014188552d68b25ac4b56224d25aa151b164253f12864f4bc18fbc"
+    },
+    {
+      "path": "parameters/seed_999/m6_asymloss_v3_a2.5_Fold_1_TFT_meta.json",
+      "bytes": 4846,
+      "sha256": "2db1757860a3e23012e40c11f1a781152075fabde2ec4b68e0d9d3abff062cd7"
+    },
+    {
+      "path": "parameters/seed_999/m6_asymloss_v3_a2.5_Fold_1_preprocessors.joblib",
+      "bytes": 21871,
+      "sha256": "f59e2415f7bbae80e8f59e31c577e4cc65f0f52012ac541a0f1edb6bf20cac31"
+    },
+    {
+      "path": "parameters/seed_999/m6_asymloss_v3_a2.5_Fold_2_Bi-LSTM_meta.json",
+      "bytes": 4888,
+      "sha256": "8ea003da29f2a3edde164550cc73084bb1669794e02bd647389c245541a1dca5"
+    },
+    {
+      "path": "parameters/seed_999/m6_asymloss_v3_a2.5_Fold_2_PatchTST_meta.json",
+      "bytes": 4891,
+      "sha256": "7a7856c7a34023d877da8429312cdd936e7052b8e85d0649de9a5366967ac246"
+    },
+    {
+      "path": "parameters/seed_999/m6_asymloss_v3_a2.5_Fold_2_ST-GNN_meta.json",
+      "bytes": 4883,
+      "sha256": "67c7b966acb1ea22e9250e4e8d18452a3821c151342dd76226591c85e17cc127"
+    },
+    {
+      "path": "parameters/seed_999/m6_asymloss_v3_a2.5_Fold_2_TFT_meta.json",
+      "bytes": 4869,
+      "sha256": "c7d9761abf17dbb60917d5811cc32c1fa1e254a54006979614341c46eb8f91bc"
+    },
+    {
+      "path": "parameters/seed_999/m6_asymloss_v3_a2.5_Fold_2_preprocessors.joblib",
+      "bytes": 36626,
+      "sha256": "3b9ce01565b083e938cc1820569ae8015f2af6f5e04361fab27e479749168c7d"
+    },
+    {
+      "path": "parameters/seed_999/m6_asymloss_v3_a2.5_Fold_3_Bi-LSTM_meta.json",
+      "bytes": 4888,
+      "sha256": "a807e8cd44164ffd094fc82f30c7df8bfec563222b8ca9dc8772eeb7e02e73fc"
+    },
+    {
+      "path": "parameters/seed_999/m6_asymloss_v3_a2.5_Fold_3_PatchTST_meta.json",
+      "bytes": 4897,
+      "sha256": "0cf4d4982dc1d3f29d6d3e31c87d3130e3ad02ecf2a67936894f1ec1097b55ab"
+    },
+    {
+      "path": "parameters/seed_999/m6_asymloss_v3_a2.5_Fold_3_ST-GNN_meta.json",
+      "bytes": 4888,
+      "sha256": "aff65eff41ce6641475b1343c5ebc2615ae42292ce8f774a7ad4a7af7ad556f7"
+    },
+    {
+      "path": "parameters/seed_999/m6_asymloss_v3_a2.5_Fold_3_TFT_meta.json",
+      "bytes": 4877,
+      "sha256": "703e8309e13ba3727f977a93f6237da129a21a61b686d4954e3322f0a31dd757"
+    },
+    {
+      "path": "parameters/seed_999/m6_asymloss_v3_a2.5_Fold_3_preprocessors.joblib",
+      "bytes": 45206,
+      "sha256": "66acb443d376d51c0a6d37a89c34a29d8977d37e23ac13111ba5fed545f556e7"
+    },
+    {
+      "path": "saved_models/seed_100/m6_asymloss_a2.0_a2.0_Fold_1_Bi-LSTM.pt",
+      "bytes": 598809,
+      "sha256": "5b8f2d59b9f59697d29216cf71187c2504222100b13e5073be6c3543b94fe66c"
+    },
+    {
+      "path": "saved_models/seed_100/m6_asymloss_a2.0_a2.0_Fold_1_PatchTST.pt",
+      "bytes": 301350,
+      "sha256": "2db5d5cb56bd6e7c36b400d640888031fef6a9331d12f6211014b6bf7356d95a"
+    },
+    {
+      "path": "saved_models/seed_100/m6_asymloss_a2.0_a2.0_Fold_1_ST-GNN.pt",
+      "bytes": 106384,
+      "sha256": "195da4c75543abefe5d15052b32f26eda248390bae38abc81814f32b14f86842"
+    },
+    {
+      "path": "saved_models/seed_100/m6_asymloss_a2.0_a2.0_Fold_1_TFT.pt",
+      "bytes": 163885,
+      "sha256": "22c9de36bf0b8c27959f684b5e962f8232699690dc016aaafa0dbdcdd90a55e0"
+    },
+    {
+      "path": "saved_models/seed_100/m6_asymloss_a2.0_a2.0_Fold_2_Bi-LSTM.pt",
+      "bytes": 598809,
+      "sha256": "ae1f3ce7b5edf0b2976b3fd876a5182f7033de4aac8c2aa9298de0fb7ba83098"
+    },
+    {
+      "path": "saved_models/seed_100/m6_asymloss_a2.0_a2.0_Fold_2_PatchTST.pt",
+      "bytes": 301350,
+      "sha256": "8be1a356c9399706455faab140b5c318fbf978c2976c86d405712f1d152b9ca0"
+    },
+    {
+      "path": "saved_models/seed_100/m6_asymloss_a2.0_a2.0_Fold_2_ST-GNN.pt",
+      "bytes": 106384,
+      "sha256": "72bfc461007d32209031c61b674aacfb697ae1f34897fd235c2a02ce1a2f7dc4"
+    },
+    {
+      "path": "saved_models/seed_100/m6_asymloss_a2.0_a2.0_Fold_2_TFT.pt",
+      "bytes": 163885,
+      "sha256": "d3213a60d2c3cccee4ecad4c6e7a051023794a5dbea0cf6858673107e2809a31"
+    },
+    {
+      "path": "saved_models/seed_100/m6_asymloss_a2.0_a2.0_Fold_3_Bi-LSTM.pt",
+      "bytes": 598809,
+      "sha256": "f57661ecc2e5bd27616a565d27dd450b7f093a346620a2b7928a8a0719c7686e"
+    },
+    {
+      "path": "saved_models/seed_100/m6_asymloss_a2.0_a2.0_Fold_3_PatchTST.pt",
+      "bytes": 301350,
+      "sha256": "21c7a1033d41df62be75c0c808f0e592e187e82de25761d9a88254feb3ef37a3"
+    },
+    {
+      "path": "saved_models/seed_100/m6_asymloss_a2.0_a2.0_Fold_3_ST-GNN.pt",
+      "bytes": 106384,
+      "sha256": "9281d4975c63a7e261c6e619c8ab6389ab5f02fa78b79e3cda418a6e79aea9ec"
+    },
+    {
+      "path": "saved_models/seed_100/m6_asymloss_a2.0_a2.0_Fold_3_TFT.pt",
+      "bytes": 163885,
+      "sha256": "0f3601b8a76c400f9c3103d919299a2ee0c5eabeade017d626e9216acf5fca50"
+    },
+    {
+      "path": "saved_models/seed_100/m6_asymloss_v2_a1.5_Fold_1_Bi-LSTM.pt",
+      "bytes": 598757,
+      "sha256": "c0ffcef9eba11248e161a6b8852760085903b2043d3b94b2e43d50e4f1dbc05a"
+    },
+    {
+      "path": "saved_models/seed_100/m6_asymloss_v2_a1.5_Fold_1_PatchTST.pt",
+      "bytes": 301280,
+      "sha256": "96b9c03d9c4fdfb8fc6c5360e408be43675750c64da6038673fde190363d93f4"
+    },
+    {
+      "path": "saved_models/seed_100/m6_asymloss_v2_a1.5_Fold_1_ST-GNN.pt",
+      "bytes": 106346,
+      "sha256": "82bab88e79ae5068f361c0cf8e2846667839a305074e89e1439e93fa72065aa7"
+    },
+    {
+      "path": "saved_models/seed_100/m6_asymloss_v2_a1.5_Fold_1_TFT.pt",
+      "bytes": 163845,
+      "sha256": "942665b5ca037a3bcea0f6aa3946860c7752991e8bac8b814529409211b02651"
+    },
+    {
+      "path": "saved_models/seed_100/m6_asymloss_v2_a1.5_Fold_2_Bi-LSTM.pt",
+      "bytes": 598757,
+      "sha256": "84b6bebbd724595598858f8c090dfcbb81a6511b81268fc06ed3ffd69f2275ab"
+    },
+    {
+      "path": "saved_models/seed_100/m6_asymloss_v2_a1.5_Fold_2_PatchTST.pt",
+      "bytes": 301280,
+      "sha256": "20881e144cbdd5b7b8ee66ddf9dcfc7e70b583275a6c79c4fd10429175fb1e01"
+    },
+    {
+      "path": "saved_models/seed_100/m6_asymloss_v2_a1.5_Fold_2_ST-GNN.pt",
+      "bytes": 106346,
+      "sha256": "9d4370052573eb28fea1adb3f3807d2bcc1188e8a344f841cdb50e4c172ead1d"
+    },
+    {
+      "path": "saved_models/seed_100/m6_asymloss_v2_a1.5_Fold_2_TFT.pt",
+      "bytes": 163845,
+      "sha256": "53f2ad375b85a1d49f594301dfa84e05634915a286435393a1f0497789c3e148"
+    },
+    {
+      "path": "saved_models/seed_100/m6_asymloss_v2_a1.5_Fold_3_Bi-LSTM.pt",
+      "bytes": 598757,
+      "sha256": "740774bd37a26af1f65354050e2ac86e5b91d254ecdbf34b4b43fc2be9015a53"
+    },
+    {
+      "path": "saved_models/seed_100/m6_asymloss_v2_a1.5_Fold_3_PatchTST.pt",
+      "bytes": 301280,
+      "sha256": "805c277212ef1e0beb5a7efde7958e8be91e5524e2c0faf7c1d527f096d1d7fc"
+    },
+    {
+      "path": "saved_models/seed_100/m6_asymloss_v2_a1.5_Fold_3_ST-GNN.pt",
+      "bytes": 106346,
+      "sha256": "ca96284897371a10fe9cac2e27e6a6313c08507a12989eb8233e48d9eeb7be11"
+    },
+    {
+      "path": "saved_models/seed_100/m6_asymloss_v2_a1.5_Fold_3_TFT.pt",
+      "bytes": 163845,
+      "sha256": "8008660c7a730f89a6cee4e332ef279851820dcab824eb510d59319d125bba12"
+    },
+    {
+      "path": "saved_models/seed_100/m6_asymloss_v3_a2.5_Fold_1_Bi-LSTM.pt",
+      "bytes": 598757,
+      "sha256": "55c49101742396c05f68344a0f15ef1bdc9b5be2ea8b161563e5100684020012"
+    },
+    {
+      "path": "saved_models/seed_100/m6_asymloss_v3_a2.5_Fold_1_PatchTST.pt",
+      "bytes": 301280,
+      "sha256": "07c4b57e3a154315d3cfbcab13b6eda43a74793652b71d9cf43fe239bba7c618"
+    },
+    {
+      "path": "saved_models/seed_100/m6_asymloss_v3_a2.5_Fold_1_ST-GNN.pt",
+      "bytes": 106346,
+      "sha256": "b6c2f9f9d17f1f5e39a521646dd34c3211bb0fdd42360140b07da38897edc8e9"
+    },
+    {
+      "path": "saved_models/seed_100/m6_asymloss_v3_a2.5_Fold_1_TFT.pt",
+      "bytes": 163845,
+      "sha256": "b9cdfe31b3bde744719cd7c0f26fd8a7518466d8ffce3a1c02d2db8209386967"
+    },
+    {
+      "path": "saved_models/seed_100/m6_asymloss_v3_a2.5_Fold_2_Bi-LSTM.pt",
+      "bytes": 598757,
+      "sha256": "e777fc95897c1d145c1e60cabf636228955ac57e4832b891ec70be69b7dcec91"
+    },
+    {
+      "path": "saved_models/seed_100/m6_asymloss_v3_a2.5_Fold_2_PatchTST.pt",
+      "bytes": 301280,
+      "sha256": "f825c548fe7fe5e6cf7a94e0295766a5774a6c35a9afa1f544ae9e2dba726b9e"
+    },
+    {
+      "path": "saved_models/seed_100/m6_asymloss_v3_a2.5_Fold_2_ST-GNN.pt",
+      "bytes": 106346,
+      "sha256": "7b2c56ffda426a7d5b00099c17f31ac331df32cac21cd17576977f605d39a926"
+    },
+    {
+      "path": "saved_models/seed_100/m6_asymloss_v3_a2.5_Fold_2_TFT.pt",
+      "bytes": 163845,
+      "sha256": "82652e5e9306284099f897cfef92ca391ff9058764a74f4fa21d94f852d89522"
+    },
+    {
+      "path": "saved_models/seed_100/m6_asymloss_v3_a2.5_Fold_3_Bi-LSTM.pt",
+      "bytes": 598757,
+      "sha256": "f7344bb31038bc23cd6c2a643bb7f64b88eb61c98688d5f54179232588d32349"
+    },
+    {
+      "path": "saved_models/seed_100/m6_asymloss_v3_a2.5_Fold_3_PatchTST.pt",
+      "bytes": 301280,
+      "sha256": "dac0cb28754e4147cc653250addd1695857226b41a0d8d40a665dd541512b399"
+    },
+    {
+      "path": "saved_models/seed_100/m6_asymloss_v3_a2.5_Fold_3_ST-GNN.pt",
+      "bytes": 106346,
+      "sha256": "e023fd736b9f5c1e598839a737d0d4945ca842f7a9f8ebdc53a675127bf7ae82"
+    },
+    {
+      "path": "saved_models/seed_100/m6_asymloss_v3_a2.5_Fold_3_TFT.pt",
+      "bytes": 163845,
+      "sha256": "ceb9ea47a83beb9b7eeede5fbe9ebe61f13e855e5db194034b6d2f8b763ff9e6"
+    },
+    {
+      "path": "saved_models/seed_42/m6_asymloss_a2.0_a2.0_Fold_1_Bi-LSTM.pt",
+      "bytes": 598809,
+      "sha256": "55698185bf7c1a0f79e4267c177e02098698f0228ed2828c0a15850fad5a59d2"
+    },
+    {
+      "path": "saved_models/seed_42/m6_asymloss_a2.0_a2.0_Fold_1_PatchTST.pt",
+      "bytes": 301350,
+      "sha256": "2a28f3dc46131891f4b81905bb1aa3330941e4235a734ad8a1fa886cb9122fee"
+    },
+    {
+      "path": "saved_models/seed_42/m6_asymloss_a2.0_a2.0_Fold_1_ST-GNN.pt",
+      "bytes": 106384,
+      "sha256": "be7a4f59249732b73b265c744935e53e962f0cada2f62b43bff0fbfa4959fec6"
+    },
+    {
+      "path": "saved_models/seed_42/m6_asymloss_a2.0_a2.0_Fold_1_TFT.pt",
+      "bytes": 163885,
+      "sha256": "3154ce99e02839da2122ce88a7aa8202b5deb7da0e32501aa4aac4202e40dc28"
+    },
+    {
+      "path": "saved_models/seed_42/m6_asymloss_a2.0_a2.0_Fold_2_Bi-LSTM.pt",
+      "bytes": 598809,
+      "sha256": "204d574f855b34301d4397810884899cb4295e2dbeeb08e78b9ffd65dc52d714"
+    },
+    {
+      "path": "saved_models/seed_42/m6_asymloss_a2.0_a2.0_Fold_2_PatchTST.pt",
+      "bytes": 301350,
+      "sha256": "0f38fbd13d19f43efbad8bdd771136996cdcc4751d240de7bf739b7092ba7fd6"
+    },
+    {
+      "path": "saved_models/seed_42/m6_asymloss_a2.0_a2.0_Fold_2_ST-GNN.pt",
+      "bytes": 106384,
+      "sha256": "88dfaca56bbe5d087ca722223e581bab87970e451cd354e85d2fe93c79d6c53d"
+    },
+    {
+      "path": "saved_models/seed_42/m6_asymloss_a2.0_a2.0_Fold_2_TFT.pt",
+      "bytes": 163885,
+      "sha256": "24a4d6529aed0837277e602ad53b7ad2b6d4d1abcc8b3c8a0a9c858e257abfc4"
+    },
+    {
+      "path": "saved_models/seed_42/m6_asymloss_a2.0_a2.0_Fold_3_Bi-LSTM.pt",
+      "bytes": 598809,
+      "sha256": "bffba787bda41577c5add67c62a3410b45263605a57a5915342ea405491ad67a"
+    },
+    {
+      "path": "saved_models/seed_42/m6_asymloss_a2.0_a2.0_Fold_3_PatchTST.pt",
+      "bytes": 301350,
+      "sha256": "761f487ae572b5d9d870965d79a2b14e8aade520a6415410ea2e77edd80b0de2"
+    },
+    {
+      "path": "saved_models/seed_42/m6_asymloss_a2.0_a2.0_Fold_3_ST-GNN.pt",
+      "bytes": 106384,
+      "sha256": "f99ab4bfe2d75fb1422a2d9717f9ae6c02f52fb1d4112ddd142665f052345497"
+    },
+    {
+      "path": "saved_models/seed_42/m6_asymloss_a2.0_a2.0_Fold_3_TFT.pt",
+      "bytes": 163885,
+      "sha256": "34d962b9abc89c2127a92c61fceca36e32b7f1939230e561fbc980f2b931d5d5"
+    },
+    {
+      "path": "saved_models/seed_42/m6_asymloss_v2_a1.5_Fold_1_Bi-LSTM.pt",
+      "bytes": 598757,
+      "sha256": "f0708bec4d1b07c30b828f6f99a770c70de3d100cc7a9b8413faaba5f1fa1d16"
+    },
+    {
+      "path": "saved_models/seed_42/m6_asymloss_v2_a1.5_Fold_1_PatchTST.pt",
+      "bytes": 301280,
+      "sha256": "9db2bbfa40ee9fbd5fee03ad24e10fa1c62c9aa28e99b1d34ef01a4af02b9d3c"
+    },
+    {
+      "path": "saved_models/seed_42/m6_asymloss_v2_a1.5_Fold_1_ST-GNN.pt",
+      "bytes": 106346,
+      "sha256": "7643300cfceee5748d399f99216da0afcac96f2720d07fabce0d5bc70056c785"
+    },
+    {
+      "path": "saved_models/seed_42/m6_asymloss_v2_a1.5_Fold_1_TFT.pt",
+      "bytes": 163845,
+      "sha256": "327b9f51193c5d4cad7ddaf228fe5752808b72b200b4ed37076002e6f9c54370"
+    },
+    {
+      "path": "saved_models/seed_42/m6_asymloss_v2_a1.5_Fold_2_Bi-LSTM.pt",
+      "bytes": 598757,
+      "sha256": "f9eb780f5f0c5286834f0a6a10aaf95719607fceba5b209ebaa1719f34a74346"
+    },
+    {
+      "path": "saved_models/seed_42/m6_asymloss_v2_a1.5_Fold_2_PatchTST.pt",
+      "bytes": 301280,
+      "sha256": "5a5068e37fec1788a964d6b9bdd15f985a656cd6013ad488070a9d34710bfb60"
+    },
+    {
+      "path": "saved_models/seed_42/m6_asymloss_v2_a1.5_Fold_2_ST-GNN.pt",
+      "bytes": 106346,
+      "sha256": "4f407490d5035694338717ae8f02f03ddcc976284d453c1eafc6cd11fc061886"
+    },
+    {
+      "path": "saved_models/seed_42/m6_asymloss_v2_a1.5_Fold_2_TFT.pt",
+      "bytes": 163845,
+      "sha256": "4c3210b9d90394589a680df97ed5951dc3c64a637b6c5791d78112254e9b5329"
+    },
+    {
+      "path": "saved_models/seed_42/m6_asymloss_v2_a1.5_Fold_3_Bi-LSTM.pt",
+      "bytes": 598757,
+      "sha256": "c26688bc80a31ed58a51776198c45c32107b195f87cc2676cba55216f55e2e8a"
+    },
+    {
+      "path": "saved_models/seed_42/m6_asymloss_v2_a1.5_Fold_3_PatchTST.pt",
+      "bytes": 301280,
+      "sha256": "fca7bf52aae36a54af2250f0f3d2549a43e8002b49738c84bbd6cf23c03471dd"
+    },
+    {
+      "path": "saved_models/seed_42/m6_asymloss_v2_a1.5_Fold_3_ST-GNN.pt",
+      "bytes": 106346,
+      "sha256": "5a6391eec2367afbde5d84c8a260a04ec2b109471377ef567c57b61a8686042c"
+    },
+    {
+      "path": "saved_models/seed_42/m6_asymloss_v2_a1.5_Fold_3_TFT.pt",
+      "bytes": 163845,
+      "sha256": "a7a0d7de9b429e3e1e4c76b27c02240b22a2d1ef7fd2685e54ea7dec011e008f"
+    },
+    {
+      "path": "saved_models/seed_42/m6_asymloss_v3_a2.5_Fold_1_Bi-LSTM.pt",
+      "bytes": 598757,
+      "sha256": "b1aad87f8815315f8e12394cf0b68c88e2454027890a714c5a2d12af910d1d9b"
+    },
+    {
+      "path": "saved_models/seed_42/m6_asymloss_v3_a2.5_Fold_1_PatchTST.pt",
+      "bytes": 301280,
+      "sha256": "4cd8100f9715c4bb575ecf0d49c2c56c281306d15f5ac8ace0746d9246d0420e"
+    },
+    {
+      "path": "saved_models/seed_42/m6_asymloss_v3_a2.5_Fold_1_ST-GNN.pt",
+      "bytes": 106346,
+      "sha256": "f09f8c7a1c1589d488c38ecab612045378361f4070e251dca64c19498340d4d9"
+    },
+    {
+      "path": "saved_models/seed_42/m6_asymloss_v3_a2.5_Fold_1_TFT.pt",
+      "bytes": 163845,
+      "sha256": "3c7aeead37683c81094ae94689909aced6e6d23eb361904cc9af493c1ba7f816"
+    },
+    {
+      "path": "saved_models/seed_42/m6_asymloss_v3_a2.5_Fold_2_Bi-LSTM.pt",
+      "bytes": 598757,
+      "sha256": "1aabaf938749c047059017ddedc03563efc469ae45eb4828db348de4667876a4"
+    },
+    {
+      "path": "saved_models/seed_42/m6_asymloss_v3_a2.5_Fold_2_PatchTST.pt",
+      "bytes": 301280,
+      "sha256": "19432982b3526a7a0e31f20025feaf2ad091235f16dac2f7fdcfb7d3eb540479"
+    },
+    {
+      "path": "saved_models/seed_42/m6_asymloss_v3_a2.5_Fold_2_ST-GNN.pt",
+      "bytes": 106346,
+      "sha256": "e3e5e5e7f9c183314237d87f066bb78f385ed2fabbaed2c44aef068cd7fcf002"
+    },
+    {
+      "path": "saved_models/seed_42/m6_asymloss_v3_a2.5_Fold_2_TFT.pt",
+      "bytes": 163845,
+      "sha256": "36c4b292c93ebf5b613f0eb21e71e1f353721b8d97cb2724b2f786fd7ceb3296"
+    },
+    {
+      "path": "saved_models/seed_42/m6_asymloss_v3_a2.5_Fold_3_Bi-LSTM.pt",
+      "bytes": 598757,
+      "sha256": "210fe9129e053c9b63d78b9320ae83940870c12a0a666603532c3955a982c907"
+    },
+    {
+      "path": "saved_models/seed_42/m6_asymloss_v3_a2.5_Fold_3_PatchTST.pt",
+      "bytes": 301280,
+      "sha256": "510179d906149b182b1bfc36f71013e335dfe8467b3eac9509e11245703968aa"
+    },
+    {
+      "path": "saved_models/seed_42/m6_asymloss_v3_a2.5_Fold_3_ST-GNN.pt",
+      "bytes": 106346,
+      "sha256": "a1eab5c323e53c34d4abed7ac42b634fa4daa715207743933d437895367757c1"
+    },
+    {
+      "path": "saved_models/seed_42/m6_asymloss_v3_a2.5_Fold_3_TFT.pt",
+      "bytes": 163845,
+      "sha256": "56f180cea6a88d83bad93bc46cc34305d036e20884ce4c0c97c39fccb5f00618"
+    },
+    {
+      "path": "saved_models/seed_999/m6_asymloss_a2.0_a2.0_Fold_1_Bi-LSTM.pt",
+      "bytes": 598809,
+      "sha256": "17f9a83bab5b687c197a8a84a256ca9d2fc4c80818f63efe2614aca9c0f50409"
+    },
+    {
+      "path": "saved_models/seed_999/m6_asymloss_a2.0_a2.0_Fold_1_PatchTST.pt",
+      "bytes": 301350,
+      "sha256": "961feaa0e6bbb1bf7d7087d5d471d7c1b1f93d2e42c0ac430665d8c630fac789"
+    },
+    {
+      "path": "saved_models/seed_999/m6_asymloss_a2.0_a2.0_Fold_1_ST-GNN.pt",
+      "bytes": 106384,
+      "sha256": "5f9118ed9e06b94ec871df36412814d1850bbf608961f038e919bc241c6bc608"
+    },
+    {
+      "path": "saved_models/seed_999/m6_asymloss_a2.0_a2.0_Fold_1_TFT.pt",
+      "bytes": 163885,
+      "sha256": "4c97583b44b2ffd603cca8669a80f88d52908bbee2f8012350303b722fba69a9"
+    },
+    {
+      "path": "saved_models/seed_999/m6_asymloss_a2.0_a2.0_Fold_2_Bi-LSTM.pt",
+      "bytes": 598809,
+      "sha256": "b03f56c606abeab940343189efd957edbc506ad96627d60baba69b2cf52cb5e9"
+    },
+    {
+      "path": "saved_models/seed_999/m6_asymloss_a2.0_a2.0_Fold_2_PatchTST.pt",
+      "bytes": 301350,
+      "sha256": "9d56ce35ae072662dbe8e5bf2451009c6d7d554e8be476f9401a5693a78a9718"
+    },
+    {
+      "path": "saved_models/seed_999/m6_asymloss_a2.0_a2.0_Fold_2_ST-GNN.pt",
+      "bytes": 106384,
+      "sha256": "5e286a26511337cb9c963e28d18194924d96f4225211df0534a3cb9dbe830142"
+    },
+    {
+      "path": "saved_models/seed_999/m6_asymloss_a2.0_a2.0_Fold_2_TFT.pt",
+      "bytes": 163885,
+      "sha256": "84f8a58255070909a33f75286fc98d5c3d726f091963368d9bf7418753e207db"
+    },
+    {
+      "path": "saved_models/seed_999/m6_asymloss_a2.0_a2.0_Fold_3_Bi-LSTM.pt",
+      "bytes": 598809,
+      "sha256": "f9e113e1640c49f8dd4a58f27ba584acc1f87a7b061f128ea503b3f40d9911b1"
+    },
+    {
+      "path": "saved_models/seed_999/m6_asymloss_a2.0_a2.0_Fold_3_PatchTST.pt",
+      "bytes": 301350,
+      "sha256": "2b02ca1a892932d20b829414cfed65a69cd32fa955c609245390303dcb20f476"
+    },
+    {
+      "path": "saved_models/seed_999/m6_asymloss_a2.0_a2.0_Fold_3_ST-GNN.pt",
+      "bytes": 106384,
+      "sha256": "f530c8378ea6eb61b7aa579e03f784239341709ce77fc7f0f2490f5540f86b92"
+    },
+    {
+      "path": "saved_models/seed_999/m6_asymloss_a2.0_a2.0_Fold_3_TFT.pt",
+      "bytes": 163885,
+      "sha256": "617dfc7dea56973d2aa5b7cdea7572e36449060522683f7ca82967e38ef103d9"
+    },
+    {
+      "path": "saved_models/seed_999/m6_asymloss_v2_a1.5_Fold_1_Bi-LSTM.pt",
+      "bytes": 598757,
+      "sha256": "3910c66dfd3d403f5eaa9af17d8c726ea550f2614609aeaf36b349e054ae822a"
+    },
+    {
+      "path": "saved_models/seed_999/m6_asymloss_v2_a1.5_Fold_1_PatchTST.pt",
+      "bytes": 301280,
+      "sha256": "444648827c7b2e145f28f1f2a98a17d68abc334a78f4f4a2e19c3cee599221d1"
+    },
+    {
+      "path": "saved_models/seed_999/m6_asymloss_v2_a1.5_Fold_1_ST-GNN.pt",
+      "bytes": 106346,
+      "sha256": "fc2bb3b08ad00c10d24bc1afd46587a3a80a384bc88e8695b7267e6d894905c9"
+    },
+    {
+      "path": "saved_models/seed_999/m6_asymloss_v2_a1.5_Fold_1_TFT.pt",
+      "bytes": 163845,
+      "sha256": "43c57ea990332f099ea2585f771676e21e0caf8c29309451196b88bd23f25a95"
+    },
+    {
+      "path": "saved_models/seed_999/m6_asymloss_v2_a1.5_Fold_2_Bi-LSTM.pt",
+      "bytes": 598757,
+      "sha256": "6e7229f221900bce892668fb4aa9d1d58d2927e713990f8463f92b736d2445af"
+    },
+    {
+      "path": "saved_models/seed_999/m6_asymloss_v2_a1.5_Fold_2_PatchTST.pt",
+      "bytes": 301280,
+      "sha256": "6085935419656f2b7a877b192ae93f0e258a745abccd9f9d2a7943e47939dfea"
+    },
+    {
+      "path": "saved_models/seed_999/m6_asymloss_v2_a1.5_Fold_2_ST-GNN.pt",
+      "bytes": 106346,
+      "sha256": "b435c459c30b24a0f91c8de2f5515ace1d5d4e2fabad48503e3b062cedb4aa64"
+    },
+    {
+      "path": "saved_models/seed_999/m6_asymloss_v2_a1.5_Fold_2_TFT.pt",
+      "bytes": 163845,
+      "sha256": "0e3aac1497462ee10684c18cebdf114e0ad9b861e308214b99b63ebfac925f8d"
+    },
+    {
+      "path": "saved_models/seed_999/m6_asymloss_v2_a1.5_Fold_3_Bi-LSTM.pt",
+      "bytes": 598757,
+      "sha256": "59f78a9befbdb5a950f339514580372e75eb7d84c9df3f82572e48abec4bbd52"
+    },
+    {
+      "path": "saved_models/seed_999/m6_asymloss_v2_a1.5_Fold_3_PatchTST.pt",
+      "bytes": 301280,
+      "sha256": "4754479ce2561978cc1362be6da1dcdb721e81c65a0cda68aa2b0d3c881c5fc0"
+    },
+    {
+      "path": "saved_models/seed_999/m6_asymloss_v2_a1.5_Fold_3_ST-GNN.pt",
+      "bytes": 106346,
+      "sha256": "2310cd27314448abfeeaab7110b770745d10f6846f8ce0b8fbc984942b7abaea"
+    },
+    {
+      "path": "saved_models/seed_999/m6_asymloss_v2_a1.5_Fold_3_TFT.pt",
+      "bytes": 163845,
+      "sha256": "ba17454d5ae0b70715e16ee9ff9df2d0540109d4384523489e77f17dec2c8788"
+    },
+    {
+      "path": "saved_models/seed_999/m6_asymloss_v3_a2.5_Fold_1_Bi-LSTM.pt",
+      "bytes": 598757,
+      "sha256": "0b203a4369a490195679f29ff1d03a8aae5163de6554ece07023f80f6583f103"
+    },
+    {
+      "path": "saved_models/seed_999/m6_asymloss_v3_a2.5_Fold_1_PatchTST.pt",
+      "bytes": 301280,
+      "sha256": "fa89d2ac0c434c5293eca1abe95b1443000f637de25ab55ed585a6ba4abf32b6"
+    },
+    {
+      "path": "saved_models/seed_999/m6_asymloss_v3_a2.5_Fold_1_ST-GNN.pt",
+      "bytes": 106346,
+      "sha256": "597ee8be6c15cface93b29f4945a21f34097355314d971dea1df9c92403e87ec"
+    },
+    {
+      "path": "saved_models/seed_999/m6_asymloss_v3_a2.5_Fold_1_TFT.pt",
+      "bytes": 163845,
+      "sha256": "c4a83a5cb3f03c5cd52c8c20043f2fd793e09a0c0b9eec81736fdaeadf0b9c9b"
+    },
+    {
+      "path": "saved_models/seed_999/m6_asymloss_v3_a2.5_Fold_2_Bi-LSTM.pt",
+      "bytes": 598757,
+      "sha256": "827f1d1022a9d5c88a5d7719aa6c623231269947953f6574b75656d1fd437236"
+    },
+    {
+      "path": "saved_models/seed_999/m6_asymloss_v3_a2.5_Fold_2_PatchTST.pt",
+      "bytes": 301280,
+      "sha256": "4ed8d3e8a527cd3b06b9848bd4568f1d70526b1fa570be98830b6e4cd2affb68"
+    },
+    {
+      "path": "saved_models/seed_999/m6_asymloss_v3_a2.5_Fold_2_ST-GNN.pt",
+      "bytes": 106346,
+      "sha256": "887825356afd8d6f09f07291a0ac2523f30278fc614668638c07ce65d4eb7776"
+    },
+    {
+      "path": "saved_models/seed_999/m6_asymloss_v3_a2.5_Fold_2_TFT.pt",
+      "bytes": 163845,
+      "sha256": "2d8d3a52998db3bfd877af14f4bd6af0a0a3de32b6080fbc50d05888913857a3"
+    },
+    {
+      "path": "saved_models/seed_999/m6_asymloss_v3_a2.5_Fold_3_Bi-LSTM.pt",
+      "bytes": 598757,
+      "sha256": "1ec63194bc4d41c95b286c5a6abfc0f366e0661be275895430f49e5ad649768b"
+    },
+    {
+      "path": "saved_models/seed_999/m6_asymloss_v3_a2.5_Fold_3_PatchTST.pt",
+      "bytes": 301280,
+      "sha256": "64667892a552ab3e8c66ed736aae347657da858e331707ac332139114b113a6a"
+    },
+    {
+      "path": "saved_models/seed_999/m6_asymloss_v3_a2.5_Fold_3_ST-GNN.pt",
+      "bytes": 106346,
+      "sha256": "b4675d870d50bed83169bce0b7668582498b6b124eae3285e75250b960490f13"
+    },
+    {
+      "path": "saved_models/seed_999/m6_asymloss_v3_a2.5_Fold_3_TFT.pt",
+      "bytes": 163845,
+      "sha256": "8e7dbda8d82d2230d40a937bea22dff33bbc519a7a0e9a873f6b6150fd0c9ed8"
+    }
+  ]
+}

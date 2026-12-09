@@ -1,8 +1,8 @@
 {
   "version_dir": "01_ban_tho_18_thuoc_tinh",
-  "n_train": 209615498,
-  "dummy_median_h": 91.805,
-  "nonfinite_filled_tr": 16045691,
+  "n_train": 161303132,
+  "dummy_median_h": 70.815,
+  "nonfinite_filled_tr": 10725543,
   "nonfinite_filled_te": 3284418,
-  "elapsed_sec": 107.52
+  "elapsed_sec": 83.36
 }

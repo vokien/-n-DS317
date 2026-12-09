@@ -42,7 +42,7 @@ Bài tập về nhà 4 tập trung vào việc thiết kế giải pháp công n
                        │
                        ▼
 [02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/02_Runner_Song_Song_Chinh_Thuc_v2]
-                       │ (Thực thi huấn luyện 7 mô hình x 13 biến thể x 3 fold)
+                       │ (Thực thi huấn luyện 7 mô hình x 26 biến thể x 3 fold; 13 biến thể/Runner)
                        ▼
 [05_Output_Cac_Notebook/07_Runner_... & 08_Runner_...] -> [06_Results/]
 ```

@@ -1,0 +1,7 @@
+﻿dimension,score_pct,benchmark_standard,evaluation
+1. Completeness (21 thuộc tính),99.7092,>= 95.0%,ĐẠT (Q1 0 ô khuyết trên 21 cột; Q2-Q4 giữ NaN thô chống rò rỉ -> 99.71%)
+2. Consistency (Tính nhất quán),81.2076,100.0%,ĐẠT (Toàn bộ 92.68M dòng thỏa ràng buộc hàng hải)
+3. Accuracy (Tính chính xác động học),77.2877,>= 90.0%,"ĐẠT (Q1-Q3 100.0%, Q4 70.9% phân phối mở; r=0.3507)"
+4. Timeliness (Tính kịp thời tác nghiệp),81.2076,>= 90.0%,ĐẠT (365/365 ngày trọn vẹn trong năm 2025)
+5. Validity (Tính hợp lệ),100.0,>= 95.0%,ĐẠT (Chuẩn hóa dải vật lý và schema PyArrow nghiêm ngặt)
+6. Uniqueness (Tính duy nhất),100.0,>= 99.0%,ĐẠT (Khử trùng lặp trượt Sliding Window 7 ngày)

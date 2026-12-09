@@ -167,22 +167,22 @@ Khác với bài toán dự báo ETA (đơn vị: giờ), thí nghiệm **Mask-a
 
 | Thuộc tính | Chiến lược | `MAE_mean` (m) | `MAE_std` (m) | `RMSE_mean` (m) | `RMSE_std` (m) |
 | :--- | :--- | :---: | :---: | :---: | :---: |
-| `draft` | **`cascade_3level`** | **1.1066** | 0.0137 | **1.6641** | 0.0238 |
-| `draft` | `type_min30` | 1.7409 | 0.0191 | 2.3115 | 0.0261 |
-| `draft` | `group` | 1.9429 | 0.0213 | 2.4819 | 0.0280 |
-| `draft` | `global` | 1.9442 | 0.0215 | 2.4793 | 0.0279 |
-| `draft` | `zero` | 9.1273 | 0.0205 | 9.4572 | 0.0215 |
-| `length` | **`cascade_3level`** | **7.0706** | 0.2936 | **24.6253** | 0.7714 |
-| `length` | `type_min30` | 42.0505 | 0.4669 | 60.2855 | 0.5396 |
-| `length` | `group` | 49.1388 | 0.4650 | 68.5434 | 0.5105 |
-| `length` | `global` | 50.2464 | 0.4634 | 67.9146 | 0.5313 |
-| `length` | `zero` | 217.7869 | 0.5768 | 227.3555 | 0.5796 |
-| `width` | **`cascade_3level`** | **0.9837** | 0.0457 | **3.4945** | 0.1251 |
-| `width` | `type_min30` | 5.8873 | 0.0717 | 8.2469 | 0.0731 |
-| `width` | `group` | 6.2909 | 0.0762 | 8.7656 | 0.0709 |
-| `width` | `global` | 6.2909 | 0.0762 | 8.7656 | 0.0709 |
-| `width` | `zero` | 32.7209 | 0.1053 | 33.8669 | 0.1093 |
+| `draft` | **`cascade_3level`** | **1.0601** | 0.0158 | **1.5758** | 0.0236 |
+| `draft` | `type_min30` | 1.6909 | 0.0178 | 2.2396 | 0.0236 |
+| `draft` | `group` | 1.8843 | 0.0176 | 2.4055 | 0.0215 |
+| `draft` | `global` | 1.8857 | 0.0177 | 2.4029 | 0.0214 |
+| `draft` | `zero` | 8.9389 | 0.0215 | 9.2562 | 0.0227 |
+| `length` | **`cascade_3level`** | **7.3964** | 0.2977 | **24.9425** | 0.6947 |
+| `length` | `type_min30` | 42.0608 | 0.5924 | 60.2209 | 0.7551 |
+| `length` | `group` | 48.5986 | 0.5527 | 67.6371 | 0.6012 |
+| `length` | `global` | 50.2317 | 0.5359 | 67.3899 | 0.5998 |
+| `length` | `zero` | 214.7378 | 0.7019 | 224.5125 | 0.7356 |
+| `width` | **`cascade_3level`** | **1.0374** | 0.0462 | **3.4762** | 0.0928 |
+| `width` | `type_min30` | 5.9251 | 0.0716 | 8.1887 | 0.0818 |
+| `width` | `group` | 6.2669 | 0.0682 | 8.6645 | 0.0655 |
+| `width` | `global` | 6.2669 | 0.0682 | 8.6645 | 0.0655 |
+| `width` | `zero` | 32.1043 | 0.0680 | 33.2528 | 0.0688 |
 
 *Nguồn:* `05_Output_Cac_Notebook/06_DS317_Tong_Hop_Xuat_So_Lieu_BTVN/IMPUTE_BENCHMARK/table_6_1_mask_recover.csv` (đối chiếu khớp Bảng 2.2a trong `03_Bao_Cao_Va_Ket_Qua_Thuc_Nghiem/Tong_Hop_Ket_Qua_Thuc_Nghiem_Ablation_7_Module.md`).
 
-- **Nhận xét tách bạch giữa hai nhóm kết quả M2:** Chiến lược `cascade_3level` vượt trội rất lớn ở bài toán khôi phục kích thước thân vỏ (giảm MAE từ `42.05m -> 7.07m` ở `length`, `5.89m -> 0.98m` ở `width`, và `1.74m -> 1.11m` ở `draft` so với `type_min30`). Tuy nhiên, khi đưa các biến thể điền khuyết động (`V1..V4`) vào bài toán dự báo ETA trên Engine v2, mức cải thiện MAE theo giờ khá khiêm tốn trên GBDT và `ST-GNN` (tốt nhất `-0.4607h` ở `All` và `-0.7516h` ở `LE_168h`), đồng thời làm tăng MAE trên `Bi-LSTM`, `PatchTST` và một số cấu hình `TFT`. Do chưa có kết quả kiểm định thống kê (`p-value`) cho các cặp B0 vs M2, các mức chênh lệch ETA nhỏ này chỉ được xem là xu hướng thực nghiệm quan sát được và cần được kiểm chứng thêm ở bước kiểm định thống kê của nhóm.
+- **Nhận xét tách bạch giữa hai nhóm kết quả M2:** Chiến lược `cascade_3level` vượt trội rất lớn ở bài toán khôi phục kích thước thân vỏ (giảm MAE từ `42.06m -> 7.40m` ở `length`, `5.93m -> 1.04m` ở `width`, và `1.69m -> 1.06m` ở `draft` so với `type_min30`). Tuy nhiên, khi đưa các biến thể điền khuyết động (`V1..V4`) vào bài toán dự báo ETA trên Engine v2, mức cải thiện MAE theo giờ khá khiêm tốn trên GBDT và `ST-GNN` (tốt nhất `-0.4607h` ở `All` và `-0.7516h` ở `LE_168h`), đồng thời làm tăng MAE trên `Bi-LSTM`, `PatchTST` và một số cấu hình `TFT`. Do chưa có kết quả kiểm định thống kê (`p-value`) cho các cặp B0 vs M2, các mức chênh lệch ETA nhỏ này chỉ được xem là xu hướng thực nghiệm quan sát được và cần được kiểm chứng thêm ở bước kiểm định thống kê của nhóm.

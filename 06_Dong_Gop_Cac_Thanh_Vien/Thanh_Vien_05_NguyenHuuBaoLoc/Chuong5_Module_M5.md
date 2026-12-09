@@ -56,7 +56,7 @@ Bốn đặc trưng bị loại đầu tiên đều là biến rời rạc ít g
 
 | Mô hình | B0 (h) | `S1_mi16_raw` | `S2_mi12_raw` | `T1_all20_log1p` | `ST1_mi16_log1p` | `ST2_mi12_log1p` |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|
-| CatBoost | 24.89 | -0.21 (2/3) | -0.23 (2/3) | -3.19 (3/3) | -3.18 (3/3) | -3.22 (3/3) |
+| CatBoost | 24.89 | -0.12 (2/3) | -0.04 (2/3) | -3.19 (3/3) | -3.12 (3/3) | -3.09 (3/3) |
 | LightGBM | 24.70 | +0.08 (0/3) | +0.06 (1/3) | -2.87 (3/3) | -2.83 (3/3) | -2.96 (3/3) |
 | XGBoost | 24.35 | -0.03 (1/3) | -0.02 (2/3) | -2.71 (3/3) | -2.57 (3/3) | -2.52 (3/3) |
 | Bi-LSTM | 23.90 | +0.17 (0/3) | +0.20 (2/3) | -0.59 (2/3) | -1.47 (3/3) | -0.87 (2/3) |
@@ -69,8 +69,8 @@ Bốn đặc trưng bị loại đầu tiên đều là biến rời rạc ít g
 | Mô hình | Biến thể | MAE All | RMSE All | R² All | MBE All | Dự báo sớm % | Within ±3h % | MAE ≤168h | MBE ≤168h | MAE >168h |
 |---|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | CatBoost | `B0_all20_raw` | 113.75 | 272.75 | 0.020 | -92.67 | 49.81 | 11.54 | 24.89 | -1.19 | 439.99 |
-| CatBoost | `T1_all20_log1p` | 113.18 | 276.56 | -0.006 | -100.08 | 55.26 | 21.15 | 21.70 | -7.17 | 448.78 |
-| CatBoost | `ST2_mi12_log1p` | 113.01 | 276.45 | -0.005 | -99.75 | 55.13 | 21.20 | 21.67 | -7.12 | 448.06 |
+| CatBoost | `T1_all20_log1p` | 113.44 | 276.99 | -0.010 | -100.52 | 55.13 | 20.91 | 21.70 | -7.28 | 450.00 |
+| CatBoost | `ST2_mi12_log1p` | 113.37 | 276.97 | -0.009 | -100.19 | 55.04 | 20.87 | 21.81 | -7.11 | 449.19 |
 | LightGBM | `B0_all20_raw` | 113.94 | 273.79 | 0.014 | -93.53 | 48.88 | 12.07 | 24.70 | -1.92 | 441.32 |
 | LightGBM | `T1_all20_log1p` | 113.80 | 277.68 | -0.015 | -100.91 | 54.96 | 21.02 | 21.83 | -7.31 | 451.23 |
 | LightGBM | `ST2_mi12_log1p` | 113.62 | 277.63 | -0.014 | -100.92 | 55.06 | 21.07 | 21.74 | -7.35 | 450.65 |
@@ -88,21 +88,21 @@ Bốn đặc trưng bị loại đầu tiên đều là biến rời rạc ít g
 
 **(a) Chọn lọc MI không cải thiện độ chính xác, nhưng cho phép rút gọn mô hình.** Ở hai biến thể giữ nhãn gốc (`S1`, `S2`), mức thay đổi MAE tầng `LE_168h` hầu hết nhỏ hơn 1 h và đổi dấu giữa các fold (Bảng 5.M5.2). Ngoại lệ duy nhất ổn định là `ST-GNN S1` (-0.99 h, 3/3 fold). Như vậy dữ liệu **không ủng hộ** giả thuyết H1 theo hướng "chọn lọc làm mô hình tốt hơn", nhưng ủng hộ hướng "loại bớt mà không mất độ chính xác": với ba mô hình GBDT, `S2` bỏ 8/20 đặc trưng (40%) mà MAE tầng `LE_168h` chỉ đổi trong khoảng ±0.25 h. Lợi ích thực tế của `S2` là mô hình gọn hơn, ít phụ thuộc vào các trường AIS hay thiếu (`width`, `cargo`), và dễ giải thích hơn.
 
-**(b) `log1p` cải thiện tầng `LE_168h` một cách ổn định trên 5/7 mô hình.** Cả ba biến thể có `log1p` đều giảm MAE tầng `LE_168h` ở **cả 3 fold** đối với CatBoost, LightGBM, XGBoost, TFT và ST-GNN. Mức giảm từ -1.55 h đến -3.22 h, tương đương 6-13%. Các kết quả tốt nhất:
+**(b) `log1p` cải thiện tầng `LE_168h` một cách ổn định trên 5/7 mô hình.** Cả ba biến thể có `log1p` đều giảm MAE tầng `LE_168h` ở **cả 3 fold** đối với CatBoost, LightGBM, XGBoost, TFT và ST-GNN. Mức giảm từ -1.55 h đến -3.19 h, tương đương 6-13%. Các kết quả tốt nhất:
 - `T1_all20_log1p` + XGBoost: **21.64 h** (-2.71 h, -11.1% so với B0);
-- `ST2_mi12_log1p` + CatBoost: **21.67 h** (-3.22 h, -12.9%);
+- `T1_all20_log1p` + CatBoost: **21.70 h** (-3.19 h, -12.8%; bản rút gọn `ST2_mi12_log1p` đạt **21.81 h**, -3.09 h, -12.4%);
 - `ST2_mi12_log1p` + LightGBM: **21.74 h** (-2.96 h, -12.0%).
 
-Tỉ lệ dự báo nằm trong ±3 h (`Within_3h`) gần như tăng gấp đôi ở GBDT (từ 11.5-14.7% lên 21.0-22.1%). Với Bi-LSTM và PatchTST, tác động không nhất quán giữa các fold nên không thể kết luận. Giả thuyết H2 được ủng hộ cho nhóm GBDT, TFT và ST-GNN.
+Tỉ lệ dự báo nằm trong ±3 h (`Within_3h`) gần như tăng gấp đôi ở GBDT (từ 11.5-14.7% lên 20.9-22.0%). Với Bi-LSTM và PatchTST, tác động không nhất quán giữa các fold nên không thể kết luận. Giả thuyết H2 được ủng hộ cho nhóm GBDT, TFT và ST-GNN.
 
 **(c) Cái giá phải trả nằm ở đuôi dài và ở độ chệch.** Bảng 5.M5.3 cho thấy cùng một thay đổi kéo theo các tác động sau:
-- MBE toàn tập giảm thêm khoảng 5-8 h (ví dụ CatBoost từ -92.67 h xuống -100.08 h); MBE tầng `LE_168h` chuyển từ khoảng -1 đến -2 h sang khoảng -7 h;
+- MBE toàn tập giảm thêm khoảng 5-8 h (ví dụ CatBoost từ -92.67 h xuống -100.52 h ở `T1` và -100.19 h ở `ST2`); MBE tầng `LE_168h` chuyển từ khoảng -1 đến -2 h sang khoảng -7 h;
 - tỉ lệ dự báo sớm tăng 4-7 điểm phần trăm;
 - MAE tầng `GT_168h` tăng 5-14 h; RMSE toàn tập tăng 1.5-6.6 h; R² toàn tập về xấp xỉ 0 (từ -0.041 đến 0.015).
 
 Cơ chế giải thích như sau. Tối ưu MSE trên không gian log là ước lượng E[log(1 + Y) | X], nên dự báo đổi ngược exp(E[log(1 + Y) | X]) - 1 gần với một **trung bình nhân có điều kiện**. Theo bất đẳng thức Jensen cho hàm lồi exp, **E[exp(Z)] ≥ exp(E[Z])**, nên giá trị này **không lớn hơn** kỳ vọng E[Y | X]. Do đó mô hình có xu hướng dự báo thấp, và lệch càng nhiều khi phương sai có điều kiện càng lớn, tức là đúng ở các hành trình dài, chờ neo của tầng `GT_168h`. Ngược lại, với phần lớn dữ liệu tầng `LE_168h`, dự báo kiểu "trung bình nhân" nằm gần trung vị hơn trung bình cộng, mà trung vị chính là nghiệm tối ưu của MAE. Điều này giải thích vì sao MAE tầng `LE_168h` giảm trong khi RMSE và MBE toàn tập xấu đi.
 
-> *Ghi chú hiệu đính:* Mục M5 trong `Tong_Hop_Ket_Qua_Thuc_Nghiem_Ablation_7_Module.md` đang viết bất đẳng thức theo chiều ngược lại ("E[exp(ẑ)] - 1 < exp(E[ẑ]) - 1"). Chiều đúng là E[exp(Z)] ≥ exp(E[Z]); kết luận định tính (dự báo bị kéo xuống) vẫn đúng. Đề nghị sửa khi ghép báo cáo.
+> *Ghi chú hiệu đính:* Bất đẳng thức Jensen tại Mục M5 trong `Tong_Hop_Ket_Qua_Thuc_Nghiem_Ablation_7_Module.md` đã được sửa lại đúng chiều $\exp(\mathbb{E}[\hat{z}]) - 1 \le \mathbb{E}[\exp(\hat{z})] - 1$.
 
 Có thể giảm độ chệch khi đổi ngược bằng ước lượng "smearing" [duan1983smearing]: nhân dự báo với trung bình của exp(phần dư) trên tập hiệu chỉnh. Tuy nhiên cách này đẩy toàn bộ dự báo lên, nên có thể làm mất một phần lợi ích ở tầng `LE_168h`. Thí nghiệm hiện tại **chưa** kiểm tra phương án này.
 
@@ -110,7 +110,7 @@ Có thể giảm độ chệch khi đổi ngược bằng ước lượng "smear
 
 ## 5.5.6. Kết luận và khuyến nghị
 
-1. **Cho điều phối cầu bến trong 7 ngày (tầng `LE_168h`):** dùng `log1p` với GBDT, cụ thể `ST2_mi12_log1p` (CatBoost hoặc LightGBM) hoặc `T1_all20_log1p` (XGBoost). MAE giảm còn 21.6-21.7 h, ổn định ở cả 3 fold. Nên chọn `ST2` khi muốn mô hình gọn (12 đặc trưng).
+1. **Cho điều phối cầu bến trong 7 ngày (tầng `LE_168h`):** dùng `log1p` với GBDT, cụ thể `T1_all20_log1p` (`XGBoost`, `CatBoost`) hoặc `ST2_mi12_log1p` (`LightGBM`, `CatBoost`). MAE giảm còn 21.6-21.8 h, ổn định ở cả 3 fold. Nên chọn `ST2` khi muốn mô hình gọn (12 đặc trưng).
 2. **Cho dự báo toàn cục có cả hành trình dài (`GT_168h`):** giữ nhãn gốc. `log1p` làm tăng độ chệch âm và sai số đuôi.
 3. **Chọn lọc MI:** dùng như công cụ rút gọn (`S2` bỏ 40% đặc trưng mà không mất độ chính xác ở GBDT), không phải công cụ tăng độ chính xác.
 

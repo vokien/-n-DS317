@@ -31,7 +31,7 @@ Mô hình Ridge Regression huấn luyện trên tập thô complete-case đóng 
 
 | STT | Tên tệp tin | Phân loại | Định dạng | Nội dung và Ý nghĩa |
 | :-: | :--- | :---: | :---: | :--- |
-| 1 | `results/benchmark_results_raw_complete_case.csv` | **Số liệu** | CSV | Ghi nhận chi tiết kết quả đo lỗi: $MAE = 43.12h$, $RMSE = 88.54h$, $R^2 = 0.124$ trên tập thô complete-case làm mốc so sánh tối thiểu. |
+| 1 | `results/benchmark_results_raw_complete_case.csv` | **Số liệu** | CSV | Ghi nhận chi tiết kết quả đo lỗi trên tập thô complete-case ($N_{\text{test}} = 44,348,487$): `Dummy_Median_RawCC` ($MAE = 152.09h$, $RMSE = 288.99h$, $R^2 = -0.0598$) và `Ridge_Alpha1_RawCC` ($MAE = 175.34h$, $RMSE = 280.74h$, $R^2 = -0.0001$) làm mốc so sánh tối thiểu. |
 | 2 | `parameters/raw_baseline_metadata.json` | **Tham số** | JSON | Lưu trữ cấu hình siêu tham số: hệ số điều chuẩn $\alpha = 1.0$, danh sách đặc trưng đầu vào, thời gian huấn luyện và phiên bản scikit-learn. |
 | 3 | `parameters/scaler_readable.csv` | **Tham số** | CSV | Bảng tra cứu trực quan các hệ số chuẩn hóa $mean$ và $scale$ của từng thuộc tính. |
 | 4 | `saved_models/ridge_raw_cc_model.joblib` | **Trọng số** | Joblib | Tệp nhị phân lưu trữ toàn bộ trạng thái trọng số hệ số góc ($\beta$) và hệ số chặn ($intercept$) của mô hình Ridge đã huấn luyện. |

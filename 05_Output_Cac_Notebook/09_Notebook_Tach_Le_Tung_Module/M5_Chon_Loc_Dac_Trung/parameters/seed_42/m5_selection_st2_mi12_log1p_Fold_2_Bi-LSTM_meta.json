@@ -1,0 +1,159 @@
+{
+  "engine_version": "v2.1_3seeds_export",
+  "seed": 42,
+  "experiment": "M5_Selection",
+  "variant": "ST2_mi12_log1p",
+  "slug": "m5_selection_st2_mi12_log1p",
+  "fold": "Fold_2",
+  "train_quarters": [
+    "Q1",
+    "Q2"
+  ],
+  "eval_quarter": "Q3",
+  "model": "Bi-LSTM",
+  "format": "pytorch_pt",
+  "device_used": "cuda",
+  "weight_relpath": "saved_models/seed_42/m5_selection_st2_mi12_log1p_Fold_2_Bi-LSTM.pt",
+  "preprocessor_relpath": "parameters/seed_42/m5_selection_st2_mi12_log1p_Fold_2_preprocessors.joblib",
+  "eval_meta_relpath": "detailed_predictions/seed_42/eval_meta_m5_selection_st2_mi12_log1p_Fold_2.parquet",
+  "prediction_relpath": "detailed_predictions/seed_42/m5_selection_st2_mi12_log1p_Fold_2_Bi-LSTM.parquet",
+  "num_features": 12,
+  "feature_cols": [
+    "longitude",
+    "latitude",
+    "sog",
+    "heading_sin",
+    "heading_cos",
+    "length",
+    "draft",
+    "Area_Proxy",
+    "Volume_Proxy",
+    "berth_lon",
+    "berth_lat",
+    "Dist_To_Berth_NM"
+  ],
+  "target_mode": "log1p",
+  "smearing_factor": 1.0,
+  "init_score_base": 0.0,
+  "base_score": null,
+  "best_iteration": null,
+  "loss_type": "quad",
+  "asym_alpha": 0.0,
+  "is_custom_objective": false,
+  "conformal_q90": {
+    "m7_class": "Module7ClusteringIntervals",
+    "alpha_interval": 0.1,
+    "q_low": -26.667193031311033,
+    "q_high": 1002.1908686876297
+  },
+  "hyperparameters": {
+    "epochs": 15,
+    "batch_size": 512,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "patience": 3,
+    "seq_len": 12,
+    "max_windows": 250000,
+    "seed": 42
+  },
+  "preprocessor_summary": {
+    "m2_class": "Module2Imputer",
+    "m2_flags": {
+      "use_cross_angle": false,
+      "use_traj_interp": false,
+      "use_hull_geometry": false
+    },
+    "m5_class": "M5_ST2_mi12_log1p",
+    "m5_k_features": 12,
+    "m5_target_transform": "log1p",
+    "m8_class": "Module8ClusterEnrichment",
+    "m8_output_features": [],
+    "feature_cols": [
+      "longitude",
+      "latitude",
+      "sog",
+      "heading_sin",
+      "heading_cos",
+      "length",
+      "draft",
+      "Area_Proxy",
+      "Volume_Proxy",
+      "berth_lon",
+      "berth_lat",
+      "Dist_To_Berth_NM"
+    ],
+    "m2_global_medians": {
+      "length": 200.0,
+      "width": 32.0,
+      "draft": 9.0
+    }
+  },
+  "split_rows": {
+    "fit": 3790168,
+    "val_clean": 550823,
+    "val_cal": 746847,
+    "eval_ref": 3632498,
+    "eval_ref_trips": 2500,
+    "eval": 3632498,
+    "eval_trips": 2500
+  },
+  "train_sec": 66.03,
+  "sanity_metrics": {
+    "All_MAE_hours": 123.5157,
+    "All_RMSE_hours": 290.1667,
+    "LE168_MAE_hours": 21.9957,
+    "LE168_R2": 0.0504,
+    "LE168_PICP_90_pct": 92.7512,
+    "LE168_MPIW_hours": 1019.9871,
+    "LE168_Underprediction_pct": 50.5215,
+    "GT168_MAE_hours": 455.3787
+  },
+  "dl_arch": "Bi-LSTM",
+  "dl_in_dim": 12,
+  "dl_seq_len": 12,
+  "dl_best_val_score": 0.36240527033805847,
+  "dl_scaler": {
+    "fit_meds": {
+      "longitude": -84.8146743774414,
+      "latitude": 32.56085205078125,
+      "sog": 11.600000381469727,
+      "heading_sin": -0.10452843457460403,
+      "heading_cos": 0.12186914682388306,
+      "length": 199.0,
+      "draft": 8.899999618530273,
+      "Area_Proxy": 6304.0,
+      "Volume_Proxy": 57408.0,
+      "berth_lon": -90.22315216064453,
+      "berth_lat": 32.88874816894531,
+      "Dist_To_Berth_NM": 175.58241271972656
+    },
+    "mean_v": [
+      -92.70022583007812,
+      33.37855529785156,
+      11.313721656799316,
+      -0.07124079763889313,
+      0.07809137552976608,
+      213.8285369873047,
+      9.127835273742676,
+      7485.62158203125,
+      75133.890625,
+      -93.94080352783203,
+      34.665035247802734,
+      325.718505859375
+    ],
+    "std_v": [
+      19.696575164794922,
+      7.417824745178223,
+      4.098341941833496,
+      0.6922001838684082,
+      0.7139225602149963,
+      64.57997131347656,
+      2.413384437561035,
+      4012.826171875,
+      55201.1484375,
+      18.245412826538086,
+      7.212872505187988,
+      369.9374084472656
+    ]
+  }
+}

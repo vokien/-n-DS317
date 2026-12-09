@@ -1,12 +1,10 @@
-# Kết Quả Thực Nghiệm Module M8: Làm Giàu Cụm & Chuỗi Thời Gian (`M8_Lam_Giau_Cum_Chuoi_Thoi_Gian/`)
+# Kết Quả Thực Nghiệm Module M8 (3 Seeds): Làm Giàu Cụm & Chuỗi Thời Gian (`M8_Lam_Giau_Cum_Chuoi_Thoi_Gian/`)
 
-Thư mục lưu trữ toàn bộ kết quả chạy chính thức trên Kaggle GPU T4 từ notebook [`DS317_Thuc_Nghiem_M8_Lam_Giau_Cum_Chuoi_Thoi_Gian.ipynb`](../../../02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/03_Notebook_Tach_Le_Tung_Module/DS317_Thuc_Nghiem_M8_Lam_Giau_Cum_Chuoi_Thoi_Gian.ipynb) (Engine v2, bộ dữ liệu `03_ban_tien_xu_ly_27_thuoc_tinh`, `5` biến thể × `7` mô hình × `3` Fold Expanding Window = `105` lượt chạy).
+Thư mục lưu trữ toàn bộ kết quả chạy **3 seed (`42, 100, 999`)** từ notebook [`DS317_Thuc_Nghiem_M8_Lam_Giau_Cum_Chuoi_Thoi_Gian_3Seeds.ipynb`](../../../02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/03_Notebook_Tach_Le_Tung_Module/DS317_Thuc_Nghiem_M8_Lam_Giau_Cum_Chuoi_Thoi_Gian_3Seeds.ipynb) (thay thế bộ 1-seed cũ).
 
-## Cấu Trúc Tệp Đầu Ra
+## Cấu Trúc Tệp Đầu Ra (`326` tệp, `19.95 MB`)
 
-- `results/`: **17 tệp CSV** số liệu thực nghiệm:
-  - `m8_v2_master_summary.csv` (`35` dòng trung bình 3 Fold: `5` biến thể × `7` mô hình)
-  - `m8_v2_master_horizons.csv` (`315` dòng phân tầng `All / LE_168h / GT_168h` theo từng Fold)
-  - `15` tệp chi tiết (`*_folds.csv`, `*_summary.csv`, `*_horizons.csv`) cho `EXP0_BASELINE`, `EXP1_TH2a_C8_Cluster`, `EXP2_TH2b_C10_Series`, `EXP3_TH2_Full`, `EXP4_TH2_CleanTrain`.
-- `execution_flags/`: **5 tệp `.flag`** xác nhận hoàn tất từng biến thể.
-- `m8_v2_results.zip`: Gói nén gốc tải từ Kaggle Output (được bỏ qua khi commit theo `.gitignore`).
+- `results/` (`52` tệp CSV, `2.12 MB`): gồm 4 bảng tổng hợp 3-seed ở cấp gốc (`m8_v2_master_summary_3seeds.csv`, `m8_v2_master_summary_mean_std.csv`, `m8_v2_master_horizons_3seeds.csv`, `m8_v2_master_horizons_mean_std.csv`) và 48 CSV chi tiết theo từng seed (`seed_42/`, `seed_100/`, `seed_999/`) cho 4 biến thể (`EXP1_TH2a_C8_Cluster`, `EXP2_TH2b_C10_Series`, `EXP3_TH2_Full`, `EXP4_TH2_CleanTrain`).
+- `parameters/` (`254` tệp, `2.77 MB`), `saved_models/` (`14` tệp, `14.83 MB`, Seed 42 Fold 3) và `manifests/` (`6` tệp, `0.23 MB`).
+
+*Ghi chú:* Bản đối chứng đầy đủ gồm cả `EXP0_BASELINE` của M8 qua 3 seed được lưu tại [`10_Ket_Hop_Module_Va_Lam_Giau_3Seeds/Lam_Giau_3Seeds/`](../../10_Ket_Hop_Module_Va_Lam_Giau_3Seeds/README.md).

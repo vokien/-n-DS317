@@ -267,7 +267,7 @@
   - `[MT 6.1]` Nghiên cứu đề xuất cải tiến ML/DL (Custom Asymmetric Loss) & soạn **Mục 7** trên Docs.
   - `[MT 6.2]` Huấn luyện Dummy & Ridge Baseline trên Kaggle, xuất bảng chỉ số.
   - `[MT 6.3]` Dọn dẹp, chuẩn hóa và đóng gói `Lab3_DS317_Nhom03_Code.ipynb`.
-- **GĐ3 (`HuongDan_DieuChinh_Dataset_Tho.md` - `TASK-RAW-04`):** Bổ sung cell nạp dữ liệu thô `18` cột vào `Code.ipynb` và cập nhật kết quả Baseline Ridge (`Prep27`: `115.27h`, `Base22`: `115.47h`, `RAW_CC`: `175.34h`) ở Mục 7.5.
+- **GĐ3 (`HuongDan_DieuChinh_Dataset_Tho.md` - `TASK-RAW-04`):** Bổ sung cell nạp dữ liệu thô `18` cột vào `Code.ipynb` và cập nhật kết quả Baseline Ridge (`Prep27`: MAE `134.22h` / RMSE `254.65h` / R2 `+0.1142`, `Base22`: MAE `135.45h` / RMSE `255.92h` / R2 `+0.1053`, `RAW_CC`: MAE `175.34h`) ở Mục 7.5.
 - **GĐ4-GĐ5 (`Phan_cong_kich_ban_thuc_nghiem_7_module.md`, `Nghien_Cuu_Nang_Cap_Huong_2_Conformal_Prediction.md`):**
   - Phụ trách **Module M6 (Cải tiến hàm mất mát bất đối xứng Asymmetric Loss)** *(lưu ý tránh Circularity Bias)* và đồng phụ trách **Baseline B0** (cùng Kiên); phụ trách `DS317_04_Huan_Luyen_Mo_Hinh_Co_So_Baseline.ipynb`.
   - Tích hợp lý thuyết Pinball Loss & Conformal Prediction lên Slide bảo vệ.

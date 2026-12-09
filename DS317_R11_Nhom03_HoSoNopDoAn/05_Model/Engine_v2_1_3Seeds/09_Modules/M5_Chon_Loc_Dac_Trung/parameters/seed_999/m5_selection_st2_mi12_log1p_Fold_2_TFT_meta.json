@@ -1,0 +1,159 @@
+{
+  "engine_version": "v2.1_3seeds_export",
+  "seed": 999,
+  "experiment": "M5_Selection",
+  "variant": "ST2_mi12_log1p",
+  "slug": "m5_selection_st2_mi12_log1p",
+  "fold": "Fold_2",
+  "train_quarters": [
+    "Q1",
+    "Q2"
+  ],
+  "eval_quarter": "Q3",
+  "model": "TFT",
+  "format": "pytorch_pt",
+  "device_used": "cuda",
+  "weight_relpath": "saved_models/seed_999/m5_selection_st2_mi12_log1p_Fold_2_TFT.pt",
+  "preprocessor_relpath": "parameters/seed_999/m5_selection_st2_mi12_log1p_Fold_2_preprocessors.joblib",
+  "eval_meta_relpath": "detailed_predictions/seed_999/eval_meta_m5_selection_st2_mi12_log1p_Fold_2.parquet",
+  "prediction_relpath": "detailed_predictions/seed_999/m5_selection_st2_mi12_log1p_Fold_2_TFT.parquet",
+  "num_features": 12,
+  "feature_cols": [
+    "longitude",
+    "latitude",
+    "sog",
+    "heading_sin",
+    "heading_cos",
+    "length",
+    "draft",
+    "Area_Proxy",
+    "Volume_Proxy",
+    "berth_lon",
+    "berth_lat",
+    "Dist_To_Berth_NM"
+  ],
+  "target_mode": "log1p",
+  "smearing_factor": 1.0,
+  "init_score_base": 0.0,
+  "base_score": null,
+  "best_iteration": null,
+  "loss_type": "quad",
+  "asym_alpha": 0.0,
+  "is_custom_objective": false,
+  "conformal_q90": {
+    "m7_class": "Module7ClusteringIntervals",
+    "alpha_interval": 0.1,
+    "q_low": -40.000253677368164,
+    "q_high": 1049.0864686965942
+  },
+  "hyperparameters": {
+    "epochs": 15,
+    "batch_size": 512,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "patience": 3,
+    "seq_len": 12,
+    "max_windows": 250000,
+    "seed": 999
+  },
+  "preprocessor_summary": {
+    "m2_class": "Module2Imputer",
+    "m2_flags": {
+      "use_cross_angle": false,
+      "use_traj_interp": false,
+      "use_hull_geometry": false
+    },
+    "m5_class": "M5_ST2_mi12_log1p",
+    "m5_k_features": 12,
+    "m5_target_transform": "log1p",
+    "m8_class": "Module8ClusterEnrichment",
+    "m8_output_features": [],
+    "feature_cols": [
+      "longitude",
+      "latitude",
+      "sog",
+      "heading_sin",
+      "heading_cos",
+      "length",
+      "draft",
+      "Area_Proxy",
+      "Volume_Proxy",
+      "berth_lon",
+      "berth_lat",
+      "Dist_To_Berth_NM"
+    ],
+    "m2_global_medians": {
+      "length": 199.0,
+      "width": 32.0,
+      "draft": 8.899999618530273
+    }
+  },
+  "split_rows": {
+    "fit": 3771619,
+    "val_clean": 527419,
+    "val_cal": 812496,
+    "eval_ref": 3369950,
+    "eval_ref_trips": 2500,
+    "eval": 3369950,
+    "eval_trips": 2500
+  },
+  "train_sec": 62.96,
+  "sanity_metrics": {
+    "All_MAE_hours": 110.0173,
+    "All_RMSE_hours": 277.4593,
+    "LE168_MAE_hours": 22.1713,
+    "LE168_R2": 0.0799,
+    "LE168_PICP_90_pct": 95.1919,
+    "LE168_MPIW_hours": 1071.6257,
+    "LE168_Underprediction_pct": 48.3144,
+    "GT168_MAE_hours": 456.1221
+  },
+  "dl_arch": "TFT",
+  "dl_in_dim": 12,
+  "dl_seq_len": 12,
+  "dl_best_val_score": 0.3700656592845917,
+  "dl_scaler": {
+    "fit_meds": {
+      "longitude": -84.7892837524414,
+      "latitude": 31.95380973815918,
+      "sog": 11.600000381469727,
+      "heading_sin": -0.13917312026023865,
+      "heading_cos": 0.08715573698282242,
+      "length": 199.0,
+      "draft": 8.899999618530273,
+      "Area_Proxy": 6210.0,
+      "Volume_Proxy": 56675.19921875,
+      "berth_lon": -90.21359252929688,
+      "berth_lat": 32.12862014770508,
+      "Dist_To_Berth_NM": 170.44639587402344
+    },
+    "mean_v": [
+      -92.26630401611328,
+      33.18286895751953,
+      11.286774635314941,
+      -0.10181856155395508,
+      0.06402289867401123,
+      211.72723388671875,
+      9.057195663452148,
+      7346.72900390625,
+      73260.1171875,
+      -93.71818542480469,
+      34.35530471801758,
+      323.0912170410156
+    ],
+    "std_v": [
+      19.388181686401367,
+      7.529263973236084,
+      4.009755611419678,
+      0.6923208832740784,
+      0.7114954590797424,
+      65.28115844726562,
+      2.43115496635437,
+      3980.970947265625,
+      54468.0234375,
+      18.247190475463867,
+      7.192120552062988,
+      377.97698974609375
+    ]
+  }
+}

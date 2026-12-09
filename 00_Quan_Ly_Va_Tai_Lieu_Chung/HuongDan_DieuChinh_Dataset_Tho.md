@@ -35,7 +35,7 @@
 | **Trạng thái hành hải (Status)** | Đầy đủ mọi trạng thái (`status = 5`: 23.63%, `status = 1`: 15.57%) | **Chỉ giữ tàu đang hành trình** (`status != 1.0` và `!= 5.0`) |
 | **Khoảng cách tới bến đích** | Đã gán nhãn bến (`berth_lon`, `berth_lat`) trong `SCHEMA_RAW_LABELED` | **Đã tính `Dist_To_Berth_NM`** (hải lý) (Haversine WGS84) |
 | **Tín hiệu tương quan hành hải** | **Pearson r = +0.26336** (`full`), **Spearman rho = +0.27402** (`sample`) | **Pearson r = +0.35068** (`full`), **Spearman rho = +0.62287** (`sample 320,000`) |
-| **Kết quả Baseline Test Q4** | **`RAW_CC` (`N_Test = 44,348,487`):** Dummy MAE = **152.09h** / Ridge MAE = **175.34h** | **`BENCHMARK_3_VERSIONS` (`N_Test = 24,192,474`):** `Base22` Dummy **129.20h** -> Ridge **115.47h**; `Prep27` Dummy **129.20h** -> Ridge **115.27h** |
+| **Kết quả Baseline Test Q4** | **`RAW_CC` (`N_Test = 44,348,487`):** Dummy MAE = **152.09h** / Ridge MAE = **175.34h** | **`BENCHMARK_3_VERSIONS` (`N_Test = 24,192,474`, Bộ B):** `Base22` Dummy **128.11h** / Ridge MAE **135.45h** (`RMSE = 255.92h`, `R2 = +0.1053`); `Prep27` Dummy **128.11h** / Ridge MAE **134.22h** (`RMSE = 254.65h`, `R2 = +0.1142`) |
 
 ---
 
@@ -163,7 +163,7 @@ flowchart TD
      - Minh họa hàm tiền xử lý dữ liệu thô: Lọc dải vận tốc, loại bỏ status neo đậu và gọi hàm điền khuyết Domain Imputation trước khi nạp dữ liệu vào mô hình.
   2. **Mục 7.5 (Phương pháp khai phá dữ liệu dự kiến):**
      - Giữ nguyên công thức và lý giải toán học của hàm mất mát tùy biến Custom Asymmetric Loss (đạo hàm Gradient bậc 1 và Hessian bậc 2).
-     - Cập nhật kết quả kiểm chứng mô hình cơ sở Ridge Regression Baseline trên tập Test Q4 theo số liệu chính thức: `BENCHMARK_3_VERSIONS` (`Prep27`: Ridge MAE = **115.27h** vs Dummy MAE = **129.20h**; `Base22`: Ridge MAE = **115.47h** vs Dummy MAE = **129.20h**) và đối chứng `RAW_CC` (`N_Test = 44,348,487`: Ridge MAE = **175.34h** vs Dummy MAE = **152.09h**).
+     - Cập nhật kết quả kiểm chứng mô hình cơ sở Ridge Regression Baseline trên tập Test Q4 theo số liệu chính thức Bộ B: `BENCHMARK_3_VERSIONS` (`Prep27`: Ridge MAE = **134.22h**, RMSE = **254.65h**, R2 = **+0.1142** vs Dummy MAE = **128.11h**, RMSE = **289.89h**; `Base22`: Ridge MAE = **135.45h**, RMSE = **255.92h**, R2 = **+0.1053** vs Dummy MAE = **128.11h**) và đối chứng `RAW_CC` (`N_Test = 44,348,487`: Ridge MAE = **175.34h** vs Dummy MAE = **152.09h**).
 
 ---
 

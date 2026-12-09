@@ -1,0 +1,169 @@
+{
+  "engine_version": "v2.1_3seeds_export",
+  "seed": 42,
+  "experiment": "M7_Intervals",
+  "variant": "M7_Adaptive",
+  "slug": "m7_intervals_m7_adaptive",
+  "fold": "Fold_1",
+  "train_quarters": [
+    "Q1"
+  ],
+  "eval_quarter": "Q2",
+  "model": "XGBoost",
+  "format": "xgboost_json",
+  "device_used": "cpu",
+  "weight_relpath": "saved_models/seed_42/m7_intervals_m7_multi_Fold_1_XGBoost.json",
+  "preprocessor_relpath": "parameters/seed_42/m7_intervals_m7_multi_Fold_1_preprocessors.joblib",
+  "eval_meta_relpath": "detailed_predictions/seed_42/eval_meta_m7_intervals_m7_multi_Fold_1.parquet",
+  "prediction_relpath": "detailed_predictions/seed_42/m7_intervals_m7_adaptive_Fold_1_XGBoost.parquet",
+  "num_features": 20,
+  "feature_cols": [
+    "longitude",
+    "latitude",
+    "sog",
+    "cog_sin",
+    "cog_cos",
+    "heading_sin",
+    "heading_cos",
+    "length",
+    "width",
+    "draft",
+    "cargo",
+    "Area_Proxy",
+    "Volume_Proxy",
+    "status",
+    "vessel_type",
+    "Is_Tanker",
+    "berth_lon",
+    "berth_lat",
+    "Dist_To_Berth_NM",
+    "imputation_flag"
+  ],
+  "target_mode": "raw",
+  "smearing_factor": 1.0,
+  "init_score_base": 0.0,
+  "base_score": null,
+  "best_iteration": 142,
+  "loss_type": "quad",
+  "asym_alpha": 0.0,
+  "is_custom_objective": false,
+  "conformal_q90": {
+    "m7_class": "Module7AdaptiveClusteringIntervals",
+    "alpha_interval": 0.1,
+    "q_low": -56.81681900024414,
+    "q_high": 847.283532714843,
+    "cluster_q_low": [
+      -4.882637941837311,
+      -4.586857378482819,
+      -7.123779201507568,
+      -6.510727167129517,
+      -21.1712007522583,
+      -22.19169588088989,
+      -170.45185470581055,
+      -96.98526916503906
+    ],
+    "cluster_q_high": [
+      710.3533381938935,
+      942.6685757637024,
+      455.6698595046996,
+      1085.4259395599365,
+      528.955924987793,
+      982.3183021545409,
+      914.4040878295898,
+      842.9579956054688
+    ],
+    "stage_low": [
+      -4.711262956261635,
+      -6.8651440143585205,
+      -21.631257629394533,
+      -130.8099594116211
+    ],
+    "stage_high": [
+      743.7804141044617,
+      757.2862683534622,
+      866.7690292358396,
+      876.1989841461182
+    ],
+    "cluster_counts": [
+      33760,
+      20976,
+      44500,
+      31071,
+      78026,
+      53043,
+      79302,
+      79385
+    ]
+  },
+  "hyperparameters": {
+    "n_estimators": 1000,
+    "learning_rate": 0.05,
+    "max_depth": 6,
+    "tree_method": "hist",
+    "random_state": 42,
+    "n_jobs": -1,
+    "early_stopping_rounds": 50,
+    "eval_metric": "mae",
+    "device": "cpu"
+  },
+  "preprocessor_summary": {
+    "m2_class": "Module2Imputer",
+    "m2_flags": {
+      "use_cross_angle": false,
+      "use_traj_interp": false,
+      "use_hull_geometry": false
+    },
+    "m5_class": "Module5FeatureTargetSelector",
+    "m5_k_features": null,
+    "m5_target_transform": "raw",
+    "m8_class": "Module8ClusterEnrichment",
+    "m8_output_features": [],
+    "feature_cols": [
+      "longitude",
+      "latitude",
+      "sog",
+      "cog_sin",
+      "cog_cos",
+      "heading_sin",
+      "heading_cos",
+      "length",
+      "width",
+      "draft",
+      "cargo",
+      "Area_Proxy",
+      "Volume_Proxy",
+      "status",
+      "vessel_type",
+      "Is_Tanker",
+      "berth_lon",
+      "berth_lat",
+      "Dist_To_Berth_NM",
+      "imputation_flag"
+    ],
+    "m2_global_medians": {
+      "length": 200.0,
+      "width": 32.0,
+      "draft": 9.100000381469727
+    }
+  },
+  "split_rows": {
+    "fit": 1701744,
+    "val_clean": 244789,
+    "val_cal": 420063,
+    "eval_ref": 3543951,
+    "eval_ref_trips": 2500,
+    "eval": 3543951,
+    "eval_trips": 2500
+  },
+  "train_sec": 33.8,
+  "sanity_metrics": {
+    "All_MAE_hours": 109.9872,
+    "All_RMSE_hours": 271.2724,
+    "LE168_MAE_hours": 24.4954,
+    "LE168_R2": 0.0103,
+    "LE168_PICP_90_pct": 94.2143,
+    "LE168_MPIW_hours": 778.0902,
+    "LE168_Underprediction_pct": 38.1212,
+    "GT168_MAE_hours": 431.4979
+  }
+}
