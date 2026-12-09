@@ -1,0 +1,112 @@
+{
+  "engine_version": "v2.1_3seeds_export",
+  "seed": 100,
+  "experiment": "M5_Selection",
+  "variant": "S2_mi12_raw",
+  "slug": "m5_selection_s2_mi12_raw",
+  "fold": "Fold_3",
+  "train_quarters": [
+    "Q1",
+    "Q2",
+    "Q3"
+  ],
+  "eval_quarter": "Q4",
+  "model": "CatBoost",
+  "format": "catboost_cbm",
+  "device_used": "cpu",
+  "weight_relpath": "saved_models/seed_100/m5_selection_s2_mi12_raw_Fold_3_CatBoost.cbm",
+  "preprocessor_relpath": "parameters/seed_100/m5_selection_s2_mi12_raw_Fold_3_preprocessors.joblib",
+  "eval_meta_relpath": "detailed_predictions/seed_100/eval_meta_m5_selection_s2_mi12_raw_Fold_3.parquet",
+  "prediction_relpath": "detailed_predictions/seed_100/m5_selection_s2_mi12_raw_Fold_3_CatBoost.parquet",
+  "num_features": 12,
+  "feature_cols": [
+    "longitude",
+    "latitude",
+    "sog",
+    "heading_sin",
+    "heading_cos",
+    "length",
+    "draft",
+    "Area_Proxy",
+    "Volume_Proxy",
+    "berth_lon",
+    "berth_lat",
+    "Dist_To_Berth_NM"
+  ],
+  "target_mode": "raw",
+  "smearing_factor": 1.0,
+  "init_score_base": 0.0,
+  "base_score": null,
+  "best_iteration": 406,
+  "loss_type": "quad",
+  "asym_alpha": 0.0,
+  "is_custom_objective": false,
+  "conformal_q90": {
+    "m7_class": "Module7ClusteringIntervals",
+    "alpha_interval": 0.1,
+    "q_low": -44.678162574768066,
+    "q_high": 984.241462326049
+  },
+  "hyperparameters": {
+    "iterations": 1000,
+    "learning_rate": 0.05,
+    "depth": 6,
+    "loss_function": "RMSE",
+    "eval_metric": "MAE",
+    "random_seed": 100,
+    "verbose": 0,
+    "task_type": "CPU"
+  },
+  "preprocessor_summary": {
+    "m2_class": "Module2Imputer",
+    "m2_flags": {
+      "use_cross_angle": false,
+      "use_traj_interp": false,
+      "use_hull_geometry": false
+    },
+    "m5_class": "M5_S2_mi12_raw",
+    "m5_k_features": 12,
+    "m5_target_transform": "raw",
+    "m8_class": "Module8ClusterEnrichment",
+    "m8_output_features": [],
+    "feature_cols": [
+      "longitude",
+      "latitude",
+      "sog",
+      "heading_sin",
+      "heading_cos",
+      "length",
+      "draft",
+      "Area_Proxy",
+      "Volume_Proxy",
+      "berth_lon",
+      "berth_lat",
+      "Dist_To_Berth_NM"
+    ],
+    "m2_global_medians": {
+      "length": 199.0,
+      "width": 32.0,
+      "draft": 8.899999618530273
+    }
+  },
+  "split_rows": {
+    "fit": 5854264,
+    "val_clean": 765860,
+    "val_cal": 1130614,
+    "eval_ref": 3269131,
+    "eval_ref_trips": 2500,
+    "eval": 3269131,
+    "eval_trips": 2500
+  },
+  "train_sec": 227.01,
+  "sanity_metrics": {
+    "All_MAE_hours": 106.8782,
+    "All_RMSE_hours": 264.0205,
+    "LE168_MAE_hours": 23.8169,
+    "LE168_R2": 0.1011,
+    "LE168_PICP_90_pct": 95.3888,
+    "LE168_MPIW_hours": 1009.3873,
+    "LE168_Underprediction_pct": 43.3703,
+    "GT168_MAE_hours": 439.3337
+  }
+}

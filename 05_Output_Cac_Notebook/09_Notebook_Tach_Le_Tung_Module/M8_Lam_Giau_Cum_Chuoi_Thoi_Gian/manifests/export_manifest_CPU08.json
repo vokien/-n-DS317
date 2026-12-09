@@ -1,0 +1,662 @@
+{
+  "notebook_id": "CPU08",
+  "notebook_slug": "export_cpu08_m8_exp3_th2_full",
+  "member": "Đỗ Văn Lộc",
+  "device_group": "cpu",
+  "seeds": [
+    42,
+    100,
+    999
+  ],
+  "models": [
+    "LightGBM",
+    "XGBoost",
+    "CatBoost"
+  ],
+  "variants": [
+    [
+      "M8_Enrichment",
+      "EXP3_TH2_Full"
+    ]
+  ],
+  "counts": {
+    "saved_models": 27,
+    "parameters": 36,
+    "detailed_predictions": 36,
+    "execution_flags": 27
+  },
+  "total_files": 126,
+  "total_mb": 1559.016,
+  "files": [
+    {
+      "path": "detailed_predictions/seed_100/eval_meta_m8_enrichment_exp3_th2_full_Fold_1.parquet",
+      "bytes": 61121553,
+      "sha256": "1826d727d45be76d245b08cb7c87c1255c33028c6eef4146d10d6f6df7c71055"
+    },
+    {
+      "path": "detailed_predictions/seed_100/eval_meta_m8_enrichment_exp3_th2_full_Fold_2.parquet",
+      "bytes": 59722244,
+      "sha256": "959c26311d5f14360aa419c66197853ec8ad64efb6addae4842a3cff09edb95a"
+    },
+    {
+      "path": "detailed_predictions/seed_100/eval_meta_m8_enrichment_exp3_th2_full_Fold_3.parquet",
+      "bytes": 55483266,
+      "sha256": "bbe7573bfc61b852f33b09222f15fa32f5058664921b6c5150de08667a80075a"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m8_enrichment_exp3_th2_full_Fold_1_CatBoost.parquet",
+      "bytes": 46395255,
+      "sha256": "33b8f4f034e1ef61ad2a8dea672cee22ad9b06768706ca0f6963329ced074737"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m8_enrichment_exp3_th2_full_Fold_1_LightGBM.parquet",
+      "bytes": 34672194,
+      "sha256": "ea280d5d8028496fe359b9b0098b30176e02989b0a4cf93c8c8690c8c01b530a"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m8_enrichment_exp3_th2_full_Fold_1_XGBoost.parquet",
+      "bytes": 42057964,
+      "sha256": "8f2a0e08c38ce9563cb7e55b242fd072afb7cc9cda584e5c798075feb6193182"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m8_enrichment_exp3_th2_full_Fold_2_CatBoost.parquet",
+      "bytes": 39406123,
+      "sha256": "8bb20cab6942d0db839c4b731f1c2170852318d3525546714934fb8fb6d5f100"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m8_enrichment_exp3_th2_full_Fold_2_LightGBM.parquet",
+      "bytes": 37303033,
+      "sha256": "5be31a26ff400a2f758656ed31d6e8ad3e6be988cfe45d6ef504ce2c449bfe99"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m8_enrichment_exp3_th2_full_Fold_2_XGBoost.parquet",
+      "bytes": 38899918,
+      "sha256": "863bcba5484d0cbfbb53df302109c688ddb53c8ed1af99c0612a4ea3f07111f5"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m8_enrichment_exp3_th2_full_Fold_3_CatBoost.parquet",
+      "bytes": 43152869,
+      "sha256": "8d20ebc51b24f1c032f4166fed2363d8908ad8bc50056f5aafba4f6958178f87"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m8_enrichment_exp3_th2_full_Fold_3_LightGBM.parquet",
+      "bytes": 38410373,
+      "sha256": "3906d65a4d50a4d52d6b6fa7d6e6da5653524a8ed7c3fe5c52d1b016cc363cc1"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m8_enrichment_exp3_th2_full_Fold_3_XGBoost.parquet",
+      "bytes": 40046313,
+      "sha256": "bcaf67e6872c19e579160a33b4d7ddb6b2d3744e05f751f4f29e0a42535aec3d"
+    },
+    {
+      "path": "detailed_predictions/seed_42/eval_meta_m8_enrichment_exp3_th2_full_Fold_1.parquet",
+      "bytes": 60146978,
+      "sha256": "4963defc22b98a4875d95c02ff4dd3d99d24353b7eb07d5bdc6e386da8b2e233"
+    },
+    {
+      "path": "detailed_predictions/seed_42/eval_meta_m8_enrichment_exp3_th2_full_Fold_2.parquet",
+      "bytes": 61302914,
+      "sha256": "7b7b35e5c375d9c84253feef9d3becd72c239d82bf52453b7a418f784330263c"
+    },
+    {
+      "path": "detailed_predictions/seed_42/eval_meta_m8_enrichment_exp3_th2_full_Fold_3.parquet",
+      "bytes": 59126968,
+      "sha256": "1af60b9e24a734f0add1f7052619e6a99a8df88e0c67bcf75c7d4c5108442010"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m8_enrichment_exp3_th2_full_Fold_1_CatBoost.parquet",
+      "bytes": 40972778,
+      "sha256": "8359b16b2b1e01aad5ff833762032c008f0f5918c41dd8146e9ccd6bd91863a8"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m8_enrichment_exp3_th2_full_Fold_1_LightGBM.parquet",
+      "bytes": 33533538,
+      "sha256": "92af8b521c62a23f8a474186d4c4cf4ba6b00624a3b061db324596fe3fdcc116"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m8_enrichment_exp3_th2_full_Fold_1_XGBoost.parquet",
+      "bytes": 37577323,
+      "sha256": "6f4129c0c361766b9b3dace48287fa8a93d5534e8bdbfd1e1f912bcbb730cde0"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m8_enrichment_exp3_th2_full_Fold_2_CatBoost.parquet",
+      "bytes": 39113184,
+      "sha256": "d0270b93816b218449d61209a342d920911651603aef145a7cde9493110109c4"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m8_enrichment_exp3_th2_full_Fold_2_LightGBM.parquet",
+      "bytes": 34595240,
+      "sha256": "10186fcb31dcb88ac3264821d16f981bd1bf5919ef085cc89f4b76ca9b439bb9"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m8_enrichment_exp3_th2_full_Fold_2_XGBoost.parquet",
+      "bytes": 42173863,
+      "sha256": "119f721e5c3637ac93293c4c729e9478b49c6a5ebc3c4f798ef138acf5049ae1"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m8_enrichment_exp3_th2_full_Fold_3_CatBoost.parquet",
+      "bytes": 48679371,
+      "sha256": "fe02dc6004dd60b291743bee81bca1bfe0646ad0efcd796b85e30888d877147e"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m8_enrichment_exp3_th2_full_Fold_3_LightGBM.parquet",
+      "bytes": 43651020,
+      "sha256": "c968888f856be2555e94c4c8d8ec283554d6ff5f9ed940e33b0274d08e9e2c38"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m8_enrichment_exp3_th2_full_Fold_3_XGBoost.parquet",
+      "bytes": 41297926,
+      "sha256": "c1c12330d8a27bf97aab63e5bde716ea48a2f6192576872d30c01de74b7b92c8"
+    },
+    {
+      "path": "detailed_predictions/seed_999/eval_meta_m8_enrichment_exp3_th2_full_Fold_1.parquet",
+      "bytes": 60764911,
+      "sha256": "906e4e330052dbf648eab8aceca0d61b5ff95f0324a87099a2ae29c85f95f6da"
+    },
+    {
+      "path": "detailed_predictions/seed_999/eval_meta_m8_enrichment_exp3_th2_full_Fold_2.parquet",
+      "bytes": 57291443,
+      "sha256": "aac411e385cffa8a4afc5b9ce3411f49f158eed17454e7dcf5ba2c5889ccb8c0"
+    },
+    {
+      "path": "detailed_predictions/seed_999/eval_meta_m8_enrichment_exp3_th2_full_Fold_3.parquet",
+      "bytes": 58613318,
+      "sha256": "ec743779adb4ac53f5ec347e18d784770f9c8df7c4bbab025b35ff9e37ad88f2"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m8_enrichment_exp3_th2_full_Fold_1_CatBoost.parquet",
+      "bytes": 37026076,
+      "sha256": "cb77b12b6f8bbc2122a24a75c2eeaf46f029557ef7e4343335b37dcc24d0a7e9"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m8_enrichment_exp3_th2_full_Fold_1_LightGBM.parquet",
+      "bytes": 32124101,
+      "sha256": "016d88f47f15b31ebbe223ac1c3c33ee825820a3c5220815a91fb39cb26d3bd8"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m8_enrichment_exp3_th2_full_Fold_1_XGBoost.parquet",
+      "bytes": 40080299,
+      "sha256": "4adac77b1092eb5a140475299317a8e19cbfdd4b07c8d371987a4f305919d1fa"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m8_enrichment_exp3_th2_full_Fold_2_CatBoost.parquet",
+      "bytes": 45306800,
+      "sha256": "939116be8fcf1bfd2a945c54c1921df27942e5cc3f86c88afb24c5849abc524c"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m8_enrichment_exp3_th2_full_Fold_2_LightGBM.parquet",
+      "bytes": 33803203,
+      "sha256": "542af66d1ecd2c3a0bfc4bd73f7571038db27b9cff0541868132ca1b34bc9f8c"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m8_enrichment_exp3_th2_full_Fold_2_XGBoost.parquet",
+      "bytes": 41947094,
+      "sha256": "0eb1cac50a402d2fc0148dd6478cfa86e366949ac050150532a74164260c6824"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m8_enrichment_exp3_th2_full_Fold_3_CatBoost.parquet",
+      "bytes": 38507921,
+      "sha256": "2b27030cbb247040e28789fbb8e9f8e8559d04a1b5ecd9f0f2e56544185cb0b3"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m8_enrichment_exp3_th2_full_Fold_3_LightGBM.parquet",
+      "bytes": 39448459,
+      "sha256": "2e71e11b0ebbcc035c10c4b58948a13c637f1774681d2c867fd962e16154be22"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m8_enrichment_exp3_th2_full_Fold_3_XGBoost.parquet",
+      "bytes": 41686849,
+      "sha256": "9e745514e813a1356e432eda98dfc8aacc3b58e2d6fd7c67bee11383645396cf"
+    },
+    {
+      "path": "execution_flags/seed_100/m8_enrichment_exp3_th2_full_Fold_1_CatBoost.done",
+      "bytes": 65,
+      "sha256": "76799c5e2a12b376be866780d4e74c5fb1191bc896e4ff65c0f9a341932ed094"
+    },
+    {
+      "path": "execution_flags/seed_100/m8_enrichment_exp3_th2_full_Fold_1_LightGBM.done",
+      "bytes": 65,
+      "sha256": "4bf722bc1bd4c7e2347a4531e145088045b97d787ef2116266efb64f3b490bc6"
+    },
+    {
+      "path": "execution_flags/seed_100/m8_enrichment_exp3_th2_full_Fold_1_XGBoost.done",
+      "bytes": 64,
+      "sha256": "f00ffe9c75460f3560c93bef07084c090d759017325d562845557e38afa31fde"
+    },
+    {
+      "path": "execution_flags/seed_100/m8_enrichment_exp3_th2_full_Fold_2_CatBoost.done",
+      "bytes": 66,
+      "sha256": "263e0c4c6985589cd8874ab36cee7563d5264487339ec97859ebe32a873d81fa"
+    },
+    {
+      "path": "execution_flags/seed_100/m8_enrichment_exp3_th2_full_Fold_2_LightGBM.done",
+      "bytes": 65,
+      "sha256": "0f35238c5051c866e24a21feb8ac5859761feb382ee82bcb680d68b2a86d9f2d"
+    },
+    {
+      "path": "execution_flags/seed_100/m8_enrichment_exp3_th2_full_Fold_2_XGBoost.done",
+      "bytes": 65,
+      "sha256": "64fc5ceeb5e621ccac962a506875fb5fa623e1af47b0e977668a9654db6d33a2"
+    },
+    {
+      "path": "execution_flags/seed_100/m8_enrichment_exp3_th2_full_Fold_3_CatBoost.done",
+      "bytes": 66,
+      "sha256": "e63742a5f466f108b3590ccb511759f98d7fbc9f43f42895f5aa73f00e3f0492"
+    },
+    {
+      "path": "execution_flags/seed_100/m8_enrichment_exp3_th2_full_Fold_3_LightGBM.done",
+      "bytes": 66,
+      "sha256": "7b57f1dad0d2634f65ef4af4346011ad0dcf38de8bb030708a8aacd90b5e1ce2"
+    },
+    {
+      "path": "execution_flags/seed_100/m8_enrichment_exp3_th2_full_Fold_3_XGBoost.done",
+      "bytes": 65,
+      "sha256": "367a14ac37ee2d57f3c521a4e3e1eb1dc82f8877458830ba05e074da99e31254"
+    },
+    {
+      "path": "execution_flags/seed_42/m8_enrichment_exp3_th2_full_Fold_1_CatBoost.done",
+      "bytes": 64,
+      "sha256": "29d2714ba82887c80f5cb808640b47f2b89c90ec10057a1e47da50138ac13717"
+    },
+    {
+      "path": "execution_flags/seed_42/m8_enrichment_exp3_th2_full_Fold_1_LightGBM.done",
+      "bytes": 64,
+      "sha256": "cc387a2a871b8f51042d4e5e45d87947542ece389e0aae30cd26564d2dd988cc"
+    },
+    {
+      "path": "execution_flags/seed_42/m8_enrichment_exp3_th2_full_Fold_1_XGBoost.done",
+      "bytes": 63,
+      "sha256": "e7af3755f9b31d8bf8ea90475dfd0853a71bd85e776173cfe14337021477a1a3"
+    },
+    {
+      "path": "execution_flags/seed_42/m8_enrichment_exp3_th2_full_Fold_2_CatBoost.done",
+      "bytes": 64,
+      "sha256": "c977f3aa665ad67104836dd9bcc2d2567ad3566aad505792fbb86ae9c5587dd6"
+    },
+    {
+      "path": "execution_flags/seed_42/m8_enrichment_exp3_th2_full_Fold_2_LightGBM.done",
+      "bytes": 64,
+      "sha256": "c1f48c9dbe73462ad7e2defebc4347a81025f125936659f549bc1610a6fbb385"
+    },
+    {
+      "path": "execution_flags/seed_42/m8_enrichment_exp3_th2_full_Fold_2_XGBoost.done",
+      "bytes": 64,
+      "sha256": "84025c54147e5d2df824f805786cbac6c8467e591c5a41820f6b93dc1b99d8a9"
+    },
+    {
+      "path": "execution_flags/seed_42/m8_enrichment_exp3_th2_full_Fold_3_CatBoost.done",
+      "bytes": 65,
+      "sha256": "fa856b7e6d4f7df8bca8045e4142a941f3d98e50ecae94b16bb96eaf4cb7d244"
+    },
+    {
+      "path": "execution_flags/seed_42/m8_enrichment_exp3_th2_full_Fold_3_LightGBM.done",
+      "bytes": 65,
+      "sha256": "ff02661139008d5affd30c36c3622020162b157fdd18ee5226b60572899d625e"
+    },
+    {
+      "path": "execution_flags/seed_42/m8_enrichment_exp3_th2_full_Fold_3_XGBoost.done",
+      "bytes": 64,
+      "sha256": "7926948b615331caddc7fe769c38557b7ba3f0767994ac22a70f51cc6faf4ab1"
+    },
+    {
+      "path": "execution_flags/seed_999/m8_enrichment_exp3_th2_full_Fold_1_CatBoost.done",
+      "bytes": 64,
+      "sha256": "696c37d0bcc5015aa3cf155ab139c5682a802c9fcd0789b317955f26266650a3"
+    },
+    {
+      "path": "execution_flags/seed_999/m8_enrichment_exp3_th2_full_Fold_1_LightGBM.done",
+      "bytes": 65,
+      "sha256": "d2f3ff14cb0e080a03d55d96fe2f81cc8beb879c10db4fb52e2d54c553feb269"
+    },
+    {
+      "path": "execution_flags/seed_999/m8_enrichment_exp3_th2_full_Fold_1_XGBoost.done",
+      "bytes": 64,
+      "sha256": "bc7c06384d3225bb68a46e8de83b61187fc8b173013a5b03bbd0560bc03cb3a9"
+    },
+    {
+      "path": "execution_flags/seed_999/m8_enrichment_exp3_th2_full_Fold_2_CatBoost.done",
+      "bytes": 66,
+      "sha256": "d0840ddd9b0f7b6345ffee037a9be612df98c9636012de8111d506dc997b7f62"
+    },
+    {
+      "path": "execution_flags/seed_999/m8_enrichment_exp3_th2_full_Fold_2_LightGBM.done",
+      "bytes": 64,
+      "sha256": "8df6142e398b862eca7559cf7b810c9286ba7f9ae24316a7bb9a88bb7267df0d"
+    },
+    {
+      "path": "execution_flags/seed_999/m8_enrichment_exp3_th2_full_Fold_2_XGBoost.done",
+      "bytes": 65,
+      "sha256": "71cf3411bb8d2ebc47bb3bc571344f04567e3eddca255a63ab51500813c4ed2c"
+    },
+    {
+      "path": "execution_flags/seed_999/m8_enrichment_exp3_th2_full_Fold_3_CatBoost.done",
+      "bytes": 66,
+      "sha256": "38e663c6ff3b1392196c961afee5afb0c25f0758b87d7c49b250e15e69cc51f3"
+    },
+    {
+      "path": "execution_flags/seed_999/m8_enrichment_exp3_th2_full_Fold_3_LightGBM.done",
+      "bytes": 66,
+      "sha256": "9fdd2432fc26140fbdb28e28788a0a03d98e9ab13e39d5450ea04506265ec4c6"
+    },
+    {
+      "path": "execution_flags/seed_999/m8_enrichment_exp3_th2_full_Fold_3_XGBoost.done",
+      "bytes": 65,
+      "sha256": "5dcca0c3c907180200d1e9f9579a1cf374e3af1a7b31e2c12694e2af9ed9c0aa"
+    },
+    {
+      "path": "parameters/seed_100/m8_enrichment_exp3_th2_full_Fold_1_CatBoost_meta.json",
+      "bytes": 5223,
+      "sha256": "755375b81a82f6419b78def17607630e2ec022fae478cf9a2be998d9307bb938"
+    },
+    {
+      "path": "parameters/seed_100/m8_enrichment_exp3_th2_full_Fold_1_LightGBM_meta.json",
+      "bytes": 5227,
+      "sha256": "b15165e1a848c6bb3a870c0c6445fee24e8eacb3a06ecd8a72c9949f923cbc73"
+    },
+    {
+      "path": "parameters/seed_100/m8_enrichment_exp3_th2_full_Fold_1_XGBoost_meta.json",
+      "bytes": 5252,
+      "sha256": "6ad3d6b03625d91c5a009bb1f34cef4660d34a04c907c8f613588917f9a89737"
+    },
+    {
+      "path": "parameters/seed_100/m8_enrichment_exp3_th2_full_Fold_1_preprocessors.joblib",
+      "bytes": 677467,
+      "sha256": "d5b58112decf1330ca329cc2bd82c44d15c5ad64770bb8f9665b010a6666f7c6"
+    },
+    {
+      "path": "parameters/seed_100/m8_enrichment_exp3_th2_full_Fold_2_CatBoost_meta.json",
+      "bytes": 5234,
+      "sha256": "86f47afe23d8d17c1c79ba754d258410fe261202d537f7ba5362c833a888ea38"
+    },
+    {
+      "path": "parameters/seed_100/m8_enrichment_exp3_th2_full_Fold_2_LightGBM_meta.json",
+      "bytes": 5237,
+      "sha256": "2ba02c0da4e27717612ad86b848b013945efec17039d4f096abdfa024000acc6"
+    },
+    {
+      "path": "parameters/seed_100/m8_enrichment_exp3_th2_full_Fold_2_XGBoost_meta.json",
+      "bytes": 5268,
+      "sha256": "a2d599ea02cb10d7806ff412ba9fc29adcb2eba4ed51bb253470e79be4ba7b21"
+    },
+    {
+      "path": "parameters/seed_100/m8_enrichment_exp3_th2_full_Fold_2_preprocessors.joblib",
+      "bytes": 782684,
+      "sha256": "e194bec49f05c5d3650821873caf2a6402dcf566d86daad3af183223fe56a024"
+    },
+    {
+      "path": "parameters/seed_100/m8_enrichment_exp3_th2_full_Fold_3_CatBoost_meta.json",
+      "bytes": 5244,
+      "sha256": "99af4fb0db1b7c7ea358d2660d676934291474a2fc28530146bd988aa4f2d2fe"
+    },
+    {
+      "path": "parameters/seed_100/m8_enrichment_exp3_th2_full_Fold_3_LightGBM_meta.json",
+      "bytes": 5249,
+      "sha256": "06a6d8f507323f9bc775f09a1713711d1768c13ce748ec201b600a51083f4ea4"
+    },
+    {
+      "path": "parameters/seed_100/m8_enrichment_exp3_th2_full_Fold_3_XGBoost_meta.json",
+      "bytes": 5277,
+      "sha256": "a637f7905168dc55e50419bb37f9b7e4c010981b78e42b0fa1e1e63acdbffdb6"
+    },
+    {
+      "path": "parameters/seed_100/m8_enrichment_exp3_th2_full_Fold_3_preprocessors.joblib",
+      "bytes": 933836,
+      "sha256": "6f11cfb62c64332895541fba1179e6e8b6992521d18ffc3699d213835d686db1"
+    },
+    {
+      "path": "parameters/seed_42/m8_enrichment_exp3_th2_full_Fold_1_CatBoost_meta.json",
+      "bytes": 5215,
+      "sha256": "aeb752b76b37dca13ae0961c39f154116fd4195ef0690f652646198d7f7a9c9f"
+    },
+    {
+      "path": "parameters/seed_42/m8_enrichment_exp3_th2_full_Fold_1_LightGBM_meta.json",
+      "bytes": 5220,
+      "sha256": "11a51be597bf6105da81e05568660c71a144e5667d03a7ac78ecfcfec7fe27e1"
+    },
+    {
+      "path": "parameters/seed_42/m8_enrichment_exp3_th2_full_Fold_1_XGBoost_meta.json",
+      "bytes": 5246,
+      "sha256": "849f370cf2b1e98961696873c9398c1f80d5ed97121fe47979a10dfca572890c"
+    },
+    {
+      "path": "parameters/seed_42/m8_enrichment_exp3_th2_full_Fold_1_preprocessors.joblib",
+      "bytes": 676774,
+      "sha256": "e8b66831918d793ce62aa8964bcb5c28d174c7bd8f3e1b74403966a587ccf2c9"
+    },
+    {
+      "path": "parameters/seed_42/m8_enrichment_exp3_th2_full_Fold_2_CatBoost_meta.json",
+      "bytes": 5213,
+      "sha256": "1d8c60e1d709ac9dd2f7553648b282153beffabce5cf8eecbcbee12144eee558"
+    },
+    {
+      "path": "parameters/seed_42/m8_enrichment_exp3_th2_full_Fold_2_LightGBM_meta.json",
+      "bytes": 5218,
+      "sha256": "7282f97c2409ca2bf8b497406e19f4d1c4bde0c5a0dd368a1853ce8a0af4ada3"
+    },
+    {
+      "path": "parameters/seed_42/m8_enrichment_exp3_th2_full_Fold_2_XGBoost_meta.json",
+      "bytes": 5246,
+      "sha256": "46c9a169e3e24acfa55f9b913b494c6249976e9ec4f5190bae3ec55fecc50836"
+    },
+    {
+      "path": "parameters/seed_42/m8_enrichment_exp3_th2_full_Fold_2_preprocessors.joblib",
+      "bytes": 802461,
+      "sha256": "ec3b57489239fa2d15597380ec95b1800aa11e6dbbc981120b634c13d46d9927"
+    },
+    {
+      "path": "parameters/seed_42/m8_enrichment_exp3_th2_full_Fold_3_CatBoost_meta.json",
+      "bytes": 5238,
+      "sha256": "992b8c22cc0f417f60394088ff2e56469c89a57f5273ddfb044225b290fb558e"
+    },
+    {
+      "path": "parameters/seed_42/m8_enrichment_exp3_th2_full_Fold_3_LightGBM_meta.json",
+      "bytes": 5240,
+      "sha256": "c404b720726e3b3cb3ad9000fd2a3530514ff67222d512ed53195bfd29fb8a32"
+    },
+    {
+      "path": "parameters/seed_42/m8_enrichment_exp3_th2_full_Fold_3_XGBoost_meta.json",
+      "bytes": 5272,
+      "sha256": "e5a0c57a847ecde7aa1a7a14f9668d1e9698f1ff4b30b2fe9d72e1d030520657"
+    },
+    {
+      "path": "parameters/seed_42/m8_enrichment_exp3_th2_full_Fold_3_preprocessors.joblib",
+      "bytes": 879577,
+      "sha256": "2b6e98a34d35dd23656a8b17b68813352cc2f78a77e33a5b4f09e8398de06627"
+    },
+    {
+      "path": "parameters/seed_999/m8_enrichment_exp3_th2_full_Fold_1_CatBoost_meta.json",
+      "bytes": 5220,
+      "sha256": "15ca2d953aef58866994119d236430dd5ca6e3bdd469ab747bd0220334417f34"
+    },
+    {
+      "path": "parameters/seed_999/m8_enrichment_exp3_th2_full_Fold_1_LightGBM_meta.json",
+      "bytes": 5227,
+      "sha256": "0db60ca981a775da93b3dae0f59c0575395b056b7172f60a038d8dbe3dfbc49c"
+    },
+    {
+      "path": "parameters/seed_999/m8_enrichment_exp3_th2_full_Fold_1_XGBoost_meta.json",
+      "bytes": 5254,
+      "sha256": "84ea15f2a580b2642c26bcb70c520bd005e6018194c2166537271c2727573057"
+    },
+    {
+      "path": "parameters/seed_999/m8_enrichment_exp3_th2_full_Fold_1_preprocessors.joblib",
+      "bytes": 682094,
+      "sha256": "3a20b58c38e2bfc0fba38126c9e6701895b5a818cbc47cc1366f8c5202848087"
+    },
+    {
+      "path": "parameters/seed_999/m8_enrichment_exp3_th2_full_Fold_2_CatBoost_meta.json",
+      "bytes": 5234,
+      "sha256": "011dee809294fcc3ac51d980263010281b163e3a667160a523e1cc881329ed69"
+    },
+    {
+      "path": "parameters/seed_999/m8_enrichment_exp3_th2_full_Fold_2_LightGBM_meta.json",
+      "bytes": 5238,
+      "sha256": "5607b61e12bb55a9b8748563842b60563c45a5d0a258faf3f6ec5e0df817881d"
+    },
+    {
+      "path": "parameters/seed_999/m8_enrichment_exp3_th2_full_Fold_2_XGBoost_meta.json",
+      "bytes": 5262,
+      "sha256": "6df885df36fc1a74cd089c6f5bf0d53e4d7ed0eb7847572265cc97e1f45a7c33"
+    },
+    {
+      "path": "parameters/seed_999/m8_enrichment_exp3_th2_full_Fold_2_preprocessors.joblib",
+      "bytes": 751398,
+      "sha256": "7747ad73ec72b18fb1fc976061f7d3c006fe4f3d640df9a6fbd10ff7e15bccd5"
+    },
+    {
+      "path": "parameters/seed_999/m8_enrichment_exp3_th2_full_Fold_3_CatBoost_meta.json",
+      "bytes": 5244,
+      "sha256": "4156380e0c8257e79f7e98df7124f58f0ff8803035695414f5f778f0d03a3149"
+    },
+    {
+      "path": "parameters/seed_999/m8_enrichment_exp3_th2_full_Fold_3_LightGBM_meta.json",
+      "bytes": 5246,
+      "sha256": "6b5c7e369e11b36353f06b942fcbe4bd8410296dc8280395051c4560620ef089"
+    },
+    {
+      "path": "parameters/seed_999/m8_enrichment_exp3_th2_full_Fold_3_XGBoost_meta.json",
+      "bytes": 5277,
+      "sha256": "70e01009c95e3a6797647a08f6d53eea15977a99ff5571e12a277267bab28a71"
+    },
+    {
+      "path": "parameters/seed_999/m8_enrichment_exp3_th2_full_Fold_3_preprocessors.joblib",
+      "bytes": 970217,
+      "sha256": "94816143d2a4611474ee9a7d2a9b5bcf4df08a9ca2190696838da6d6d946bd8c"
+    },
+    {
+      "path": "saved_models/seed_100/m8_enrichment_exp3_th2_full_Fold_1_CatBoost.cbm",
+      "bytes": 547136,
+      "sha256": "6870dfdca0ec8d94d0dd0c0aadf065369ac10fa80bafa262e2848f202225ab52"
+    },
+    {
+      "path": "saved_models/seed_100/m8_enrichment_exp3_th2_full_Fold_1_LightGBM.txt",
+      "bytes": 539935,
+      "sha256": "fa0b623ac384e622fccf26e6efbf1d90821e9f758313d3ed873b0126f1775e66"
+    },
+    {
+      "path": "saved_models/seed_100/m8_enrichment_exp3_th2_full_Fold_1_XGBoost.json",
+      "bytes": 1717762,
+      "sha256": "a511af8bf0fa484125f3fbe3ce29f942ef53cb68f641e2c4b2e37ff83ef926be"
+    },
+    {
+      "path": "saved_models/seed_100/m8_enrichment_exp3_th2_full_Fold_2_CatBoost.cbm",
+      "bytes": 218912,
+      "sha256": "fc991361839d58a8412f17645bed82f886b3e20ddf0e60d059932cb1e63297b9"
+    },
+    {
+      "path": "saved_models/seed_100/m8_enrichment_exp3_th2_full_Fold_2_LightGBM.txt",
+      "bytes": 642491,
+      "sha256": "83739ccabc7b78c90d8c6d35150e5d1149fcc62a1f283f617607061bd0ae3bfc"
+    },
+    {
+      "path": "saved_models/seed_100/m8_enrichment_exp3_th2_full_Fold_2_XGBoost.json",
+      "bytes": 852503,
+      "sha256": "9449d0203f931eec750747c42d0dc58ee6cdc46a553dcefa24022495b01bc5db"
+    },
+    {
+      "path": "saved_models/seed_100/m8_enrichment_exp3_th2_full_Fold_3_CatBoost.cbm",
+      "bytes": 521104,
+      "sha256": "3a5b78fcc89a1683435648668a9cdb4ce6d23a8dfc26171d420ec0cc1ff552fa"
+    },
+    {
+      "path": "saved_models/seed_100/m8_enrichment_exp3_th2_full_Fold_3_LightGBM.txt",
+      "bytes": 1271168,
+      "sha256": "4b769a2c473ec5b6b2ce3bf20aae46270c18f84c6e00d7dee6d9af1432097582"
+    },
+    {
+      "path": "saved_models/seed_100/m8_enrichment_exp3_th2_full_Fold_3_XGBoost.json",
+      "bytes": 1745309,
+      "sha256": "c8b50656d62193df0fa0de7e94428f3f75d587714dec8ebe9b3983d831e4acdc"
+    },
+    {
+      "path": "saved_models/seed_42/m8_enrichment_exp3_th2_full_Fold_1_CatBoost.cbm",
+      "bytes": 237032,
+      "sha256": "60a4f356deb88ac4130f5bf2a0d088f406f150cec54786c0cfee8735fe21e951"
+    },
+    {
+      "path": "saved_models/seed_42/m8_enrichment_exp3_th2_full_Fold_1_LightGBM.txt",
+      "bytes": 376551,
+      "sha256": "4ffb7531eab0c9895ea469089d2b2ec7e129c33be3d45f60a9756181165387b8"
+    },
+    {
+      "path": "saved_models/seed_42/m8_enrichment_exp3_th2_full_Fold_1_XGBoost.json",
+      "bytes": 882700,
+      "sha256": "05f1a1d8af711b7ca150a04028a8e78a04d62eb48ca257d189e3bfe37fa13ef7"
+    },
+    {
+      "path": "saved_models/seed_42/m8_enrichment_exp3_th2_full_Fold_2_CatBoost.cbm",
+      "bytes": 185248,
+      "sha256": "c3486af86f6198ccbb70023ed611fadc58a08768f0dc6d278f231cf9f71f8954"
+    },
+    {
+      "path": "saved_models/seed_42/m8_enrichment_exp3_th2_full_Fold_2_LightGBM.txt",
+      "bytes": 377759,
+      "sha256": "b67352df31fb7d4c9083ede858dc716d52954e21ad72b95a9bc61a6aa6ebdb8c"
+    },
+    {
+      "path": "saved_models/seed_42/m8_enrichment_exp3_th2_full_Fold_2_XGBoost.json",
+      "bytes": 1063462,
+      "sha256": "b81c64c2782ecc15b64a796034ee24df8fdb463729fc90b6e9abb59a17a32ed9"
+    },
+    {
+      "path": "saved_models/seed_42/m8_enrichment_exp3_th2_full_Fold_3_CatBoost.cbm",
+      "bytes": 853248,
+      "sha256": "a0a05edfdcf14ed0731ebaa7f4d7b1f91f96d2295afd208a7aa7cba0cd4acbb3"
+    },
+    {
+      "path": "saved_models/seed_42/m8_enrichment_exp3_th2_full_Fold_3_LightGBM.txt",
+      "bytes": 1791193,
+      "sha256": "108fbe9c26c12759391e2454e22ef0ce6da912cf509fc1096cb1a07fe31e61e4"
+    },
+    {
+      "path": "saved_models/seed_42/m8_enrichment_exp3_th2_full_Fold_3_XGBoost.json",
+      "bytes": 1414780,
+      "sha256": "dadcc8a292e604e0e73ff22e5b8f6f5205bc1cb9fbffea2dce2c1570432d33db"
+    },
+    {
+      "path": "saved_models/seed_999/m8_enrichment_exp3_th2_full_Fold_1_CatBoost.cbm",
+      "bytes": 162744,
+      "sha256": "ef8880a2039902b6d613a02f7eee654c729886ac4bdafbe2142f7304df5bda1f"
+    },
+    {
+      "path": "saved_models/seed_999/m8_enrichment_exp3_th2_full_Fold_1_LightGBM.txt",
+      "bytes": 313279,
+      "sha256": "25422314494989d160aedbed7aa7d2340b9177ef747f9c044f6ead985e743ee4"
+    },
+    {
+      "path": "saved_models/seed_999/m8_enrichment_exp3_th2_full_Fold_1_XGBoost.json",
+      "bytes": 1005286,
+      "sha256": "c7268562087c567d23a5de7dfe5f86d774c27c3c76ce8bbf63b4809445bef8cc"
+    },
+    {
+      "path": "saved_models/seed_999/m8_enrichment_exp3_th2_full_Fold_2_CatBoost.cbm",
+      "bytes": 615424,
+      "sha256": "d27e600ccb7a68499625bd818128446c72a2be95a00b9b1d0a7dfb0c98d45995"
+    },
+    {
+      "path": "saved_models/seed_999/m8_enrichment_exp3_th2_full_Fold_2_LightGBM.txt",
+      "bytes": 461100,
+      "sha256": "bc57917a0b0d830cb8cbe1b9eef8a1d517226dcecfdd747de6c3116db4ef1992"
+    },
+    {
+      "path": "saved_models/seed_999/m8_enrichment_exp3_th2_full_Fold_2_XGBoost.json",
+      "bytes": 2083450,
+      "sha256": "c7cec05b6c25a99973f910a6a1f9c52fb68e834d1d2cc01fd21f0b02c9e4537a"
+    },
+    {
+      "path": "saved_models/seed_999/m8_enrichment_exp3_th2_full_Fold_3_CatBoost.cbm",
+      "bytes": 160392,
+      "sha256": "0de032f48be6a248151a8fb33cec8869a7a980939644eccdf5fbc334e9922217"
+    },
+    {
+      "path": "saved_models/seed_999/m8_enrichment_exp3_th2_full_Fold_3_LightGBM.txt",
+      "bytes": 709534,
+      "sha256": "d74139fde97a48b960abd140797be077ce7dca5e94ce8cbeaba59d2c6ab9a072"
+    },
+    {
+      "path": "saved_models/seed_999/m8_enrichment_exp3_th2_full_Fold_3_XGBoost.json",
+      "bytes": 1254924,
+      "sha256": "28f899659b413283e4d8b67fc0bb40923e91974678d6a19ab8252868569fecc2"
+    }
+  ]
+}

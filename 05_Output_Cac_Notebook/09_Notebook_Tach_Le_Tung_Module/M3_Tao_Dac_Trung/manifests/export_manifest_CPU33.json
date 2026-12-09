@@ -1,0 +1,662 @@
+{
+  "notebook_id": "CPU33",
+  "notebook_slug": "export_cpu33_m3_exp4_g4_differentials",
+  "member": "Quách Tuấn Kiệt",
+  "device_group": "cpu",
+  "seeds": [
+    42,
+    100,
+    999
+  ],
+  "models": [
+    "LightGBM",
+    "XGBoost",
+    "CatBoost"
+  ],
+  "variants": [
+    [
+      "M3_Features",
+      "EXP4_G4_Differentials"
+    ]
+  ],
+  "counts": {
+    "saved_models": 27,
+    "parameters": 36,
+    "detailed_predictions": 36,
+    "execution_flags": 27
+  },
+  "total_files": 126,
+  "total_mb": 1527.501,
+  "files": [
+    {
+      "path": "detailed_predictions/seed_100/eval_meta_m3_features_exp4_g4_differentials_Fold_1.parquet",
+      "bytes": 61121553,
+      "sha256": "1826d727d45be76d245b08cb7c87c1255c33028c6eef4146d10d6f6df7c71055"
+    },
+    {
+      "path": "detailed_predictions/seed_100/eval_meta_m3_features_exp4_g4_differentials_Fold_2.parquet",
+      "bytes": 59722244,
+      "sha256": "959c26311d5f14360aa419c66197853ec8ad64efb6addae4842a3cff09edb95a"
+    },
+    {
+      "path": "detailed_predictions/seed_100/eval_meta_m3_features_exp4_g4_differentials_Fold_3.parquet",
+      "bytes": 55483266,
+      "sha256": "bbe7573bfc61b852f33b09222f15fa32f5058664921b6c5150de08667a80075a"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m3_features_exp4_g4_differentials_Fold_1_CatBoost.parquet",
+      "bytes": 47043762,
+      "sha256": "c6208f9d2a33ed27ccf34e830170871c2e3f74c9d216699d348c8128c347a5be"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m3_features_exp4_g4_differentials_Fold_1_LightGBM.parquet",
+      "bytes": 41446804,
+      "sha256": "cadfb9313ad6c054f965fa5af80935ae0b9abeacdeafe1634f05ea045f16c646"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m3_features_exp4_g4_differentials_Fold_1_XGBoost.parquet",
+      "bytes": 44114908,
+      "sha256": "071bcf138660ef3a6e71c8fefff4d8029ecb2adac5ad264eda5049bda4fb8911"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m3_features_exp4_g4_differentials_Fold_2_CatBoost.parquet",
+      "bytes": 44120344,
+      "sha256": "5fa6acfce6dce682cfe1e39511b8ae52d10025f58384b034686937e8d204a0b2"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m3_features_exp4_g4_differentials_Fold_2_LightGBM.parquet",
+      "bytes": 33517575,
+      "sha256": "d47ebf25d4fb66f29123f3d73ba3d74e1168b6fcee893e186cc1510480551e36"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m3_features_exp4_g4_differentials_Fold_2_XGBoost.parquet",
+      "bytes": 34656094,
+      "sha256": "8b64dfc5066f62dbbbd1cb7a7a3342f33ac8fb4a577d42ed66f8faf34eeec450"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m3_features_exp4_g4_differentials_Fold_3_CatBoost.parquet",
+      "bytes": 40187288,
+      "sha256": "c92afabb598705d6302f196c5e8f815701c4472d90b42fcf2614ee87c6d42eb8"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m3_features_exp4_g4_differentials_Fold_3_LightGBM.parquet",
+      "bytes": 33240830,
+      "sha256": "d70914c512bcca8be70fb96a9f7bce8f09a92dbe490a0dd5e567ae5e1cddfc6b"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m3_features_exp4_g4_differentials_Fold_3_XGBoost.parquet",
+      "bytes": 35581176,
+      "sha256": "92edd1adbfb9310ba47008faca0eb1f35af9b33b746bf6cf27aacd20faeba21d"
+    },
+    {
+      "path": "detailed_predictions/seed_42/eval_meta_m3_features_exp4_g4_differentials_Fold_1.parquet",
+      "bytes": 60146978,
+      "sha256": "4963defc22b98a4875d95c02ff4dd3d99d24353b7eb07d5bdc6e386da8b2e233"
+    },
+    {
+      "path": "detailed_predictions/seed_42/eval_meta_m3_features_exp4_g4_differentials_Fold_2.parquet",
+      "bytes": 61302914,
+      "sha256": "7b7b35e5c375d9c84253feef9d3becd72c239d82bf52453b7a418f784330263c"
+    },
+    {
+      "path": "detailed_predictions/seed_42/eval_meta_m3_features_exp4_g4_differentials_Fold_3.parquet",
+      "bytes": 59126968,
+      "sha256": "1af60b9e24a734f0add1f7052619e6a99a8df88e0c67bcf75c7d4c5108442010"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m3_features_exp4_g4_differentials_Fold_1_CatBoost.parquet",
+      "bytes": 36999492,
+      "sha256": "05bfbbd2ac01d5a3e8d447602e0bf2d2ef8077d44e20bb718cec3f7a5891f065"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m3_features_exp4_g4_differentials_Fold_1_LightGBM.parquet",
+      "bytes": 34211161,
+      "sha256": "fe058c6d4a9a98d826c5a89a313734684f26249d0d01409aed4d1fe2114b4cee"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m3_features_exp4_g4_differentials_Fold_1_XGBoost.parquet",
+      "bytes": 33996734,
+      "sha256": "13101f8ddd14ca852aa39210a60bca79bfd3ea2ac05d2b01b8ef269042993855"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m3_features_exp4_g4_differentials_Fold_2_CatBoost.parquet",
+      "bytes": 38405465,
+      "sha256": "dc227d391a048443564752d4b1e722f83216cb2700db93ea8f7a2e69907ee715"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m3_features_exp4_g4_differentials_Fold_2_LightGBM.parquet",
+      "bytes": 41648669,
+      "sha256": "6f2a8617efbd267b61b5fd34a29492a71dca5452b78f584645e60ca49b5ee5d8"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m3_features_exp4_g4_differentials_Fold_2_XGBoost.parquet",
+      "bytes": 43012498,
+      "sha256": "3af94290d5085a212a13d8daff80c1b9b543cf5c4c71d6172d5e02d08e5a3f82"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m3_features_exp4_g4_differentials_Fold_3_CatBoost.parquet",
+      "bytes": 43225511,
+      "sha256": "224a4f4966696c574c84503103a6b40110e7d29e59b171930ea5a34ee3f22787"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m3_features_exp4_g4_differentials_Fold_3_LightGBM.parquet",
+      "bytes": 39198027,
+      "sha256": "e26dd560936ba188e93f061e632e2760c28a76325b756b04fd529d08dbe50639"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m3_features_exp4_g4_differentials_Fold_3_XGBoost.parquet",
+      "bytes": 42274631,
+      "sha256": "425baf0703c956f9646859e69889d8d259d730718041f80bdfb6fed1ce3d6f0a"
+    },
+    {
+      "path": "detailed_predictions/seed_999/eval_meta_m3_features_exp4_g4_differentials_Fold_1.parquet",
+      "bytes": 60764911,
+      "sha256": "906e4e330052dbf648eab8aceca0d61b5ff95f0324a87099a2ae29c85f95f6da"
+    },
+    {
+      "path": "detailed_predictions/seed_999/eval_meta_m3_features_exp4_g4_differentials_Fold_2.parquet",
+      "bytes": 57291443,
+      "sha256": "aac411e385cffa8a4afc5b9ce3411f49f158eed17454e7dcf5ba2c5889ccb8c0"
+    },
+    {
+      "path": "detailed_predictions/seed_999/eval_meta_m3_features_exp4_g4_differentials_Fold_3.parquet",
+      "bytes": 58613318,
+      "sha256": "ec743779adb4ac53f5ec347e18d784770f9c8df7c4bbab025b35ff9e37ad88f2"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m3_features_exp4_g4_differentials_Fold_1_CatBoost.parquet",
+      "bytes": 40288633,
+      "sha256": "e67df3e209c0f967c20f416aac42f389ec17add85afbda5ec0a00e031983ac24"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m3_features_exp4_g4_differentials_Fold_1_LightGBM.parquet",
+      "bytes": 31630834,
+      "sha256": "2f4f279c7e50c7f4bcfcfb15fc2c1846df36dbb432229705aa3467d22d5edcf1"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m3_features_exp4_g4_differentials_Fold_1_XGBoost.parquet",
+      "bytes": 35845535,
+      "sha256": "0d01d587b9cc810bedbf116bdcebd3f07d5f53e8805e5b7bceb63e7c4ee1be95"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m3_features_exp4_g4_differentials_Fold_2_CatBoost.parquet",
+      "bytes": 43873096,
+      "sha256": "2f17514a66e6c93490410b72566e976092757abbc2063718eaae86a73c82e84a"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m3_features_exp4_g4_differentials_Fold_2_LightGBM.parquet",
+      "bytes": 37324533,
+      "sha256": "28e59fcf3b26df11e18fa13cc4fc9d0bd3fe60430f0df9ed3ce56cf4ff34cfb0"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m3_features_exp4_g4_differentials_Fold_2_XGBoost.parquet",
+      "bytes": 36197226,
+      "sha256": "dc391ffc0ae77d601121c88542cdd386683e7fc587801d51ecbcaf335e13cdb9"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m3_features_exp4_g4_differentials_Fold_3_CatBoost.parquet",
+      "bytes": 40272641,
+      "sha256": "ca499903c553b25f09004b01b9c7bec500abe00db8c83d17f389908dde626229"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m3_features_exp4_g4_differentials_Fold_3_LightGBM.parquet",
+      "bytes": 32652494,
+      "sha256": "d07a374615c279a4516aa61e55cd65960c53563a5adbe894d4b7531b2ee0dd6e"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m3_features_exp4_g4_differentials_Fold_3_XGBoost.parquet",
+      "bytes": 37808468,
+      "sha256": "224627d9f51a12ef0955354e5295c0867725a47646ba495074eed2847e49766c"
+    },
+    {
+      "path": "execution_flags/seed_100/m3_features_exp4_g4_differentials_Fold_1_CatBoost.done",
+      "bytes": 72,
+      "sha256": "c26789073a9551ae50c3ba19bb92a8ab54d36b3c828aea0b7f94461be7f1a608"
+    },
+    {
+      "path": "execution_flags/seed_100/m3_features_exp4_g4_differentials_Fold_1_LightGBM.done",
+      "bytes": 71,
+      "sha256": "63aede48a5a3916e2f5636bc40d038372b2a728b145f83df668d4e9757694a15"
+    },
+    {
+      "path": "execution_flags/seed_100/m3_features_exp4_g4_differentials_Fold_1_XGBoost.done",
+      "bytes": 70,
+      "sha256": "baf2ec618bcabfa1e355764f77b7c5114b809e2a3163d34e94c100a7afb1280d"
+    },
+    {
+      "path": "execution_flags/seed_100/m3_features_exp4_g4_differentials_Fold_2_CatBoost.done",
+      "bytes": 72,
+      "sha256": "772908828b0e8129750f40b226b69ab7ac166a503929669ad051e7e385b6e149"
+    },
+    {
+      "path": "execution_flags/seed_100/m3_features_exp4_g4_differentials_Fold_2_LightGBM.done",
+      "bytes": 71,
+      "sha256": "52a8ce28518914e7aa3c83b5f0db597b15f381f6068305fcab3ce62ee6c78ae9"
+    },
+    {
+      "path": "execution_flags/seed_100/m3_features_exp4_g4_differentials_Fold_2_XGBoost.done",
+      "bytes": 70,
+      "sha256": "89845bc750de70fcac9aaeb24c4ca9e7822260dff3e14adf8e15dfec6617ea16"
+    },
+    {
+      "path": "execution_flags/seed_100/m3_features_exp4_g4_differentials_Fold_3_CatBoost.done",
+      "bytes": 72,
+      "sha256": "ab6c124c33e3feb67e68997c07df6f89947ac8832891767b23be1921de2b0364"
+    },
+    {
+      "path": "execution_flags/seed_100/m3_features_exp4_g4_differentials_Fold_3_LightGBM.done",
+      "bytes": 71,
+      "sha256": "255d2b140f903628b609f19410b1a1683b250607996e729874aa6829afc82c95"
+    },
+    {
+      "path": "execution_flags/seed_100/m3_features_exp4_g4_differentials_Fold_3_XGBoost.done",
+      "bytes": 71,
+      "sha256": "58e295e4dcd569511c1f7a422be3f926828d58cddf9381b1a49a6c3e8f15c236"
+    },
+    {
+      "path": "execution_flags/seed_42/m3_features_exp4_g4_differentials_Fold_1_CatBoost.done",
+      "bytes": 70,
+      "sha256": "41fb77b684ee8382f5ad0918d710791e489dd7b788aab5b6bba807961a85b7e9"
+    },
+    {
+      "path": "execution_flags/seed_42/m3_features_exp4_g4_differentials_Fold_1_LightGBM.done",
+      "bytes": 70,
+      "sha256": "833c436617131d493dea650fa1e19708295ae4af85a7daee5ab38b9cef08d8de"
+    },
+    {
+      "path": "execution_flags/seed_42/m3_features_exp4_g4_differentials_Fold_1_XGBoost.done",
+      "bytes": 69,
+      "sha256": "bcc25084adfbc99bbf1102e274a0bf1c06232ca84badb30e9506a3dde38e9311"
+    },
+    {
+      "path": "execution_flags/seed_42/m3_features_exp4_g4_differentials_Fold_2_CatBoost.done",
+      "bytes": 70,
+      "sha256": "9043f7ef402048e188de75b0bbfd6018ec4395c2fff5a6b414c993d3b53bb334"
+    },
+    {
+      "path": "execution_flags/seed_42/m3_features_exp4_g4_differentials_Fold_2_LightGBM.done",
+      "bytes": 70,
+      "sha256": "80a43a93706a34a9361f36b76c159732784ce909012fe23f326495d221ca7d1e"
+    },
+    {
+      "path": "execution_flags/seed_42/m3_features_exp4_g4_differentials_Fold_2_XGBoost.done",
+      "bytes": 69,
+      "sha256": "cefea2445d2a7a86b4cee6259045d62edb045338cfd33ab0e453a361af9e347a"
+    },
+    {
+      "path": "execution_flags/seed_42/m3_features_exp4_g4_differentials_Fold_3_CatBoost.done",
+      "bytes": 71,
+      "sha256": "b1d5727686f69a637710f45c62b278bace9e4dbfb337eaeb0013a01619d8faca"
+    },
+    {
+      "path": "execution_flags/seed_42/m3_features_exp4_g4_differentials_Fold_3_LightGBM.done",
+      "bytes": 71,
+      "sha256": "eaa6d2d1d91cec2543d89371dd08991c3ad9b58581c31b86327c4696d439e3a5"
+    },
+    {
+      "path": "execution_flags/seed_42/m3_features_exp4_g4_differentials_Fold_3_XGBoost.done",
+      "bytes": 70,
+      "sha256": "e108b1c65d31185b920a9475aca312c3676fe921469fc94736c337c15ed0fdb6"
+    },
+    {
+      "path": "execution_flags/seed_999/m3_features_exp4_g4_differentials_Fold_1_CatBoost.done",
+      "bytes": 71,
+      "sha256": "5c2269b51382e2bf98e565230536eaee18cf78a26f615ab937e176108ad3b92f"
+    },
+    {
+      "path": "execution_flags/seed_999/m3_features_exp4_g4_differentials_Fold_1_LightGBM.done",
+      "bytes": 71,
+      "sha256": "31426376b45b471554a3e41fe6aa412a0bab95a3ad49f75669b0cc1f5e574494"
+    },
+    {
+      "path": "execution_flags/seed_999/m3_features_exp4_g4_differentials_Fold_1_XGBoost.done",
+      "bytes": 70,
+      "sha256": "d33eaa82003896c705454ecb1fb5218ae03869711c8ffebe6c4e848428b90759"
+    },
+    {
+      "path": "execution_flags/seed_999/m3_features_exp4_g4_differentials_Fold_2_CatBoost.done",
+      "bytes": 72,
+      "sha256": "821e881de990e5d84438e23449d3f1291dac97494ae019ee0aaa8a16f3d4087f"
+    },
+    {
+      "path": "execution_flags/seed_999/m3_features_exp4_g4_differentials_Fold_2_LightGBM.done",
+      "bytes": 71,
+      "sha256": "3e57b7975ace18a49a3fedb7c870f855a0aaacec9f7920e1e0b042952afb0513"
+    },
+    {
+      "path": "execution_flags/seed_999/m3_features_exp4_g4_differentials_Fold_2_XGBoost.done",
+      "bytes": 70,
+      "sha256": "884174c01379b413d9c07ce122c1764388fce91fa7fad2af9c2bd4b58604df6a"
+    },
+    {
+      "path": "execution_flags/seed_999/m3_features_exp4_g4_differentials_Fold_3_CatBoost.done",
+      "bytes": 72,
+      "sha256": "5ef27751ae67cee75dc07ae2ffff9f6dd22e34fb0309d15d492b578266d684ae"
+    },
+    {
+      "path": "execution_flags/seed_999/m3_features_exp4_g4_differentials_Fold_3_LightGBM.done",
+      "bytes": 71,
+      "sha256": "7b1d79c1917ffe9cf23bd7ce57cea2e5307d6e9004b0c858862c44bd213aecbf"
+    },
+    {
+      "path": "execution_flags/seed_999/m3_features_exp4_g4_differentials_Fold_3_XGBoost.done",
+      "bytes": 70,
+      "sha256": "cf7a58f3afc77d0f1dd2c8b66041073ae2390d2f481e74dcbba6c14afe9ede79"
+    },
+    {
+      "path": "parameters/seed_100/m3_features_exp4_g4_differentials_Fold_1_CatBoost_meta.json",
+      "bytes": 3230,
+      "sha256": "b98528451a3682bc5d2346232db97a0c0dfe041415dfa1612f9976be5c3264a2"
+    },
+    {
+      "path": "parameters/seed_100/m3_features_exp4_g4_differentials_Fold_1_LightGBM_meta.json",
+      "bytes": 3232,
+      "sha256": "5830d2a6e9f5f4ce8a0eafdef4c6a53041e178fb1d6deb04184cf391e29aed0b"
+    },
+    {
+      "path": "parameters/seed_100/m3_features_exp4_g4_differentials_Fold_1_XGBoost_meta.json",
+      "bytes": 3262,
+      "sha256": "65c8fbf769a5387143f8ced5e6bf77165ed7c28f7fae4a55d3d8a44ebf901d97"
+    },
+    {
+      "path": "parameters/seed_100/m3_features_exp4_g4_differentials_Fold_1_preprocessors.joblib",
+      "bytes": 21697,
+      "sha256": "a42556a570af55780a7ef1d67a54516dcf48d6d729c5aa4b1dfcc2e39f3abf4f"
+    },
+    {
+      "path": "parameters/seed_100/m3_features_exp4_g4_differentials_Fold_2_CatBoost_meta.json",
+      "bytes": 3240,
+      "sha256": "3c9b73e9f467f0b0076119305af123f0cf0ecd6e25f5baaaa2029378ef9d5165"
+    },
+    {
+      "path": "parameters/seed_100/m3_features_exp4_g4_differentials_Fold_2_LightGBM_meta.json",
+      "bytes": 3244,
+      "sha256": "3c4ad486b86d598125a3050b21d91422d91b7144ab086c91586dee19c15da038"
+    },
+    {
+      "path": "parameters/seed_100/m3_features_exp4_g4_differentials_Fold_2_XGBoost_meta.json",
+      "bytes": 3271,
+      "sha256": "6c3fad3dc6ec80b1567d599dbc8e6ab74452058b7697e5edbaf34b2dfee89d5e"
+    },
+    {
+      "path": "parameters/seed_100/m3_features_exp4_g4_differentials_Fold_2_preprocessors.joblib",
+      "bytes": 36390,
+      "sha256": "74e13fcce0e50cfacdb04d33a771103f4330fdcd2d443edd27b84cafbad2dbe7"
+    },
+    {
+      "path": "parameters/seed_100/m3_features_exp4_g4_differentials_Fold_3_CatBoost_meta.json",
+      "bytes": 3251,
+      "sha256": "8f99d2252d62c811bb484854aaf68d17dbc6ba11870c18365bf1a3f75110026d"
+    },
+    {
+      "path": "parameters/seed_100/m3_features_exp4_g4_differentials_Fold_3_LightGBM_meta.json",
+      "bytes": 3253,
+      "sha256": "9e61d3236e3708c2851cc62261f10760dd4d290f4010e42eceed604ef28a1c52"
+    },
+    {
+      "path": "parameters/seed_100/m3_features_exp4_g4_differentials_Fold_3_XGBoost_meta.json",
+      "bytes": 3283,
+      "sha256": "d05225bf6672d0062b5dee74973521e3e19cf9db04aacd8ee6072a6880f9c339"
+    },
+    {
+      "path": "parameters/seed_100/m3_features_exp4_g4_differentials_Fold_3_preprocessors.joblib",
+      "bytes": 45721,
+      "sha256": "3ca86bd476df642ac2832df8eb5c904ee75c7d61219c51ccac4ffcdea0a2757a"
+    },
+    {
+      "path": "parameters/seed_42/m3_features_exp4_g4_differentials_Fold_1_CatBoost_meta.json",
+      "bytes": 3223,
+      "sha256": "c1f1ea871566163c4af96246f772085b78b49d4f61f9ad2b0e5d682bc11839bc"
+    },
+    {
+      "path": "parameters/seed_42/m3_features_exp4_g4_differentials_Fold_1_LightGBM_meta.json",
+      "bytes": 3227,
+      "sha256": "cda3cbc92de316938165b92bc7bd3894a04ed34b8dbeedf6bef21e2c788a680b"
+    },
+    {
+      "path": "parameters/seed_42/m3_features_exp4_g4_differentials_Fold_1_XGBoost_meta.json",
+      "bytes": 3253,
+      "sha256": "43de3bd19842043e295c3a95bc1e6004ed8b832bb5df541375bba486400e349c"
+    },
+    {
+      "path": "parameters/seed_42/m3_features_exp4_g4_differentials_Fold_1_preprocessors.joblib",
+      "bytes": 21982,
+      "sha256": "b61a5400ea72106b8e4fbec6025ab2e1649e60e65df08d18b0fa98914f76582e"
+    },
+    {
+      "path": "parameters/seed_42/m3_features_exp4_g4_differentials_Fold_2_CatBoost_meta.json",
+      "bytes": 3219,
+      "sha256": "d6f04f13a432e00c373b64425aa0a237a7f2e72d3cbe57f960849f5e001c7041"
+    },
+    {
+      "path": "parameters/seed_42/m3_features_exp4_g4_differentials_Fold_2_LightGBM_meta.json",
+      "bytes": 3223,
+      "sha256": "e7702c7e957ffa2ae53a90bda5654255f3708ec9e1c12d3d4f10a187fbb2a7e0"
+    },
+    {
+      "path": "parameters/seed_42/m3_features_exp4_g4_differentials_Fold_2_XGBoost_meta.json",
+      "bytes": 3254,
+      "sha256": "76bc34a51bf8a37f7710d1df75d6c0f6a4e5c0cf19180706504e0adcebd132b5"
+    },
+    {
+      "path": "parameters/seed_42/m3_features_exp4_g4_differentials_Fold_2_preprocessors.joblib",
+      "bytes": 36909,
+      "sha256": "b76cfc59cfcdc306a779931213ce93e60bb763c90641bd071f7eb3d724743dbc"
+    },
+    {
+      "path": "parameters/seed_42/m3_features_exp4_g4_differentials_Fold_3_CatBoost_meta.json",
+      "bytes": 3245,
+      "sha256": "5be3535420daa6de475ef54b757436ee6130e4c164a69f53246755477fcf5493"
+    },
+    {
+      "path": "parameters/seed_42/m3_features_exp4_g4_differentials_Fold_3_LightGBM_meta.json",
+      "bytes": 3250,
+      "sha256": "082c5f7535e57d5dfcba64a7fb1d2d10eca7e59587f65d8465b57c0ed9724419"
+    },
+    {
+      "path": "parameters/seed_42/m3_features_exp4_g4_differentials_Fold_3_XGBoost_meta.json",
+      "bytes": 3279,
+      "sha256": "ed2ce36226eff274540d6c27e82b47c7faa8770923e013468e10d326c4b8deed"
+    },
+    {
+      "path": "parameters/seed_42/m3_features_exp4_g4_differentials_Fold_3_preprocessors.joblib",
+      "bytes": 46047,
+      "sha256": "427d3c7bb37907f1bf2cb2781b80eabd629eadcdbf982a022f5f538df4f07145"
+    },
+    {
+      "path": "parameters/seed_999/m3_features_exp4_g4_differentials_Fold_1_CatBoost_meta.json",
+      "bytes": 3229,
+      "sha256": "bd491405fa340030149aa04413475121f6cbb4795c0201887b005661b154712d"
+    },
+    {
+      "path": "parameters/seed_999/m3_features_exp4_g4_differentials_Fold_1_LightGBM_meta.json",
+      "bytes": 3234,
+      "sha256": "7ed0089c52b999cfe48f7a66cf6e821b861734d6c920bc3e3941aeb592bf9452"
+    },
+    {
+      "path": "parameters/seed_999/m3_features_exp4_g4_differentials_Fold_1_XGBoost_meta.json",
+      "bytes": 3260,
+      "sha256": "fb71b5edcf28ba90a2f2f6cf5e7e853644638bb07c91aca7556ea31e12644894"
+    },
+    {
+      "path": "parameters/seed_999/m3_features_exp4_g4_differentials_Fold_1_preprocessors.joblib",
+      "bytes": 21916,
+      "sha256": "72ab97361c13c4ff0883144178a09df4ab61dd27e0f27a0cde10cff2066ddf5f"
+    },
+    {
+      "path": "parameters/seed_999/m3_features_exp4_g4_differentials_Fold_2_CatBoost_meta.json",
+      "bytes": 3238,
+      "sha256": "e07140e4f761ca32b4146b468bdbcd9dfde064084d92cd9aa7e26ca5a51c743d"
+    },
+    {
+      "path": "parameters/seed_999/m3_features_exp4_g4_differentials_Fold_2_LightGBM_meta.json",
+      "bytes": 3245,
+      "sha256": "bce95ffb8db0ba58a48e69184a2492bdf24d4bb279502bbfce055f9bc0c8c718"
+    },
+    {
+      "path": "parameters/seed_999/m3_features_exp4_g4_differentials_Fold_2_XGBoost_meta.json",
+      "bytes": 3270,
+      "sha256": "7dbf085bd83831f1a5f057a148179e7c84a4963c649e7c44f5676d8c35fa05aa"
+    },
+    {
+      "path": "parameters/seed_999/m3_features_exp4_g4_differentials_Fold_2_preprocessors.joblib",
+      "bytes": 36669,
+      "sha256": "85c63eed4f62ec3a0076c0c8218e83ad2f512356bd667c5c805344f463eaa29b"
+    },
+    {
+      "path": "parameters/seed_999/m3_features_exp4_g4_differentials_Fold_3_CatBoost_meta.json",
+      "bytes": 3251,
+      "sha256": "6eb3f532e377829f9af053b4a2d56858e1c45e7cc8e93812ecb0463a7ad08246"
+    },
+    {
+      "path": "parameters/seed_999/m3_features_exp4_g4_differentials_Fold_3_LightGBM_meta.json",
+      "bytes": 3254,
+      "sha256": "6d6846721af47bba0d1c449c891a9004b2c549706327adab8be9a78d1ebb8b38"
+    },
+    {
+      "path": "parameters/seed_999/m3_features_exp4_g4_differentials_Fold_3_XGBoost_meta.json",
+      "bytes": 3281,
+      "sha256": "643e89678e14fd9e0dfc95a9d720fea7bb868367868afd5d6d9bd0466e5ae76a"
+    },
+    {
+      "path": "parameters/seed_999/m3_features_exp4_g4_differentials_Fold_3_preprocessors.joblib",
+      "bytes": 45250,
+      "sha256": "f8c89a783f5ab9774b325ac3feb44302673bfad0ea3dc78aaf04074414f264ee"
+    },
+    {
+      "path": "saved_models/seed_100/m3_features_exp4_g4_differentials_Fold_1_CatBoost.cbm",
+      "bytes": 839992,
+      "sha256": "a83fc2e46917d42abefa3fd29182e4e7f38accdbc6a367d6887dee46fd2bfd2e"
+    },
+    {
+      "path": "saved_models/seed_100/m3_features_exp4_g4_differentials_Fold_1_LightGBM.txt",
+      "bytes": 1299289,
+      "sha256": "07e064fd13628d468d28cc471b5763baa21d16ee7ac811d5a79535894177b557"
+    },
+    {
+      "path": "saved_models/seed_100/m3_features_exp4_g4_differentials_Fold_1_XGBoost.json",
+      "bytes": 2221897,
+      "sha256": "d8f1f5e42a1e0443e1a623ec827ca9acc8ca0af13eeacb6fa42891522cb6e1bf"
+    },
+    {
+      "path": "saved_models/seed_100/m3_features_exp4_g4_differentials_Fold_2_CatBoost.cbm",
+      "bytes": 775704,
+      "sha256": "a79d61352dd71e82f54a9ec3782cfa56f8e9e189dc17e99668d9347f02218eab"
+    },
+    {
+      "path": "saved_models/seed_100/m3_features_exp4_g4_differentials_Fold_2_LightGBM.txt",
+      "bytes": 491447,
+      "sha256": "68202a175a14e61b98fd0a6c19bfb62b81bf420b242f2a6c086bff05c7343bca"
+    },
+    {
+      "path": "saved_models/seed_100/m3_features_exp4_g4_differentials_Fold_2_XGBoost.json",
+      "bytes": 724577,
+      "sha256": "17b0c11576c643162eda438a6fe707ba55098894f179f04a06807b9cf2c131a5"
+    },
+    {
+      "path": "saved_models/seed_100/m3_features_exp4_g4_differentials_Fold_3_CatBoost.cbm",
+      "bytes": 466680,
+      "sha256": "624838c19481ce9d8dfa27e24ff3e50250c9cc79a07f614d53194d2018c52f8f"
+    },
+    {
+      "path": "saved_models/seed_100/m3_features_exp4_g4_differentials_Fold_3_LightGBM.txt",
+      "bytes": 606486,
+      "sha256": "995de056672f7b401f6b84abe943e38d99e7ac879c79f4a105a9e03518cf9310"
+    },
+    {
+      "path": "saved_models/seed_100/m3_features_exp4_g4_differentials_Fold_3_XGBoost.json",
+      "bytes": 1153473,
+      "sha256": "2cadb518ef612f09919035e4a98bc36abf8b7a53a038a392a951b2d4180ebcbd"
+    },
+    {
+      "path": "saved_models/seed_42/m3_features_exp4_g4_differentials_Fold_1_CatBoost.cbm",
+      "bytes": 226928,
+      "sha256": "b51237ca8b5c0b182217d4d333bb0d1a8881b086d959f64a392fd611a7df9453"
+    },
+    {
+      "path": "saved_models/seed_42/m3_features_exp4_g4_differentials_Fold_1_LightGBM.txt",
+      "bytes": 559590,
+      "sha256": "1d8f49a41485818debd92c2eef6a247c9fa6a0fae3300ceaa2dde2911f29943a"
+    },
+    {
+      "path": "saved_models/seed_42/m3_features_exp4_g4_differentials_Fold_1_XGBoost.json",
+      "bytes": 692168,
+      "sha256": "523d32d6329267e23f94ae7a117a6c23e2d5234f0023c74a50efa679fc334fd7"
+    },
+    {
+      "path": "saved_models/seed_42/m3_features_exp4_g4_differentials_Fold_2_CatBoost.cbm",
+      "bytes": 198056,
+      "sha256": "7bbbd0b2d0a3c06aab0b9a481e657262a7436a122576ab830275398b4782d69c"
+    },
+    {
+      "path": "saved_models/seed_42/m3_features_exp4_g4_differentials_Fold_2_LightGBM.txt",
+      "bytes": 879878,
+      "sha256": "7f11fa1376f16cb904bfaa2ca5c71f1b07404cc9bbcdcf058d16e7ee90dbb638"
+    },
+    {
+      "path": "saved_models/seed_42/m3_features_exp4_g4_differentials_Fold_2_XGBoost.json",
+      "bytes": 2185984,
+      "sha256": "4b4228433569471dd27a9c850debe0f4e2e18e1e91bfefdfefe7c4e5880fbde9"
+    },
+    {
+      "path": "saved_models/seed_42/m3_features_exp4_g4_differentials_Fold_3_CatBoost.cbm",
+      "bytes": 493760,
+      "sha256": "f28123b6c708284dfaf2daee2a480599eb8f7b1bc7110002761bd7f5b79b7bb6"
+    },
+    {
+      "path": "saved_models/seed_42/m3_features_exp4_g4_differentials_Fold_3_LightGBM.txt",
+      "bytes": 1682196,
+      "sha256": "8f2412b381d02ffeccb8b6806e94cb69cec7365a4a46e6771fa13d0f9ae3435c"
+    },
+    {
+      "path": "saved_models/seed_42/m3_features_exp4_g4_differentials_Fold_3_XGBoost.json",
+      "bytes": 2835369,
+      "sha256": "3302725313a316a884bb2094d3d967da87d9267dd6c8fe35183a5c708335e3f4"
+    },
+    {
+      "path": "saved_models/seed_999/m3_features_exp4_g4_differentials_Fold_1_CatBoost.cbm",
+      "bytes": 299688,
+      "sha256": "a09e648bb7f74183b38987d6bb6bb29ddaa0a02702c6a4f9cd8ec6744589c470"
+    },
+    {
+      "path": "saved_models/seed_999/m3_features_exp4_g4_differentials_Fold_1_LightGBM.txt",
+      "bytes": 379465,
+      "sha256": "1ba682a1d9dfc25910f9064410cf2421cb2e93ed12a8a8d9e9900570fed335bd"
+    },
+    {
+      "path": "saved_models/seed_999/m3_features_exp4_g4_differentials_Fold_1_XGBoost.json",
+      "bytes": 853813,
+      "sha256": "b6b269c817f82d62bd71fbdc2d6fc5f0332aa2f59df0bfdaafee88fa2acce833"
+    },
+    {
+      "path": "saved_models/seed_999/m3_features_exp4_g4_differentials_Fold_2_CatBoost.cbm",
+      "bytes": 1145872,
+      "sha256": "66a74a1398e5945911e02cb6533fe181a6eb740c0b405c4f5446c407ec29ce14"
+    },
+    {
+      "path": "saved_models/seed_999/m3_features_exp4_g4_differentials_Fold_2_LightGBM.txt",
+      "bytes": 1374450,
+      "sha256": "a184625f21cd0e4c2d31c9cd5f979782a3c13b56b2501c0373512cc4962366d0"
+    },
+    {
+      "path": "saved_models/seed_999/m3_features_exp4_g4_differentials_Fold_2_XGBoost.json",
+      "bytes": 952093,
+      "sha256": "0b9f79f4e2b4747a1225dba7dfe9efa5c54116ce2ff692057f3906424957ac08"
+    },
+    {
+      "path": "saved_models/seed_999/m3_features_exp4_g4_differentials_Fold_3_CatBoost.cbm",
+      "bytes": 334464,
+      "sha256": "e99fdfe9fa78ca772d0807c4a4cbfd18cb868db345ef1f7cbf7d0e2a0304c8e3"
+    },
+    {
+      "path": "saved_models/seed_999/m3_features_exp4_g4_differentials_Fold_3_LightGBM.txt",
+      "bytes": 449210,
+      "sha256": "36032c07a6f5460c3d42f32f0c380d08c84f2a96de5a0a68384128e3c4eba5c6"
+    },
+    {
+      "path": "saved_models/seed_999/m3_features_exp4_g4_differentials_Fold_3_XGBoost.json",
+      "bytes": 827642,
+      "sha256": "4bf21e5a7f4ec92adfe3fd889d1ed92ed46a85030e515a53a304cd72c72d280c"
+    }
+  ]
+}

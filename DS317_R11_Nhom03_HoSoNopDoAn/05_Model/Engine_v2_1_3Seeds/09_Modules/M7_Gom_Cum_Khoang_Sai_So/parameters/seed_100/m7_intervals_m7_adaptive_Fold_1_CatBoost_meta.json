@@ -1,0 +1,168 @@
+{
+  "engine_version": "v2.1_3seeds_export",
+  "seed": 100,
+  "experiment": "M7_Intervals",
+  "variant": "M7_Adaptive",
+  "slug": "m7_intervals_m7_adaptive",
+  "fold": "Fold_1",
+  "train_quarters": [
+    "Q1"
+  ],
+  "eval_quarter": "Q2",
+  "model": "CatBoost",
+  "format": "catboost_cbm",
+  "device_used": "cpu",
+  "weight_relpath": "saved_models/seed_100/m7_intervals_m7_multi_Fold_1_CatBoost.cbm",
+  "preprocessor_relpath": "parameters/seed_100/m7_intervals_m7_multi_Fold_1_preprocessors.joblib",
+  "eval_meta_relpath": "detailed_predictions/seed_100/eval_meta_m7_intervals_m7_multi_Fold_1.parquet",
+  "prediction_relpath": "detailed_predictions/seed_100/m7_intervals_m7_adaptive_Fold_1_CatBoost.parquet",
+  "num_features": 20,
+  "feature_cols": [
+    "longitude",
+    "latitude",
+    "sog",
+    "cog_sin",
+    "cog_cos",
+    "heading_sin",
+    "heading_cos",
+    "length",
+    "width",
+    "draft",
+    "cargo",
+    "Area_Proxy",
+    "Volume_Proxy",
+    "status",
+    "vessel_type",
+    "Is_Tanker",
+    "berth_lon",
+    "berth_lat",
+    "Dist_To_Berth_NM",
+    "imputation_flag"
+  ],
+  "target_mode": "raw",
+  "smearing_factor": 1.0,
+  "init_score_base": 0.0,
+  "base_score": null,
+  "best_iteration": 253,
+  "loss_type": "quad",
+  "asym_alpha": 0.0,
+  "is_custom_objective": false,
+  "conformal_q90": {
+    "m7_class": "Module7AdaptiveClusteringIntervals",
+    "alpha_interval": 0.1,
+    "q_low": -34.96553535461425,
+    "q_high": 1109.3022993087768,
+    "cluster_q_low": [
+      -6.8366175383329395,
+      -5.34656275510788,
+      -9.097398781776429,
+      -10.174201726913452,
+      -20.24564571380615,
+      -23.078895568847656,
+      -49.827209854125975,
+      -59.48180980682373
+    ],
+    "cluster_q_high": [
+      139.34009803533553,
+      599.081353378296,
+      437.177664232253,
+      695.9324223995209,
+      595.5254966735839,
+      1194.9087896347046,
+      1496.4290893554687,
+      1175.3854583740233
+    ],
+    "stage_low": [
+      -6.353752708435058,
+      -9.346472358703613,
+      -20.986627197265626,
+      -54.88880996704101
+    ],
+    "stage_high": [
+      344.9311864852905,
+      594.8100608825685,
+      756.2876892089843,
+      1301.7260452270507
+    ],
+    "cluster_counts": [
+      32240,
+      20072,
+      46304,
+      22871,
+      90407,
+      41426,
+      77928,
+      59360
+    ]
+  },
+  "hyperparameters": {
+    "iterations": 1000,
+    "learning_rate": 0.05,
+    "depth": 6,
+    "loss_function": "RMSE",
+    "eval_metric": "MAE",
+    "random_seed": 100,
+    "verbose": 0,
+    "task_type": "CPU"
+  },
+  "preprocessor_summary": {
+    "m2_class": "Module2Imputer",
+    "m2_flags": {
+      "use_cross_angle": false,
+      "use_traj_interp": false,
+      "use_hull_geometry": false
+    },
+    "m5_class": "Module5FeatureTargetSelector",
+    "m5_k_features": null,
+    "m5_target_transform": "raw",
+    "m8_class": "Module8ClusterEnrichment",
+    "m8_output_features": [],
+    "feature_cols": [
+      "longitude",
+      "latitude",
+      "sog",
+      "cog_sin",
+      "cog_cos",
+      "heading_sin",
+      "heading_cos",
+      "length",
+      "width",
+      "draft",
+      "cargo",
+      "Area_Proxy",
+      "Volume_Proxy",
+      "status",
+      "vessel_type",
+      "Is_Tanker",
+      "berth_lon",
+      "berth_lat",
+      "Dist_To_Berth_NM",
+      "imputation_flag"
+    ],
+    "m2_global_medians": {
+      "length": 200.0,
+      "width": 32.0,
+      "draft": 9.100000381469727
+    }
+  },
+  "split_rows": {
+    "fit": 1655141,
+    "val_clean": 276031,
+    "val_cal": 390608,
+    "eval_ref": 3607430,
+    "eval_ref_trips": 2500,
+    "eval": 3607430,
+    "eval_trips": 2500
+  },
+  "train_sec": 45.99,
+  "sanity_metrics": {
+    "All_MAE_hours": 109.2034,
+    "All_RMSE_hours": 264.1676,
+    "LE168_MAE_hours": 25.9228,
+    "LE168_R2": 0.0152,
+    "LE168_PICP_90_pct": 90.2213,
+    "LE168_MPIW_hours": 858.9335,
+    "LE168_Underprediction_pct": 40.6034,
+    "GT168_MAE_hours": 412.8168
+  }
+}

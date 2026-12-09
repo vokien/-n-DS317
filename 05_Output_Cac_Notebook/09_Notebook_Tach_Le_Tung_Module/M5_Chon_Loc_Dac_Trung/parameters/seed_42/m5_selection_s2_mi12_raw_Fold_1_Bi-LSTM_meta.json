@@ -1,0 +1,158 @@
+{
+  "engine_version": "v2.1_3seeds_export",
+  "seed": 42,
+  "experiment": "M5_Selection",
+  "variant": "S2_mi12_raw",
+  "slug": "m5_selection_s2_mi12_raw",
+  "fold": "Fold_1",
+  "train_quarters": [
+    "Q1"
+  ],
+  "eval_quarter": "Q2",
+  "model": "Bi-LSTM",
+  "format": "pytorch_pt",
+  "device_used": "cuda",
+  "weight_relpath": "saved_models/seed_42/m5_selection_s2_mi12_raw_Fold_1_Bi-LSTM.pt",
+  "preprocessor_relpath": "parameters/seed_42/m5_selection_s2_mi12_raw_Fold_1_preprocessors.joblib",
+  "eval_meta_relpath": "detailed_predictions/seed_42/eval_meta_m5_selection_s2_mi12_raw_Fold_1.parquet",
+  "prediction_relpath": "detailed_predictions/seed_42/m5_selection_s2_mi12_raw_Fold_1_Bi-LSTM.parquet",
+  "num_features": 12,
+  "feature_cols": [
+    "longitude",
+    "latitude",
+    "sog",
+    "heading_sin",
+    "heading_cos",
+    "length",
+    "draft",
+    "Area_Proxy",
+    "Volume_Proxy",
+    "berth_lon",
+    "berth_lat",
+    "Dist_To_Berth_NM"
+  ],
+  "target_mode": "raw",
+  "smearing_factor": 1.0,
+  "init_score_base": 0.0,
+  "base_score": null,
+  "best_iteration": null,
+  "loss_type": "quad",
+  "asym_alpha": 0.0,
+  "is_custom_objective": false,
+  "conformal_q90": {
+    "m7_class": "Module7ClusteringIntervals",
+    "alpha_interval": 0.1,
+    "q_low": -61.83092136383056,
+    "q_high": 865.1039367675766
+  },
+  "hyperparameters": {
+    "epochs": 15,
+    "batch_size": 512,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "patience": 3,
+    "seq_len": 12,
+    "max_windows": 250000,
+    "seed": 42
+  },
+  "preprocessor_summary": {
+    "m2_class": "Module2Imputer",
+    "m2_flags": {
+      "use_cross_angle": false,
+      "use_traj_interp": false,
+      "use_hull_geometry": false
+    },
+    "m5_class": "M5_S2_mi12_raw",
+    "m5_k_features": 12,
+    "m5_target_transform": "raw",
+    "m8_class": "Module8ClusterEnrichment",
+    "m8_output_features": [],
+    "feature_cols": [
+      "longitude",
+      "latitude",
+      "sog",
+      "heading_sin",
+      "heading_cos",
+      "length",
+      "draft",
+      "Area_Proxy",
+      "Volume_Proxy",
+      "berth_lon",
+      "berth_lat",
+      "Dist_To_Berth_NM"
+    ],
+    "m2_global_medians": {
+      "length": 200.0,
+      "width": 32.0,
+      "draft": 9.100000381469727
+    }
+  },
+  "split_rows": {
+    "fit": 1701744,
+    "val_clean": 244789,
+    "val_cal": 420063,
+    "eval_ref": 3543951,
+    "eval_ref_trips": 2500,
+    "eval": 3543951,
+    "eval_trips": 2500
+  },
+  "train_sec": 39.48,
+  "sanity_metrics": {
+    "All_MAE_hours": 112.616,
+    "All_RMSE_hours": 271.698,
+    "LE168_MAE_hours": 26.7582,
+    "LE168_R2": -0.198,
+    "LE168_PICP_90_pct": 95.2071,
+    "LE168_MPIW_hours": 897.9162,
+    "LE168_Underprediction_pct": 38.3931,
+    "GT168_MAE_hours": 435.5032
+  },
+  "dl_arch": "Bi-LSTM",
+  "dl_in_dim": 12,
+  "dl_seq_len": 12,
+  "dl_best_val_score": 30.915908813476562,
+  "dl_scaler": {
+    "fit_meds": {
+      "longitude": -85.97089385986328,
+      "latitude": 32.43755340576172,
+      "sog": 11.5,
+      "heading_sin": -0.0871560275554657,
+      "heading_cos": 0.2079116553068161,
+      "length": 200.0,
+      "draft": 9.100000381469727,
+      "Area_Proxy": 6368.0,
+      "Volume_Proxy": 60159.99609375,
+      "berth_lon": -90.87816619873047,
+      "berth_lat": 33.73434829711914,
+      "Dist_To_Berth_NM": 152.41384887695312
+    },
+    "mean_v": [
+      -93.65415954589844,
+      33.2381591796875,
+      11.214431762695312,
+      -0.06420829892158508,
+      0.12303557991981506,
+      215.50367736816406,
+      9.299662590026855,
+      7672.8896484375,
+      78278.1484375,
+      -94.56234741210938,
+      34.702579498291016,
+      318.48968505859375
+    ],
+    "std_v": [
+      20.352624893188477,
+      7.256388187408447,
+      4.199635982513428,
+      0.6899163722991943,
+      0.7104610204696655,
+      63.39305877685547,
+      2.473440408706665,
+      3940.018798828125,
+      55997.3203125,
+      18.72433090209961,
+      7.125840187072754,
+      375.79815673828125
+    ]
+  }
+}
