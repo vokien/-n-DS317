@@ -7,7 +7,7 @@ Thư mục này chứa 9 Jupyter Notebook chuẩn **Engine v2 chạy đa hạt g
 ## 1. Mục Đích và Vai Trò Kỹ Thuật
 
 Các notebook tách lẻ chạy 3 seed được thiết kế nhằm đáp ứng 3 mục tiêu chính:
-1. **Thực nghiệm đa hạt giống độc lập:** Mỗi notebook tự động chạy lặp qua 3 hạt giống `SEEDS = [42, 100, 999]` x 3-Fold Expanding Window trên 7 mô hình Engine v2.1 và xuất bảng tổng hợp `Mean +/- Std` cùng gói kết quả `*_results_3seeds.zip`.
+1. **Thực nghiệm đa hạt giống độc lập:** Mỗi notebook tự động chạy lặp qua 3 hạt giống `SEEDS = [42, 100, 999]` x 3-Fold Expanding Window trên 7 mô hình Engine v2.1 và xuất bảng tổng hợp `Mean +/- Std`.
 2. **Chuẩn hóa Engine v2.1 (Zero-Leakage & Công bằng thống kê):** Thống nhất `RECOVER_Q1_RAW_NANS = True` kèm `_restore_q1_original_nans` trên cả 11 notebook; tách rời hoàn toàn 3 tập theo `trip_id` (`80% Fit / 10% Val_ES / 10% Val_Cal`); `ST-GNN` chuyển sang đồ thị quy nạp nhân quả `[B, T, T]` trên 12 bước quá khứ (không còn rò rỉ xuyên batch/tương lai, dùng `eval_bs = batch_size * 8`); huấn luyện DL dùng cyclic pre-permuted buffer `250,000` dòng/epoch để phủ dữ liệu rộng hơn; hỗ trợ kiểm định Wilcoxon ghép cặp theo từng chuyến đi + hiệu chỉnh Holm-Bonferroni.
 3. **Tối ưu hiệu năng và chống quá tải Kaggle:** Cache dữ liệu/chỉ mục DL một lần mỗi fold kèm stage tensor lên GPU khi đủ VRAM, dọn `preds/` (`M1`), hợp nhất chạy 1 lượt 2 bộ hiệu chuẩn (`M7`) với bảng `*_m7_clusters.csv` cho cả `M7_Global` lẫn `M7_Adaptive`, bỏ qua nhánh lặp (`RUN_BASELINE = False` ở `M3`/`M5`/`M8`), và hỗ trợ `RESUME_INPUT_DIR` + checkpoint ZIP nguyên tử (`M6`).
 4. **Đối chiếu và tái lập thành phần:** Thuận tiện phân tích sâu từng module (ví dụ: đối chiếu common-rows của `M1` qua 3 seed, 4 chiến lược điền khuyết `M2`, biến đổi `log1p` và Duan smearing `M5`, mất mát bất đối xứng `M6`, làm giàu cụm và chuỗi thời gian `M8`) phục vụ viết báo cáo chuyên đề.
@@ -37,7 +37,7 @@ Các notebook tách lẻ chạy 3 seed được thiết kế nhằm đáp ứng 
         │
         ├── Từng notebook chạy độc lập qua 3 seed (42, 100, 999)
         │
-        ▼ (Xuất *_results_3seeds.zip & *_master_summary_mean_std.csv)
+        ▼ (Xuất bảng tổng hợp *_master_summary_mean_std.csv & artifacts)
 [05_Output_Cac_Notebook/09_Notebook_Tach_Le_Tung_Module/]
         ├── 00_Baseline/
         ├── M1_Loc_Ngoai_Lai/
@@ -50,7 +50,7 @@ Các notebook tách lẻ chạy 3 seed được thiết kế nhằm đáp ứng 
         └── M8_Lam_Giau_Cum_Chuoi_Thoi_Gian/
 ```
 
-- **Lưu ý:** Kết quả thực nghiệm 1-seed lịch sử của Engine v2 vẫn được lưu trữ tại [`07_Runner_Song_Song_1_Baseline_M1_M2_M3/`](../../05_Output_Cac_Notebook/07_Runner_Song_Song_1_Baseline_M1_M2_M3/README.md) và [`08_Runner_Song_Song_2_M4_M5_M6_M7/`](../../05_Output_Cac_Notebook/08_Runner_Song_Song_2_M4_M5_M6_M7/README.md). Các lượt chạy đa hạt giống mới từ 9 notebook `*_3Seeds.ipynb` xuất gói `*_results_3seeds.zip` và bảng tổng hợp `*_master_summary_mean_std.csv` để lưu vào `05_Output_Cac_Notebook/09_Notebook_Tach_Le_Tung_Module/`.
+- **Lưu ý:** Các lượt chạy đa hạt giống chuẩn Engine v2.1 từ 9 notebook `*_3Seeds.ipynb` xuất bộ `results/` (`*_master_summary_mean_std.csv`, chi tiết `seed_42/100/999`), `parameters/`, `saved_models/`, `detailed_predictions/` và `manifests/` lưu tập trung tại [`05_Output_Cac_Notebook/09_Notebook_Tach_Le_Tung_Module/`](../../05_Output_Cac_Notebook/09_Notebook_Tach_Le_Tung_Module/README.md).
 
 ---
 

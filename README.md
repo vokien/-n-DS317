@@ -34,20 +34,21 @@ DS317_DoAn_Nhom03_TongHop/
 │   └── BT5_Gom_Nhom_Va_Ngoai_Lai/
 ├── 02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/
 │   ├── 01_Pipeline_Tien_Xu_Ly_Va_BTVN/        # Notebooks DS317_01..05 & tổng hợp số liệu BTVN
-│   └── 03_Notebook_Tach_Le_Tung_Module/       # 9 Notebook tách lẻ độc lập chạy 3 seed (00_Baseline + M1..M8, *_3Seeds.ipynb)
+│   ├── 03_Notebook_Tach_Le_Tung_Module/       # 9 Notebook tách lẻ độc lập chạy 3 seed (00_Baseline + M1..M8, *_3Seeds.ipynb)
+│   └── 04_Ket_Hop_Module_Va_Lam_Giau_3Seeds/  # 2 Notebook đối chứng M8 & kết hợp tích lũy C0..C3 (3 seeds)
 ├── 03_Bao_Cao_Va_Ket_Qua_Thuc_Nghiem/
 │   ├── Tong_Hop_Ket_Qua_Thuc_Nghiem_Ablation_7_Module.md
 │   └── Bao_cao_Modules/                       # Báo cáo chi tiết các module (M3, M5, M6)
 ├── 04_So_Lieu_Kiem_Ke_Va_Bieu_Do/
 │   └── Hinh_Anh_Bieu_Do_Chung/                # Biểu đồ EDA, trực quan hóa & thống kê nhận xét
-├── 05_Output_Cac_Notebook/                    # Kho tập trung output của tất cả notebook (9 thư mục con + script đồng bộ)
+├── 05_Output_Cac_Notebook/                    # Kho tập trung output (8 thư mục con + script kéo & đồng bộ)
 │   ├── README.md                              # Bảng ánh xạ notebook -> thư mục output & quy tắc Git
+│   ├── keo_artifacts_kaggle_3seeds.py         # Kéo chọn lọc artifacts 49/49 notebook 3-seed từ Kaggle
 │   ├── dong_bo_ho_so_nop.py                   # Kiểm kê & đồng bộ file nhẹ sang hồ sơ nộp đồ án
 │   ├── 01_DS317_01_Pipeline_Tien_Xu_Ly/ ... 05_DS317_05_Thoi_Tiet_RTMA_2025/
-│   ├── 06_DS317_Tong_Hop_Xuat_So_Lieu_BTVN/   # 102 file kiểm kê DAMA, benchmark & waterfall hiện có
-│   ├── 07_Runner_Song_Song_1_Baseline_M1_M2_M3/  # 42 CSV kết quả + saved_models/ + detailed_predictions/ (1-seed lịch sử)
-│   ├── 08_Runner_Song_Song_2_M4_M5_M6_M7/        # 42 CSV kết quả + saved_models/ + detailed_predictions/ (1-seed lịch sử)
-│   └── 09_Notebook_Tach_Le_Tung_Module/       # Kho lưu output cho 9 notebook tách lẻ (00_Baseline + M1..M8)
+│   ├── 06_DS317_Tong_Hop_Xuat_So_Lieu_BTVN/   # 108 file kiểm kê DAMA, benchmark & waterfall
+│   ├── 09_Notebook_Tach_Le_Tung_Module/       # Kết quả 3-seed tách lẻ (00_Baseline + M1..M8)
+│   └── 10_Ket_Hop_Module_Va_Lam_Giau_3Seeds/  # Kết quả 3-seed làm giàu (EXP0..EXP4) & kết hợp (C0..C3)
 └── DS317_R11_Nhom03_HoSoNopDoAn/              # Khung 8 thư mục nộp đồ án chuẩn môn học DS317
 ```
 
@@ -81,27 +82,29 @@ Nếu chạy cục bộ trên máy cá nhân, thành viên cần đồng bộ c�
 
 1. **Tiền xử lý & Kiểm kê dữ liệu (tham khảo):**
    - Chạy lần lượt các notebook trong `02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/01_Pipeline_Tien_Xu_Ly_Va_BTVN/` (`DS317_01` đến `DS317_05`).
-2. **Chạy thực nghiệm từng Module (Khuyến nghị trên Kaggle GPU T4):**
-   - Chạy các notebook 3-seed trong `02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/03_Notebook_Tach_Le_Tung_Module/` (`DS317_Thuc_Nghiem_00_Baseline_3Seeds.ipynb` và `DS317_Thuc_Nghiem_M1..M8_*_3Seeds.ipynb`). Mỗi notebook tự động chạy `SEEDS = [42, 100, 999]`, tính `Mean +/- Std` và đóng gói `*_results_3seeds.zip`.
+2. **Chạy thực nghiệm từng Module & Kết hợp (Khuyến nghị trên Kaggle GPU T4):**
+   - Chạy các notebook 3-seed trong `02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/03_Notebook_Tach_Le_Tung_Module/` (`*_3Seeds.ipynb`) và `04_Ket_Hop_Module_Va_Lam_Giau_3Seeds/`. Mỗi notebook tự động chạy `SEEDS = [42, 100, 999]`, tính `Mean +/- Std` qua 3-Fold Expanding Window.
 3. **Lưu trữ tập trung output & đồng bộ hồ sơ nộp đồ án:**
-   - Sau khi các notebook chạy xong trên Kaggle, giải nén và đặt output vào đúng thư mục đích trong [`05_Output_Cac_Notebook/`](05_Output_Cac_Notebook/README.md), sau đó kiểm tra bằng `python 05_Output_Cac_Notebook/dong_bo_ho_so_nop.py --dry-run` trước khi đồng bộ sang `DS317_R11_Nhom03_HoSoNopDoAn/`.
+   - Kéo output chuẩn từ Kaggle bằng `python 05_Output_Cac_Notebook/keo_artifacts_kaggle_3seeds.py`, sau đó kiểm tra bằng `python 05_Output_Cac_Notebook/dong_bo_ho_so_nop.py --dry-run` trước khi đồng bộ sang `DS317_R11_Nhom03_HoSoNopDoAn/`.
 
 ---
 
-## 5. Tóm Tắt Kết Quả Nổi Bật (Engine v2 - 1-Seed Lịch Sử)
+## 5. Tóm Tắt Kết Quả Nổi Bật (Engine v2.1 - Chuẩn 3 Seeds `42, 100, 999`)
 
-Bảng dưới đây tổng hợp kết quả đã ghi nhận từ các lượt chạy 1-seed Engine v2 lưu trữ tại [`05_Output_Cac_Notebook/07_Runner_Song_Song_1_Baseline_M1_M2_M3/`](05_Output_Cac_Notebook/07_Runner_Song_Song_1_Baseline_M1_M2_M3/README.md) và [`05_Output_Cac_Notebook/08_Runner_Song_Song_2_M4_M5_M6_M7/`](05_Output_Cac_Notebook/08_Runner_Song_Song_2_M4_M5_M6_M7/README.md). Chi tiết đầy đủ cho toàn bộ 182 cặp biến thể - mô hình được trình bày tại:
-- [Báo cáo tổng hợp Ablation 7 Module](03_Bao_Cao_Va_Ket_Qua_Thuc_Nghiem/Tong_Hop_Ket_Qua_Thuc_Nghiem_Ablation_7_Module.md)
+Bảng dưới đây tổng hợp kết quả chính thức từ bộ **3 seeds (`Mean ± Std`)** lưu tại [`05_Output_Cac_Notebook/09_Notebook_Tach_Le_Tung_Module/`](05_Output_Cac_Notebook/09_Notebook_Tach_Le_Tung_Module/README.md) và [`05_Output_Cac_Notebook/10_Ket_Hop_Module_Va_Lam_Giau_3Seeds/`](05_Output_Cac_Notebook/10_Ket_Hop_Module_Va_Lam_Giau_3Seeds/README.md). Chi tiết đầy đủ cho toàn bộ ma trận thực nghiệm được trình bày tại:
+- [Báo cáo tổng hợp Ablation & Kết hợp Module (3 Seeds)](03_Bao_Cao_Va_Ket_Qua_Thuc_Nghiem/Tong_Hop_Ket_Qua_Thuc_Nghiem_Ablation_7_Module.md)
 
-| Hạng mục / Module | Biến thể & Mô hình tiêu biểu | Chỉ số nổi bật (Trung bình 3 Fold) | Ý nghĩa kỹ thuật |
+| Hạng mục / Module | Biến thể & Mô hình tiêu biểu | Chỉ số nổi bật (`Mean ± Std`, 3 Seeds × 3 Folds) | Ý nghĩa kỹ thuật |
 | :--- | :--- | :--- | :--- |
-| **Baseline B0 (All)** | `Bi-LSTM` .. `PatchTST` (7 mô hình) | MAE `113.12h - 114.85h`, RMSE `272.16h - 276.24h` | Thiết lập chuẩn đối chứng không rò rỉ nhãn trên tập Eval thô |
-| **Baseline B0 (`LE_168h`)** | 7 mô hình (`y_true <= 168h`, ~78.61% tập Eval) | MAE `23.78h - 24.94h`, `PICP_90` `92.71% - 93.87%` | Dự báo hành trình ngắn/trung bình ổn định, độ phủ cao |
-| **M3 - Tạo đặc trưng** | `EXP1_G1` (`XGBoost`) | MAE `110.12h`, RMSE `267.11h`, `R2 = 0.0610` | Đạt MAE toàn tập thấp nhất toàn hệ thống |
-| **M4 - Thời tiết RTMA** | `RTMA_32` (`TFT`) | MAE `110.85h`, RMSE `268.39h`, `PICP_90 = 87.25%` | Thời tiết giúp cải thiện mạnh `TFT` so với B0 (`114.47h`) |
-| **M5 - Chọn lọc & `log1p`** | `T1_all20_log1p` (`XGBoost`, `CatBoost`), `ST2_mi12_log1p` (`LightGBM`) | `LE_168h` MAE `21.64h` (`XGBoost`), `21.70h` (`CatBoost`), `21.74h` (`LightGBM`) (`ST2` CatBoost: `21.81h`) | Giảm sai số tầng ngắn hạn xuống mức thấp nhất hệ thống |
-| **M6 - Mất mát bất đối xứng** | `V3` (`TFT`) | `AsymCost_w2_5 = 173,123.40`, `Underprediction = 44.52%` | Giảm phạt trễ so với `V0c` (`182,932.49`, `56.56%`) và B0 (`188,214.14`) |
-| **M7 - Khoảng tin cậy thích nghi** | `M7_Adaptive` (7 mô hình) | `MPIW = 688.93h - 697.61h`, `PICP_90 = 83.98% - 84.48%` | Thu hẹp bề rộng khoảng tin cậy so với B0 (`730.71h - 738.32h`) |
+| **Baseline B0 (`All`)** | `XGBoost` .. `TFT` (7 mô hình) | `MAE_All` `109.1404 ± 3.1548h` (`XGB`) .. `110.8330 ± 3.7653h` (`TFT`) | Thiết lập chuẩn đối chứng Zero-Leakage trên tập Eval chuẩn |
+| **Baseline B0 (`LE_168h`)** | 7 mô hình (`y_true <= 168h`, `79.05%` Eval) | `MAE` `24.2287 ± 0.3602h` (`XGB`) .. `24.8272 ± 0.7269h` (`ST-GNN`) | Dự báo hành trình ngắn/trung hạn ổn định, độ phủ cao |
+| **M3 - Tạo đặc trưng** | `EXP1_G1_Berth` (`CatBoost`) | `MAE_All = 106.2916h` (`-2.9192h` vs B0), `LE_168h = 23.4310h` (`R2 = 0.1303`) | Bộ động học hướng cảng mang lại mức giảm lỗi mạnh nhất ở M3 |
+| **M4 - Thời tiết RTMA** | `RTMA_32` (`TFT`) | `MAE_All = 107.6600h` (`-3.1730h`), `Std` giảm `3.77h -> 0.73h` | Khí tượng RTMA giúp `TFT` ổn định mạnh giữa các seed |
+| **M5 - Chọn lọc & `log1p`** | `ST1_mi16_log1p` / `T1_all20_log1p` (`CatBoost`) | `LE_168h MAE = 21.6887h` (`ST1 Cat`, `R2 = 0.1777`), `21.7168h` (`T1 Cat`) | Biến đổi mục tiêu `log1p` hạ sâu sai số tầng điều độ `<= 168h` |
+| **M6 - Mất mát bất đối xứng** | `V3_a2.5` (`CatBoost` / `ST-GNN` vs `V0c`) | `CatBoost AsymCost = 169,712.74`, `Under_pct = 40.73%` (`-9.18 pp` vs `V0c`) | Giảm tỷ lệ dự báo sớm gây trễ cầu bến trên cả `7/7` mô hình |
+| **M7 - Khoảng tin cậy thích ứng** | `M7_Adaptive` (8 cụm, 7 mô hình) | `MPIW = 948.37h - 956.26h`, `PICP_90 All = 90.90% - 91.57%` (`LE_168h` `92.97% - 93.67%`) | Thu hẹp dải tin cậy `77.6h - 87.0h` so với `M7_Global` mà giữ độ phủ `> 90%` |
+| **M8 - Chuỗi quá khứ `C10`** | `EXP2_TH2b_C10` (`CatBoost` / `XGBoost`) | `Cat MAE_All = 107.2588 ± 3.7419h` (`9/9` Sig, `p = 1.15e-49`), `XGB LE = 23.3905h` | Thắng `3/3` seeds trên cả `7/7` mô hình với Wilcoxon theo `trip_id` |
+| **Kết hợp `C2` & `C3`** | `C2_Plus_M4_M8` (`Cat`) / `C3_Full_Log1p` (`XGB`) | `C2 Cat MAE_All = 106.1229 ± 4.2787h` (`R2 0.0619`); **`C3 XGB LE_168h = 20.8892 ± 0.3608h`** (`R2 0.2237`, `9/9`) | Phối hợp đa module lập kỷ lục cả toàn cục `All` lẫn điều phối `LE_168h` |
 
 ---
 

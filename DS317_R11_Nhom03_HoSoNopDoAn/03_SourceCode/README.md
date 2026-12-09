@@ -39,11 +39,10 @@ Mã nguồn gốc được duy trì tập trung tại [`02_Ma_Nguon_Tien_Xu_Ly_V
    - `DS317_04_Huan_Luyen_Mo_Hinh_Co_So_Baseline.ipynb`: Đối chứng tuyến tính `Dummy` & `Ridge` trên `RAW_CC`.
    - `DS317_05_Tich_Hop_Thoi_Tiet_RTMA_2025.ipynb`: Trích xuất sidecar thời tiết 16 cột (`weather_rtma_2025_sidecar`).
    - `DS317_Tong_Hop_Xuat_So_Lieu_BTVN.ipynb`: Tổng hợp số liệu kiểm kê phục vụ BTVN & báo cáo.
-2. **Giai đoạn 2 - Thực nghiệm Ablation 7 Module Engine v2 ([`02_Runner_Song_Song_Chinh_Thuc_v2/`](../../02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/02_Runner_Song_Song_Chinh_Thuc_v2/)):**
-   - `DS317_Runner_Song_Song_1_Baseline_M1_M2_M3.ipynb`: Chạy `00_Baseline` + `M1` + `M2` + `M3` qua 3-Fold Expanding Window trên Kaggle `T4 x2`.
-   - `DS317_Runner_Song_Song_2_M4_M5_M6_M7.ipynb`: Chạy `M4` + `M5` + `M6` + `M7` qua 3-Fold Expanding Window.
-3. **Giai đoạn 3 - Notebook tách lẻ từng module ([`03_Notebook_Tach_Le_Tung_Module/`](../../02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/03_Notebook_Tach_Le_Tung_Module/)):**
-   - `DS317_Thuc_Nghiem_00_Baseline.ipynb` và `DS317_Thuc_Nghiem_M1..M7_*.ipynb` cho phép tái lập độc lập từng module.
+2. **Giai đoạn 2 - Thực nghiệm Ablation 9 Notebook Tách lẻ 3-Seed ([`03_Notebook_Tach_Le_Tung_Module/`](../../02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/03_Notebook_Tach_Le_Tung_Module/README.md)):**
+   - `DS317_Thuc_Nghiem_00_Baseline_3Seeds.ipynb` và `DS317_Thuc_Nghiem_M1..M8_*_3Seeds.ipynb` chạy chuẩn Engine v2.1 (Zero-Leakage, `SEEDS = [42, 100, 999]`, `2,500` trips/quý) qua 3-Fold Expanding Window trên Kaggle GPU `Tesla T4`.
+3. **Giai đoạn 3 - Kết hợp Đa Module & Chứng minh Làm giàu ([`04_Ket_Hop_Module_Va_Lam_Giau_3Seeds/`](../../02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/04_Ket_Hop_Module_Va_Lam_Giau_3Seeds/README.md)):**
+   - `ds317-chung-minh-lam-giau-3seeds.ipynb` (`EXP0..EXP4`) và `ds317-ket-hop-cac-module-3seeds.ipynb` (`C0..C3`).
 4. **Giai đoạn 4 - Kiểm định ý nghĩa thống kê (`kiem_dinh_thong_ke_wilcoxon_dm.py`):**
    - Thực hiện kiểm định **Wilcoxon signed-rank test** và **Diebold-Mariano test (Harvey-Leybourne-Newbold)** trên `detailed_predictions/` qua từng Fold (`Fold_1..Fold_3`) và phân tầng `All / LE_168h / GT_168h`.
 
@@ -57,10 +56,10 @@ python DS317_R11_Nhom03_HoSoNopDoAn/03_SourceCode/kiem_dinh_thong_ke_wilcoxon_dm
 
 # Tu dong nap file that tu 05_Output_Cac_Notebook/ khi da co detailed_predictions/
 python DS317_R11_Nhom03_HoSoNopDoAn/03_SourceCode/kiem_dinh_thong_ke_wilcoxon_dm.py \
-  --pred-dir 05_Output_Cac_Notebook/07_Runner_Song_Song_1_Baseline_M1_M2_M3/detailed_predictions \
+  --pred-dir 05_Output_Cac_Notebook/09_Notebook_Tach_Le_Tung_Module/00_Baseline/detailed_predictions/seed_42 \
   --base-slug 00_baseline_b0 \
-  --cand-slug m3_features_exp1_g1 \
-  --output-csv DS317_R11_Nhom03_HoSoNopDoAn/06_Results/wilcoxon_dm_m3_vs_b0.csv
+  --cand-slug combined_modules_c3_full_log1p \
+  --output-csv DS317_R11_Nhom03_HoSoNopDoAn/06_Results/wilcoxon_dm_c3_vs_b0.csv
 ```
 
 ---
