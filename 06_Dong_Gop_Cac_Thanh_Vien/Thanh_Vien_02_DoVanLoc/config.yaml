@@ -99,7 +99,7 @@ business:
   demurrage_usd_per_day_default: 22500
   demurrage_usd_per_day_max: 90500
   ilwu_labor_usd_per_hour: 56.85
-  default_gang_size: 12
+  default_gang_size: 16
   delay_warn_hours: 2.0
   delay_critical_hours: 6.0
   berth_turnaround_buffer_hours: 4.0
