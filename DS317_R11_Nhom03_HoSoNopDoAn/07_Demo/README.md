@@ -27,7 +27,7 @@ Thư mục này quản lý các sản phẩm phục vụ phần trình diễn tr
 
 ## 3. Kiến Trúc Ứng Dụng Web Demo Streamlit (`03_SourceCode/demo_app/app.py`)
 
-Mã nguồn đóng gói đồng bộ tại [`../03_SourceCode/demo_app/app.py`](../03_SourceCode/demo_app/) (gốc phát triển tại [`06_Dong_Gop_Cac_Thanh_Vien/Thanh_Vien_02_DoVanLoc/`](../../06_Dong_Gop_Cac_Thanh_Vien/Thanh_Vien_02_DoVanLoc/app.py)), chạy trên **8 mô hình trọng số thật** (`7` mô hình 3-Seed `M5/M4/M7/M6/B0` + `Ridge` cơ sở):
+Mã nguồn đóng gói đồng bộ tại [`../03_SourceCode/demo_app/app.py`](../03_SourceCode/demo_app/) (gốc phát triển tại [`06_Dong_Gop_Cac_Thanh_Vien/Thanh_Vien_02_DoVanLoc/`](../../06_Dong_Gop_Cac_Thanh_Vien/Thanh_Vien_02_DoVanLoc/app.py)), chạy trên **10 mô hình trọng số thật** (`9` mô hình 3-Seed `C3/C2/M5/M4/M7/M6/B0` kèm calibrator thật **`M7+ E4_Asym_Norm`** + `Ridge` cơ sở):
 1. **Tab 1 - Điều độ Cầu Bến (Chính):** Nạp dữ liệu AIS Quý 4 (`04_Data/demo_sample_3000.parquet`), chọn tàu (ẩn danh `Vessel_Hash_ID`), hiển thị ETA dự báo, khung giờ an toàn Conformal 90%, cảnh báo trễ cầu, biểu đồ Gantt & chi phí ILWU/Demurrage.
 2. **Tab 2 - Mô phỏng Kịch bản & Hành trình (What-if):** Điều chỉnh `sog`, cự ly, gió biển RTMA -> chạy lại pipeline tiền xử lý và dự báo thời gian thực trên bản đồ tuyến tàu.
 3. **Tab 3 - Giám sát CLDL & Trôi phân phối (PSI / JSD):** 5 cảnh báo sức khỏe luồng AIS, Radar 6 chiều DAMA-DMBOK (`RAW18 -> PREP27`), xu hướng 4 Quý, **giám sát `PSI` (> 0.25) / `JSD`**, 4 chế độ lỗi (`F1–F4`) và chiến lược tái huấn luyện Champion–Challenger.

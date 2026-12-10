@@ -29,7 +29,7 @@
 
 | Trụ cột | Ý chính | Dùng ở đâu |
 |---|---|---|
-| **GBDT** (LightGBM, XGBoost, CatBoost) | Cây tăng cường gradient: mạnh trên dữ liệu bảng, xử lý được giá trị thiếu, huấn luyện nhanh | Mô hình lõi; kết hợp `log1p` (M5) đạt MAE thấp nhất tầng ≤ 168 h (21.64 h) |
+| **GBDT** (LightGBM, XGBoost, CatBoost) | Cây tăng cường gradient: mạnh trên dữ liệu bảng, xử lý được giá trị thiếu, huấn luyện nhanh | Mô hình lõi; kết hợp `log1p` (M5) đạt MAE thấp nhất tầng ≤ 168 h (**21.69 h**, CatBoost `ST1`) và **20.89 h** (XGBoost `C3`) |
 | **Chất lượng dữ liệu** (DAMA-DMBOK, ISO 8000) | Đo 6 chiều: đầy đủ, duy nhất, kịp thời, hợp lệ, chính xác, nhất quán | Kiểm toán `208.62` triệu dòng `RAW_18` (`97.00` triệu dòng `PREP_27`) |
 | **Loss bất đối xứng** | Phạt dự báo sớm nặng hơn dự báo trễ; mức tối ưu là phân vị τ = c_sớm / (c_sớm + c_trễ) | Module M6 |
 | **Conformal prediction** | Khoảng dự báo từ phân vị phần dư trên tập hiệu chỉnh; bảo đảm độ bao phủ khi dữ liệu hoán đổi được | Module M7 (PICP, MPIW) |
@@ -37,7 +37,7 @@
 **Hình đề xuất:** 4 ô biểu tượng (cây, khiên dữ liệu, cán cân lệch, dải khoảng tin cậy). Có thể thêm một hình nhỏ đường loss bất đối xứng hình chữ V lệch: nhánh trái (dự báo sớm) dốc gấp 2.5 lần nhánh phải.
 
 **Lời nói (khoảng 45 giây)**
-> "Đề tài dựa trên bốn trụ cột. Thứ nhất, các mô hình cây tăng cường gradient: chúng mạnh trên dữ liệu bảng như AIS, chịu được giá trị thiếu, và khi kết hợp biến đổi log ở M5, chúng cho sai số thấp nhất ở tầng dưới 7 ngày, khoảng 21.6 giờ. Thứ hai, khung chất lượng dữ liệu DAMA và ISO 8000, dùng để kiểm toán 6 chiều trên hơn 208 triệu dòng thô RAW_18. Thứ ba, hàm mất mát bất đối xứng: với cảng, báo tàu đến sớm làm cầu bến và công nhân chờ không, nên lỗi này được phạt nặng hơn. Về lý thuyết, mức dự báo tối ưu là một phân vị phụ thuộc tỉ lệ chi phí. Thứ tư, conformal prediction, để biến dự báo điểm thành khoảng 90% có kiểm chứng độ bao phủ."
+> "Đề tài dựa trên bốn trụ cột. Thứ nhất, các mô hình cây tăng cường gradient: chúng mạnh trên dữ liệu bảng như AIS, chịu được giá trị thiếu, và khi kết hợp biến đổi log ở M5, chúng cho sai số thấp nhất ở tầng dưới 7 ngày, khoảng 21.7 giờ (và 20.9 giờ khi kết hợp đầy đủ C3). Thứ hai, khung chất lượng dữ liệu DAMA và ISO 8000, dùng để kiểm toán 6 chiều trên hơn 208 triệu dòng thô RAW_18. Thứ ba, hàm mất mát bất đối xứng: với cảng, báo tàu đến sớm làm cầu bến và công nhân chờ không, nên lỗi này được phạt nặng hơn. Về lý thuyết, mức dự báo tối ưu là một phân vị phụ thuộc tỉ lệ chi phí. Thứ tư, conformal prediction, để biến dự báo điểm thành khoảng 90% có kiểm chứng độ bao phủ."
 
 **Nguồn:** [chen2016xgboost], [ke2017lightgbm], [prokhorenkova2018catboost], [dama2017dmbok], [iso2022data], [koenker1978regression], [newey1987asymmetric], [vovk2005algorithmic], [romano2019conformalized].
 
@@ -53,14 +53,14 @@
 
 | Kết luận chính | Pháp lý và đạo đức AI | Hướng mở rộng |
 |---|---|---|
-| Tầng ≤ 168 h (78.6% dữ liệu): XGBoost giảm MAE từ 24.35 h (B0) còn **21.64 h** với `log1p` (M5), ổn định ở cả 3 fold | Dữ liệu NOAA công khai, dùng phi thương mại, có ghi nguồn; phù hợp **Luật Dữ liệu 60/2024/QH15** (Điều 23) | Hiệu chỉnh độ chệch khi đổi ngược `log1p`; loss phân vị trên không gian log |
+| Tầng ≤ 168 h (79.05% dữ liệu): M5 `ST1_mi16_log1p` CatBoost giảm MAE từ **24.44 h** (B0) còn **21.69 h** (XGBoost `T1` từ 24.23 h còn **21.75 h**; `C3_Full_Log1p` XGBoost còn **20.89 h**), ổn định qua 3 seeds × 3 folds | Dữ liệu NOAA công khai, dùng phi thương mại, có ghi nguồn; phù hợp **Luật Dữ liệu 60/2024/QH15** (Điều 23) | Hiệu chỉnh độ chệch khi đổi ngược `log1p`; loss phân vị trên không gian log |
 | Toàn tập: đặc trưng hướng cảng (M3) và thời tiết RTMA (M4) giảm MAE còn khoảng 110-111 h | MMSI được **bút danh hóa** trên demo theo **Luật 91/2025/QH15**; không có dữ liệu thuyền viên | Khoảng dự báo thích nghi theo trôi dữ liệu (adaptive conformal) |
 | Loss bất đối xứng (M6) giảm tỉ lệ dự báo sớm; khoảng thích nghi (M7) thu hẹp dải tin cậy | Khai báo sử dụng AI theo **Thông tư 49/2026/TT-BGDĐT**; AI chỉ hỗ trợ, nhóm chịu trách nhiệm | Kiểm chứng trên cảng Việt Nam; dự báo theo luồng thời gian thực |
 
-**Hình đề xuất:** 3 cột với biểu tượng (mục tiêu, cán cân pháp lý, mũi tên hướng lên). Số **21.64 h** làm điểm nhấn lớn ở cột 1.
+**Hình đề xuất:** 3 cột với biểu tượng (mục tiêu, cán cân pháp lý, mũi tên hướng lên). Số **21.69 h** (M5) và **20.89 h** (C3) làm điểm nhấn lớn ở cột 1.
 
 **Lời nói (khoảng 60 giây)**
-> "Tóm lại, ở tầng dưới 7 ngày, chiếm gần 80% dữ liệu và là tầng quan trọng nhất cho điều phối cầu bến, sai số tuyệt đối trung bình của XGBoost giảm từ 24.35 giờ xuống 21.64 giờ nhờ biến đổi log kết hợp mô hình cây. Trên toàn tập, đặc trưng hướng cảng và thời tiết giúp giảm sai số thêm vài giờ. Về pháp lý, nhóm chỉ dùng dữ liệu công khai của NOAA cho mục đích học tập, có ghi nguồn. Mã tàu được bút danh hóa trên demo, và nhóm khai báo minh bạch việc dùng công cụ AI theo quy định mới của Bộ Giáo dục. Hướng tiếp theo là hiệu chỉnh độ chệch của biến đổi log, làm khoảng dự báo thích nghi với trôi dữ liệu, và thử nghiệm trên cảng Việt Nam."
+> "Tóm lại, ở tầng dưới 7 ngày, chiếm khoảng 79% dữ liệu và là tầng quan trọng nhất cho điều phối cầu bến, sai số tuyệt đối trung bình giảm từ 24.44 giờ (CatBoost B0) xuống 21.69 giờ nhờ biến đổi log kết hợp mô hình cây ở M5, và đạt 20.89 giờ khi kết hợp đầy đủ các module ở C3. Trên toàn tập, đặc trưng hướng cảng và thời tiết giúp giảm sai số thêm vài giờ. Về pháp lý, nhóm chỉ dùng dữ liệu công khai của NOAA cho mục đích học tập, có ghi nguồn. Mã tàu được bút danh hóa trên demo, và nhóm khai báo minh bạch việc dùng công cụ AI theo quy định mới của Bộ Giáo dục. Hướng tiếp theo là hiệu chỉnh độ chệch của biến đổi log, làm khoảng dự báo thích nghi với trôi dữ liệu, và thử nghiệm trên cảng Việt Nam."
 
 **Nguồn:** `Tong_Hop_Ket_Qua_Thuc_Nghiem_Ablation_7_Module.md` (Phần 2, 4); `Chuong5_Module_M5.md`; `Tai_Lieu_Tuan_Thu_Phap_Ly_Va_Dao_Duc_AI.md`.
 

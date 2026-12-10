@@ -18,8 +18,8 @@ pip install -r DS317_R11_Nhom03_HoSoNopDoAn/03_SourceCode/requirements.txt
 
 ## 2. Trọng Số Mô Hình Thật (Chuẩn 3 Seeds - Engine v2.1)
 
-- Toàn bộ `8` cấu hình mô hình trong `config.yaml` đều đã có sẵn trọng số thật tại chỗ (nằm dưới ngưỡng 100 MB của GitHub, không cần tải thêm file ZIP):
-  - **7 mô hình 3-Seed (`Seed 42, Fold 3`)** trong `DS317_R11_Nhom03_HoSoNopDoAn/05_Model/Engine_v2_1_3Seeds/09_Modules/` (và bản sao dự phòng trong `saved_models/`): `M5 T1_all20_log1p` (CatBoost), `M5 ST2_mi12_log1p` (CatBoost), `M4 RTMA_32` (CatBoost), `M7_Adaptive Conformal` (CatBoost), `M6 V3_a2.5` (CatBoost & LightGBM), `00_Baseline B0` (XGBoost).
+- Toàn bộ `10` cấu hình mô hình trong `config.yaml` đều đã có sẵn trọng số thật tại chỗ (nằm dưới ngưỡng 100 MB của GitHub, không cần tải thêm file ZIP):
+  - **9 mô hình 3-Seed (`Seed 42, Fold 3`)** trong `DS317_R11_Nhom03_HoSoNopDoAn/05_Model/Engine_v2_1_3Seeds/09_Modules/` và `10_Combined_Enrichment/` (kèm bản sao dự phòng trong `saved_models/`): `Combined C3_Full_Log1p` (XGBoost - mặc định, 57 đặc trưng), `Combined C2_Plus_M4_M8` (CatBoost, 57 đặc trưng), `M5 T1_all20_log1p` (CatBoost), `M5 ST2_mi12_log1p` (CatBoost), `M4 RTMA_32` (CatBoost), `M7_Adaptive Conformal` (CatBoost), `M6 V3_a2.5` (CatBoost & LightGBM), `00_Baseline B0` (XGBoost), dùng bộ hiệu chuẩn Conformal thật `m7_plus_demo_calibrator_seed42_fold3.joblib`.
   - **Baseline Ridge tối thiểu:** `DS317_R11_Nhom03_HoSoNopDoAn/05_Model/04_Baseline_Ridge/saved_models/ridge_raw_cc_model.joblib`.
 
 ---

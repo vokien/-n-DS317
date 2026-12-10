@@ -201,3 +201,51 @@ def load_shap_3m_tables() -> Dict[str, pd.DataFrame]:
         "additivity": pd.read_csv(add_p) if add_p.is_file() else pd.DataFrame(),
         "ranking": pd.read_csv(rank_p) if rank_p.is_file() else pd.DataFrame(),
     }
+
+
+def _load_first_existing_csv(rel_candidates: list[str]) -> pd.DataFrame:
+    """Doc CSV dau tien ton tai trong danh sach duong dan tuong doi."""
+    for rel in rel_candidates:
+        p = resolve_repo_path(rel)
+        if p.is_file():
+            return pd.read_csv(p)
+    return pd.DataFrame()
+
+
+@st.cache_data(show_spinner=False)
+def load_m7_plus_tables() -> Dict[str, pd.DataFrame]:
+    """Nap bang tong hop 7 mo hinh M7+ 3-Seed va bang kiem dinh Wilcoxon Holm."""
+    cfg = load_config()
+    return {
+        "summary": _load_first_existing_csv([
+            cfg["paths"].get("m7_plus_summary_csv", ""),
+            "DS317_R11_Nhom03_HoSoNopDoAn/06_Results/Engine_v2_1_3Seeds/09_Modules/M7_Plus_Conformal_3Seeds/results/m7_plus_7models_summary_mean_std.csv",
+            "05_Output_Cac_Notebook/09_Notebook_Tach_Le_Tung_Module/M7_Plus_Conformal_3Seeds/results/m7_plus_7models_summary_mean_std.csv",
+        ]),
+        "evidence": _load_first_existing_csv([
+            "05_Output_Cac_Notebook/09_Notebook_Tach_Le_Tung_Module/m7_plus_bang_chung_cai_thien.csv",
+            "DS317_R11_Nhom03_HoSoNopDoAn/06_Results/Engine_v2_1_3Seeds/09_Modules/M7_Plus_Conformal_3Seeds/results/m7_plus_bang_chung_cai_thien_7models_3seeds.csv",
+        ]),
+        "wilcoxon": _load_first_existing_csv([
+            "DS317_R11_Nhom03_HoSoNopDoAn/06_Results/Engine_v2_1_3Seeds/09_Modules/M7_Plus_Conformal_3Seeds/results/m7_plus_7models_wilcoxon_summary.csv",
+            "05_Output_Cac_Notebook/09_Notebook_Tach_Le_Tung_Module/M7_Plus_Conformal_3Seeds/results/m7_plus_7models_wilcoxon_summary.csv",
+        ]),
+    }
+
+
+@st.cache_data(show_spinner=False)
+def load_acctempo_and_wape_tables() -> Dict[str, pd.DataFrame]:
+    """Nap bang AccTEMPO (4 lop <24h..>168h) va WAPE/MASE 303 dong Engine v2.1."""
+    cfg = load_config()
+    return {
+        "acctempo": _load_first_existing_csv([
+            cfg["paths"].get("acctempo_summary_csv", ""),
+            "DS317_R11_Nhom03_HoSoNopDoAn/06_Results/Engine_v2_1_3Seeds/11_Phan_Tich_Bo_Sung_3Seeds/acctempo_diagnostic_summary.csv",
+            "05_Output_Cac_Notebook/11_Phan_Tich_Bo_Sung_3Seeds/acctempo_diagnostic_summary.csv",
+        ]),
+        "wape_mase": _load_first_existing_csv([
+            cfg["paths"].get("wape_mase_csv", ""),
+            "DS317_R11_Nhom03_HoSoNopDoAn/06_Results/Engine_v2_1_3Seeds/11_Phan_Tich_Bo_Sung_3Seeds/wape_mase_summary_3seeds.csv",
+            "05_Output_Cac_Notebook/11_Phan_Tich_Bo_Sung_3Seeds/wape_mase_summary_3seeds.csv",
+        ]),
+    }

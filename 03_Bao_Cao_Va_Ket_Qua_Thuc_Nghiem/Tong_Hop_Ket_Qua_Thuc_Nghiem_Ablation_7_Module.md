@@ -606,7 +606,6 @@ Dựa trên bằng chứng định lượng 3 hạt giống (`SEEDS = [42, 100, 
 | `M6_AsymLoss/V3_a2.5` | `asym_cost_w2_5` | `All` | TFT | -10.7385 | 50.52% | 9.48e-09 | 6/9 | 0.00e+00 | 9/9 |
 | `M6_AsymLoss/V3_a2.5` | `asym_cost_w2_5` | `All` | PatchTST | -9.5077 | 64.68% | 2.94e-35 | 9/9 | 0.00e+00 | 9/9 |
 | `M7_Intervals/M7_Adaptive` | `mpiw_hours` | `LE_168h` | ST-GNN | -108.7839 | 78.77% | 1.12e-208 | 9/9 | 0.00e+00 | 9/9 |
-| `M7_Intervals/M7_Adaptive` | `mpiw_hours` | `LE_168h` | ST-GNN | -108.7839 | 78.77% | 1.12e-208 | 9/9 | 0.00e+00 | 9/9 |
 | `M8_Enrichment/EXP2_TH2b_C10` | `abs_err` | `All` | Bi-LSTM | -2.0880 | 57.61% | 1.55e-24 | 7/9 | 0.00e+00 | 9/9 |
 | `M8_Enrichment/EXP2_TH2b_C10` | `abs_err` | `All` | CatBoost | -2.0878 | 62.28% | 8.07e-53 | 9/9 | 0.00e+00 | 9/9 |
 | `Combined_Modules/C2_Plus_M4_M8` | `abs_err` | `All` | ST-GNN | -3.6731 | 57.04% | 4.46e-43 | 7/9 | 0.00e+00 | 9/9 |
@@ -682,3 +681,91 @@ Nguồn thực chứng từ [`Maritime_Logistics_ROI_Model_3Seeds.xlsx`](../05_O
 - **Chi phí triển khai & vận hành MLOps / năm:** **`\$150,000.00` USD**
 - **Lợi ích ròng hàng năm (Net Benefit):** **`\$1,903,612.32` USD**
 - **Tỷ suất hoàn vốn (ROI):** **`1,269.07%`** (thời gian hoàn vốn: **`0.88` tháng**)
+
+---
+
+### 5.4. Kết quả M7+ Safe Conformal Prediction trên Đủ 7 Mô hình (`m7_plus_7models_summary_mean_std.csv`, 3 Seeds)
+
+Nguồn thực chứng từ [`m7_plus_7models_summary_mean_std.csv`](../05_Output_Cac_Notebook/09_Notebook_Tach_Le_Tung_Module/M7_Plus_Conformal_3Seeds/results/m7_plus_7models_summary_mean_std.csv) và [`m7_plus_7models_wilcoxon_summary.csv`](../05_Output_Cac_Notebook/09_Notebook_Tach_Le_Tung_Module/M7_Plus_Conformal_3Seeds/results/m7_plus_7models_wilcoxon_summary.csv) (đối chiếu 7 biến thể Conformal trên 3 GBDT + 4 DL Multi-Quantile, `DEFAULT_GANG_SIZE = 12`):
+
+| Phương pháp M7+ | Tầng đánh giá | Mô hình tiêu biểu | PICP (%) | MPIW (giờ) | Winkler Score | Chi phí kỳ vọng / chuyến (USD) |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: |
+| `E0_M7_Global` | `All` | CatBoost | 92.52% | 1,028.79 | 1,198.12 | \$148,755.89 |
+| `E0_M7_Adaptive` (Baseline M7) | `All` | CatBoost | 91.34% | 948.12 | 1,166.76 | \$140,311.35 |
+| `E4_Asym_Norm_0.030_0.070` | `All` | CatBoost | 88.70% | 494.32 | **983.18** | **\$92,115.91** |
+| `E3_CQR_Mondrian_TripWt` | `All` | LightGBM | 88.91% | **460.88** | 1,041.60 | \$92,217.64 |
+| `E4_Asym_Norm_0.030_0.070` | `All` | ST-GNN | 88.29% | 490.88 | 991.41 | \$92,209.90 |
+| `E0_M7_Adaptive` | `LE_168h` | CatBoost | 93.49% | 924.81 | 944.91 | \$127,123.61 |
+| `E3_CQR_Mondrian_TripWt` | `LE_168h` | PatchTST | **95.05%** | **303.04** | 336.42 | **\$43,030.94** |
+| `E4_Asym_Norm_0.030_0.070` | `LE_168h` | CatBoost | 93.87% | 307.42 | **332.21** | \$43,169.02 |
+| `E3_CQR_Mondrian_TripWt` | `H1_LT_24h` | ST-GNN | **99.72%** | **129.66** | **129.91** | **\$17,702.92** |
+| `E4_Asym_Norm_0.030_0.070` | `H1_LT_24h` | CatBoost | 95.18% | 134.17 | 138.53 | \$18,510.62 |
+| `E3_CQR_Mondrian_TripWt` | `Regime_Active_LE168` | XGBoost | 93.89% | **99.47** | **141.80** | **\$15,709.34** |
+| `E3_CQR_Mondrian_TripWt` | `Regime_Active_LE168` | CatBoost | 94.06% | 104.87 | 146.46 | \$16,408.62 |
+
+- **Kiểm định Wilcoxon + Holm-Bonferroni (`210` tổ hợp đối chứng `E0_M7_Adaptive`):** Có **`197 / 210` tổ hợp** đạt ý nghĩa thống kê trọn vẹn **`9/9` lượt Seed x Fold (`Holm p < 0.05`)** về thu hẹp độ rộng khoảng (`MPIW`), giảm `Winkler Score` và giảm chi phí bến kỳ vọng.
+- **Tích hợp Web Demo:** Đã xuất `m7_plus_demo_calibrator_seed42_fold3.joblib` thay thế hoàn toàn công thức ước lượng heuristic cũ trong ứng dụng Demo Streamlit (kích hoạt chế độ chuẩn `M7+ E4_Asym_Norm` khi vận hành thực tế hoặc `E0_M7_Adaptive` khi đối chiếu mốc nền).
+
+---
+
+### 5.5. Chẩn đoán AccTEMPO 4 Lớp, Trôi Phân Phối PSI/JSD Toàn Tập (`97.00M` Dòng) & Chuẩn Hóa WAPE / MASE
+
+1. **Chẩn đoán Chất lượng Dữ liệu Định hướng Tác vụ AccTEMPO (`acctempo_m1_summary.csv`, 3 Seeds × 4 Pha `25%–90%`, 4 Lớp `<24h, 24-72h, 72-168h, >168h`):**
+   - `V0_Raw18`: `M1 = 0.7948`, `S_perf = 0.9304`, `S_san = 0.6459` (`S_san_P4 = 0.6091`).
+   - `V1_Prep27_Clean`: Đạt **`M1 = 0.8144`** và nâng `S_san` lên **`0.7702`** (`S_san_P4 = 0.7280`).
+   - `V2_Enriched_M3_M4`: `M1 = 0.7694`, `S_perf = 0.8238`, `S_san = 0.7074` (`S_san_P4 = 0.6379`).
+   - `V3_Leak_Control` (đối chứng triệt tiêu rò rỉ): `M1` giảm xuống **`0.6320`** và `S_san` xuống **`0.3923`** (`S_san_P4 = 0.3872`), xác nhận cơ chế kiểm soát nhân quả không phụ thuộc thuộc tính rò rỉ tương lai.
+2. **Giám sát Trôi Phân Phối Toàn Tập `PREP_27` (`drift_monitoring_psi_jsd_3seeds.csv`, Q1 `18.49M` → Q4 `24.19M` dòng):**
+   - So sánh `Q1_Q3_TrainFull` (`72.81M` dòng) với `Q4_TestFull` (`24.19M` dòng): Toàn bộ 7 thuộc tính giám sát (`sog PSI = 0.0049`, `Dist_To_Berth_NM PSI = 0.0115`, `Target_Hours PSI = 0.0040`, `length = 0.0073`, `width = 0.0054`, `draft = 0.0050`, `Is_Tanker = 0.0001`) đều nằm ở vùng **`Stable (< 0.10)`**.
+   - So sánh từng cặp quý `Q1_Full` vs `Q2_Full` / `Q3_Full` / `Q4_Full`: `Target_Hours` đạt `PSI = 0.1496` / `0.1380` / `0.1188` (`Watch 0.10-0.25`), phản ánh biến động mùa vụ neo chờ đầu–cuối năm thay vì lệch mẫu.
+3. **Chuẩn hóa Tương đối WAPE & MASE (`wape_mase_summary_3seeds.csv`, 303 cấu hình):**
+   - Mẫu số `Eval_Mean_Y`: `148.13h` (`All`), `44.10h` (`LE_168h`), `540.39h` (`GT_168h`); `Naive_Median_MAE` (`StratumRef`): `130.16h` (`All`), `31.51h` (`LE_168h`), `288.25h` (`GT_168h`).
+   - Nhánh **`C3_Full_Log1p XGBoost`** (`LE_168h MAE = 20.89h`): Đạt **`LE168_WAPE = 47.37%`** và **`LE168_MASE = 0.6630`** (giảm từ `54.94%` / `0.7690` ở `00_Baseline B0 XGBoost`).
+   - Nhánh **`C2_Plus_M4_M8 CatBoost`** (`All MAE = 106.12h`): Đạt **`All_WAPE = 71.64%`** và **`All_MASE = 0.8153`** (giảm từ `73.73%` / `0.8391` ở `B0 CatBoost`).
+
+---
+
+### 5.6. So sánh Benchmark Toàn Diện Theo 5 Khoảng Thời Gian (`0-24h`, `24-48h`, `48-72h`, `72-168h`, `>168h`) & 2 Kaggle Datasets (Engine v2.1 3 Seeds)
+
+Để đánh giá chi tiết hơn ngưỡng gộp `LE_168h` truyền thống, toàn bộ **`36` cấu hình cơ sở (`B0`..`C3_Full_Log1p`)** được phân tích trực tiếp từ dữ liệu dự đoán gốc qua 5 CPU Shards (`Horizon5_01..05`) kết hợp cùng **7 biến thể M7+ Conformal (`GBDT` + `DL`)**, tạo thành bảng tổng hợp chuẩn hóa **`21,672` dòng run** (`all_runs`), **`2,408` dòng Mean +/- Std**, **`59,535` phép kiểm định Wilcoxon** và **`6,615` dòng tóm tắt Holm-Bonferroni** qua `8` tầng (`All`, `LE_168h`, `GT_168h` và **5 khoảng rời**).
+
+#### Bảng 5.6a - Phân bố 5+2 khoảng thời gian trên tập đánh giá (trung bình mỗi Fold, 3 Seeds x 3 Folds)
+
+| Ký hiệu tầng | Khoảng ETA thực tế | `N_mean` / Fold | Tỷ trọng (`Share_pct_mean`) | Mean `Y_true` (`h`) | Naive Median `MAE` (`h`) |
+|---|---|---:|---:|---:|---:|
+| `H1_LE_24h` | `[0, 24]h` | `1,171,505` | `33.56%` | `9.96` | `5.90` |
+| `H2a_24_48h` | `(24, 48]h` | `607,054` | `17.36%` | `35.02` | `5.93` |
+| `H2b_48_72h` | `(48, 72]h` | `371,820` | `10.64%` | `58.96` | `5.96` |
+| `H3_72_168h` | `(72, 168]h` | `611,308` | `17.49%` | `109.56` | `22.94` |
+| `H4_GT_168h` | `> 168h` | `732,814` | `20.95%` | `540.39` | `284.84` |
+| `LE_168h` / `GT_168h` / `All` | `<=168h` / `>168h` / Toàn bộ | `2,761,685` / `732,814` / `3,494,499` | `79.05%` / `20.95%` / `100%` | `44.10` / `540.39` / `148.13` | `31.49` / `284.84` / `130.14` |
+
+#### Bảng 5.6b - So sánh Dự đoán Điểm (`MAE` / `WAPE` / `MASE` / `Underprediction`) trên 5 khoảng rời
+
+| Cấu hình & Mô hình | `H1_LE_24h` (`[0,24]h`) MAE / WAPE | `H2a_24_48h` (`(24,48]h`) MAE / WAPE | `H2b_48_72h` (`(48,72]h`) MAE / WAPE | `H3_72_168h` (`(72,168]h`) MAE / WAPE | `H4_GT_168h` (`>168h`) MAE / WAPE |
+|---|---:|---:|---:|---:|---:|
+| **`B0` XGBoost** | `6.644h` / `66.61%` | `17.281h` / `49.34%` | `29.707h` / `50.39%` | `61.965h` / `56.56%` | `430.120h` / `79.61%` |
+| **`C1_M1_M2_M3_M7` XGBoost** | `6.185h` / `62.05%` | `16.757h` / `47.85%` | `28.496h` / `48.33%` | `59.108h` / `53.95%` | `420.797h` / `77.90%` |
+| **`C2_Plus_M4_M8` XGBoost** | `6.255h` / `62.75%` | `16.539h` / `47.22%` | `28.114h` / `47.68%` | `58.175h` / `53.10%` | `420.519h` / `77.85%` |
+| **`C3_Full_Log1p` XGBoost** | `4.294h` / `43.06%` | **`14.214h` / `40.59%`** | **`25.869h` / `43.88%`** | `56.520h` / `51.59%` | `431.216h` / `79.83%` |
+| **`C3_Full_Log1p` CatBoost** | `4.389h` / `44.02%` | `14.251h` / `40.69%` | `26.106h` / `44.28%` | **`56.508h` / `51.58%`** | `430.180h` / `79.64%` |
+| **Top-1 từng khoảng (trong 36 cấu hình)** | **`C3_Full_Log1p TFT`** (`4.060h` / `40.70%` / `MASE=0.687`) | **`C3_Full_Log1p XGBoost`** (`14.214h` / `40.59%`) | **`C3_Full_Log1p XGBoost`** (`25.869h` / `43.88%`) | **`C3_Full_Log1p CatBoost`** (`56.508h` / `51.58%`) | **`T1_all20_log1p_smear CatBoost`** (`415.835h` / `76.96%` / `MASE=1.461`) |
+
+- **Nhận định phân tầng dự báo điểm:**
+  - **`C3_Full_Log1p` thống trị toàn bộ 4 khoảng `<= 168h` (`79.05%` dữ liệu):** So với `B0`, `C3` giảm `MAE_abs_err` có ý nghĩa thống kê Holm `9/9` lượt ở **`7/7` mô hình** tại `H1_LE_24h` (`Delta = -2.263h`, `Trip_Win_Rate = 81.65%`) và **`5/7` mô hình** tại `H2a_24_48h` (`Delta = -2.725h`, `Trip_Win_Rate = 57.55%`), nhưng đánh đổi tỷ lệ dự đoán thiếu (`Underprediction`) tăng lên (`28.13%` -> `59.29%` -> `70.30%` -> `93.76%` ở `H4` với XGBoost).
+  - **Đảo chiều ở đuôi dài `H4_GT_168h` (`>168h`, `20.95%` dữ liệu):** Do lọc ngoại lai M1 + nén `log1p` làm giảm độ nhạy với tàu kẹt cảng kéo dài nhiều tuần, nhánh M5 Duan Smearing (`T1_all20_log1p_smear CatBoost`: `415.835h`, `V3_a2.5 ST-GNN`: `416.610h`) và **`C2_Plus_M4_M8`** (`419.14h-420.96h`, `4/7` mô hình `9/9` Holm sig so với `B0`, `Delta = -9.576h`, `Trip_Win_Rate = 67.95%`) cho `MAE` thấp hơn rõ rệt so với `C3_Full_Log1p` (`425.84h-431.22h`).
+
+#### Bảng 5.6c - So sánh M7+ Conformal Prediction trên 5 khoảng rời (Trung bình qua 7 mô hình × 3 Seeds × 3 Folds)
+
+| Khoảng thời gian | Biến thể | `PICP_90` (%) | `MPIW` (giờ) | `Winkler` | `Exp_Berth_Cost` (USD/chuyến) | Nhận xét đánh đổi |
+|---|---|---:|---:|---:|---:|---|
+| **`H1_LE_24h`** (`[0,24]h`) | `E0_M7_Adaptive` / `E4_Asym_Norm` | `91.23` / **`95.62`** | `785.55` / **`134.52`** | `795.38` / **`139.49`** | `107,642` / **`18,587`** | Hẹp `MPIW` **`82.9%`**, giảm chi phí **`82.7%`**, phủ vượt `95%` |
+| **`H2a_24_48h`** (`(24,48]h`) | `E0_M7_Adaptive` / `E4_Asym_Norm` | `95.64` / **`96.28`** | `995.56` / **`270.22`** | `1,006.55` / **`279.20`** | `136,349` / **`37,296`** | Hẹp `MPIW` **`72.9%`**, giảm chi phí **`72.6%`**, phủ `96.3%` |
+| **`H2b_48_72h`** (`(48,72]h`) | `E0_M7_Adaptive` / `E4_Asym_Norm` | `96.45` / **`94.76`** | `1,058.39` / **`394.95`** | `1,081.27` / **`418.09`** | `145,479` / **`55,005`** | Hẹp `MPIW` **`62.7%`**, giảm chi phí **`62.2%`**, phủ `94.8%` |
+| **`H3_72_168h`** (`(72,168]h`) | `E0_M7_Adaptive` / `E4_Asym_Norm` | `93.56` / `87.05` (`E1`: `90.16`) | `1,054.04` / **`629.98`** | `1,130.18` / **`730.84`** | `147,383` / **`90,944`** | `E4` vẫn tối ưu `Winkler`/chi phí (`-38.3%`), phủ chạm `87.05%` (`E1` đạt `90.16%`) |
+| **`H4_GT_168h`** (`>168h`) | `E0_M7_Global` / `E0_M7_Adaptive` / `E4_Asym_Norm` | `85.08` / `83.48` / `68.89` | `1,042.35` / `1,041.12` / `1,194.16` | **`1,702.75`** / `1,999.26` / `3,445.58` | **`175,311`** / `190,290` / `276,640` | **Giới hạn biên dài hạn:** Mọi phương pháp đều thiếu phủ `<90%`; `E0` giữ `Winkler`/chi phí tốt hơn khi đuôi `>168h` phân tán mạnh |
+
+- **Kiểm định Wilcoxon + Holm-Bonferroni cho M7+ Full (`12` strata × `7` mô hình × `5` biến thể × `3` chỉ số = `735` cặp):** **`663/735` cặp đạt `9/9` lượt Holm `p < 0.05`** (`E1_Norm_Mondrian`, `E3_CQR_Mondrian_TripWt`, `E4_Asym_Norm_0.030_0.070` cùng đạt **`49/49` (`100%`)** trên cả `Winkler_Score` và `Exp_Berth_Cost_USD`).
+- **2 Kaggle Datasets chính thức lưu trữ toàn bộ số liệu & artifact tái lập:**
+  1. **Dataset 1 (`kienvo134/ds317-5horizons-benchmark-3seeds`, v2):** `https://www.kaggle.com/datasets/kienvo134/ds317-5horizons-benchmark-3seeds` — Chứa toàn bộ `benchmark_5horizons_*` (36+7 cấu hình × 7 mô hình × 8 tầng) và `m7_plus_*_12strata.{csv,parquet}`.
+  2. **Dataset 2 (`kienvo134/ds317-m7-plus-3seeds-artifacts`):** `https://www.kaggle.com/datasets/kienvo134/ds317-m7-plus-3seeds-artifacts` — Chứa trọn bộ **`412` file (`11,282.50 MB`)** từ 2 GPU Full Exporter hợp nhất (`tuankietquach/ds317-m7-plus-gbdt-3seeds` `196/196` + `liem2006/ds317-m7-plus-dl-3seeds` `248/248` đã xác thực SHA-256 `100%`), gồm `results/` (`5,292` run rows, `588` summary rows, `735` Holm rows), `saved_models/`, `parameters/`, `detailed_predictions/` (wide float32 ZSTD) và `export_manifest.json`.

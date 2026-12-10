@@ -17,7 +17,7 @@ Tài liệu này giải thích ngắn gọn, dễ hiểu nhất về **Module M7
 
 | Thành phần | Chi tiết |
 | :--- | :--- |
-| **Input (Đầu vào)** | 1. **Dự báo điểm (`y_hat`)**: Thời gian dự kiến tàu cập bến từ các mô hình chính (CatBoost, LightGBM, XGBoost, TFT, ST-GNN trên 39 đặc trưng `M3_G1 + M4_RTMA`).<br>2. **Đặc trưng chuyến đi & thời tiết (`X`)**: Khoảng cách tới cảng, tốc độ, trạng thái AIS, thời tiết RTMA...<br>3. **Tập hiệu chuẩn (`ValCal`)**: Dữ liệu kiểm chứng quá khứ (tách riêng, không rò rỉ dữ liệu).<br>4. **Mức rủi ro mục tiêu (`alpha = 0.10`)**: Mục tiêu bao phủ 90% số tàu. |
+| **Input (Đầu vào)** | 1. **Dự báo điểm (`y_hat`)**: Thời gian dự kiến tàu cập bến từ cả **7 mô hình Engine v2.1** (`LightGBM`, `XGBoost`, `CatBoost`, `Bi-LSTM`, `PatchTST`, `TFT`, `ST-GNN`) trên 20 đặc trưng cơ sở `BASELINE_20_FEATURES` (`B0`) để đối chứng công bằng 1-1 với `M7_Global` & `M7_Adaptive`.<br>2. **Đặc trưng chuyến đi (`X`)**: Khoảng cách tới cảng, tốc độ, trạng thái AIS, kích thước tàu...<br>3. **Tập hiệu chuẩn (`ValCal`)**: Dữ liệu kiểm chứng tách riêng `80/10/10` theo `trip_id` (`Zero Leakage`, 3 Seeds `[42, 100, 999]` × 3 Folds).<br>4. **Mức rủi ro mục tiêu (`alpha = 0.10`)**: Mục tiêu bao phủ 90% số tàu. |
 | **Output (Đầu ra)** | 1. **`p_dwell`**: Xác suất nhận diện tàu thuộc nhóm **đang chạy thật vào bến (`Active Approach`)** hay **có nguy cơ neo đậu dài ngày (`Dwell Risk`, > 7 ngày)**.<br>2. **Khoảng dự báo an toàn `[Lower, Upper]` (giờ)**: Khung giờ an toàn riêng cho từng tàu.<br>3. **Chỉ số đánh giá**:<br>   - `PICP_pct`: Tỷ lệ tàu đến thực tế rơi đúng vào khung an toàn (mục tiêu ~90%).<br>   - `MPIW_hours`: Độ rộng trung bình của khung (càng hẹp càng hữu ích cho điều độ).<br>   - `Winkler_Score`: Điểm tổng hợp phạt nặng nếu khung quá rộng hoặc tàu rơi ra ngoài.<br>   - `Exp_Berth_Cost_USD`: Chi phí giữ cầu bến & phạt đến sớm/trễ kỳ vọng quy đổi ra USD. |
 
 ---
@@ -25,11 +25,11 @@ Tài liệu này giải thích ngắn gọn, dễ hiểu nhất về **Module M7
 ## 3. Đã chỉnh sửa những gì so với `M7` cũ và TẠI SAO?
 
 ### Vấn đề chết người của `M7` cũ (`E0_M7_Global`, `E0_M7_Adaptive`)
-Trong dữ liệu AIS thực tế:
-* **~78.6%** mẫu là tàu chạy vào bến bình thường (`LE_168h`, dưới 7 ngày).
-* **~21.4%** mẫu là tàu **neo đậu hoặc chờ bến dài ngày** ngoài cảng (`GT_168h`, trên 7 ngày), có sai số dự báo lên tới hàng trăm giờ.
+Trong dữ liệu AIS thực tế (`Engine v2.1 3-Seed`, trung bình `3,494,499` bản ghi/Fold):
+* **79.05%** mẫu là tàu chạy vào bến bình thường (`LE_168h`, dưới 7 ngày).
+* **20.95%** mẫu là tàu **neo đậu hoặc chờ bến dài ngày** ngoài cảng (`GT_168h`, trên 7 ngày), có sai số dự báo lên tới hàng trăm giờ.
 
-`M7` cũ **trộn chung cả hai nhóm này** để tính khung an toàn. Hậu quả là một con tàu chỉ còn **dưới 24 giờ nữa cập bến (`H1_LT_24h`)** lại bị gán khung an toàn rộng tới **535 – 696 giờ (~22 – 29 ngày)**! Một khung dự báo rộng tới cả tháng cho con tàu sắp cập bến trong ngày hôm nay là **vô nghĩa trong vận hành** và làm chi phí giữ cầu bến kỳ vọng bị đội lên rất cao.
+`M7` cũ **trộn chung hai chế độ này** trong không gian sai số thô chưa chuẩn hóa `sigma(x)`. Hậu quả là một con tàu chỉ còn **dưới 24 giờ nữa cập bến (`H1_LT_24h`, chiếm `33.56%`)** lại bị gán khung an toàn rộng tới **`784.47h - 1,027.04h` (~33 - 43 ngày)**! Một khung dự báo rộng hơn cả tháng cho con tàu sắp cập bến trong ngày là **vô nghĩa trong vận hành** và làm chi phí giữ cầu bến kỳ vọng bị đội lên rất cao.
 
 ### 5 chỉnh sửa cốt lõi trong `M7+`
 
@@ -43,23 +43,27 @@ Trong dữ liệu AIS thực tế:
 
 ---
 
-## 4. Kết quả thực tế trước và sau khi chỉnh sửa (Kaggle, CatBoost, trung bình 3 Folds)
+## 4. Kết quả thực tế trước và sau khi chỉnh sửa (Kaggle Engine v2.1, chuẩn 3 Seeds `[42, 100, 999]` × 3 Folds, 7 mô hình)
 
-So sánh trực tiếp trên nhóm tàu quan trọng nhất cho điều độ cầu bến — **tàu sắp vào trong 24h (`H1_LT_24h`)** và **tàu chạy thật trong 7 ngày (`Regime_Active_LE168`)**:
+So sánh trực tiếp trên nhóm tàu quan trọng nhất cho điều độ cầu bến — **tàu sắp vào trong 24h (`H1_LT_24h`)**, **tầng tác nghiệp 7 ngày (`LE_168h`)** và **tàu chạy thật vào bến trong 7 ngày (`Regime_Active_LE168`)** (nguồn: [`m7_plus_7models_summary_mean_std.csv`](../05_Output_Cac_Notebook/09_Notebook_Tach_Le_Tung_Module/M7_Plus_Conformal_3Seeds/results/m7_plus_7models_summary_mean_std.csv)):
 
-| Phiên bản | Nhóm đánh giá | Độ phủ (`PICP`, mục tiêu 90%) | Độ rộng khung (`MPIW`) | Chi phí kỳ vọng (`Exp_Berth_Cost_USD`) | Ý nghĩa thực tế |
+| Phiên bản & Mô hình | Nhóm đánh giá | Độ phủ (`PICP`, mục tiêu 90%) | Độ rộng khung (`MPIW`) | Chi phí kỳ vọng (`Exp_Berth_Cost_USD`) | Ý nghĩa thực tế |
 | :--- | :--- | :---: | :---: | :---: | :--- |
-| **`E0_M7_Global`** (Cũ) | `H1_LT_24h` (<24h) | 99.73% | **696.2 giờ** | 126,707 USD | Khung rộng ~29 ngày cho tàu <24h → vô dụng |
-| **`E0_M7_Adaptive`** (Cũ) | `H1_LT_24h` (<24h) | 89.99% | **535.6 giờ** | 97,892 USD | Khung vẫn rộng ~22 ngày |
-| **`E4_Asym_Norm_0.030_0.070`** (**M7+**) | `H1_LT_24h` (<24h) | **91.78%** | **29.4 giờ** | **5,767 USD** | Đạt vượt mục tiêu 90%, khung co gọn **gấp ~18 lần** |
-| **`E0_M7_Adaptive`** (Cũ) | `Regime_Active_LE168` | 89.45% | **638.7 giờ** | 119,332 USD | Bị nhiễu bởi tàu neo đậu |
-| **`E3_CQR_Mondrian_TripWt`** (**M7+**) | `Regime_Active_LE168` | **85.90%** | **79.1 giờ** | **19,310 USD** | Giảm độ rộng **~8 lần**, giảm mạnh chi phí kỳ vọng |
-| **`E5_Delayed_ACI_g0.005`** (**M7+**) | `All` (Toàn tập) | **82.58%** | **358.7 giờ** | **114,480 USD** | Cân bằng tốt nhất toàn tập (so với `E0`: 669.1h, 160,111 USD) |
+| **`E0_M7_Global`** (`CatBoost`) | `H1_LT_24h` (<24h) | 99.84% | **1,014.22 giờ** | 138,415.48 USD | Khung rộng ~42 ngày cho tàu <24h -> vô dụng |
+| **`E0_M7_Adaptive`** (`CatBoost`) | `H1_LT_24h` (<24h) | 90.95% | **784.47 giờ** | 107,432.39 USD | Khung vẫn rộng ~33 ngày |
+| **`E4_Asym_Norm_0.030_0.070`** (`CatBoost`, **M7+**) | `H1_LT_24h` (<24h) | **95.18%** | **134.17 giờ** | **18,510.62 USD** | Vượt chuẩn 90%, khung co gọn **~5.85 lần**, giảm **82.8%** chi phí |
+| **`E3_CQR_Mondrian_TripWt`** (`ST-GNN`, **M7+**) | `H1_LT_24h` (<24h) | **99.72%** | **129.66 giờ** | **17,702.92 USD** | Khung DL hẹp nhất ở cận cảng 24h |
+| **`E0_M7_Adaptive`** (`CatBoost`) | `LE_168h` (<=7 ngày) | 93.49% | **924.81 giờ** | 127,123.61 USD | Đệm rộng do chưa chuẩn hóa `sigma(x)` |
+| **`E4_Asym_Norm_0.030_0.070`** (`CatBoost`, **M7+**) | `LE_168h` (<=7 ngày) | **93.87%** | **307.42 giờ** | **43,169.02 USD** | Hẹp **66.8%**, giảm **66.0%** chi phí (`9/9` Holm `p < 0.05`) |
+| **`E3_CQR_Mondrian_TripWt`** (`PatchTST`, **M7+**) | `LE_168h` (<=7 ngày) | **95.05%** | **303.04 giờ** | **43,030.94 USD** | Kết quả DL CQR tốt nhất tầng `LE_168h` |
+| **`E0_M7_Adaptive`** (`CatBoost`) | `Regime_Active_LE168` | 95.00% | **893.14 giờ** | 122,111.35 USD | Bị nhiễu bởi tàu neo đậu |
+| **`E3_CQR_Mondrian_TripWt`** (`CatBoost` / `ST-GNN`) | `Regime_Active_LE168` | **94.06% / 93.60%** | **104.87h / 102.94h** | **16,408.62 / 16,290.59 USD** | Co gọn **~8.5 - 8.7 lần** trên tàu đang hành trình thật |
+| **`E4_Asym_Norm_0.030_0.070`** (`CatBoost`, **M7+**) | `All` (Toàn tập) | **88.70%** | **494.32 giờ** | **92,115.91 USD** | Giảm **47.9%** `MPIW` và **34.3%** chi phí toàn tập vs `E0_M7_Adaptive` (`948.12h`, `140,311.35 USD`) |
 
-*(Ghi chú đánh đổi kỹ thuật: ở chặng xa 3–7 ngày `H3_72_168h`, các biến thể `E1/E3` dùng `Trip-Inverse Weighting` làm độ phủ giảm nhẹ còn `~68% – 70%` so với `81.5%` của `E0`, và `E5_Delayed_ACI` khắc phục phần lớn đánh đổi này lên `79.0%` trên `H3_72_168h`.)*
+*(Kiểm định Wilcoxon ghép cặp theo `trip_id` kèm hiệu chỉnh Holm-Bonferroni: **197 / 210** tổ hợp `[Mô hình × Biến thể M7+ × Tầng × Chỉ số]` đạt ý nghĩa thống kê toàn bộ `9/9` lượt `Seed × Fold` với `Holm p < 0.05`; chi tiết tại [`m7_plus_7models_wilcoxon_summary.csv`](../05_Output_Cac_Notebook/09_Notebook_Tach_Le_Tung_Module/M7_Plus_Conformal_3Seeds/results/m7_plus_7models_wilcoxon_summary.csv).)*
 
 ---
 
 ## 5. Trạng thái hiện tại trong đồ án
-* **Đã hoàn thành & kiểm chứng:** Toàn bộ thí nghiệm `M7+` đã chạy xong 3 Folds trên Kaggle (`DS317_Thuc_Nghiem_M7_Plus_Conformal_Kaggle.ipynb`).
-* **Chưa tích hợp lên Web Streamlit:** Theo kế hoạch chốt kỹ thuật trước rồi mới đưa lên giao diện, hàm `compute_conformal_bounds()` trong `components/model_inference.py` của Web Demo hiện vẫn đang dùng công thức heuristic tạm thời (`0.10 * yp + 2.5 + 0.008 * dist`), chưa nạp bộ trọng số/ngưỡng từ `M7+`.
+* **Đã hoàn thành & kiểm chứng 3-Seed cho cả 7 mô hình:** Gồm `DS317_Thuc_Nghiem_M7_Plus_GBDT_3Seeds.ipynb` (3 GBDT + xuất bộ hiệu chuẩn `m7_plus_demo_calibrator_seed42_fold3.joblib`) và `DS317_Thuc_Nghiem_M7_Plus_DL_3Seeds.ipynb` (4 mô hình học sâu Multi-Quantile Pinball Loss: `Bi-LSTM`, `PatchTST`, `TFT`, `ST-GNN`).
+* **Trạng thái tích hợp Web Demo Streamlit:** Đã tích hợp hoàn chỉnh trọng số hiệu chuẩn `m7_plus_demo_calibrator_seed42_fold3.joblib` vào hàm `compute_conformal_bounds()` trong `components/model_inference.py` (thay thế hoàn toàn công thức heuristic cũ; chế độ `operational_mode=True` dùng `M7+ E4_Asym_Norm`, tắt chế độ dùng `E0_M7_Adaptive`).

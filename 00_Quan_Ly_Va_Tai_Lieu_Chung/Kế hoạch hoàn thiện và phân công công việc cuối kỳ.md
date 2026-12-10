@@ -30,7 +30,7 @@
    - **Hiện trạng:** Thư mục `06_DS317_Tong_Hop_Xuat_So_Lieu_BTVN/Hinh_Anh_Bieu_Do/` và `02_DS317_02.../CHARTS/` đã có 30 biểu đồ chuẩn cho EDA và BTVN.
    - **Yêu cầu hoàn thiện:** Thiết kế bổ sung các biểu đồ Engine v2.1 (3 seeds) cho Chương 4 và Chương 5: sơ đồ kiến trúc Engine v2.1 (3 seeds) tích hợp BI Dashboard, biểu đồ so sánh 7 mô hình theo phân tầng (`All`, `LE_168h`, `GT_168h`), biểu đồ Delta Ablation `M1-M7`. Đặc biệt, thiết kế biểu đồ phân bố sai số (Residual / Error Distribution) và sai số tuyệt đối trung bình MAE theo 3 nhóm thời gian (`< 24h`, `24h - 72h`, `72h - 168h`) cho Chương 5; cung cấp toàn bộ biểu đồ chất lượng cao cho Trần Hồng Lĩnh dựng slide. Phụ trách: **Huỳnh Chí Kiên**.
 3. **Giải thích mô hình chuyên sâu bằng SHAP (`SHAP Summary Plot` & `SHAP Beeswarm Plot`):**
-   - **Hiện trạng:** Đã có đầy đủ trọng số mô hình trong gói `runner1_saved_models.zip` và `runner2_saved_models.zip` (hoặc giải nén trong `05_Model/`).
+   - **Hiện trạng:** Đã có đầy đủ trọng số mô hình 3-Seed lưu trong `05_Model/Engine_v2_1_3Seeds/` (kèm bảng `parameters_summary_3seeds.csv` tại `05_Output_Cac_Notebook/`).
    - **Yêu cầu hoàn thiện:** Nạp mô hình tốt nhất (CatBoost/XGBoost/LightGBM) cùng bộ dữ liệu kiểm thử để trích xuất SHAP values, vẽ `SHAP Summary Plot` và `SHAP Beeswarm Plot` giải thích mức độ ảnh hưởng của `Dist_To_Berth_NM`, `sog`, các biến tương tác M3 và thời tiết RTMA M4. Phụ trách: **Huỳnh Chí Kiên**.
 4. **Phân tích lỗi Case Study có kiểm chứng theo 3 Nhóm Chân trời Nghiệp vụ Hàng hải (Error Analysis):**
    - **Hiện trạng:** Đã có bảng số liệu đánh giá chi tiết theo từng chuyến đi và phân tầng thời gian.
@@ -50,11 +50,11 @@
 
 ---
 
-## PHẦN B: PHÂN TÍCH BẢN CHẤT KHOA HỌC & KỸ THUẬT VỀ SỰ KHÁC BIỆT SAI SỐ (LAB 3: 15.79h vs. ENGINE V2: 21.64h - 24.94h)
+## PHẦN B: PHÂN TÍCH BẢN CHẤT KHOA HỌC & KỸ THUẬT VỀ SỰ KHÁC BIỆT SAI SỐ (LAB 3: 15.79h vs. ENGINE V2.1 3-SEED: 20.89h - 24.83h)
 
 Một câu hỏi cốt lõi thường được đặt ra trong các buổi phản biện trước Hội đồng Đồ án:
 
-> *"Tại sao ở Lab 3 mô hình cơ sở Ridge Regression đạt MAE 15.79h, nhưng khi nâng cấp mô hình toàn diện lên Engine v2.1 (3 seeds) với các thuật toán SOTA (CatBoost, LightGBM, XGBoost, ST-GNN, PatchTST) thì sai số phân tầng cốt lõi lại ghi nhận ở mức 21.64h - 24.94h?"*
+> *"Tại sao ở Lab 3 mô hình cơ sở Ridge Regression đạt MAE 15.79h, nhưng khi nâng cấp mô hình toàn diện lên Engine v2.1 (3 seeds) với các thuật toán SOTA (CatBoost, LightGBM, XGBoost, ST-GNN, PatchTST, Bi-LSTM, TFT) thì sai số phân tầng cốt lõi lại ghi nhận ở mức 20.89h - 24.83h?"*
 
 Các thành viên nhóm cần nắm vững 4 nguyên nhân khoa học và kỹ thuật nền tảng sau đây để giải thích mạch lạc, tự tin và thuyết phục:
 
@@ -66,7 +66,7 @@ Các thành viên nhóm cần nắm vững 4 nguyên nhân khoa học và kỹ t
 |   - Chia ngẫu nhiên / Cửa sổ hẹp                |   - Out-of-Time Walk-Forward 3 Folds                  |
 |   - Dữ liệu bị cắt cúp: Target <= 168h          |   - Toàn dải hành trình liên tục (Full Voyage)        |
 |   - Dummy MAE = 27.23h (Mẫu nhỏ, gần bờ)        |   - Dummy MAE All = 128.11h - 154.32h                 |
-|   - MAE 15.79h chiếm > 58% dải mục tiêu         |   - Phân tầng LE_168h MAE = 21.64h - 24.94h (~13%)    |
+|   - MAE 15.79h chiếm > 58% dải mục tiêu         |   - Phân tầng LE_168h MAE = 20.89h - 24.83h (~12-15%) |
 |   - Tồn tại rò rỉ dữ liệu (Temporal Leakage)    |   - Triệt tiêu 100% rò rỉ dữ liệu (Zero Leakage)      |
 |   - Tối ưu L2 MSE đối xứng thông thường         |   - Tối ưu Custom Asymmetric Loss (Phạt sớm w=2.5)    |
 +---------------------------------------------------------------------------------------------------------+
@@ -80,7 +80,7 @@ Các thành viên nhóm cần nắm vững 4 nguyên nhân khoa học và kỹ t
 ### 2. Chân trời dự báo, Mốc nhãn ATB & Hiện tượng Cắt cúp Cửa sổ (Prediction Horizon & Truncation Bias)
 
 - **Ở Lab 3:** Dữ liệu bị gọt giũa và cắt cúp cứng trong cửa sổ ngắn ($0 < \text{Target\_Hours} \le 168\text{h}$), trong đó các bản tin hành trình ngắn gần bờ chiếm tỷ trọng áp đảo. Bằng chứng rõ nhất là mô hình ngây thơ Dummy Regressor ở Lab 3 chỉ có $MAE = 27.23\text{h}$ (trung vị của tập dữ liệu chỉ quanh 25-30h). Do đó, sai số `15.79h` thực chất chiếm tới hơn **58%** giá trị trung vị của tập dữ liệu đó. *(Lưu ý thuật ngữ: nhãn mục tiêu `ata_time` trong toàn bộ pipeline `DS317_01` sinh từ sự kiện tàu **buộc bến thực tế ATB - Actual Time of Berthing** khi `status == 5.0` & `sog < 0.5` kn tại cầu cảng đích, **không phải** mốc qua trạm hoa tiêu `Pilot Station` hay thả neo chờ bến `status == 1.0`).*
-- **Ở Engine v2.1 (3 seeds):** Nhóm giữ nguyên **toàn dải chân trời hành trình liên tục (Full Voyage Horizon)** không cắt cúp nhân tạo, bao gồm cả các hành trình xa khơi vượt đại dương hàng nghìn hải lý (chân trời dự báo lên đến hàng trăm giờ, Dummy MAE toàn cục lên tới `128.11h - 154.32h`). Trong mã nguồn Runner v2, hàm đánh giá chuẩn chia thành **3 tầng (`All`, `LE_168h`, `GT_168h`)**; khi phân tầng đánh giá chuyên biệt trên nhóm $\le 168\text{h}$ (`LE_168h`, chiếm 78.61% tập kiểm thử Q4 và được `TV06` phân tích bổ sung theo **3 nhóm điều độ `< 24h`, `24h - 72h`, `72h - 168h`**), các tàu phân bố đều từ 0 đến 168 giờ với cự ly hàng trăm hải lý ngoài biển mở. Mức sai số `21.64h - 24.94h` trên `LE_168h` chỉ chiếm **12.8% - 14.8%** chân trời dự báo, phản ánh năng lực dự báo thực chiến và có độ tin cậy vượt trội trong điều độ cầu bến.
+- **Ở Engine v2.1 (3 seeds):** Nhóm giữ nguyên **toàn dải chân trời hành trình liên tục (Full Voyage Horizon)** không cắt cúp nhân tạo, bao gồm cả các hành trình xa khơi vượt đại dương hàng nghìn hải lý (chân trời dự báo lên đến hàng trăm giờ, Dummy MAE toàn cục lên tới `128.11h - 154.32h`). Trong mã nguồn Engine v2.1, hàm đánh giá chuẩn chia thành **3 tầng (`All`, `LE_168h`, `GT_168h`)**; khi phân tầng đánh giá chuyên biệt trên nhóm $\le 168\text{h}$ (`LE_168h`, chiếm `79.05%` trung bình 9 lượt và `80.27%` ở Fold 3, được `TV06` phân tích bổ sung theo **4 tầng `H1..H4`: `< 24h`, `24h - 72h`, `72h - 168h`, `> 168h`**), các tàu phân bố đều từ 0 đến 168 giờ với cự ly hàng trăm hải lý ngoài biển mở. Mức sai số `24.23h - 24.83h` trên `B0 LE_168h` giảm xuống **`21.69h`** (`M5 ST1 CatBoost`) và **`20.89h`** (`C3_Full_Log1p XGBoost`), chỉ chiếm **12.4% - 14.8%** chân trời dự báo, phản ánh năng lực dự báo thực chiến và có độ tin cậy vượt trội trong điều độ cầu bến.
 
 #### Chuẩn Thuật Ngữ Thống Nhất Khi Bảo Vệ (3 Điểm Guardrails)
 
@@ -93,7 +93,7 @@ Các thành viên nhóm cần nắm vững 4 nguyên nhân khoa học và kỹ t
 ### 3. Quy mô dữ liệu, Tính toàn diện & Trôi dạt Phân phối Mùa vụ (Scale & Concept Drift)
 
 - **Ở Lab 3:** Thử nghiệm trên tập mẫu con nhỏ, lọc bớt các điều kiện hành hải phức tạp.
-- **Ở Engine v2.1 (3 seeds):** Xử lý trực tiếp từ **320.78 triệu bản ghi thô pre-split** -> **208,622,888 bản ghi `RAW_18`** (`SPLIT_POST_QUARTERS`), tinh chế thành **96,998,859 bản ghi sạch `PREP_27`** (gồm Q1-Q3 Train `72,806,385` và Q4 Test `24,192,474`), bao phủ toàn bộ lãnh hải Hoa Kỳ (Đại Tây Dương, Thái Bình Dương, Vịnh Mexico, Alaska). Tập kiểm thử Blind Test Quý 4 chịu trọn vẹn sự biến động thời tiết khắc nghiệt của mùa đông (gió bão cấp 8-10, sóng biển $>4\text{m}$, hiện tượng trôi dạt và giảm tốc chờ bến kéo dài). Mức sai số `21.64h - 24.94h` phản ánh đúng thực tế khắc nghiệt ngoài đại dương.
+- **Ở Engine v2.1 (3 seeds):** Xử lý trực tiếp từ **320.78 triệu bản ghi thô pre-split** -> **208,622,888 bản ghi `RAW_18`** (`SPLIT_POST_QUARTERS`), tinh chế thành **96,998,859 bản ghi sạch `PREP_27`** (gồm Q1-Q3 Train `72,806,385` và Q4 Test `24,192,474`), bao phủ toàn bộ lãnh hải Hoa Kỳ (Đại Tây Dương, Thái Bình Dương, Vịnh Mexico, Alaska). Tập kiểm thử Blind Test Quý 4 chịu trọn vẹn sự biến động thời tiết khắc nghiệt của mùa đông (gió bão cấp 8-10, sóng biển $>4\text{m}$, hiện tượng trôi dạt và giảm tốc chờ bến kéo dài). Mức sai số `20.89h - 24.83h` phản ánh đúng thực tế khắc nghiệt ngoài đại dương.
 
 ### 4. Đánh đổi Hàm mục tiêu Nghiệp vụ Bất đối xứng (Asymmetric Loss Trade-off)
 
@@ -111,7 +111,7 @@ Toàn bộ các tệp số liệu thực nghiệm, siêu tham số và trọng s
 | Hạng mục tài nguyên                    | Nhóm 00_Baseline & M1-M3 (3 Seeds)                                                           | Nhóm M4-M8 & Combined C0-C3 (3 Seeds)                                                               | Ghi chú & Thư mục đích trong workspace                                                          |
 | :------------------------------------- | :--------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------- |
 | **Đường link Kaggle Output trực tiếp** | [4 Thí nghiệm đầu (Kaggle Output)](https://www.kaggle.com/code/kienvo134/4-th-nghi-m-u/output) | [4 thí nghiệm cuối (Kaggle Output)](https://www.kaggle.com/code/kienvo134/4-th-nghi-m-cu-i/output) | Tải trực tiếp kết quả chạy từ Kaggle Kernel                                                     |
-| **Gói nén trọng số mô hình**           | `runner1_saved_models.zip` (72.98 MB, 273 files)                                               | `runner2_saved_models.zip` (70.69 MB, 273 files)                                                   | Giải nén vào `05_Output_Cac_Notebook/07_.../saved_models/` và `08_.../saved_models/`            |
+| **Gói trọng số mô hình 3-Seed**           | `05_Output_Cac_Notebook/09_Notebook_Tach_Le_Tung_Module/*/saved_models/seed_42/`         | `10_Ket_Hop_Module_Va_Lam_Giau_3Seeds/*/saved_models/seed_42/`                                 | Đã đồng bộ sang `DS317_R11_Nhom03_HoSoNopDoAn/05_Model/Engine_v2_1_3Seeds/`                   |
 | **Bảng số liệu kết quả thực nghiệm**   | 42 file CSV (`results/`)                                                                       | 42 file CSV (`results/`)                                                                           | Đã đồng bộ sẵn trong `05_Output_Cac_Notebook/` và `DS317_R11_Nhom03_HoSoNopDoAn/06_Results/`    |
 | **Tham số & siêu tham số cấu hình**    | 273 file JSON + 1 CSV (`parameters/`)                                                          | 273 file JSON + 1 CSV (`parameters/`)                                                              | Đã đồng bộ sẵn trong `05_Output_Cac_Notebook/` và `DS317_R11_Nhom03_HoSoNopDoAn/05_Model/`      |
 | **Kết quả dự đoán chi tiết từng mẫu**  | `detailed_predictions/*.parquet`                                                               | `detailed_predictions/*.parquet`                                                                   | Tải từ Kaggle Output, đặt vào `05_Output_Cac_Notebook/07_.../detailed_predictions/` và `08_...` |

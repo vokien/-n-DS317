@@ -9,7 +9,9 @@ import streamlit as st
 
 from components.data_loader import (
     load_ablation_summaries,
+    load_acctempo_and_wape_tables,
     load_dama_tables,
+    load_m7_plus_tables,
     load_shap_3m_tables,
     load_wilcoxon_summary,
 )
@@ -348,3 +350,30 @@ def render_tab4_eda_results(df_active: pd.DataFrame, tech_mode: bool = False) ->
                 )
                 fig_sh.update_layout(height=420, margin=dict(l=10, r=10, t=15, b=20))
                 st.plotly_chart(fig_sh, width="stretch")
+
+        m7p_tables = load_m7_plus_tables()
+        m7p_sum = m7p_tables.get("summary", pd.DataFrame())
+        if not m7p_sum.empty:
+            st.markdown("---")
+            st.markdown("**[Chế độ Kỹ thuật] Đối chuẩn M7+ Conformal 3-Seed (7 Mô hình × 7 Biến thể)**")
+            m7p_strat = sorted(m7p_sum["Stratum"].dropna().unique().tolist())
+            sel_m7_st = st.selectbox(
+                "Tầng đánh giá M7+",
+                options=m7p_strat,
+                index=m7p_strat.index("LE_168h") if "LE_168h" in m7p_strat else 0,
+                key="m7p_stratum",
+            )
+            m7_sub = m7p_sum[m7p_sum["Stratum"] == sel_m7_st].copy()
+            st.dataframe(m7_sub.round(3), width="stretch", hide_index=True)
+
+        sup_tabs = load_acctempo_and_wape_tables()
+        acc_df = sup_tabs.get("acctempo", pd.DataFrame())
+        wape_df = sup_tabs.get("wape_mase", pd.DataFrame())
+        if not acc_df.empty:
+            st.markdown("---")
+            st.markdown("**[Chế độ Kỹ thuật] Chẩn đoán AccTEMPO (4 lớp <24h, 24-72h, 72-168h, >168h)**")
+            st.dataframe(acc_df.round(4), width="stretch", hide_index=True)
+        if not wape_df.empty:
+            st.markdown("---")
+            st.markdown("**[Chế độ Kỹ thuật] Chuẩn hóa WAPE & MASE (303 cấu hình Engine v2.1 3-Seed)**")
+            st.dataframe(wape_df.head(50).round(4), width="stretch", hide_index=True)

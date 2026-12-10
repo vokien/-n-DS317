@@ -197,10 +197,10 @@ def render_tab2_simulation_and_tracking(
         st.markdown("---")
         st.markdown("**[Chế độ Kỹ thuật] Chuỗi biến đổi Đặc trưng & Vector đầu vào X**")
         steps_tbl = pd.DataFrame([
-            {"Bước": "1. Ẩn danh hóa", "Chi tiết": f"MMSI -> {v_id} (SHA-256)"},
+            {"Bước": "1. Bút danh hóa định danh", "Chi tiết": f"Mã tàu chuẩn hóa -> {v_id} (HMAC/SHA-256, không chứa MMSI gốc)"},
             {"Bước": "2. Kiểm tra hợp lệ vật lý", "Chi tiết": f"sog = {sog_orig:.1f} kn (1..40), status = {status_val:.0f}"},
-            {"Bước": "3. Hình học & Góc lượng giác", "Chi tiết": f"Area_Proxy = {area_val:,.0f} m2; cog_sin/cos, heading_sin/cos"},
-            {"Bước": "4. Động học hướng cảng", "Chi tiết": "bearing_to_berth, approach_cos/sin, v_closing, v_cross, delta_lon/lat"},
+            {"Bước": "3. Hình học & Lượng giác M2/M3", "Chi tiết": f"Area_Proxy = {area_val:,.0f} m2; cog_sin/cos, heading_sin/cos"},
+            {"Bước": "4. Động học hướng cảng & Chuỗi M8", "Chi tiết": "bearing_to_berth, approach_cos/sin, v_closing, eta_kinematic_prior"},
             {"Bước": "5. Vector đầu vào X", "Chi tiết": f"{len(fcols)} đặc trưng khớp cấu hình {bundle['key']}_meta.json"},
         ])
         st.dataframe(steps_tbl, width="stretch", hide_index=True)

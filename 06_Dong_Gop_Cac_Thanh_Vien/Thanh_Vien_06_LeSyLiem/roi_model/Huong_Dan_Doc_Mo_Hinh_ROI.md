@@ -1,4 +1,4 @@
-# Hướng dẫn đọc nhanh Mô hình Kinh tế & ROI (`Maritime_Logistics_ROI_Model.xlsx`)
+# Hướng dẫn đọc nhanh Mô hình Kinh tế & ROI (`Maritime_Logistics_ROI_Model_3Seeds.xlsx`)
 
 > [!TIP]
 > **Mục đích file Excel này:** Quy đổi các con số kỹ thuật của AI (`sai số MAE`, `độ rộng khoảng an toàn MPIW`, `tỷ lệ báo sớm nhầm`) thành **tiền tiết kiệm thực tế (USD/năm)** cho cảng biển, giúp cả nhóm và giảng viên nhìn thấy ngay: *mô hình AI giúp tiết kiệm ở khâu nào và có đáng để đầu tư triển khai hay không.*
@@ -27,30 +27,30 @@ flowchart LR
 
 ## 2. Từng Sheet trả lời câu hỏi gì?
 
-| Tên Sheet | Câu hỏi giải đáp | Kết quả chính (Kịch bản Trung tâm `Base`: 2,400 lượt tàu/năm) |
+| Tên Sheet | Câu hỏi giải đáp | Kết quả chính (Kịch bản Trung tâm `Base`: 2,400 lượt tàu/năm, chuẩn Engine v2.1 3-Seed) |
 |---|---|---|
-| `1_Assumptions_Params` | Mô hình giả định chi phí cảng và giá thuê tàu bao nhiêu? | Công nhân cảng ILWU `56.85 USD/giờ`; thuê tàu hàng `22,500 USD/ngày`, tàu dầu Tanker `55,000 USD/ngày` (tàu dầu chiếm `31.87%` dữ liệu). |
-| `2_M6_AsymLoss_ROI` | Phạt nặng lỗi báo tàu đến sớm (M6) có thực sự có lời không? | Với `LightGBM M6_V3`, tỷ lệ báo sớm nhầm giảm `9.19 điểm %` (`36.90% -> 27.71%`), lãi ròng sau khi trừ chi phí tàu chờ là **`$198,569/năm`**. |
-| `3_M7_Conformal_ROI` | Chia cụm khoảng tin cậy 90% (`M7_Adaptive`) tiết kiệm gì cho cầu bến? | Rút ngắn được **`62.28 giờ`** đệm lịch bến (`MPIW`) trên mỗi dự báo (`7/7` mô hình đạt `p < 0.001`), quy đổi giá trị **`$896,777/năm`**. |
-| `4_Horizon_3Groups_ROI` | Chặng thời gian nào mang lại nhiều tiền tiết kiệm nhất? | `<24h`: **`$465,842`** (hoa tiêu/tàu lai); `24-72h`: **`$360,299`** (chia ca nhân công ILWU); `72-168h`: **`$590,901`** (giảm phí thuê tàu nhờ thời tiết RTMA). |
-| `5_Executive_Summary` | Tổng lợi ích ròng thu về và bao lâu hoàn vốn? | Tổng lợi ích **`$2,512,388/năm`**, trừ chi phí vận hành AI `$150,000/năm` còn lãi ròng **`$2,362,388/năm`**, hoàn vốn sau **`0.72 tháng`**. |
+| `Assumptions_Inputs` | Mô hình giả định chi phí cảng và giá thuê tàu bao nhiêu? | Công nhân cảng ILWU `56.85 USD/giờ` (tổ `12` người); thuê tàu hàng `22,500 USD/ngày`, tàu dầu Tanker `55,000 USD/ngày` (tàu dầu chiếm `32.41%` trong 3-seed, tầng `LE_168h` chiếm `80.27%` tại Fold 3). |
+| `Model_Comparison_3Seeds` | Đối chuẩn 3-Seed cho thấy hiệu quả kỹ thuật ở đâu? | `C3_Full_Log1p XGBoost` giảm `LE_168h MAE` còn `20.89h` (`R^2 = 0.2237`, thắng `9/9`); `M6 V3_a2.5 CatBoost` giảm `Underpred All` `9.18 điểm %` (`49.91% -> 40.73%`); `M7_Adaptive CatBoost` thu hẹp `MPIW All` `80.47h`. |
+| `ROI_Business_Value` | Quy đổi các đòn bẩy kinh tế theo từng chặng ra USD/năm thế nào? | **Tổng giá trị gộp `$2,053,612.32/năm`**: Tầng `H1..H3` (`C3 XGBoost` = `$925,112.05`), `M6 V3_a2.5 CatBoost` = `$198,344.88`, `M7_Adaptive CatBoost` = `$930,155.39`. |
+| `Sensitivity_Analysis` | Tổng lợi ích ròng và độ nhạy theo quy mô cảng ra sao? | Ở quy mô `2,400` lượt/năm (`Base`): Gross **`$2,053,612.32`**, chi phí MLOps **`$150,000.00`**, Net **`$1,903,612.32/năm`**, **`ROI = 1,269.07%`**, hoàn vốn **`0.88 tháng`**. |
+| `Data_Provenance_Notes` | Toàn bộ số liệu truy xuất từ tệp thực nghiệm nào? | 100% từ `Engine v2.1 (3 Seeds [42, 100, 999])` (`49` notebook, `2,268` kiểm định parity, `time_group_4horizons_fold3_seed42.csv`). |
 
 ---
 
-## 3. So sánh 3 Kịch bản & 2 Con số Quan trọng nhất
+## 3. Phân tích Độ nhạy (`Sensitivity_Analysis`, MLOps Cost = `$150,000/năm`)
 
-| Chỉ tiêu tài chính | Thận trọng (`Conservative`) | Trung tâm (`Base`) | Lạc quan (`Optimistic`) |
-|---|---:|---:|---:|
-| Tổng tiền tiết kiệm vận hành (`USD/năm`) | `$891,420` | `$2,512,388` | `$6,476,723` |
-| Chi phí triển khai & vận hành hệ thống AI (`USD/năm`) | `$180,000` | `$150,000` | `$120,000` |
-| **Tiền lãi ròng hàng năm (`Net Benefit`)** | **`$711,420`** | **`$2,362,388`** | **`$6,356,723`** |
-| Tỷ suất hoàn vốn (`ROI %`) | `395.2%` | `1,574.9%` | `5,297.3%` |
-| Thời gian hoàn vốn (`Payback`) | **`2.42 tháng`** | **`0.72 tháng`** | **`0.22 tháng`** |
+| Quy mô lượt tàu / năm | Gross Benefit (`Base`) | Net Benefit (`Base`) | `ROI Base (%)` | Hoàn vốn (`Payback`) | Net Thận trọng (`-35% Gross`) | Net Lạc quan (`+35% Gross`) |
+|---:|---:|---:|---:|---:|---:|---:|
+| `1,200` | `$1,026,806.16` | `$876,806.16` | `584.5%` | `1.75 tháng` | `$517,424.00` | `$1,236,188.31` |
+| `1,800` | `$1,540,209.24` | `$1,390,209.24` | `926.8%` | `1.17 tháng` | `$851,136.00` | `$1,929,282.47` |
+| **`2,400` (`Base`)** | **`$2,053,612.32`** | **`$1,903,612.32`** | **`1,269.1%`** | **`0.88 tháng`** | **`$1,184,848.01`** | **`$2,622,376.63`** |
+| `3,200` | `$2,738,149.75` | `$2,588,149.75` | `1,725.4%` | `0.66 tháng` | `$1,629,797.34` | `$3,546,502.17` |
+| `4,000` | `$3,422,687.19` | `$3,272,687.19` | `2,181.8%` | `0.53 tháng` | `$2,074,746.68` | `$4,470,627.71` |
 
 **2 điểm dễ nhớ nhất khi trình bày hoặc trả lời phản biện:**
-1. **Con số an toàn nhất là kịch bản Thận trọng (`$711,420/năm`, hoàn vốn `2.42 tháng`):** Dù áp dụng mức lương/giá thuê tàu thấp nhất và chỉ thu hồi được `6% - 15%` lượng thời gian sai số cắt giảm, hệ thống vẫn hoàn vốn chưa tới 1 quý.
-2. **Hai nguồn tạo giá trị lớn nhất đến từ `M7_Adaptive` (`35.7%`) và dữ liệu thời tiết `RTMA` ở chặng `72-168h` (`23.5%`):** Tổng cộng chiếm gần `60%` tổng lợi ích nhờ thu hẹp khoảng đệm giữ cầu bến (`-62.28h`) và giảm sai số ở chặng ngoài khơi (`-8.07h`) nơi chi phí thuê tàu rất đắt đỏ.
+1. **Ngay cả kịch bản Thận trọng (`-35% Gross` ở `2,400` lượt/năm) vẫn lãi ròng `$1,184,848.01/năm`:** Với quy mô nhỏ nhất `1,200` lượt/năm ở mức Thận trọng vẫn thu về `$517,424.00/năm` sau chi phí MLOps `$150,000`.
+2. **Hai nguồn tạo giá trị lớn nhất đến từ `M7_Adaptive CatBoost` (`$930,155.39`, chiếm `45.3%` Gross) và `C3_Full_Log1p XGBoost` chặng `H1..H3` (`$925,112.05`, chiếm `45.0%` Gross):** Riêng hai nhóm này đóng góp hơn `90%` giá trị kinh tế quy đổi.
 
 ---
 
-*File Excel tính toán:* [Maritime_Logistics_ROI_Model.xlsx](Maritime_Logistics_ROI_Model.xlsx) | *Mã nguồn tạo tự động:* [build_roi_model.py](build_roi_model.py)
+*File Excel tính toán 3-Seed:* [Maritime_Logistics_ROI_Model_3Seeds.xlsx](../../../05_Output_Cac_Notebook/11_Phan_Tich_Bo_Sung_3Seeds/Maritime_Logistics_ROI_Model_3Seeds.xlsx) | *Bản sao trong thư mục:* [Maritime_Logistics_ROI_Model.xlsx](Maritime_Logistics_ROI_Model.xlsx) | *Mã nguồn tạo:* [build_roi_model.py](build_roi_model.py)

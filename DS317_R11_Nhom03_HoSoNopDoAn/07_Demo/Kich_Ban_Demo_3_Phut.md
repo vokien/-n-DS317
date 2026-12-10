@@ -10,7 +10,7 @@
 
 1. **0:00 – 0:40 | Khởi động & Tab 1 (Điều độ Cầu Bến Chính):**
    - Nạp mặc định `3,000` bản tin AIS quý 4 (`2025-10-01` đến `2025-11-03`, `04_Data/demo_sample_3000.parquet`, `0` rò rỉ dữ liệu Train `Q1–Q3`).
-   - Giới thiệu mô hình mặc định **3-Seed `M5 T1_all20_log1p CatBoost`** (`LE_168h MAE = 21.72h`, trọng số thật tải trực tiếp tại chỗ).
+   - Giới thiệu mô hình mặc định **3-Seed `Combined C3_Full_Log1p XGBoost`** (`57` đặc trưng, `LE_168h MAE = 20.89h`, trọng số thật tải trực tiếp tại chỗ, biên tin cậy từ **`m7_plus_demo_calibrator_seed42_fold3.joblib`**).
    - Chọn 1 tàu hàng/tàu dầu -> hiển thị **ETA dự báo**, **biên an toàn Conformal 90%**, cảnh báo lệch lịch (`XANH/VÀNG/ĐỎ`), biểu đồ Gantt cầu bến và quy đổi chi phí lưu tàu/nhân công ILWU.
 2. **0:40 – 1:25 | Tab 2 (Mô phỏng Kịch bản & Hành trình What-if):**
    - Điều chỉnh thanh trượt vận tốc (`sog`), cự ly còn lại (`Dist_To_Berth_NM`), tốc độ gió RTMA -> hệ thống chạy lại pipeline tiền xử lý góc `sin/cos` & suy luận thời gian thực, cập nhật ngay ETA mới và độ dịch chuyển lịch cầu bến.

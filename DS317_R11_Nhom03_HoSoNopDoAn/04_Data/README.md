@@ -8,10 +8,10 @@ Thư mục này lưu trữ bộ dữ liệu mẫu chạy Demo/kiểm thử offli
 
 | Thuộc tính tệp | `demo_sample_3000.csv` | `demo_sample_3000.parquet` |
 | :--- | :--- | :--- |
-| **Nguồn trích xuất** | Lát cắt kiểm thử sạch **Quý 4/2025** (`2025-10-01` đến `2025-11-03`, đồng bộ SHA-256 với bản Demo) | Cùng nguồn trích xuất (nén `zstd`) |
-| **Quy mô mẫu** | `3,000` dòng x `39` cột (`1,250` `mmsi`, `1,950` `trip_id`) | `3,000` dòng x `39` cột (`1,250` `mmsi`, `1,950` `trip_id`) |
-| **Phân tầng thực tế** | `28.53%` Tanker (`Is_Tanker=1`), `100.00%` hành trình `Target_Hours <= 168h` (median `42.43h`), `100%` có đủ `berth_lon/lat` & 12 biến RTMA (`weather_missing_flag=0`) | Khớp 100% CSV |
-| **Dung lượng & Thời gian nạp** | `1,024,445` bytes (~`0.98 MB`), nạp ~`0.03s` | `349,592` bytes (~`0.33 MB`), nạp ~`0.02s` |
+| **Nguồn trích xuất** | Lát cắt kiểm thử sạch **Quý 4/2025** (`2025-10-02` đến `2025-12-31`, chuỗi hành trình liên tiếp ẩn danh) | Cùng nguồn trích xuất (nén `zstd`) |
+| **Quy mô & Ẩn danh** | `3,000` dòng x `39` cột (`189` `Vessel_Hash_ID`, `200` `trip_id`, median/min `15` dòng/chuyến, **0 cột `mmsi` thô**) | `3,000` dòng x `39` cột (`has_raw_mmsi = false`, khớp 100% CSV) |
+| **Phân tầng thực tế** | `29.50%` Tanker (`Is_Tanker=1`), chia đều `<24h` (`33.50%`), `24-72h` (`33.50%`), `72-168h` (`33.00%`), median `24.78h`, `98.87%` khớp RTMA | Khớp 100% CSV |
+| **Dung lượng & SHA-256** | `1,031,337` bytes (`SHA-256: 9a673dc...c193`) | `251,376` bytes (`SHA-256: 037e5ca...064ad`) |
 | **Điều kiện chống rò rỉ** | Hoàn toàn thuộc tập `Eval` Quý 4 (không lẫn dữ liệu `Fit` Quý 1–3) | Khớp 100% CSV |
 
 ---
@@ -98,3 +98,8 @@ Do giới hạn dung lượng tệp của GitHub (`100 MB`), toàn bộ dữ li�
   - `/kaggle/input/datasets/kienvo134/dataset-noaa-rtma-2025/` (`weather_rtma_2025_sidecar/{train,test}.parquet`)
 - **Kho lưu trữ Google Drive dùng chung của Nhóm 03 (theo [`Nhom_03.txt`](../../00_Quan_Ly_Va_Tai_Lieu_Chung/Nhom_03.txt)):**
   - `https://drive.google.com/drive/folders/1o-AYkqTawWejyt4N9J-BupZTDJr6AsP-?usp=sharing`
+- **Kaggle Datasets công bố Benchmark 5 Khoảng & M7+ Artifacts (Engine v2.1 - 3 Seeds):**
+  - **Dataset 1 - Benchmark 5 khoảng rời (`v2`, 36 cấu hình gốc + 7 biến thể M7+ × 7 mô hình × 8 tầng & 12 strata M7+):**
+    `https://www.kaggle.com/datasets/kienvo134/ds317-5horizons-benchmark-3seeds`
+  - **Dataset 2 - Trọn bộ M7+ Safe Conformal 3-Seed Full Artifacts (`412` files, `11,282.50 MB`, xác thực SHA-256):**
+    `https://www.kaggle.com/datasets/kienvo134/ds317-m7-plus-3seeds-artifacts`
