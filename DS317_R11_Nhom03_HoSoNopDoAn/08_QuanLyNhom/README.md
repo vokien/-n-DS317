@@ -8,12 +8,13 @@ Thư mục này quản lý toàn bộ hồ sơ hành chính, nhật ký thực n
 
 ```text
 08_QuanLyNhom/
-├── Bang_Phan_Cong_Va_Danh_Gia_Thanh_Vien.docx  <- Bảng phân công chi tiết & tỷ lệ đóng góp % của 7 thành viên
-├── Nhat_Ky_Thuc_Nghiem_Experiment_Log.md       <- Nhật ký theo dõi toàn bộ các phiên chạy trên Kaggle
-├── Scope_Changelog_Engine_v1_sang_v2.md        <- Lý giải kỹ thuật chuyển dịch từ Engine v1 sang Engine v2
-├── Bien_Ban_Hop_Nhom_Giai_Doan_Cuoi_Ky.docx    <- Tập hợp các biên bản họp nhóm tuần và nước rút
-├── Tai_Lieu_Tuan_Thu_Phap_Ly_Va_Dao_Duc_AI.docx <- Tuân thủ Luật 91/2025/QH15 & Luật 60/2024/QH15
-├── Ban_Khai_Bao_Su_Dung_AI.docx                <- Bản khai báo sử dụng công cụ AI minh bạch
+├── Lab3_DS317.R11_Nhom03_ThuyetMinh.docx         <- Thuyết minh đề tài Lab 3 đã duyệt
+├── Lab3_DS317.R11_Nhom03_PhanCong.docx            <- Phân công giai đoạn đầu từ Lab 3
+├── Lab3_DS317.R11_Nhom03_DataInventory.xlsx       <- Hồ sơ kiểm kê dữ liệu 7 tiêu chí
+├── Tai_Lieu_Tuan_Thu_Phap_Ly_Va_Dao_Duc_AI.docx   <- Tuân thủ Luật 91/2025/QH15 & Luật 60/2024/QH15
+├── Ban_Khai_Bao_Su_Dung_AI.docx                   <- Bản khai báo sử dụng công cụ AI minh bạch
+├── Mau_Bang_Danh_Gia_Dong_Gop_Cuoi_Ky.md          <- Khung mẫu bảng % đóng góp (chờ ĐẠI CA điền & chốt)
+├── Mau_Bien_Ban_Hop_Nhom.md                       <- Khung mẫu biên bản họp nhóm (chờ ĐẠI CA bổ sung ngày/giờ)
 └── README.md
 ```
 
@@ -21,24 +22,23 @@ Thư mục này quản lý toàn bộ hồ sơ hành chính, nhật ký thực n
 
 ## 2. Danh Sách 7 Thành Viên và Tỷ Lệ Đóng Góp Dự Kiến
 
-Nhóm 03 hoạt động theo cơ chế phối hợp đa tác tử, phân quyền rõ ràng theo thế mạnh chuyên môn, bảo đảm 100% thành viên đều hoàn thành tốt nhiệm vụ được giao:
+Nhóm 03 hoạt động theo cơ chế phối hợp đa tác tử, phân quyền rõ ràng theo thế mạnh chuyên môn:
 
-| STT | Họ và Tên | MSSV | Vai trò trong nhóm | Trách nhiệm chính trong đồ án | Đóng góp dự kiến |
+| STT | Họ và Tên | MSSV | Vai trò trong nhóm | Trách nhiệm chính trong đồ án (Engine v2.1 - 3 Seeds) | Đóng góp |
 | :-: | :--- | :---: | :--- | :--- | :---: |
-| 1 | **Võ Đình Kiên** | `24520893` | **Nhóm trưởng** | Kiến trúc Pipeline dữ liệu lớn 2-Pass, quản trị repo, chạy 2 Runner trên Kaggle, M4 RTMA, tích hợp Báo cáo cuối kỳ. | **100%** |
-| 2 | **Đỗ Văn Lộc** | `24520977` | **Thư ký** | Phát triển ứng dụng Web Demo Streamlit (`app.py`), cung cấp ảnh/video Demo cho Slide, tập hợp biên bản họp nhóm. | **100%** |
-| 3 | **Quách Tuấn Kiệt** | `24520911` | Thành viên | Data Inventory 7 tiêu chí, kiểm toán 6 chiều DAMA, từ điển 27 thuộc tính, trích xuất bộ dữ liệu mẫu demo. | **100%** |
-| 4 | **Huỳnh Chí Kiên** | `24520880` | Thành viên | Biểu đồ EDA chất lượng cao ($DPI \ge 300$), giải thích mô hình bằng SHAP (Summary & Beeswarm Plot), Module M1 IQR. | **100%** |
-| 5 | **Nguyễn Hữu Bảo Lộc** | `24520983` | Thành viên | Khảo sát SOTA 6 bài báo quốc tế, danh mục IEEE `references.bib`, Module M5 (MI & log1p), soạn thảo tài liệu Pháp lý & Đạo đức AI. | **100%** |
-| 6 | **Lê Sỹ Liêm** | `24520951` | Thành viên | Kiểm định ý nghĩa thống kê chính thức (Wilcoxon/DM $p < 0.001$), giám sát độ trôi dữ liệu $PSI$, Module M7 Conformal Prediction, bài toán tài chính USD. | **100%** |
-| 7 | **Trần Hồng Lĩnh** | `24520970` | Thành viên | Huấn luyện Baseline Ridge, Module M6 (Asymmetric Loss), phân tích lỗi Case Study có kiểm chứng, chủ trì toàn bộ thiết kế bộ Slide Bảo vệ 10 phần. | **100%** |
+| 1 | **Võ Đình Kiên** | `24520893` | **Nhóm trưởng** | Kiến trúc Pipeline dữ liệu lớn 2-Pass, quản trị repo, điều phối **Engine v2.1 3-Seed** (`49` notebook, M4 RTMA, C0-C3, SHAP 3.48M & Wilcoxon 35 cặp), tích hợp Báo cáo cuối kỳ. | *Xem `Mau_Bang_Danh_Gia...md`* |
+| 2 | **Đỗ Văn Lộc** | `24520977` | **Thư ký** | Phát triển ứng dụng Web Demo Streamlit (`app.py`), xuất model C2/C3 (`GPU03`), kịch bản & video Demo, tập hợp biên bản họp nhóm. | *Xem `Mau_Bang_Danh_Gia...md`* |
+| 3 | **Quách Tuấn Kiệt** | `24520911` | Thành viên | Data Inventory 7 tiêu chí, kiểm toán 6 chiều DAMA, từ điển 27 thuộc tính, trích xuất bộ dữ liệu mẫu demo, Module M3 Feature Engineering. | *Xem `Mau_Bang_Danh_Gia...md`* |
+| 4 | **Huỳnh Chí Kiên** | `24520880` | Thành viên | Biểu đồ chất lượng cao ($DPI \ge 300$), Module M1 Outlier, tổng hợp SHAP toàn tập `~3.48M` dòng (`shap_3m/`). | *Xem `Mau_Bang_Danh_Gia...md`* |
+| 5 | **Nguyễn Hữu Bảo Lộc** | `24520983` | Thành viên | Khảo sát SOTA 6 bài báo quốc tế, danh mục IEEE `references.bib`, Module M5 (MI & `log1p`), soạn thảo tài liệu Pháp lý & Đạo đức AI. | *Xem `Mau_Bang_Danh_Gia...md`* |
+| 6 | **Lê Sỹ Liêm** | `24520951` | Thành viên | Kiểm định Wilcoxon 35 cặp × 9 lượt, giám sát độ trôi PSI/JSD, Module M7 Adaptive Conformal Prediction, mô hình ROI 3-seed. | *Xem `Mau_Bang_Danh_Gia...md`* |
+| 7 | **Trần Hồng Lĩnh** | `24520970` | Thành viên | Huấn luyện Baseline Ridge, Module M6 (Asymmetric Loss 7 mô hình), phân tích 20 Case Study lỗi ẩn danh, chủ trì toàn bộ bộ Slide Bảo vệ 10 phần. | *Xem `Mau_Bang_Danh_Gia...md`* |
 
 ---
 
-## 3. Nhật Ký Kỹ Thuật và Scope Changelog
+## 3. Nhật Ký Kỹ Thuật và Lịch sử Phiên bản Engine
 
-- **Nhật ký thực nghiệm (`Nhat_Ky_Thuc_Nghiem_Experiment_Log.md`):** Ghi nhận chi tiết từng phiên chạy trên môi trường đám mây Kaggle, cấu hình GPU Tesla T4, thời gian bắt đầu/kết thúc, tài nguyên tiêu thụ, và mã băm SHA-256 của các tệp output kết xuất.
-- **Lý giải chuyển dịch Engine v1 sang v2 (`Scope_Changelog_Engine_v1_sang_v2.md`):** Minh bạch hóa quyết định nâng cấp thuật toán từ đợt chạy ban đầu (Engine v1) sang Engine v2 (chuẩn hóa Time-based 3-Fold, sửa lỗi phân tầng 168h, tối ưu hóa các hàm mất mát) giúp nâng cao độ chính xác và đảm bảo tính khoa học tuyệt đối.
+- **Nâng cấp từ Engine v1/v2 sang Engine v2.1 (Chuẩn 3 Seeds `[42, 100, 999]`):** Minh bạch hóa quá trình khắc phục rò rỉ dữ liệu, chuẩn hóa tách `80/10/10` (`Fit / Val_ES / Val_Cal`) theo `trip_id`, khôi phục NaN gốc Q1, cô lập từng module M1-M8 và xác minh parity `2,268` lượt qua `49/49` notebook xuất model ([`parity_audit_cpu_vs_gpu_3seeds.csv`](../06_Results/Engine_v2_1_3Seeds/parity_audit_cpu_vs_gpu_3seeds.csv)).
 
 ---
 

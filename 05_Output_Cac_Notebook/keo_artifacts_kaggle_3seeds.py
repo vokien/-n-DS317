@@ -46,20 +46,16 @@ from kagglesdk.kernels.types.kernels_api_service import (  # noqa: E402
 )
 
 
-WORKSPACE_ROOT = Path(
-    r"d:\Workspace\DS317 Khai phá dữ liệu trong doanh nghiệp"
-)
-LINKS_MD_PATH = WORKSPACE_ROOT / "Danh sách link notebook.md"
+REPO_ROOT = Path(__file__).resolve().parent.parent
+DOCS_DIR = REPO_ROOT / "00_Quan_Ly_Va_Tai_Lieu_Chung"
+LINKS_MD_PATH = DOCS_DIR / "Danh sách link notebook.md"
 ASSIGNMENT_MD_PATH = (
-    WORKSPACE_ROOT
-    / "Notebook xuất model và dự đoán 3 seed"
+    REPO_ROOT
+    / "02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem"
+    / "05_Notebook_Xuat_Model_3Seeds"
     / "Bảng phân công 49 notebook xuất model 3 seed.md"
 )
-OUTPUT_ROOT = (
-    WORKSPACE_ROOT
-    / "DS317_DoAn_Nhom03_TongHop"
-    / "05_Output_Cac_Notebook"
-)
+OUTPUT_ROOT = REPO_ROOT / "05_Output_Cac_Notebook"
 MOD09_ROOT = OUTPUT_ROOT / "09_Notebook_Tach_Le_Tung_Module"
 COMB10_ROOT = OUTPUT_ROOT / "10_Ket_Hop_Module_Va_Lam_Giau_3Seeds"
 TMP_ZIP_DIR = OUTPUT_ROOT / "_tmp_zip_extract"

@@ -23,9 +23,10 @@ SUMMARY_3SEED_FILES = (
     "parameters_summary_3seeds.csv",
     "parity_audit_cpu_vs_gpu_3seeds.csv",
     "pull_inventory_49_notebooks.md",
+    "error_analysis_case_studies_3seeds_fold3.csv",
 )
 
-RESULT_EXTENSIONS = {".csv", ".json", ".md", ".png", ".txt"}
+RESULT_EXTENSIONS = {".csv", ".json", ".md", ".pdf", ".png", ".txt", ".xlsx"}
 PARAMETER_EXTENSIONS = {".csv", ".joblib", ".json", ".txt"}
 MODEL_EXTENSIONS = {".cbm", ".joblib", ".json", ".pt", ".txt"}
 MANIFEST_EXTENSIONS = {".json"}
@@ -173,6 +174,21 @@ def _collect_engine_3seeds(
         sync_pairs.append((src, result_3s / fname))
         if fname == "parameters_summary_3seeds.csv":
             sync_pairs.append((src, model_3s / fname))
+
+    exp_log = output_root / "experiment_log.csv"
+    if exp_log.is_file() and exp_log.stat().st_size <= max_bytes:
+        sync_pairs.append((exp_log, result_dest / "experiment_log.csv"))
+
+    sup_dir = output_root / "11_Phan_Tich_Bo_Sung_3Seeds"
+    if sup_dir.is_dir():
+        _collect_dir_files(
+            src_dir=sup_dir,
+            dst_dir=result_3s / "11_Phan_Tich_Bo_Sung_3Seeds",
+            max_bytes=max_bytes,
+            allowed_exts=RESULT_EXTENSIONS,
+            sync_pairs=sync_pairs,
+            skipped_large=skipped_large,
+        )
 
 
 def collect_sync_pairs(

@@ -51,7 +51,7 @@ Nhóm kiểm toán đã chạy script quét tự động toàn bộ cây thư m�
 ### 3.1. Kết quả tích cực đạt được
 1. **100% sạch bóng đường dẫn máy tính cá nhân:** Không có bất kỳ tệp nào chứa đường dẫn dạng `C:\Users\...` hay đường dẫn Windows cục bộ. Toàn bộ mã nguồn đã được tổng duyệt và khử sạch trước khi đưa vào kho GitHub chính thức.
 2. **Cơ chế tự động định vị dữ liệu thông minh (`locate_inputs()` pattern):**
-   Trong các notebook cốt lõi (`Runner 1`, `Runner 2` và các tệp tách lẻ `M1` - `M7`), nhóm phát triển đã thiết kế hàm `locate_inputs()` có khả năng quét linh hoạt nhiều biến thể thư mục đầu vào trên Kaggle:
+   Trong các notebook cốt lõi (`03_Notebook_Tach_Le_Tung_Module/`, `04_Ket_Hop_Module_Va_Lam_Giau_3Seeds/`, `05_Notebook_Xuat_Model_3Seeds/` gồm `49` notebook và `06_Notebook_SHAP_Va_Kiem_Dinh_3Seeds/` gồm `11` notebook), nhóm phát triển đã thiết kế hàm `locate_inputs()` có khả năng quét linh hoạt nhiều biến thể thư mục đầu vào trên Kaggle:
    ```python
    def locate_inputs():
        # Tự động tìm kiếm các dataset gán vào Kaggle không phụ thuộc tên slug chính xác

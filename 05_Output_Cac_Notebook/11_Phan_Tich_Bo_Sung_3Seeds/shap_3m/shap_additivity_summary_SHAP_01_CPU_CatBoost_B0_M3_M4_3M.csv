@@ -1,0 +1,4 @@
+﻿config,slug,model,num_features,target_mode,unit,fold3_n,repro_mae_all_hours,meta_mae_all_hours,mae_diff_hours,repro_mae_le168_hours,beeswarm_n,base_value_raw,max_additivity_err,mean_additivity_err,additivity_pass,elapsed_sec,top3_features
+B0,00_baseline_b0,CatBoost,20,raw,hours,3482238,103.615414,103.6695,0.054086,22.821732,30000,63.38392237540845,1.8474111129762605e-12,6.856066756432918e-14,True,329.3,"Dist_To_Berth_NM, berth_lon, draft"
+M3_EXP6_ALL,m3_features_exp6_all_combined,CatBoost,40,raw,hours,3482238,101.127796,101.1657,0.037904,22.197344,30000,63.383965214672315,2.2737367544323206e-12,5.535439386339787e-14,True,353.5,"Dist_To_Berth_NM, log_dist_to_berth, eta_kinematic_hours"
+M4_RTMA_32,m4_rtma_rtma_32,CatBoost,32,raw,hours,3482238,104.181434,104.2277,0.046266,23.133143,30000,63.3839003284722,2.0463630789890885e-12,7.748294197129614e-14,True,347.4,"Dist_To_Berth_NM, draft, berth_lon"

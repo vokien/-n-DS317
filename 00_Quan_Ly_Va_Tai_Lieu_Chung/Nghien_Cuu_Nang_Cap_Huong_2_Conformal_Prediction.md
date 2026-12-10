@@ -313,7 +313,7 @@ $$\overline{W} = \frac{1}{N_{\text{test}}} \sum_{i=1}^{N_{\text{test}}} W_i$$
 
 ### 3.2. Mã Giả Thuật toán CQR Hiện Thực Hóa với GBDT (LightGBM / CatBoost)
 
-Dưới đây là mã giả thuật toán chuẩn xác, phản ánh trực tiếp logic đã tích hợp trong Engine v2 của đồ án:
+Dưới đây là mã giả thuật toán chuẩn xác, phản ánh trực tiếp logic đã tích hợp trong Engine v2.1 (3 seeds) của đồ án:
 
 ```python
 # ==============================================================================
@@ -470,7 +470,7 @@ Dựa trên hai cận của khoảng Conformal, hệ thống Web tự động si
 | [Quách Tuấn Kiệt]  ---> Cung cấp 3,000 mẫu đại diện demo_sample_3000.parquet            |
 |                                |                                                        |
 |                                v                                                        |
-| [Lê Sỹ Liêm]       ---> Lập trình CQR Engine v2, tính 5 độ đo (PICP, MPIW, Winkler...)  |
+| [Lê Sỹ Liêm]       ---> Lập trình CQR Engine v2.1 (3 seeds), tính 5 độ đo (PICP, MPIW, Winkler...)  |
 |                                |                                                        |
 |       +------------------------+------------------------+                               |
 |       |                                                 |                               |
@@ -488,7 +488,7 @@ Dựa trên hai cận của khoảng Conformal, hệ thống Web tự động si
 
 | STT | Thành Viên Phụ Trách | Vai Trò & Nhiệm Vụ Cụ Thể Trong Hướng 2.2 | Sản Phẩm Đầu Ra Nghiệm Thu |
 | :---: | :--- | :--- | :--- |
-| **1** | **Lê Sỹ Liêm** *(Chủ trì Hướng 2)* | - Hiện thực hóa thuật toán CQR và Conformal Adaptive trên Engine v2.<br>- Tính toán đầy đủ 5 độ đo: PICP, MPIW, PINAW, CWC, Winkler Score.<br>- Xây dựng bảng quy đổi tài chính USD khi có khoảng an toàn 90%. | Module `Module7AdaptiveClusteringIntervals` trong `DS317_Thuc_Nghiem_M7_Gom_Cum_Khoang_Sai_So.ipynb` và các tệp kết quả `m7_intervals_*.csv`. |
+| **1** | **Lê Sỹ Liêm** *(Chủ trì Hướng 2)* | - Hiện thực hóa thuật toán CQR và Conformal Adaptive trên Engine v2.1 (3 seeds).<br>- Tính toán đầy đủ 5 độ đo: PICP, MPIW, PINAW, CWC, Winkler Score.<br>- Xây dựng bảng quy đổi tài chính USD khi có khoảng an toàn 90%. | Module `Module7AdaptiveClusteringIntervals` trong `DS317_Thuc_Nghiem_M7_Gom_Cum_Khoang_Sai_So.ipynb` và các tệp kết quả `m7_intervals_*.csv`. |
 | **2** | **Đỗ Văn Lộc** | - Lập trình giao diện Streamlit Web Demo (`app.py`).<br>- Trực quan hóa tương tác Fan Chart / Uncertainty Ribbon bằng Plotly.<br>- Thiết lập tab Giám sát Điều độ Cầu bến JIT tương tác. | Mã nguồn giao diện `07_Demo/app.py` hoạt động mượt mà với dữ liệu thật. |
 | **3** | **Huỳnh Chí Kiên** | - Thiết kế trọn bộ biểu đồ phân tích độ bao phủ và độ rộng khoảng.<br>- Xuất bản đồ thị chất lượng cao đạt chuẩn IEEE (DPI $\ge 300$, định dạng PNG/PDF).<br>- Phân tích trực quan độ co thắt dải băng theo 4 chặng cự ly. | Bộ ảnh biểu đồ `Hinh_M7_Conformal_Fan_Chart.png`, `Hinh_M7_Coverage_vs_MPIW.png` trong báo cáo. |
 | **4** | **Trần Hồng Lĩnh** | - Tổng hợp cơ sở lý thuyết Pinball Loss và Conformal Prediction lên Slide.<br>- Minh họa tình huống kinh tế (Demurrage vs Idle Crew) trên bản trình chiếu bảo vệ.<br>- Thiết kế kịch bản thuyết trình trực quan 15 phút. | Bộ slide thuyết minh bảo vệ đồ án cuối kỳ (`Slide_Bao_Ve_DS317_Nhom03.pptx`). |

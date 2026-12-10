@@ -18,12 +18,12 @@
    - Các thành viên khác chỉ gửi nội dung/biểu đồ/số liệu đầu vào của phần mình; Hồng Lĩnh tích hợp, thống nhất định dạng và chuẩn bị ghi chú trình bày.
    - Chỉ dùng số liệu có nguồn trong workspace hoặc kết quả mới đã nghiệm thu; nhận ảnh/video Demo từ Đỗ Văn Lộc. Nhóm trưởng duyệt học thuật.
 2. **Phân tích lỗi Case Study có kiểm chứng:** trích xuất các chuyến tàu thật (`MMSI`, loại tàu, `sog`, `Dist_To_Berth_NM`) có residual cực trị ở cả hai tầng `<= 168h` và `> 168h` từ `detailed_predictions/` (chưa có trong workspace, chạy trên Kaggle); viết **Báo cáo Phân tích Lỗi Case Study và Bản chất Phân tầng 168h**.
-3. **Chương 5:** chỉ phần **Baseline B0** và **Module M6** (viết từ số liệu Engine v2 `00_baseline_b0_*`, `m6_asymloss_*`).
+3. **Chương 5:** chỉ phần **Baseline B0** và **Module M6** (viết từ số liệu Engine v2.1 3-Seed (`09_Notebook_Tach_Le_Tung_Module/`)).
 - **Lưu ý chạy trên Kaggle:** `detailed_predictions/*.parquet` bị `.gitignore` và chưa có trong workspace; mọi tác vụ cần dữ liệu này phải chạy trên Kaggle, không chạy nặng trên máy cá nhân.
 
 ### 2.1. Đã có sẵn - KHÔNG phân công (chỉ sử dụng/trích dẫn)
-- Số liệu Baseline B0, M6 và phân tầng: [`runner1_master_horizons.csv`](../../05_Output_Cac_Notebook/07_Runner_Song_Song_1_Baseline_M1_M2_M3/results/runner1_master_horizons.csv), [`runner2_master_horizons.csv`](../../05_Output_Cac_Notebook/08_Runner_Song_Song_2_M4_M5_M6_M7/results/runner2_master_horizons.csv).
-- Báo cáo M6 (Engine v1): [`Bao_cao_Thuc_nghiem_Module_M6.docx`](../../03_Bao_Cao_Va_Ket_Qua_Thuc_Nghiem/Bao_cao_Modules/Bao_cao_Thuc_nghiem_Module_M6.docx); số liệu Engine v2: [`Tong_Hop_..._Ablation_7_Module.md`](../../03_Bao_Cao_Va_Ket_Qua_Thuc_Nghiem/Tong_Hop_Ket_Qua_Thuc_Nghiem_Ablation_7_Module.md).
+- Số liệu Baseline B0, M6 và phân tầng: [`baseline_v2_master_horizons_mean_std.csv`](../../05_Output_Cac_Notebook/09_Notebook_Tach_Le_Tung_Module/00_Baseline/results/baseline_v2_master_horizons_mean_std.csv), [`m6_v2_master_summary_mean_std.csv`](../../05_Output_Cac_Notebook/09_Notebook_Tach_Le_Tung_Module/M6_Mat_Mat_Bat_Doi_Xung/results/m6_v2_master_summary_mean_std.csv).
+- Báo cáo M6 (3 Seeds): [`Bao_cao_Thuc_nghiem_Module_M6.docx`](../../03_Bao_Cao_Va_Ket_Qua_Thuc_Nghiem/Bao_cao_Modules/Bao_cao_Thuc_nghiem_Module_M6.docx); số liệu Engine v2.1 3-Seed: [`Tong_Hop_..._Ablation_7_Module.md`](../../03_Bao_Cao_Va_Ket_Qua_Thuc_Nghiem/Tong_Hop_Ket_Qua_Thuc_Nghiem_Ablation_7_Module.md).
 - Baseline Ridge: [`04_DS317_04_Baseline_Ridge/`](../../05_Output_Cac_Notebook/04_DS317_04_Baseline_Ridge/README.md).
 - Biểu đồ có sẵn dùng cho Slide: [`04_So_Lieu_Kiem_Ke_Va_Bieu_Do/`](../../04_So_Lieu_Kiem_Ke_Va_Bieu_Do/README.md).
 - **Đã chuyển đi để giảm tải:** chủ trì Chương 5 (Võ Đình Kiên), phần M3 (Quách Tuấn Kiệt), phần M4 (Võ Đình Kiên), rà soát tái lập code (Quách Tuấn Kiệt), đồng phụ trách ROI (Lê Sỹ Liêm).

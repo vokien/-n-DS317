@@ -4,7 +4,7 @@ Thư mục này tập hợp toàn diện các sản phẩm nghiệm thu cuối k
 
 - **Đề tài:** Dự báo thời điểm cập cảng của tàu biển thay thế ETA tự khai báo (*Prediction of Vessel Port Arrival Time Replacing Self-Reported ETA*)
 - **Dữ liệu nghiên cứu:** NOAA AIS 2025 (`208,622,888` bản ghi `RAW_18`, `96,998,859` bản ghi sạch `PREP_27`) kết hợp thời tiết NOAA RTMA 2025.
-- **Engine thực nghiệm:** Engine v2 chính thức (7 mô hình x 26 biến thể x 3-Fold Time-based Cross Validation: Runner 1 gồm 13 biến thể, Runner 2 gồm 13 biến thể; chưa tính 5 biến thể M8 bổ sung).
+- **Engine thực nghiệm:** Engine v2.1 chính thức chuẩn **3 Seeds (`42, 100, 999`)** (7 mô hình × 3-Fold Expanding Window: `00_Baseline` + `M1`..`M8` + làm giàu `EXP0..EXP4` + kết hợp tích lũy `C0..C3`, tổng `49/49` notebook xuất model & `2,268` lượt kiểm toán parity).
 
 ---
 
@@ -14,12 +14,12 @@ Thư mục này tập hợp toàn diện các sản phẩm nghiệm thu cuối k
 | :-: | :--- | :--- | :--- | :--- |
 | 1 | [`01_BaoCao/`](01_BaoCao/README.md) | Báo cáo Đồ án Cuối kỳ 7 Chương (`.docx`, `.pdf`, 30-50 trang) | **Cả nhóm** (Võ Đình Kiên chủ trì) | [`01_BaoCao/README.md`](01_BaoCao/README.md) |
 | 2 | [`02_Slides/`](02_Slides/README.md) | Bộ Slide Thuyết trình Bảo vệ 10 phần (`.pptx`, `.pdf`, 15-20 phút) | **Trần Hồng Lĩnh** chủ trì toàn bộ (các thành viên khác cung cấp nội dung đầu vào) | [`02_Slides/README.md`](02_Slides/README.md) |
-| 3 | [`03_SourceCode/`](03_SourceCode/README.md) | Toàn bộ mã nguồn, script kiểm định thống kê, `requirements.txt`, `environment.yml` | **Võ Đình Kiên** | [`03_SourceCode/README.md`](03_SourceCode/README.md) |
+| 3 | [`03_SourceCode/`](03_SourceCode/README.md) | Toàn bộ **78 notebook sạch**, script kiểm định thống kê, Demo Streamlit (`demo_app/`), `requirements.txt`, `environment.yml` | **Võ Đình Kiên** | [`03_SourceCode/README.md`](03_SourceCode/README.md) |
 | 4 | [`04_Data/`](04_Data/README.md) | Dữ liệu mẫu demo (`demo_sample_3000.*`), từ điển 39 thuộc tính, liên kết dữ liệu lớn | **Quách Tuấn Kiệt** | [`04_Data/README.md`](04_Data/README.md) |
-| 5 | [`05_Model/`](05_Model/README.md) | Hệ thống tham số cấu hình (`parameters/`), siêu tham số và trọng số mô hình (`saved_models/`) | **Võ Đình Kiên & Trần Hồng Lĩnh** | [`05_Model/README.md`](05_Model/README.md) |
-| 6 | [`06_Results/`](06_Results/README.md) | 200 tệp kết quả thực nghiệm (158 CSV, 30 PNG, 9 JSON, 2 MD, 1 TXT) gồm số liệu thực nghiệm, ma trận tương quan, kiểm toán DAMA và biểu đồ | **Lê Sỹ Liêm & Huỳnh Chí Kiên** | [`06_Results/README.md`](06_Results/README.md) |
+| 5 | [`05_Model/`](05_Model/README.md) | **2,422 tệp (92.08 MB)** tham số cấu hình (`parameters/`), manifest và trọng số mô hình (`saved_models/`) | **Võ Đình Kiên & Trần Hồng Lĩnh** | [`05_Model/README.md`](05_Model/README.md) |
+| 6 | [`06_Results/`](06_Results/README.md) | **943 tệp (344.75 MB)** kết quả thực nghiệm (`Engine_v2_1_3Seeds/`, `experiment_log.csv`, `11_Phan_Tich_Bo_Sung_3Seeds/` gồm `shap_3m/`, Wilcoxon 35 cặp, `bt5_clustering/`, DAMA, BTVN, Baseline Ridge) | **Lê Sỹ Liêm & Huỳnh Chí Kiên** | [`06_Results/README.md`](06_Results/README.md) |
 | 7 | [`07_Demo/`](07_Demo/README.md) | Kịch bản demo, video quay màn hình dự phòng ($\le 3$ phút) và ảnh chụp các tab chức năng | **Đỗ Văn Lộc** | [`07_Demo/README.md`](07_Demo/README.md) |
-| 8 | [`08_QuanLyNhom/`](08_QuanLyNhom/README.md) | Bảng phân công & đánh giá đóng góp %, nhật ký thực nghiệm, biên bản họp, đạo đức AI | **Võ Đình Kiên & Đỗ Văn Lộc** | [`08_QuanLyNhom/README.md`](08_QuanLyNhom/README.md) |
+| 8 | [`08_QuanLyNhom/`](08_QuanLyNhom/README.md) | Thuyết minh Lab 3, hồ sơ AI & pháp lý, mẫu bảng đánh giá đóng góp % & mẫu biên bản họp | **Võ Đình Kiên & Đỗ Văn Lộc** | [`08_QuanLyNhom/README.md`](08_QuanLyNhom/README.md) |
 
 ---
 

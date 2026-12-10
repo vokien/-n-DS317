@@ -1,0 +1,2 @@
+﻿config,slug,model,num_features,target_mode,unit,fold3_n,repro_mae_all_hours,meta_mae_all_hours,mae_diff_hours,repro_mae_le168_hours,beeswarm_n,base_value_raw,max_additivity_err,mean_additivity_err,additivity_pass,elapsed_sec,top3_features
+C3,combined_modules_c3_full_log1p,XGBoost,57,log1p,log1p_hours,3477993,102.56153,102.563,0.00147,20.797771,30000,3.379674196243286,8.408085705013946e-06,6.367120748286109e-07,True,396.1,"Dist_To_Berth_NM, eta_kinematic_prior, log_dist_to_berth"

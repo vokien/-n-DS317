@@ -1,6 +1,6 @@
 # Mã Nguồn Chính Thức & Hướng Dẫn Tái Lập Môi Trường (`03_SourceCode/`)
 
-Thư mục này chứa cấu hình môi trường thực thi, script kiểm định ý nghĩa thống kê, công cụ đồng bộ mã nguồn sạch từ [`02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/`](../../02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/) và hướng dẫn chạy lại toàn bộ pipeline thực nghiệm của **Nhóm 03 (DS317.R11)**.
+Thư mục này chứa cấu hình môi trường thực thi, ứng dụng Demo (`demo_app/`), toàn bộ **78 notebook sạch** (`notebooks/`), script kiểm định ý nghĩa thống kê, công cụ đồng bộ mã nguồn sạch từ [`02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/`](../../02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/) và hướng dẫn chạy lại toàn bộ pipeline thực nghiệm của **Nhóm 03 (DS317.R11)**.
 
 ---
 
@@ -43,8 +43,14 @@ Mã nguồn gốc được duy trì tập trung tại [`02_Ma_Nguon_Tien_Xu_Ly_V
    - `DS317_Thuc_Nghiem_00_Baseline_3Seeds.ipynb` và `DS317_Thuc_Nghiem_M1..M8_*_3Seeds.ipynb` chạy chuẩn Engine v2.1 (Zero-Leakage, `SEEDS = [42, 100, 999]`, `2,500` trips/quý) qua 3-Fold Expanding Window trên Kaggle GPU `Tesla T4`.
 3. **Giai đoạn 3 - Kết hợp Đa Module & Chứng minh Làm giàu ([`04_Ket_Hop_Module_Va_Lam_Giau_3Seeds/`](../../02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/04_Ket_Hop_Module_Va_Lam_Giau_3Seeds/README.md)):**
    - `ds317-chung-minh-lam-giau-3seeds.ipynb` (`EXP0..EXP4`) và `ds317-ket-hop-cac-module-3seeds.ipynb` (`C0..C3`).
-4. **Giai đoạn 4 - Kiểm định ý nghĩa thống kê (`kiem_dinh_thong_ke_wilcoxon_dm.py`):**
-   - Thực hiện kiểm định **Wilcoxon signed-rank test** và **Diebold-Mariano test (Harvey-Leybourne-Newbold)** trên `detailed_predictions/` qua từng Fold (`Fold_1..Fold_3`) và phân tầng `All / LE_168h / GT_168h`.
+4. **Giai đoạn 4 - Bộ 49 Notebook Xuất Model 3-Seed ([`05_Notebook_Xuat_Model_3Seeds/`](../../02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/05_Notebook_Xuat_Model_3Seeds/B%E1%BA%A3ng%20ph%C3%A2n%20c%C3%B4ng%2049%20notebook%20xu%E1%BA%A5t%20model%203%20seed.md)):**
+   - Xuất đồng bộ tham số, trọng số Fold 3 và dự đoán chi tiết toàn bộ `49/49` notebook (`2,268` lượt đối chiếu).
+5. **Giai đoạn 5 - Bộ 11 Notebook SHAP (~3.48M dòng) & Kiểm định Wilcoxon 35 cặp ([`06_Notebook_SHAP_Va_Kiem_Dinh_3Seeds/`](../../02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/06_Notebook_SHAP_Va_Kiem_Dinh_3Seeds/README.md)):**
+   - `shap/` (`SHAP_00`..`SHAP_05`): chạy TreeSHAP trên toàn bộ `~3.48M` dòng Eval Fold 3 (`12` cấu hình × `2` mô hình `CatBoost` + `XGBoost` = `24` lượt).
+   - `wilcoxon/` (`Wilcoxon_01`..`Wilcoxon_05`): chạy kiểm định Wilcoxon theo `trip_id` + cấp dòng kèm Holm-Bonferroni (`35` cặp × `7` mô hình × `9` lượt × `6` tầng = `21,924` dòng).
+6. **Giai đoạn 6 - Ứng dụng Demo (`demo_app/`) & Kiểm định Thống kê (`kiem_dinh_thong_ke_wilcoxon_dm.py`):**
+   - `demo_app/app.py`: Dashboard Streamlit 4 tab chạy trọng số 3-seed thật trong `05_Model/Engine_v2_1_3Seeds/`, kèm `tech_mode` tra cứu `experiment_log.csv`, Wilcoxon `35` cặp và SHAP `~3.48M` dòng.
+   - `kiem_dinh_thong_ke_wilcoxon_dm.py`: Kiểm định **Wilcoxon signed-rank test** và **Diebold-Mariano test** trên `detailed_predictions/`.
 
 ---
 
@@ -66,10 +72,10 @@ python DS317_R11_Nhom03_HoSoNopDoAn/03_SourceCode/kiem_dinh_thong_ke_wilcoxon_dm
 
 ## 4. Đồng Bộ Mã Nguồn Sạch Khi Đóng Gói Nộp Đồ Án
 
-Để giữ kho Git gọn nhẹ trong lúc phát triển và chỉ sao chép toàn bộ 16 notebook vào `03_SourceCode/notebooks/` khi chốt nộp bài cuối kỳ, sử dụng [`dong_bo_ma_nguon.py`](dong_bo_ma_nguon.py):
+Để giữ kho Git gọn nhẹ trong lúc phát triển và sao chép toàn bộ **78 notebook** (`7` pipeline + `9` tách lẻ 3-seed + `2` kết hợp/làm giàu + `49` xuất model 3-seed + `11` SHAP/Wilcoxon) vào `03_SourceCode/notebooks/`, sử dụng [`dong_bo_ma_nguon.py`](dong_bo_ma_nguon.py):
 
 ```bash
-# Xem truoc danh sach 16 notebook se sao chep (khong ghi file)
+# Xem truoc danh sach 78 notebook se sao chep (khong ghi file)
 python DS317_R11_Nhom03_HoSoNopDoAn/03_SourceCode/dong_bo_ma_nguon.py --dry-run
 
 # Thuc hien sao chep ma nguon sach vao 03_SourceCode/notebooks/

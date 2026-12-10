@@ -10,7 +10,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
-from components.data_loader import load_dama_tables
+from components.data_loader import load_dama_tables, load_drift_table
 
 
 def _compute_live_health_checks(
@@ -295,3 +295,29 @@ def render_tab3_monitoring(
         st.markdown("---")
         st.markdown("**[Chế độ Kỹ thuật] Bảng đối soát chi tiết 6 chiều DAMA-DMBOK**")
         st.dataframe(comp, width="stretch", hide_index=True)
+
+    st.markdown("---")
+    st.markdown("**Giám sát Trôi phân phối Dữ liệu (PSI & JSD), 4 Chế độ Lỗi & Chiến lược Tái huấn luyện**")
+    drift_df = load_drift_table()
+    if not drift_df.empty:
+        demo_drift = drift_df[drift_df["Comparison"] == "Q1_Demo3000_vs_Q4_Demo3000"].copy()
+        full_drift = drift_df[drift_df["Comparison"] == "Q1_Demo3000_vs_Q4_EvalFull_3.48M"].copy()
+        n_trig = int((demo_drift["PSI"] > 0.25).sum())
+        c_m1, c_m2, c_m3 = st.columns(3)
+        c_m1.metric("Ngưỡng cảnh báo PSI", "> 0.25", f"{n_trig} đặc trưng vượt ngưỡng (Q1 -> Q4)")
+        c_m2.metric("PSI Vận tốc (sog vs 3.48M Eval)", f"{float(full_drift.loc[full_drift['Feature']=='sog', 'PSI'].iloc[0]):.4f}", "Ổn định (< 0.1)")
+        c_m3.metric("PSI Mục tiêu ETA (vs 3.48M Eval)", f"{float(full_drift.loc[full_drift['Feature']=='Target_Hours', 'PSI'].iloc[0]):.4f}", "Trôi phân phối (> 0.25)")
+        st.dataframe(
+            drift_df[["Comparison", "Feature", "Ref_Mean", "Cur_Mean", "PSI", "JSD", "S_Drift_Score", "Status"]],
+            width="stretch",
+            hide_index=True,
+        )
+
+    failure_modes = pd.DataFrame([
+        {"Mã lỗi": "F1 - Rò rỉ thời gian (Leakage)", "Dấu hiệu nhận diện": "Cột as-of/ata bị lẫn tương lai hoặc ffill xuyên ranh giới chuyến", "Hành động khắc phục": "Kích hoạt Zero-Leakage 80/10/10 theo trip_id & RECOVER_Q1_RAW_NANS"},
+        {"Mã lỗi": "F2 - Thiếu / Bất nhất nguồn", "Dấu hiệu nhận diện": "weather_missing_flag > 20% hoặc lệch tọa độ bến đích", "Hành động khắc phục": "Tự động bù Median Fit + cascade_3level (MAE chiều dài 7.40m)"},
+        {"Mã lỗi": "F3 - Trôi phân phối (Drift)", "Dấu hiệu nhận diện": "PSI > 0.25 trên Dist_To_Berth_NM hoặc Target_Hours theo quý", "Hành động khắc phục": "Kích hoạt retraining cửa sổ trượt (Expanding Window) & đối sánh Champion-Challenger"},
+        {"Mã lỗi": "F4 - Đuôi dài > 168h & Lệch nhãn", "Dấu hiệu nhận diện": "Tàu neo chờ lâu (>7 ngày) làm tăng sai số toàn cục All", "Hành động khắc phục": "Tách nhánh tác nghiệp LE_168h (C3_Full_Log1p) vs toàn cục (C2_Plus_M4_M8) + M6 AsymLoss"},
+    ])
+    st.dataframe(failure_modes, width="stretch", hide_index=True)
+    st.caption("Cơ chế tái huấn luyện: Định kỳ theo quý (Expanding Fold) | Kích hoạt khi PSI > 0.25 hoặc LE_168h MAE > 25h | Kiểm định Champion-Challenger (Wilcoxon Holm p < 0.05).")

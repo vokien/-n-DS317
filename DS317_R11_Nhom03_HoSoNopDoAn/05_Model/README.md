@@ -13,7 +13,7 @@ Dữ liệu mô hình được tổ chức phân tầng rõ ràng giữa "Tham s
 ├── 04_Baseline_Ridge/                         <- Phân hệ mô hình cơ sở (4 tệp)
 │   ├── parameters/                            <- raw_baseline_metadata.json, scaler_readable.csv
 │   └── saved_models/                          <- ridge_raw_cc_model.joblib, scaler_raw_cc.joblib
-├── Engine_v2_1_3Seeds/                        <- Phân hệ chính thức Engine v2.1 3-seed (2,414 tệp, 86.91 MB)
+├── Engine_v2_1_3Seeds/                        <- Phân hệ chính thức Engine v2.1 3-seed (2,418 tệp, 92.08 MB)
 │   ├── parameters_summary_3seeds.csv          <- Bảng tổng hợp tham số 2,268 lượt (đầy đủ 49/49 notebook)
 │   ├── 09_Modules/                            <- 00_Baseline, M1..M8 (parameters/, saved_models/, manifests/)
 │   └── 10_Combined_Enrichment/                <- Ket_Hop_Module_3Seeds (parameters/, saved_models/, manifests/)
@@ -27,8 +27,8 @@ Dữ liệu mô hình được tổ chức phân tầng rõ ràng giữa "Tham s
 | Phân hệ thực nghiệm | Tham số (`parameters/`) | Trọng số (`saved_models/`) | Manifest (`manifests/`) | Định dạng lưu trữ | Mô hình đại diện |
 | :--- | :---: | :---: | :---: | :--- | :--- |
 | **Baseline Ridge** | 2 tệp | 2 tệp | - | `.joblib`, `.json`, `.csv` | Scikit-learn Ridge Regression & StandardScaler |
-| **Engine v2.1 (3 Seeds - `09_Modules` & `10_Combined`)** | 2,280 tệp (12.65 MB) | 84 tệp (71.43 MB, Fold 3 Seed 42) | 49 tệp (2.04 MB) | `.cbm`, `.txt`, `.json`, `.pt`, `.joblib`, `.csv` | LightGBM, XGBoost, CatBoost, Bi-LSTM, PatchTST, TFT, ST-GNN |
-| **TỔNG CỘNG (`05_Model/`, gồm `parameters_summary_3seeds.csv`)** | **2,282 tệp** | **86 tệp** | **49 tệp** | **2,418 tệp (86.91 MB)** | **Chuẩn 3 seeds `42, 100, 999` (đầy đủ `49/49` notebook, dưới ngưỡng 100 MB/file GitHub)** |
+| **Engine v2.1 (3 Seeds - `09_Modules` & `10_Combined`)** | 2,281 tệp (12.66 MB) | 88 tệp (76.60 MB, Fold 3 Seed 42) | 49 tệp (2.04 MB) | `.cbm`, `.txt`, `.json`, `.pt`, `.joblib`, `.csv` | LightGBM, XGBoost, CatBoost, Bi-LSTM, PatchTST, TFT, ST-GNN |
+| **TỔNG CỘNG (`05_Model/`, gồm `parameters_summary_3seeds.csv`)** | **2,283 tệp** | **90 tệp** | **49 tệp** | **2,422 tệp (92.08 MB)** | **Chuẩn 3 seeds `42, 100, 999` (đầy đủ `49/49` notebook, dưới ngưỡng 100 MB/file GitHub)** |
 
 ---
 
