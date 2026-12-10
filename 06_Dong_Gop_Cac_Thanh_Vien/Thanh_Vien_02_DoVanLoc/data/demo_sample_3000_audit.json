@@ -1,0 +1,22 @@
+{
+  "rows": 3000,
+  "cols": 39,
+  "unique_trips": 200,
+  "unique_vessels": 189,
+  "rows_per_trip_median": 15.0,
+  "rows_per_trip_min": 15,
+  "rtma_matched_pct": 98.87,
+  "target_hours_median": 24.7831,
+  "target_hours_max": 162.915,
+  "share_lt_24h_pct": 33.5,
+  "share_24_72h_pct": 33.5,
+  "share_72_168h_pct": 33.0,
+  "is_tanker_pct": 29.5,
+  "date_min": "2025-10-02",
+  "date_max": "2025-12-31",
+  "has_raw_mmsi": false,
+  "csv_bytes": 1031337,
+  "parquet_bytes": 251376,
+  "csv_sha256": "9a673dc8b3128b0c7d3a931dfda32fec330c10dd215f1391278ed19348f5c193",
+  "parquet_sha256": "037e5cad2aaba39aa528a945b67f6a75cd2b0618379f23d6a97cefbda2b064ad"
+}

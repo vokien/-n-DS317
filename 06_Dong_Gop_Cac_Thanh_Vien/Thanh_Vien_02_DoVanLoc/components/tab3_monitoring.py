@@ -300,15 +300,22 @@ def render_tab3_monitoring(
     st.markdown("**Giám sát Trôi phân phối Dữ liệu (PSI & JSD), 4 Chế độ Lỗi & Chiến lược Tái huấn luyện**")
     drift_df = load_drift_table()
     if not drift_df.empty:
-        demo_drift = drift_df[drift_df["Comparison"] == "Q1_Demo3000_vs_Q4_Demo3000"].copy()
-        full_drift = drift_df[drift_df["Comparison"] == "Q1_Demo3000_vs_Q4_EvalFull_3.48M"].copy()
-        n_trig = int((demo_drift["PSI"] > 0.25).sum())
+        cmp_q14 = drift_df[drift_df["Comparison"] == "Q1_Full_vs_Q4_Full"].copy()
+        cmp_tr_te = drift_df[drift_df["Comparison"] == "Q1_Q3_TrainFull_vs_Q4_TestFull"].copy()
+        if cmp_q14.empty:
+            cmp_q14 = drift_df.copy()
+        if cmp_tr_te.empty:
+            cmp_tr_te = cmp_q14
+        n_trig = int((cmp_tr_te["PSI"] > 0.25).sum())
+        psi_sog = float(cmp_tr_te.loc[cmp_tr_te["Feature"] == "sog", "PSI"].iloc[0])
+        psi_eta_q14 = float(cmp_q14.loc[cmp_q14["Feature"] == "Target_Hours", "PSI"].iloc[0])
+        eta_status = "Ổn định (< 0.1)" if psi_eta_q14 < 0.10 else ("Theo dõi (0.10-0.25)" if psi_eta_q14 <= 0.25 else "Trôi phân phối (> 0.25)")
         c_m1, c_m2, c_m3 = st.columns(3)
-        c_m1.metric("Ngưỡng cảnh báo PSI", "> 0.25", f"{n_trig} đặc trưng vượt ngưỡng (Q1 -> Q4)")
-        c_m2.metric("PSI Vận tốc (sog vs 3.48M Eval)", f"{float(full_drift.loc[full_drift['Feature']=='sog', 'PSI'].iloc[0]):.4f}", "Ổn định (< 0.1)")
-        c_m3.metric("PSI Mục tiêu ETA (vs 3.48M Eval)", f"{float(full_drift.loc[full_drift['Feature']=='Target_Hours', 'PSI'].iloc[0]):.4f}", "Trôi phân phối (> 0.25)")
+        c_m1.metric("Ngưỡng cảnh báo PSI (Q1-Q3 vs Q4 24.2M)", "> 0.25", f"{n_trig} đặc trưng vượt ngưỡng")
+        c_m2.metric("PSI Vận tốc sog (TrainFull vs Q4)", f"{psi_sog:.4f}", "Ổn định (< 0.1)" if psi_sog < 0.10 else "Theo dõi")
+        c_m3.metric("PSI Target_Hours (Q1 Full vs Q4 Full)", f"{psi_eta_q14:.4f}", eta_status)
         st.dataframe(
-            drift_df[["Comparison", "Feature", "Ref_Mean", "Cur_Mean", "PSI", "JSD", "S_Drift_Score", "Status"]],
+            drift_df[["Comparison", "Feature", "N_Ref", "N_Cur", "Ref_Mean", "Cur_Mean", "PSI", "JSD", "S_Drift_Score", "Status"]],
             width="stretch",
             hide_index=True,
         )

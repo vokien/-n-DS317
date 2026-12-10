@@ -76,6 +76,9 @@ Khi chạy trên **Kaggle Notebook**, các notebook thực nghiệm **Engine v2.
 - **Bộ dữ liệu thời tiết RTMA 2025:**
   - `/kaggle/input/datasets/kienvo134/dataset-noaa-rtma-2025/`
   - `/kaggle/input/dataset-noaa-rtma-2025/weather_rtma_2025_sidecar`
+- **2 Bộ dữ liệu Benchmark 5 Khoảng & M7+ Full Artifacts (Engine v2.1 - 3 Seeds, công bố bổ sung trên Kaggle):**
+  - **Dataset 1 - Benchmark 5 khoảng rời (`v2`):** [`kienvo134/ds317-5horizons-benchmark-3seeds`](https://www.kaggle.com/datasets/kienvo134/ds317-5horizons-benchmark-3seeds) (`14` files CSV + Parquet ZSTD, `11.17 MB`) — Tổng hợp toàn bộ **`36` cấu hình gốc + `7` biến thể M7+ × `7` mô hình × `9` lượt `Seed × Fold` × `8` tầng** (`All`, `LE_168h`, `GT_168h`, `H1_LE_24h [0,24]h`, `H2a_24_48h (24,48]h`, `H2b_48_72h (48,72]h`, `H3_72_168h (72,168]h`, `H4_GT_168h >168h`: `21,672` run rows, `2,408` `mean_std` rows, `59,535` Wilcoxon -> `6,615` Holm rows) cùng bộ `m7_plus_*_12strata`.
+  - **Dataset 2 - M7+ Safe Conformal 3-Seeds Full Artifacts:** [`kienvo134/ds317-m7-plus-3seeds-artifacts`](https://www.kaggle.com/datasets/kienvo134/ds317-m7-plus-3seeds-artifacts) (`412` files, `11,282.50 MB`, xác thực SHA-256) — Hợp nhất đầy đủ 7 mô hình (`GBDT` + `DL`) cho 7 biến thể M7+ Conformal, bao gồm `results/` (`5,292` run rows, `588` summary rows, `735` Holm rows với **`663/735` đạt `9/9` Holm `p < 0.05`**), `saved_models/`, `parameters/`, `detailed_predictions/` (wide `float32` ZSTD), `execution_flags/`, `m7_plus_demo_calibrator_seed42_fold3.joblib` và `export_manifest.json`.
 
 Nếu chạy cục bộ trên máy cá nhân, thành viên cần đồng bộ các thư mục dữ liệu từ nguồn lưu trữ nhóm (xem liên kết tại `00_Quan_Ly_Va_Tai_Lieu_Chung/Nhom_03.txt`) và đặt cạnh thư mục notebook hoặc trỏ lại biến đường dẫn cấu hình đầu notebook.
 
@@ -108,6 +111,8 @@ Bảng dưới đây tổng hợp kết quả chính thức từ bộ **3 seeds 
 | **M7 - Khoảng tin cậy thích ứng** | `M7_Adaptive` (8 cụm, 7 mô hình) | `MPIW = 948.37h - 956.26h`, `PICP_90 All = 90.90% - 91.57%` (`LE_168h` `92.97% - 93.67%`) | Thu hẹp dải tin cậy `77.6h - 87.0h` so với `M7_Global` mà giữ độ phủ `> 90%` |
 | **M8 - Chuỗi quá khứ `C10`** | `EXP2_TH2b_C10` (`CatBoost` / `XGBoost`) | `Cat MAE_All = 107.2588 ± 3.7419h` (`9/9` Sig, `p = 1.15e-49`), `XGB LE = 23.3905h` | Thắng `3/3` seeds trên cả `7/7` mô hình với Wilcoxon theo `trip_id` |
 | **Kết hợp `C2` & `C3`** | `C2_Plus_M4_M8` (`Cat`) / `C3_Full_Log1p` (`XGB`) | `C2 Cat MAE_All = 106.1229 ± 4.2787h` (`R2 0.0619`); **`C3 XGB LE_168h = 20.8892 ± 0.3608h`** (`R2 0.2237`, `9/9`) | Phối hợp đa module lập kỷ lục cả toàn cục `All` lẫn điều phối `LE_168h` |
+| **M7+ Safe Conformal (`12` strata)** | `E4_Asym_Norm_0.030_0.070` (7 mô hình) | `H1..H3` (`<=168h`): `MPIW` giảm còn `134.52h..629.98h` (vs `785.55h..1,054.04h`), `663/735` cặp `9/9` Holm `p < 0.05` | Thu hẹp mạnh dải dự đoán & giảm chi phí cảng có kiểm soát cho `79.05%` lưu lượng `<=168h` |
+| **Benchmark 5 Khoảng Rời** | `H1 [0,24]h` .. `H4 >168h` (`36+7` cấu hình) | `C3` dẫn đầu `H1..H3` (`TFT 4.060h`, `XGB 14.214h / 25.869h`, `Cat 56.508h`); `T1 Cat` dẫn đầu `H4` (`415.835h`) | Phân tách rạch ròi ưu thế `log1p` ở `<=168h` và giới hạn đuôi dài `>168h` |
 
 ---
 

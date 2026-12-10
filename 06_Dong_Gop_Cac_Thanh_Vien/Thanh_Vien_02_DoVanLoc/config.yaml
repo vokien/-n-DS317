@@ -16,6 +16,11 @@ paths:
   drift_csv: "DS317_R11_Nhom03_HoSoNopDoAn/06_Results/Engine_v2_1_3Seeds/11_Phan_Tich_Bo_Sung_3Seeds/drift_monitoring_psi_jsd_3seeds.csv"
   model_dir: "DS317_R11_Nhom03_HoSoNopDoAn/05_Model/Engine_v2_1_3Seeds"
   ridge_dir: "DS317_R11_Nhom03_HoSoNopDoAn/05_Model/04_Baseline_Ridge"
+  calibrator_rel: "09_Modules/M7_Plus_Conformal_3Seeds/parameters/m7_plus_demo_calibrator_seed42_fold3.joblib"
+  calibrator_name: "m7_plus_demo_calibrator_seed42_fold3.joblib"
+  m7_plus_summary_csv: "DS317_R11_Nhom03_HoSoNopDoAn/06_Results/Engine_v2_1_3Seeds/09_Modules/M7_Plus_Conformal_3Seeds/results/m7_plus_7models_summary_mean_std.csv"
+  acctempo_summary_csv: "DS317_R11_Nhom03_HoSoNopDoAn/06_Results/Engine_v2_1_3Seeds/11_Phan_Tich_Bo_Sung_3Seeds/acctempo_diagnostic_summary.csv"
+  wape_mase_csv: "DS317_R11_Nhom03_HoSoNopDoAn/06_Results/Engine_v2_1_3Seeds/11_Phan_Tich_Bo_Sung_3Seeds/wape_mase_summary_3seeds.csv"
 
 berth_profiles:
   "Cảng 2 Bến (Bến 1 Tàu hàng, Bến 2 Tàu dầu)":
@@ -26,8 +31,28 @@ berth_profiles:
     tanker_berths: ["Bến 2A (Tàu dầu)", "Bến 2B (Tàu dầu)"]
 
 models:
-  default_key: "m5_t1_catboost"
+  default_key: "c3_full_xgboost"
   candidates:
+    c3_full_xgboost:
+      label: "Mô hình Tốt nhất <= 7 ngày (C3 Full + M8 + Log1p - XGBoost)"
+      tech_label: "C3_Full_Log1p - XGBoost (3-Seed LE_168h MAE 20.89h, R2 0.2237)"
+      module_rel: "10_Combined_Enrichment/Ket_Hop_Module_3Seeds"
+      meta_rel: "10_Combined_Enrichment/Ket_Hop_Module_3Seeds/parameters/seed_42/combined_modules_c3_full_log1p_Fold_3_XGBoost_meta.json"
+      weight_rel: "10_Combined_Enrichment/Ket_Hop_Module_3Seeds/saved_models/seed_42/combined_modules_c3_full_log1p_Fold_3_XGBoost.json"
+      preprocessor_rel: "10_Combined_Enrichment/Ket_Hop_Module_3Seeds/parameters/seed_42/combined_modules_c3_full_log1p_Fold_3_preprocessors.joblib"
+      preprocessor_name: "combined_modules_c3_full_log1p_Fold_3_preprocessors.joblib"
+      weight_name: "combined_modules_c3_full_log1p_Fold_3_XGBoost.json"
+      format: "xgboost_json"
+    c2_plus_catboost:
+      label: "Mô hình Tốt nhất Toàn hành trình (C2 Plus M4+M8 - CatBoost)"
+      tech_label: "C2_Plus_M4_M8 - CatBoost (3-Seed All MAE 106.12h, LE_168h 23.21h)"
+      module_rel: "10_Combined_Enrichment/Ket_Hop_Module_3Seeds"
+      meta_rel: "10_Combined_Enrichment/Ket_Hop_Module_3Seeds/parameters/seed_42/combined_modules_c2_plus_m4_m8_Fold_3_CatBoost_meta.json"
+      weight_rel: "10_Combined_Enrichment/Ket_Hop_Module_3Seeds/saved_models/seed_42/combined_modules_c2_plus_m4_m8_Fold_3_CatBoost.cbm"
+      preprocessor_rel: "10_Combined_Enrichment/Ket_Hop_Module_3Seeds/parameters/seed_42/combined_modules_c2_plus_m4_m8_Fold_3_preprocessors.joblib"
+      preprocessor_name: "combined_modules_c2_plus_m4_m8_Fold_3_preprocessors.joblib"
+      weight_name: "combined_modules_c2_plus_m4_m8_Fold_3_CatBoost.cbm"
+      format: "catboost_cbm"
     m5_t1_catboost:
       label: "Dự báo Ngắn-Trung hạn chuẩn 3-Seed (Tối ưu tàu đến <= 7 ngày)"
       tech_label: "M5 T1_all20_log1p - CatBoost (3-Seed LE_168h MAE 21.72h)"
@@ -99,7 +124,7 @@ business:
   demurrage_usd_per_day_default: 22500
   demurrage_usd_per_day_max: 90500
   ilwu_labor_usd_per_hour: 56.85
-  default_gang_size: 16
+  default_gang_size: 12
   delay_warn_hours: 2.0
   delay_critical_hours: 6.0
   berth_turnaround_buffer_hours: 4.0

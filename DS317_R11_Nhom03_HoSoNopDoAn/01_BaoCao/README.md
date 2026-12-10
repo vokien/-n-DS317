@@ -10,7 +10,7 @@ Thư mục này lưu trữ văn bản Báo cáo Đồ án Cuối kỳ hoàn ch�
 - **Định dạng nộp bài:**
   - `DS317_R11_Nhom03_BaoCao.docx`: Bản Word phục vụ chấm điểm và kiểm tra đạo văn.
   - `DS317_R11_Nhom03_BaoCao.pdf`: Bản xuất PDF chính thức lưu trữ thư viện.
-- **Quy chuẩn ký hiệu & văn bản:** Sử dụng dấu chấm `.` làm dấu thập phân (ví dụ: `21.64`), 100% dấu gạch ngang tiêu chuẩn `-` (ASCII 0x2D), công thức toán học chuẩn LaTeX/OMML, trích dẫn tài liệu tham khảo chuẩn IEEE.
+- **Quy chuẩn ký hiệu & văn bản:** Sử dụng dấu chấm `.` làm dấu thập phân (ví dụ: `20.89`), 100% dấu gạch ngang tiêu chuẩn `-` (ASCII 0x2D), công thức toán học chuẩn LaTeX/OMML, trích dẫn tài liệu tham khảo chuẩn IEEE.
 
 ---
 

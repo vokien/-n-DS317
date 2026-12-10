@@ -65,3 +65,6 @@ python DS317_DoAn_Nhom03_TongHop/02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/06_Notebo
 Kết quả được ghi vào `05_Output_Cac_Notebook/11_Phan_Tich_Bo_Sung_3Seeds/` gồm:
 - `shap_3m/`: toàn bộ CSV/PNG/PDF + `shap_additivity_check_all12_2models.csv` + `shap_feature_ranking_all12_2models.csv` + `shap_stratified_horizons_all12_2models.csv`.
 - `wilcoxon_full_35variants_9runs_6horizons.csv` & `wilcoxon_summary_9runs_35variants.csv` (đã hiệu chỉnh Holm-Bonferroni cho cả `Trip` và `Row`).
+- **Bộ notebook phân tích 5 khoảng rời (`horizons_5bin/`) & tổng hợp Dataset (`DS317_Tong_Hop_Dataset_5_Khoang_Thoi_Gian_3Seeds.ipynb`):**
+  - `horizons_5bin/Horizon5_01_CPU_B0_M1_M2.ipynb` .. `Horizon5_05_CPU_M7_M8_Combined.ipynb`: Stream dự đoán từ 49 notebook gốc qua HTTP Range-ZIP / Kaggle API để tính `17+` thước đo (bao gồm `WAPE`, `MASE`, `Winkler_90`, `Exp_Berth_Cost_USD`) và kiểm định Wilcoxon mức `Trip` + `Row` trên `8` tầng (`All`, `LE_168h`, `GT_168h`, `H1_LE_24h`, `H2a_24_48h`, `H2b_48_72h`, `H3_72_168h`, `H4_GT_168h`).
+  - `DS317_Tong_Hop_Dataset_5_Khoang_Thoi_Gian_3Seeds.ipynb`: Hợp nhất 5 CPU Shards (`18,144` metric rows, `52,920` Wilcoxon rows) + M7+ 7 mô hình (`3,528` standard-horizon metric rows, `6,615` Wilcoxon rows) thành Dataset 1 **`kienvo134/ds317-5horizons-benchmark-3seeds`** (`21,672` run rows, `2,408` summary rows, `6,615` Holm rows + `m7_plus_*_12strata`).

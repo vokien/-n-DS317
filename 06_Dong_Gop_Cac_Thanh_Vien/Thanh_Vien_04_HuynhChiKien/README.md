@@ -25,8 +25,8 @@
 
 ### 2.1. Đã có sẵn - KHÔNG phân công (chỉ sử dụng/trích dẫn)
 - Biểu đồ EDA/DAMA/BTVN: [`04_So_Lieu_Kiem_Ke_Va_Bieu_Do/`](../../04_So_Lieu_Kiem_Ke_Va_Bieu_Do/README.md) (10 PNG), [`02_.../CHARTS/`](../../05_Output_Cac_Notebook/02_DS317_02_Kham_Pha_DAMA_26_Dac_Trung/CHARTS/) (6 PNG), [`06_.../Hinh_Anh_Bieu_Do/`](../../05_Output_Cac_Notebook/06_DS317_Tong_Hop_Xuat_So_Lieu_BTVN/Hinh_Anh_Bieu_Do/) (12 PNG).
-- Số liệu M1, M2: [`Tong_Hop_..._Ablation_7_Module.md`](../../03_Bao_Cao_Va_Ket_Qua_Thuc_Nghiem/Tong_Hop_Ket_Qua_Thuc_Nghiem_Ablation_7_Module.md) và `m1_*`, `m2_*` trong `07_.../results/`.
-- Trọng số: [`runner1_saved_models.zip`](../../05_Output_Cac_Notebook/runner1_saved_models.zip), [`runner2_saved_models.zip`](../../05_Output_Cac_Notebook/runner2_saved_models.zip).
+- Số liệu M1, M2: [`Tong_Hop_..._Ablation_7_Module.md`](../../03_Bao_Cao_Va_Ket_Qua_Thuc_Nghiem/Tong_Hop_Ket_Qua_Thuc_Nghiem_Ablation_7_Module.md) và kết quả 3-seed trong [`09_Notebook_Tach_Le_Tung_Module/`](../../05_Output_Cac_Notebook/09_Notebook_Tach_Le_Tung_Module/README.md).
+- Trọng số 3-Seed: [`05_Model/Engine_v2_1_3Seeds/`](../../DS317_R11_Nhom03_HoSoNopDoAn/05_Model/README.md) và [`05_Output_Cac_Notebook/parameters_summary_3seeds.csv`](../../05_Output_Cac_Notebook/parameters_summary_3seeds.csv).
 
 ---
 
