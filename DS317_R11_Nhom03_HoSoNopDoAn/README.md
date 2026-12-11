@@ -41,3 +41,25 @@ python 05_Output_Cac_Notebook/dong_bo_ho_so_nop.py
 
 - **Giới hạn kích thước tệp:** Các tệp nhị phân có dung lượng $> 100 \text{ MB}$ (bộ dữ liệu gốc `.parquet`, tệp dự đoán chi tiết hàng chục triệu dòng) được quản lý tự động bởi [`.gitignore`](../.gitignore) và được lưu trữ trên nền tảng đám mây **Kaggle Datasets** và **Google Drive Nhóm 03**.
 - **Tính khả thi và tái lập:** Mọi thành viên và giảng viên có thể tái lập toàn bộ kết quả thực nghiệm thông qua các tệp tham số JSON (`*_meta.json`) và bộ dữ liệu mẫu offline (`04_Data/demo_sample_3000.*`) chạy trong dưới 2.0 giây.
+
+
+## Kho GitHub dữ liệu đầy đủ - TV03-D1-06
+
+- Repo dữ liệu: [quachtuankiet06-beep/data_DS317](https://github.com/quachtuankiet06-beep/data_DS317).
+- Bản phát hành: [ds317-data-v1](https://github.com/quachtuankiet06-beep/data_DS317/releases/tag/ds317-data-v1).
+- [Manifest SHA-256 và metadata](https://github.com/quachtuankiet06-beep/data_DS317/blob/main/manifest.json) ghi kích thước, thứ tự các phần, hash ZIP/Parquet, số dòng và schema thực tế.
+- Phạm vi: RAW_18 (208.622.888 dòng), PREP_27 (96.998.859 dòng), RTMA train (68.489.376 dòng) và test (24.192.474 dòng). Không bao gồm CSV pre-split 320.776.922 dòng. Đây là dữ liệu đầy đủ giữ định danh nguồn, khác bộ demo đã bút danh hóa.
+- Ba ZIP được chia thành 9 phần tối đa 1.900.000.000 byte/asset, lưu trên GitHub Release; không đưa dữ liệu nặng vào lịch sử Git.
+
+Tải và ghép bằng Python 3.9+ (script dùng thư viện chuẩn, nên có ít nhất 45 GB trống khi giữ cả phần tải, ZIP và dữ liệu giải nén):
+
+```bash
+git clone https://github.com/quachtuankiet06-beep/data_DS317.git
+cd data_DS317
+python download_data.py --output downloaded --extract
+```
+
+Nếu tải thủ công các phần từ Release vào thư mục `parts`, chạy `python download_data.py --parts-dir parts --output downloaded --offline --extract`. Script xác minh SHA-256 từng phần, ZIP sau ghép và từng Parquet; dừng nếu sai hash. Dữ liệu nằm trong `downloaded/datasets/{RAW_18,PREP_27,weather_rtma_2025_sidecar}`. Xem [hướng dẫn đầy đủ](https://github.com/quachtuankiet06-beep/data_DS317#readme) để tải riêng từng bộ và chạy lại khi gián đoạn.
+
+RTMA train ít hơn PREP_27 Q1-Q3 4.317.009 dòng; cần kiểm tra khóa ghép và dữ liệu thiếu, không ghép theo vị trí hoặc tuyên bố phủ 100%. Số đếm và hash xác nhận cấu trúc/toàn vẹn artifact, không chứng minh dữ liệu đạt DAMA hay không có leakage.
+

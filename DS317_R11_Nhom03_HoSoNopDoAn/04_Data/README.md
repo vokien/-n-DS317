@@ -8,11 +8,11 @@ Thư mục này lưu trữ bộ dữ liệu mẫu chạy Demo/kiểm thử offli
 
 | Thuộc tính tệp | `demo_sample_3000.csv` | `demo_sample_3000.parquet` |
 | :--- | :--- | :--- |
-| **Nguồn trích xuất** | Lát cắt kiểm thử sạch **Quý 4/2025** (`2025-10-02` đến `2025-12-31`, chuỗi hành trình liên tiếp ẩn danh) | Cùng nguồn trích xuất (nén `zstd`) |
-| **Quy mô & Ẩn danh** | `3,000` dòng x `39` cột (`189` `Vessel_Hash_ID`, `200` `trip_id`, median/min `15` dòng/chuyến, **0 cột `mmsi` thô**) | `3,000` dòng x `39` cột (`has_raw_mmsi = false`, khớp 100% CSV) |
-| **Phân tầng thực tế** | `29.50%` Tanker (`Is_Tanker=1`), chia đều `<24h` (`33.50%`), `24-72h` (`33.50%`), `72-168h` (`33.00%`), median `24.78h`, `98.87%` khớp RTMA | Khớp 100% CSV |
-| **Dung lượng & SHA-256** | `1,031,337` bytes (`SHA-256: 9a673dc...c193`) | `251,376` bytes (`SHA-256: 037e5ca...064ad`) |
-| **Điều kiện chống rò rỉ** | Hoàn toàn thuộc tập `Eval` Quý 4 (không lẫn dữ liệu `Fit` Quý 1–3) | Khớp 100% CSV |
+| **Nguồn trích xuất** | Lát cắt kiểm thử sạch **Quý 4/2025** (`2025-10-01` đến `2025-12-31`, lấy mẫu phân tầng từ Q4 + RTMA `test.parquet`, seed `42`) | Cùng nguồn trích xuất (nén `zstd`) |
+| **Quy mô & Bút danh hóa** | `3,000` dòng x `39` cột (`1,691` `Vessel_Hash_ID`, `2,476` `Trip_Hash_ID`, `has_raw_mmsi = false`, `has_raw_trip_id = false`, SHA-256 96-bit) | `3,000` dòng x `39` cột (khớp 100% CSV) |
+| **Phân tầng thực tế** | `33.27%` Tanker (`Is_Tanker=1`), chia đều 5 khoảng rời (`600` dòng / `20.00%` mỗi nhóm: `H1_LE_24h`, `H2a_24_48h`, `H2b_48_72h`, `H3_72_168h`, `H4_GT_168h`), median `58.36h`, `100.00%` khớp RTMA | Khớp 100% CSV |
+| **Dung lượng & SHA-256** | `1,095,352` bytes (`SHA-256: f6129764...877372890`, chi tiết tại `demo_sample_3000_audit.json`) | `395,816` bytes (`SHA-256: dd00a654...c8f0277062`) |
+| **Điều kiện chống rò rỉ** | Hoàn toàn thuộc tập `Eval` Quý 4 (không lẫn dữ liệu `Fit` Quý 1-3) | Khớp 100% CSV |
 
 ---
 
@@ -103,3 +103,25 @@ Do giới hạn dung lượng tệp của GitHub (`100 MB`), toàn bộ dữ li�
     `https://www.kaggle.com/datasets/kienvo134/ds317-5horizons-benchmark-3seeds`
   - **Dataset 2 - Trọn bộ M7+ Safe Conformal 3-Seed Full Artifacts (`412` files, `11,282.50 MB`, xác thực SHA-256):**
     `https://www.kaggle.com/datasets/kienvo134/ds317-m7-plus-3seeds-artifacts`
+
+
+## Kho GitHub dữ liệu đầy đủ - TV03-D1-06
+
+- Repo dữ liệu: [quachtuankiet06-beep/data_DS317](https://github.com/quachtuankiet06-beep/data_DS317).
+- Bản phát hành: [ds317-data-v1](https://github.com/quachtuankiet06-beep/data_DS317/releases/tag/ds317-data-v1).
+- [Manifest SHA-256 và metadata](https://github.com/quachtuankiet06-beep/data_DS317/blob/main/manifest.json) ghi kích thước, thứ tự các phần, hash ZIP/Parquet, số dòng và schema thực tế.
+- Phạm vi: RAW_18 (208.622.888 dòng), PREP_27 (96.998.859 dòng), RTMA train (68.489.376 dòng) và test (24.192.474 dòng). Không bao gồm CSV pre-split 320.776.922 dòng. Đây là dữ liệu đầy đủ giữ định danh nguồn, khác bộ demo đã bút danh hóa.
+- Ba ZIP được chia thành 9 phần tối đa 1.900.000.000 byte/asset, lưu trên GitHub Release; không đưa dữ liệu nặng vào lịch sử Git.
+
+Tải và ghép bằng Python 3.9+ (script dùng thư viện chuẩn, nên có ít nhất 45 GB trống khi giữ cả phần tải, ZIP và dữ liệu giải nén):
+
+```bash
+git clone https://github.com/quachtuankiet06-beep/data_DS317.git
+cd data_DS317
+python download_data.py --output downloaded --extract
+```
+
+Nếu tải thủ công các phần từ Release vào thư mục `parts`, chạy `python download_data.py --parts-dir parts --output downloaded --offline --extract`. Script xác minh SHA-256 từng phần, ZIP sau ghép và từng Parquet; dừng nếu sai hash. Dữ liệu nằm trong `downloaded/datasets/{RAW_18,PREP_27,weather_rtma_2025_sidecar}`. Xem [hướng dẫn đầy đủ](https://github.com/quachtuankiet06-beep/data_DS317#readme) để tải riêng từng bộ và chạy lại khi gián đoạn.
+
+RTMA train ít hơn PREP_27 Q1-Q3 4.317.009 dòng; cần kiểm tra khóa ghép và dữ liệu thiếu, không ghép theo vị trí hoặc tuyên bố phủ 100%. Số đếm và hash xác nhận cấu trúc/toàn vẹn artifact, không chứng minh dữ liệu đạt DAMA hay không có leakage.
+
