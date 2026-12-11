@@ -12,6 +12,7 @@ Thư mục này là kho dữ liệu thực nghiệm trung tâm của toàn bộ 
 ├── Engine_v2_1_3Seeds/    <- 813 tệp (341.64 MB): 09_Modules, 10_Combined_Enrichment, 11_Phan_Tich_Bo_Sung_3Seeds (216 tệp: shap_3m/ 177 tệp, wilcoxon 35 cặp x 9 lượt, bt5_clustering/ 16 tệp, PSI/JSD, DAMA theo quý + fig7, ổn định 9 lượt, 4 tầng Fold 3, charts 300 DPI, ROI Excel), error cases, parity & inventory
 ├── DAMA_26_Dac_Trung/     <- 29 tệp số liệu & biểu đồ kiểm toán 6 chiều chất lượng dữ liệu DAMA
 ├── BTVN_TongHop/          <- 99 tệp (2.40 MB) bảng biểu, biểu đồ kiểm kê dữ liệu 3 phiên bản & BTVN
+├── Tai_Lap_Bai_Bao_Nen_Tang_Optuna_Q1/ <- 6 tệp (.csv, .json) kết quả tái lập & tinh chỉnh Optuna 9 mô hình bài báo nền tảng trên Q1
 ├── experiment_log.csv     <- Nhật ký thực nghiệm tổng hợp 303 dòng (chuẩn 3-seed)
 └── README.md
 ```
@@ -27,6 +28,7 @@ Thư mục này là kho dữ liệu thực nghiệm trung tâm của toàn bộ 
 | **`experiment_log.csv`** | **1 tệp (303 dòng)** | CSV | Nhật ký thực nghiệm tổng hợp chuẩn hóa (từ `Baseline_Ridge` đến `M1..M8`, `Lam_Giau_3Seeds`, `C0..C3`), dùng làm nguồn trực tiếp cho Tab 4 Demo Streamlit. |
 | **`DAMA_26_Dac_Trung/`** | **29 tệp** | CSV / PNG | Bảng tổng hợp điểm 6 chiều DAMA (`DAMA/dama_comparison_raw_vs_prep27.csv`), từ điển 27 thuộc tính (`DICTIONARY/`), tương quan Pearson $r = +0.35068$ full & Spearman $\rho = +0.62287$ mẫu (`CORRELATION/`), kiểm định ràng buộc (`VALIDATION/`) và 6 biểu đồ (`CHARTS/`). Trích dẫn tại **Chương 3 Báo cáo** và tích hợp trên Web Demo. |
 | **`BTVN_TongHop/`** | **99 tệp (2.40 MB)** | CSV / PNG / JSON / MD | Toàn bộ bảng đối chuẩn 3 phiên bản dữ liệu (`RAW18`, `Base22`, `Prep27`), 24 biểu đồ PNG trực quan hóa, JSON metadata và báo cáo `DAMA/README.md`, `REPORTS/Muc_6_5_6_6.md`. Trích dẫn tại **BTVN BT1-BT5 và Phụ lục Báo cáo**. |
+| **`Tai_Lap_Bai_Bao_Nen_Tang_Optuna_Q1/`** | **6 tệp (13.54 KB)** | CSV / JSON | Kết quả tái lập & tinh chỉnh Optuna (`25` trials/mô hình) 9 mô hình SOTA từ bài báo nền tảng trên Q1 (`tuankietquach/run-kichbang`): `optuna_sota_summary.csv`, `best_hyperparams_sota_q1.json`, `checkpoint_reports.json`, `experiment_manifest.json`, `all_missing_fit_features.json`, `sota_q1_GRU_trials.csv`. Đối chiếu tại [`Tai_Lap_Bai_Bao_Nen_Tang_Optuna_Q1.md`](../../03_Bao_Cao_Va_Ket_Qua_Thuc_Nghiem/Tai_Lap_Bai_Bao_Nen_Tang_Optuna_Q1.md). |
 | **TỔNG CỘNG** | **943 tệp (344.75 MB)** | - | **Chưa tính `README.md`; 100% dưới ngưỡng 95 MB/file cho GitHub** |
 
 ---

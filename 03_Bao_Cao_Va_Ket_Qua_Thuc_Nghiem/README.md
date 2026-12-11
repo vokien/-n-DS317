@@ -17,6 +17,7 @@ Thư mục này là nơi quy tập các tài liệu phân tích, báo cáo chuy�
 ```text
 03_Bao_Cao_Va_Ket_Qua_Thuc_Nghiem/
 ├── Tong_Hop_Ket_Qua_Thuc_Nghiem_Ablation_7_Module.md  <- Văn bản phân tích tổng hợp cốt lõi (3 Seeds, ~84 KB)
+├── Tai_Lap_Bai_Bao_Nen_Tang_Optuna_Q1.md              <- Báo cáo kết quả tái lập 9 mô hình từ bài báo nền tảng trên Q1
 ├── Bao_cao_Modules/                                  <- Báo cáo chuyên đề Word các module
 │   ├── Bao_cao_Thuc_nghiem_Module_M3_Ablation_Study.docx
 │   ├── BaoCao_M5.docx
@@ -30,6 +31,7 @@ Thư mục này là nơi quy tập các tài liệu phân tích, báo cáo chuy�
 | :---: | :-------------------------------------------------- | :-------: | :--------: | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 |   1   | `Tong_Hop_Ket_Qua_Thuc_Nghiem_Ablation_7_Module.md` | Markdown  |  ~84 KB   | **Văn bản tổng hợp toàn diện Engine v2.1 (3 Seeds `42, 100, 999`):** • Phân tích Baseline B0, Ablation 8 Module (`M1`–`M8`) và Kết hợp tích lũy (`C0`–`C3`). • Bảng đối chiếu `Mean ± Std` qua 7 thuật toán và 3 phân tầng (`All`, `LE_168h`, `GT_168h`). • Kiểm toán parity (`2,268` lượt), kiểm định Wilcoxon theo `trip_id` + Holm-Bonferroni, mất mát bất đối xứng `M6` và độ phủ Conformal `M7`. |
 |   2   | [`Bao_cao_Modules/`](Bao_cao_Modules/README.md)     |  Thư mục  |     -      | Chứa 3 báo cáo chuyên đề Word chi tiết về Module M3, M5, M6 (kèm lưu ý chuẩn hóa dữ liệu từ Engine v1 sang Engine v2).                                                                                                                                                                                                                                                                                       |
+|   3   | [`Tai_Lap_Bai_Bao_Nen_Tang_Optuna_Q1.md`](Tai_Lap_Bai_Bao_Nen_Tang_Optuna_Q1.md) | Markdown | ~6 KB | **Báo cáo tái lập & tinh chỉnh Optuna 9 mô hình bài báo nền tảng trên Q1 (`tuankietquach/run-kichbang`):** Tabular (`LightGBM`, `XGBoost`, `CatBoost`, `RandomForest`), `Stacked_Ensemble_GBDT`, DL (`VATP_CNN_Attn_LSTM`, `TCN`, `GRU`, `BiLSTM_Attention`) kèm bộ siêu tham số tối ưu và lưu ý phương pháp luận tách biệt `Val_Optuna` Q1. |
 
 ---
 

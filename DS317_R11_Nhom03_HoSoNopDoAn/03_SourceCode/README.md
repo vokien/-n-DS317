@@ -1,6 +1,6 @@
 # Mã Nguồn Chính Thức & Hướng Dẫn Tái Lập Môi Trường (`03_SourceCode/`)
 
-Thư mục này chứa cấu hình môi trường thực thi, ứng dụng Demo (`demo_app/`), toàn bộ **78 notebook sạch** (`notebooks/`), script kiểm định ý nghĩa thống kê, công cụ đồng bộ mã nguồn sạch từ [`02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/`](../../02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/) và hướng dẫn chạy lại toàn bộ pipeline thực nghiệm của **Nhóm 03 (DS317.R11)**.
+Thư mục này chứa cấu hình môi trường thực thi, ứng dụng Demo (`demo_app/`), toàn bộ **87 notebook sạch** (`notebooks/`), script kiểm định ý nghĩa thống kê, công cụ đồng bộ mã nguồn sạch từ [`02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/`](../../02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/) và hướng dẫn chạy lại toàn bộ pipeline thực nghiệm của **Nhóm 03 (DS317.R11)**.
 
 ---
 
@@ -48,7 +48,9 @@ Mã nguồn gốc được duy trì tập trung tại [`02_Ma_Nguon_Tien_Xu_Ly_V
 5. **Giai đoạn 5 - Bộ 11 Notebook SHAP (~3.48M dòng) & Kiểm định Wilcoxon 35 cặp ([`06_Notebook_SHAP_Va_Kiem_Dinh_3Seeds/`](../../02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/06_Notebook_SHAP_Va_Kiem_Dinh_3Seeds/README.md)):**
    - `shap/` (`SHAP_00`..`SHAP_05`): chạy TreeSHAP trên toàn bộ `~3.48M` dòng Eval Fold 3 (`12` cấu hình × `2` mô hình `CatBoost` + `XGBoost` = `24` lượt).
    - `wilcoxon/` (`Wilcoxon_01`..`Wilcoxon_05`): chạy kiểm định Wilcoxon theo `trip_id` + cấp dòng kèm Holm-Bonferroni (`35` cặp × `7` mô hình × `9` lượt × `6` tầng = `21,924` dòng).
-6. **Giai đoạn 6 - Ứng dụng Demo (`demo_app/`) & Kiểm định Thống kê (`kiem_dinh_thong_ke_wilcoxon_dm.py`):**
+6. **Giai đoạn 6 - Tái lập & Tinh chỉnh Optuna bài báo nền tảng trên Q1 ([`07_Tai_Lap_Bai_Bao_Nen_Tang_Optuna_Q1/`](../../02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/07_Tai_Lap_Bai_Bao_Nen_Tang_Optuna_Q1/README.md)):**
+   - `run-kichbang.ipynb`: Tái lập và tinh chỉnh Optuna (`25` trials/mô hình) cho 9 mô hình SOTA từ bài báo nền tảng (`LightGBM`, `XGBoost`, `CatBoost`, `RandomForest`, `Stacked_Ensemble_GBDT`, `VATP_CNN_Attn_LSTM`, `BiLSTM_Attention`, `TCN`, `GRU`) trên Q1 (`2,500` trips, tách `70/15/15` theo `trip_id`).
+7. **Giai đoạn 7 - Ứng dụng Demo (`demo_app/`) & Kiểm định Thống kê (`kiem_dinh_thong_ke_wilcoxon_dm.py`):**
    - `demo_app/app.py`: Dashboard Streamlit 4 tab chạy trọng số 3-seed thật trong `05_Model/Engine_v2_1_3Seeds/`, kèm `tech_mode` tra cứu `experiment_log.csv`, Wilcoxon `35` cặp và SHAP `~3.48M` dòng.
    - `kiem_dinh_thong_ke_wilcoxon_dm.py`: Kiểm định **Wilcoxon signed-rank test** và **Diebold-Mariano test** trên `detailed_predictions/`.
 
@@ -72,7 +74,7 @@ python DS317_R11_Nhom03_HoSoNopDoAn/03_SourceCode/kiem_dinh_thong_ke_wilcoxon_dm
 
 ## 4. Đồng Bộ Mã Nguồn Sạch Khi Đóng Gói Nộp Đồ Án
 
-Để giữ kho Git gọn nhẹ trong lúc phát triển và sao chép toàn bộ **78 notebook** (`7` pipeline + `9` tách lẻ 3-seed + `2` kết hợp/làm giàu + `49` xuất model 3-seed + `11` SHAP/Wilcoxon) vào `03_SourceCode/notebooks/`, sử dụng [`dong_bo_ma_nguon.py`](dong_bo_ma_nguon.py):
+Để giữ kho Git gọn nhẹ trong lúc phát triển và sao chép toàn bộ **87 notebook** (`7` pipeline + `10` tách lẻ 3-seed + `2` kết hợp/làm giàu + `49` xuất model 3-seed + `18` SHAP/Wilcoxon/5-horizon + `1` tái lập bài báo nền tảng Q1) vào `03_SourceCode/notebooks/`, sử dụng [`dong_bo_ma_nguon.py`](dong_bo_ma_nguon.py):
 
 ```bash
 # Xem truoc danh sach 78 notebook se sao chep (khong ghi file)

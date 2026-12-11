@@ -130,3 +130,7 @@ DS317_Export_CPU24_M5_S2_mi12_raw_3Seeds : [https://www.kaggle.com/code/lekiman1
 DS317_Export_CPU23_M5_S1_mi16_raw_3Seeds : [https://www.kaggle.com/code/lcnguynhubo/ds317-export-cpu23-m5-s1-mi16-raw-3seeds](https://www.kaggle.com/code/lcnguynhubo/ds317-export-cpu23-m5-s1-mi16-raw-3seeds)
 
 [www.kaggle.com](https://www.kaggle.com/code/lcnguynhubo/ds317-export-cpu23-m5-s1-mi16-raw-3seeds)
+
+#### Tuấn Kiệt
+
+run_kichbang (Tái lập & tinh chỉnh Optuna các mô hình từ bài báo nền tảng trên tập Q1) : [https://www.kaggle.com/code/tuankietquach/run-kichbang/output?scriptVersionId=380628495](https://www.kaggle.com/code/tuankietquach/run-kichbang/output?scriptVersionId=380628495)
