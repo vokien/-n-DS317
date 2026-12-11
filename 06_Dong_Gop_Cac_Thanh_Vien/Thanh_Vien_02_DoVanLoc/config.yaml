@@ -23,8 +23,15 @@ berth_profiles:
     tanker_berths: ["Bến 2A (Tàu dầu)", "Bến 2B (Tàu dầu)"]
 
 models:
-  default_key: "m5_st2_catboost"
+  default_key: "m5_t1_xgboost"
   candidates:
+    m5_t1_xgboost:
+      label: "M5 T1_all20_log1p - XGBoost (Tối ưu lập lịch 7 ngày)"
+      tech_label: "M5 T1_all20_log1p - XGBoost (LE_168h MAE 21.64h | R² 0.1754)"
+      runner: "runner2"
+      meta_rel: "08_Runner_Song_Song_2_M4_M5_M6_M7/parameters/m5_selection_t1_all20_log1p_XGBoost_fold3_meta.json"
+      weight_name: "m5_selection_t1_all20_log1p_XGBoost_fold3.json"
+      format: "xgboost_json"
     m5_st2_catboost:
       label: "Chế độ Chuẩn (Tối ưu tàu đến trong 7 ngày)"
       tech_label: "M5 ST2_mi12_log1p - CatBoost (LE_168h MAE 21.67h)"

@@ -6,9 +6,8 @@ import pandas as pd
 import streamlit as st
 
 from components.data_loader import load_config, load_demo_dataset, load_uploaded_ais
-from components.model_inference import list_available_model_keys, load_model_bundle
+from components.model_inference import load_model_bundle
 from components.tab1_dispatch import render_tab1_dispatch
-from components.tab3_monitoring import render_tab3_monitoring
 from components.tab4_eda_results import render_tab4_eda_results
 
 
@@ -68,24 +67,23 @@ def main() -> None:
                 options=list(cfg["berth_profiles"].keys()),
             )
 
+        model_key = str(cfg["models"]["default_key"])
+        model_cfg = cfg["models"]["candidates"][model_key]
+
         with st.container(border=True):
             st.markdown("**3. Tùy Chọn & Kỹ Thuật**")
+            operational_mode = st.checkbox(
+                "Biên an toàn thực tế (7 ngày tới)",
+                value=True,
+                help="Tắt để xem khoảng dự báo rộng toàn cục bao gồm cả tàu neo chờ dài ngày.",
+            )
             tech_mode = st.toggle(
                 "Chế độ Kỹ thuật / Đối soát Báo cáo",
                 value=False,
-                help="Bật khi cần xem thông số mô hình và bảng đối sánh thực nghiệm.",
+                help="Bật khi cần xem thông số mô hình cố định và bảng đối sánh thực nghiệm.",
             )
-            with st.expander("⚙️ Chế độ dự báo", expanded=tech_mode):
-                model_key = st.selectbox(
-                    "Chế độ dự báo giờ cập bến",
-                    options=list_available_model_keys(),
-                    format_func=lambda k: cfg["models"]["candidates"][k]["tech_label" if tech_mode else "label"],
-                )
-                operational_mode = st.checkbox(
-                    "Biên an toàn thực tế (7 ngày tới)",
-                    value=True,
-                    help="Tắt để xem khoảng dự báo rộng toàn cục bao gồm cả tàu neo chờ dài ngày.",
-                )
+            if tech_mode:
+                st.info(f"Mô hình cố định: **{model_cfg['tech_label']}**")
 
         bundle = load_model_bundle(model_key)
         if tech_mode:
@@ -96,10 +94,9 @@ def main() -> None:
         else:
             st.caption("🔒 Mã tàu đã được ẩn danh bảo mật.")
 
-    tab1, tab2, tab3 = st.tabs([
+    tab1, tab2 = st.tabs([
         "🚢 1. Điều độ Cầu Bến",
-        "🚦 2. Cảnh báo Dữ liệu",
-        "📊 3. Thống kê Đội tàu",
+        "📊 2. Thống kê Đội tàu",
     ])
 
     with tab1:
@@ -114,14 +111,7 @@ def main() -> None:
         )
 
     with tab2:
-        render_tab3_monitoring(
-            df_active=df_active,
-            df_pred=df_pred,
-            tech_mode=tech_mode,
-        )
-
-    with tab3:
-        render_tab4_eda_results(df_active, tech_mode=tech_mode)
+        render_tab4_eda_results(df_active, df_pred=df_pred, tech_mode=tech_mode)
 
 
 if __name__ == "__main__":

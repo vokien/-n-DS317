@@ -14,7 +14,7 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
-from components.data_loader import find_repo_root, load_config
+from components.data_loader import classify_horizon_hours, find_repo_root, load_config
 
 RIDGE_FEATURES: List[str] = [
     "Dist_To_Berth_NM",
@@ -309,14 +309,6 @@ def predict_eta_hours(
         res["Conformal_Start"] = bdt + pd.to_timedelta(res["Conformal_Lower_h"], unit="h")
         res["Conformal_End"] = bdt + pd.to_timedelta(res["Conformal_Upper_h"], unit="h")
 
-    res["Pred_Horizon_Group"] = np.select(
-        [
-            res["Pred_Hours"] < 24.0,
-            (res["Pred_Hours"] >= 24.0) & (res["Pred_Hours"] < 72.0),
-            (res["Pred_Hours"] >= 72.0) & (res["Pred_Hours"] <= 168.0),
-        ],
-        ["Dưới 24 giờ (Sắp cập bến)", "24 - 72 giờ (Vùng duyên hải)", "3 - 7 ngày (Ngoài khơi)"],
-        default="Trên 7 ngày (Hành trình dài)",
-    )
+    res["Pred_Horizon_Group"] = classify_horizon_hours(res["Pred_Hours"])
     return res
 
