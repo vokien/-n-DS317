@@ -67,6 +67,7 @@ def _collect_dir_files(
     allowed_exts: set[str] | None,
     sync_pairs: list[tuple[Path, Path]],
     skipped_large: list[tuple[Path, int]],
+    excluded_names: set[str] | None = None,
 ) -> None:
     """Thu thap file hop le tu mot thu muc nguon sang thu muc dich.
 
@@ -78,14 +79,17 @@ def _collect_dir_files(
             None neu lay tat ca file.
         sync_pairs (list[tuple[Path, Path]]): Danh sach cap nguon-dich.
         skipped_large (list[tuple[Path, int]]): Danh sach file qua lon.
+        excluded_names (set[str] | None): Ten tep can bo qua khi copy.
     """
     if not src_dir.exists():
         return
+    skip_names = excluded_names or set()
     for src in sorted(src_dir.rglob("*")):
         if (
             not src.is_file()
             or src.name == ".gitkeep"
             or src.name.lower() == "readme.md"
+            or src.name in skip_names
         ):
             continue
         if allowed_exts is not None:
@@ -256,10 +260,14 @@ def collect_sync_pairs(
             skipped_large=skipped_large,
         )
 
-    # 3. Cac nguon du lieu kiem ke va BTVN tong hop
+    # 3. Cac nguon du lieu kiem ke, BTVN va tai lap bai bao nen tang
     extra_sources = (
         ("02_DS317_02_Kham_Pha_DAMA_26_Dac_Trung", "DAMA_26_Dac_Trung"),
         ("06_DS317_Tong_Hop_Xuat_So_Lieu_BTVN", "BTVN_TongHop"),
+        (
+            "12_Tai_Lap_Bai_Bao_Nen_Tang_Optuna_Q1",
+            "Tai_Lap_Bai_Bao_Nen_Tang_Optuna_Q1",
+        ),
     )
     for src_name, dst_name in extra_sources:
         _collect_dir_files(
@@ -269,6 +277,7 @@ def collect_sync_pairs(
             allowed_exts=RESULT_EXTENSIONS,
             sync_pairs=sync_pairs,
             skipped_large=skipped_large,
+            excluded_names={"split_trips.csv"},
         )
 
     return sync_pairs, skipped_large

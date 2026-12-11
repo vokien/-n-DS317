@@ -1,0 +1,64 @@
+{
+  "LightGBM": {
+    "learning_rate": 0.029793953637349328,
+    "num_leaves": 102,
+    "max_depth": 10,
+    "min_child_samples": 76,
+    "subsample": 0.6617076834761675,
+    "colsample_bytree": 0.7195260183784408,
+    "reg_alpha": 0.023434070057373843,
+    "reg_lambda": 0.8980422717048197
+  },
+  "XGBoost": {
+    "learning_rate": 0.01876011404244525,
+    "max_depth": 10,
+    "min_child_weight": 1,
+    "subsample": 0.9362600268927157,
+    "colsample_bytree": 0.7635493330407022,
+    "reg_alpha": 0.044273767147819144,
+    "reg_lambda": 1.718714115784425
+  },
+  "CatBoost": {
+    "learning_rate": 0.0757712938619842,
+    "depth": 8,
+    "l2_leaf_reg": 4.0835694353232785,
+    "random_strength": 4.174950403444113
+  },
+  "RandomForest": {
+    "n_estimators": 350,
+    "max_depth": 19,
+    "min_samples_leaf": 24,
+    "max_features": 0.6833539200614189
+  },
+  "VATP_CNN_Attn_LSTM": {
+    "cnn_ch": 128,
+    "kernel_size": 3,
+    "lstm_hidden": 64,
+    "num_layers": 2,
+    "dropout": 0.11132474589962238,
+    "lr": 0.001609981766109153,
+    "weight_decay": 6.701755897095923e-05
+  },
+  "BiLSTM_Attention": {
+    "hidden_dim": 32,
+    "num_layers": 1,
+    "dropout": 0.39097295564859835,
+    "lr": 0.0020396887264773375,
+    "weight_decay": 2.6587543983272695e-05
+  },
+  "TCN": {
+    "channels": 64,
+    "kernel_size": 3,
+    "num_levels": 2,
+    "dropout": 0.15753971856328178,
+    "lr": 0.0003917331404699168,
+    "weight_decay": 0.0005323617594751496
+  },
+  "GRU": {
+    "hidden_dim": 128,
+    "num_layers": 1,
+    "dropout": 0.06951547789558385,
+    "lr": 0.0026669003721056773,
+    "weight_decay": 0.0008536189862866829
+  }
+}

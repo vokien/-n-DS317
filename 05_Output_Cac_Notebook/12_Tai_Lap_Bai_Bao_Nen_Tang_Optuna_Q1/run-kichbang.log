@@ -1,0 +1,59 @@
+[{"stream_name":"stderr","time":10.492950942,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.493088274,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.493097578,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.493101504,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":11.366743982,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":11.366784139,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":11.366789844,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":11.366793829,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":32.47727303,"data":"[CHECKPOINT DATASET] checkpoint_optuna_v1\n"}
+,{"stream_name":"stdout","time":32.477313051,"data":"[CHECKPOINT SOURCE] /kaggle/input/datasets/tuankietquach/checkpoint-optuna-v1/optuna_sota_q1/c2379bd2f3202777c6900ea191e6d412e01f7516e46df707104dd207c432d0ad\n"}
+,{"stream_name":"stdout","time":32.477317157,"data":"[REPORT AVAILABLE] True\n"}
+,{"stream_name":"stdout","time":32.47731982,"data":"[CONFIG] WORK_DIR=/kaggle/working/optuna_sota_q1 | HAS_CUDA=False | DEVICE=cpu\n"}
+,{"stream_name":"stdout","time":32.477322441,"data":"  Tabular (25 trials): ['LightGBM', 'XGBoost', 'CatBoost', 'RandomForest']\n"}
+,{"stream_name":"stdout","time":32.477324913,"data":"  DL SOTA (25 trials): ['VATP_CNN_Attn_LSTM', 'BiLSTM_Attention', 'TCN', 'GRU']\n"}
+,{"stream_name":"stdout","time":727.711480275,"data":"  [Q1 NaN Recovery] mode=from_01_raw_18_unfiltered\n"}
+,{"stream_name":"stdout","time":745.208033002,"data":"[Q1 READY in 712.2s] Features=20 | Q1 trips=2,500\n"}
+,{"stream_name":"stdout","time":745.208080656,"data":"  Fit=2,075,002 rows (1,750 trips)\n"}
+,{"stream_name":"stdout","time":745.208088388,"data":"  Val_ES=512,951 rows (375 trips)\n"}
+,{"stream_name":"stdout","time":745.208094925,"data":"  Val_Optuna=605,995 rows (375 trips)\n"}
+,{"stream_name":"stdout","time":747.084830877,"data":"[RECOVERY] Interrupted trials in restored snapshot will be marked FAIL and replaced; epochs are not resumed.\n"}
+,{"stream_name":"stdout","time":747.084872345,"data":"[RESTORED] /kaggle/input/datasets/tuankietquach/checkpoint-optuna-v1/optuna_sota_q1/c2379bd2f3202777c6900ea191e6d412e01f7516e46df707104dd207c432d0ad/optuna_sota_q1.db\n"}
+,{"stream_name":"stdout","time":749.603415969,"data":"[STUDY LightGBM] Đã có 25/25 trials -\u003e Cần chạy thêm 0 trials\n"}
+,{"stream_name":"stdout","time":749.603458459,"data":"[OPTUNA LightGBM] Best Val_Optuna MAE = 131.5928h | params={'learning_rate': 0.029793953637349328, 'num_leaves': 102, 'max_depth': 10, 'min_child_samples': 76, 'subsample': 0.6617076834761675, 'colsample_bytree': 0.7195260183784408, 'reg_alpha': 0.023434070057373843, 'reg_lambda': 0.8980422717048197}\n"}
+,{"stream_name":"stdout","time":815.827390756,"data":"[STUDY XGBoost] Đã có 25/25 trials -\u003e Cần chạy thêm 0 trials\n"}
+,{"stream_name":"stdout","time":815.827430209,"data":"[OPTUNA XGBoost] Best Val_Optuna MAE = 131.7124h | params={'learning_rate': 0.01876011404244525, 'max_depth': 10, 'min_child_weight': 1, 'subsample': 0.9362600268927157, 'colsample_bytree': 0.7635493330407022, 'reg_alpha': 0.044273767147819144, 'reg_lambda': 1.718714115784425}\n"}
+,{"stream_name":"stdout","time":909.095503595,"data":"[STUDY CatBoost] Đã có 25/25 trials -\u003e Cần chạy thêm 0 trials\n"}
+,{"stream_name":"stdout","time":909.095569859,"data":"[OPTUNA CatBoost] Best Val_Optuna MAE = 132.7468h | params={'learning_rate': 0.0757712938619842, 'depth': 8, 'l2_leaf_reg': 4.0835694353232785, 'random_strength': 4.174950403444113}\n"}
+,{"stream_name":"stdout","time":977.392838534,"data":"[STUDY RandomForest] Đã có 25/25 trials -\u003e Cần chạy thêm 0 trials\n"}
+,{"stream_name":"stdout","time":977.3928864,"data":"[OPTUNA RandomForest] Best Val_Optuna MAE = 133.5412h | params={'n_estimators': 350, 'max_depth': 19, 'min_samples_leaf': 24, 'max_features': 0.6833539200614189}\n"}
+,{"stream_name":"stdout","time":3640.26157463,"data":"[Stacked_Ensemble] Val_Optuna MAE = 138.3948h | weights=[0.258 0.815 0.457]\n"}
+,{"stream_name":"stdout","time":3646.357996407,"data":"[STUDY VATP_CNN_Attn_LSTM] Đã có 25/25 trials -\u003e Cần chạy thêm 0 trials\n"}
+,{"stream_name":"stdout","time":5278.776477885,"data":"[OPTUNA VATP_CNN_Attn_LSTM] Best Val_Optuna MAE = 123.5904h | params={'cnn_ch': 128, 'kernel_size': 3, 'lstm_hidden': 64, 'num_layers': 2, 'dropout': 0.11132474589962238, 'lr': 0.001609981766109153, 'weight_decay': 6.701755897095923e-05}\n"}
+,{"stream_name":"stdout","time":5278.776596551,"data":"[STUDY BiLSTM_Attention] Đã có 25/25 trials -\u003e Cần chạy thêm 0 trials\n"}
+,{"stream_name":"stdout","time":6242.302317088,"data":"[OPTUNA BiLSTM_Attention] Best Val_Optuna MAE = 128.0760h | params={'hidden_dim': 32, 'num_layers': 1, 'dropout': 0.39097295564859835, 'lr': 0.0020396887264773375, 'weight_decay': 2.6587543983272695e-05}\n"}
+,{"stream_name":"stdout","time":6242.302370876,"data":"[STUDY TCN] Đã có 25/25 trials -\u003e Cần chạy thêm 0 trials\n"}
+,{"stream_name":"stdout","time":7425.835925772,"data":"[OPTUNA TCN] Best Val_Optuna MAE = 125.7953h | params={'channels': 64, 'kernel_size': 3, 'num_levels': 2, 'dropout': 0.15753971856328178, 'lr': 0.0003917331404699168, 'weight_decay': 0.0005323617594751496}\n"}
+,{"stream_name":"stdout","time":7425.83599711,"data":"[STUDY GRU] Đã có 2/25 trials -\u003e Cần chạy thêm 23 trials\n"}
+,{"stream_name":"stdout","time":42845.613827252,"data":"[OPTUNA GRU] Best Val_Optuna MAE = 128.5502h | params={'hidden_dim': 128, 'num_layers': 1, 'dropout': 0.06951547789558385, 'lr': 0.0026669003721056773, 'weight_decay': 0.0008536189862866829}\n"}
+,{"stream_name":"stdout","time":42845.69013016,"data":"Q1 Val_Optuna selection metrics (not an independent test benchmark)\n"}
+,{"stream_name":"stdout","time":42845.690172425,"data":"        Group                 Model     Sec      MAE     RMSE     R2  AsymCost_w2_5\n"}
+,{"stream_name":"stdout","time":42845.69017833,"data":"      DL_SOTA    VATP_CNN_Attn_LSTM 1632.42 125.7029 286.1190 0.2774      198691.51\n"}
+,{"stream_name":"stdout","time":42845.690181966,"data":"      DL_SOTA                   TCN 1183.47 130.2105 289.0592 0.2625      201025.01\n"}
+,{"stream_name":"stdout","time":42845.690185107,"data":" Tabular_SOTA              LightGBM   66.10 131.5928 277.1435 0.3221      186702.12\n"}
+,{"stream_name":"stdout","time":42845.690188344,"data":" Tabular_SOTA               XGBoost   93.15 131.7124 281.3729 0.3012      192455.08\n"}
+,{"stream_name":"stdout","time":42845.690191345,"data":" Tabular_SOTA              CatBoost   68.18 132.7468 280.4867 0.3056      191323.70\n"}
+,{"stream_name":"stdout","time":42845.690194216,"data":"      DL_SOTA                   GRU  846.78 133.1546 297.6350 0.2181      214635.01\n"}
+,{"stream_name":"stdout","time":42845.690197057,"data":"      DL_SOTA      BiLSTM_Attention  963.34 133.5165 294.7445 0.2332      208143.47\n"}
+,{"stream_name":"stdout","time":42845.690199992,"data":" Tabular_SOTA          RandomForest 2437.58 133.5412 285.7444 0.2793      198331.97\n"}
+,{"stream_name":"stdout","time":42845.690202862,"data":"Ensemble_SOTA Stacked_Ensemble_GBDT    0.10 138.3948 254.1392 0.4299      143186.49\n"}
+,{"stream_name":"stdout","time":42845.690345221,"data":"Verified checkpoint directory: /kaggle/working/optuna_sota_q1/c2379bd2f3202777c6900ea191e6d412e01f7516e46df707104dd207c432d0ad\n"}
+,{"stream_name":"stderr","time":42853.066882048,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":42853.066926359,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":42853.342157909,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":42853.342194517,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":42854.370215886,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":42854.469922902,"data":"[NbConvertApp] Writing 93776 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":42857.748719744,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":42858.777657152,"data":"[NbConvertApp] Writing 623155 bytes to __results__.html\n"}
+]
