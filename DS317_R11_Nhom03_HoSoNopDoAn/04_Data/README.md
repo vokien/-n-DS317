@@ -105,23 +105,18 @@ Do giới hạn dung lượng tệp của GitHub (`100 MB`), toàn bộ dữ li�
     `https://www.kaggle.com/datasets/kienvo134/ds317-m7-plus-3seeds-artifacts`
 
 
-## Kho GitHub dữ liệu đầy đủ - TV03-D1-06
+## Kho Kaggle dữ liệu đầy đủ - TV03-D1-06
 
-- Repo dữ liệu: [quachtuankiet06-beep/data_DS317](https://github.com/quachtuankiet06-beep/data_DS317).
-- Bản phát hành: [ds317-data-v1](https://github.com/quachtuankiet06-beep/data_DS317/releases/tag/ds317-data-v1).
-- [Manifest SHA-256 và metadata](https://github.com/quachtuankiet06-beep/data_DS317/blob/main/manifest.json) ghi kích thước, thứ tự các phần, hash ZIP/Parquet, số dòng và schema thực tế.
-- Phạm vi: RAW_18 (208.622.888 dòng), PREP_27 (96.998.859 dòng), RTMA train (68.489.376 dòng) và test (24.192.474 dòng). Không bao gồm CSV pre-split 320.776.922 dòng. Đây là dữ liệu đầy đủ giữ định danh nguồn, khác bộ demo đã bút danh hóa.
-- Ba ZIP được chia thành 9 phần tối đa 1.900.000.000 byte/asset, lưu trên GitHub Release; không đưa dữ liệu nặng vào lịch sử Git.
+Do giới hạn dung lượng tệp và lưu trữ của GitHub (`100 MB`/tệp), toàn bộ dữ liệu đầy đủ dung lượng lớn của nhóm được lưu trữ chính thức trên **Kaggle Datasets**:
 
-Tải và ghép bằng Python 3.9+ (script dùng thư viện chuẩn, nên có ít nhất 45 GB trống khi giữ cả phần tải, ZIP và dữ liệu giải nén):
+- **Bộ dữ liệu AIS đầy đủ (`RAW_18` & `PREP_27`):** [kienvo134/noaa-ais-2025-full-year-tin-x-l-nn-tng](https://www.kaggle.com/datasets/kienvo134/noaa-ais-2025-full-year-tin-x-l-nn-tng)
+- **Bộ dữ liệu thời tiết RTMA 2025 (`weather_rtma_2025_sidecar`):** [kienvo134/dataset-noaa-rtma-2025](https://www.kaggle.com/datasets/kienvo134/dataset-noaa-rtma-2025)
+- **Phạm vi dữ liệu:** `RAW_18` (`208,622,888` dòng), `PREP_27` (`96,998,859` dòng), và `weather_rtma_2025_sidecar` (`train.parquet` `68,489,376` dòng, `test.parquet` `24,192,474` dòng). Đây là dữ liệu đầy đủ giữ định danh nguồn, khác với bộ mẫu offline đã bút danh hóa tại `04_Data/`.
+
+Có thể gắn trực tiếp 2 dataset trên vào Kaggle Kernel (`/kaggle/input/...`) hoặc tải về máy qua Kaggle CLI:
 
 ```bash
-git clone https://github.com/quachtuankiet06-beep/data_DS317.git
-cd data_DS317
-python download_data.py --output downloaded --extract
+kaggle datasets download -d kienvo134/noaa-ais-2025-full-year-tin-x-l-nn-tng --unzip
+kaggle datasets download -d kienvo134/dataset-noaa-rtma-2025 --unzip
 ```
-
-Nếu tải thủ công các phần từ Release vào thư mục `parts`, chạy `python download_data.py --parts-dir parts --output downloaded --offline --extract`. Script xác minh SHA-256 từng phần, ZIP sau ghép và từng Parquet; dừng nếu sai hash. Dữ liệu nằm trong `downloaded/datasets/{RAW_18,PREP_27,weather_rtma_2025_sidecar}`. Xem [hướng dẫn đầy đủ](https://github.com/quachtuankiet06-beep/data_DS317#readme) để tải riêng từng bộ và chạy lại khi gián đoạn.
-
-RTMA train ít hơn PREP_27 Q1-Q3 4.317.009 dòng; cần kiểm tra khóa ghép và dữ liệu thiếu, không ghép theo vị trí hoặc tuyên bố phủ 100%. Số đếm và hash xác nhận cấu trúc/toàn vẹn artifact, không chứng minh dữ liệu đạt DAMA hay không có leakage.
 
