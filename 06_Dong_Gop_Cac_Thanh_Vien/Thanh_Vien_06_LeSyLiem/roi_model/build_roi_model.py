@@ -91,21 +91,21 @@ def discover_default_paths(repo_root: Path) -> dict[str, Path]:
         "r1_horizons": (
             repo_root
             / "05_Output_Cac_Notebook"
-            / "07_Runner_Song_Song_1_Baseline_M1_M2_M3"
+            / "09_Notebook_Tach_Le_Tung_Module" / "00_Baseline"
             / "results"
             / "runner1_master_horizons.csv"
         ),
         "r2_horizons": (
             repo_root
             / "05_Output_Cac_Notebook"
-            / "08_Runner_Song_Song_2_M4_M5_M6_M7"
+            / "09_Notebook_Tach_Le_Tung_Module" / "M7_Gom_Cum_Khoang_Sai_So"
             / "results"
             / "runner2_master_horizons.csv"
         ),
         "m7_clusters": (
             repo_root
             / "05_Output_Cac_Notebook"
-            / "08_Runner_Song_Song_2_M4_M5_M6_M7"
+            / "09_Notebook_Tach_Le_Tung_Module" / "M7_Gom_Cum_Khoang_Sai_So"
             / "results"
             / "m7_intervals_m7_adaptive_m7_clusters.csv"
         ),

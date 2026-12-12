@@ -1,11 +1,10 @@
 # CHƯƠNG 4: THIẾT KẾ VÀ HUẤN LUYỆN MÔ HÌNH KHAI PHÁ DỮ LIỆU
 
 - **Thành viên chủ trì bản thảo:** Huỳnh Chí Kiên (MSSV: `24520880`, nhóm `DS317.R11` - Nhóm 03)
-- **Phạm vi chương:** Trình bày bài toán dự báo ETA, kiến trúc Engine v2 (2-Pass Rolling Stream), giao thức chia dữ liệu Expanding Window 3 Folds và Dual InnerVal, thiết kế thí nghiệm 7 mô hình và 7 module Ablation (B0, M1-M7), cùng hệ thống độ đo và phân tầng đánh giá. Phần phân tích kết quả thực nghiệm chi tiết (bao gồm M1/M2) được trình bày ở Chương 5.
+- **Phạm vi chương:** Trình bày bài toán dự báo ETA, kiến trúc Engine v2.1 (3 seeds) (2-Pass Rolling Stream), giao thức chia dữ liệu Expanding Window 3 Folds và Dual InnerVal, thiết kế thí nghiệm 7 mô hình và 7 module Ablation (B0, M1-M7), cùng hệ thống độ đo và phân tầng đánh giá. Phần phân tích kết quả thực nghiệm chi tiết (bao gồm M1/M2) được trình bày ở Chương 5.
 - **Tài liệu và mã nguồn đối chiếu trực tiếp:**
   - `02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/01_Pipeline_Tien_Xu_Ly_Va_BTVN/DS317_01_Pipeline_Tien_Xu_Ly_Du_Lieu.ipynb`
-  - `02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/02_Runner_Song_Song_Chinh_Thuc_v2/DS317_Runner_Song_Song_1_Baseline_M1_M2_M3.ipynb`
-  - `02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/02_Runner_Song_Song_Chinh_Thuc_v2/DS317_Runner_Song_Song_2_M4_M5_M6_M7.ipynb`
+  - `02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/03_Notebook_Tach_Le_Tung_Module/` & `04_Ket_Hop_Module_Va_Lam_Giau_3Seeds/` (chuẩn 3 Seeds `[42, 100, 999]`)
   - `03_Bao_Cao_Va_Ket_Qua_Thuc_Nghiem/Tong_Hop_Ket_Qua_Thuc_Nghiem_Ablation_7_Module.md`
   - `00_Quan_Ly_Va_Tai_Lieu_Chung/Kế hoạch hoàn thiện và phân công công việc cuối kỳ.md`
   - `06_Dong_Gop_Cac_Thanh_Vien/Thanh_Vien_04_HuynhChiKien/buoc1_kiem_ke_nguon.md` và `buoc1_b0_m1_m2.csv`
@@ -17,7 +16,7 @@
 ### 4.1.1. Đơn vị dự báo và biến mục tiêu
 Bài toán dự báo thời điểm cập cảng của tàu biển (Vessel ETA Prediction) được phát biểu dưới dạng bài toán hồi quy giám sát theo thời gian trên tập bản tin quỹ đạo AIS thương mại (tàu hàng Cargo `vessel_type` 70-79 và tàu dầu Tanker `vessel_type` 80-89).
 
-- **Đơn vị dự báo:** Mỗi bản ghi đầu vào là một bản tin AIS đang hành hải, được định danh duy nhất theo bộ ba `(mmsi, trip_id, base_date_time)` (sau khử trùng lặp), kèm vector đặc trưng trạng thái tàu tại thời điểm quan trắc $t_{\text{obs}} = \text{base\_date\_time}$ (chuẩn UTC). Trong Engine v2, các cột định danh và mốc nhãn (`mmsi`, `trip_id`, `base_date_time`, `ata_time`, `Target_Hours`) bị cấm đưa vào ma trận đặc trưng $X$ nhờ hàm kiểm tra `assert_no_leakage_in_features` (`DS317_Runner_Song_Song_1_Baseline_M1_M2_M3.ipynb`, Cell 2, danh sách `FORBIDDEN_LEAKAGE_COLS`).
+- **Đơn vị dự báo:** Mỗi bản ghi đầu vào là một bản tin AIS đang hành hải, được định danh duy nhất theo bộ ba `(mmsi, trip_id, base_date_time)` (sau khử trùng lặp), kèm vector đặc trưng trạng thái tàu tại thời điểm quan trắc $t_{\text{obs}} = \text{base\_date\_time}$ (chuẩn UTC). Trong Engine v2.1 (3 seeds), các cột định danh và mốc nhãn (`mmsi`, `trip_id`, `base_date_time`, `ata_time`, `Target_Hours`) bị cấm đưa vào ma trận đặc trưng $X$ nhờ hàm kiểm tra `assert_no_leakage_in_features` (`DS317_Runner_Song_Song_1_Baseline_M1_M2_M3.ipynb`, Cell 2, danh sách `FORBIDDEN_LEAKAGE_COLS`).
 - **Biến mục tiêu (`Target_Hours`):** Thời gian hành trình còn lại (đơn vị: giờ) tính từ thời điểm quan trắc `base_date_time` đến mốc cập bến thực tế `ata_time` của chuyến đi hiện tại `trip_id`.
 
 ### 4.1.2. Mốc sự kiện dùng làm nhãn (`ata_time`) và quy tắc tách chuyến (`trip_id`)
@@ -54,9 +53,9 @@ Trong mã nguồn tiền xử lý thực chạy (`02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc
 
 ---
 
-## 4.2. Kiến trúc Engine v2 (2-Pass Rolling Stream)
+## 4.2. Kiến trúc Engine v2.1 (3 seeds) (2-Pass Rolling Stream)
 
-Hệ thống được thiết kế theo kiến trúc hai tầng tách biệt: **(1) Pipeline tiền xử lý Big Data 2-Pass Rolling Stream** trên toàn bộ dữ liệu NOAA AIS 2025 (365 ngày) nhằm tạo dữ liệu 4 quý thuần túy không rò rỉ, và **(2) Lõi thực nghiệm thống nhất Engine v2** chạy song song trên 2 Runner cho 7 mô hình và 7 module Ablation.
+Hệ thống được thiết kế theo kiến trúc hai tầng tách biệt: **(1) Pipeline tiền xử lý Big Data 2-Pass Rolling Stream** trên toàn bộ dữ liệu NOAA AIS 2025 (365 ngày) nhằm tạo dữ liệu 4 quý thuần túy không rò rỉ, và **(2) Lõi thực nghiệm thống nhất Engine v2.1 (3 seeds)** chạy song song trên 2 Runner cho 7 mô hình và 7 module Ablation.
 
 ### 4.2.1. Đầu vào, xử lý và đầu ra của từng Pass trong 2-Pass Rolling Stream
 *(Nguồn mã nguồn: `02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/01_Pipeline_Tien_Xu_Ly_Va_BTVN/DS317_01_Pipeline_Tien_Xu_Ly_Du_Lieu.ipynb`, Cell 4, Cell 6, Cell 8, Cell 10)*
@@ -65,9 +64,9 @@ Hệ thống được thiết kế theo kiến trúc hai tầng tách biệt: **
 | :--- | :--- | :--- | :--- |
 | **Pass 1** *(Quét sự kiện buộc bến 365 ngày - Cell 4)* | 365 tệp AIS nén `.zst` theo ngày từ NOAA Azure Blob (`CHUNK_SIZE = 1,500,000`). | Tải cuốn chiếu từng ngày, lọc `vessel_type` 70-89, vùng biển Mỹ, `status == 5.0`, `sog < 0.5` kn; làm mịn `30min`; lưu checkpoint ngày (`moored_YYYY-MM-DD.parquet`) và xóa ngay tệp thô sau khi xử lý; gom cụm `call_id` (`dgap >= 2 km` hoặc `tgap >= 24 h` hoặc `tgap >= 8 h & dgap >= 0.5 km`), giữ `moored_points >= 2`, tính `atd_prev`. | `ata_catalog.parquet` (danh bạ `mmsi`, `trip_id`, `ata_time`, `atd_time`, `atd_prev`, `berth_lon`, `berth_lat`). |
 | **Pass 2** *(Gắn nhãn xuôi & Streaming 4 quý - Cell 4, 6, 8, 10)* | 365 tệp AIS nén `.zst` + `ata_catalog.parquet`. | **(a) Gắn nhãn (Cell 4):** Lọc `mmsi` có trong `ata_catalog`, ghép xuôi `pd.merge_asof(..., direction='forward')`, tính `Target_Hours`, lưu `part_raw_*.parquet` -> gộp `noaa_ais_2025_raw_labeled.parquet`.<br>**(b) Phân quý thuần túy (Cell 6):** Khôi phục `atd_prev`, phân loại `Q1_PURE..Q4_PURE`, loại triệt để chuyến vượt biên quý.<br>**(c) Fit tham số Q1 (Cell 8):** Chỉ fit trung vị 3 cấp (`mmsi -> vessel_type -> group -> global`) và `status_mode` trên `Q1_PURE`.<br>**(d) Streaming xuất 12 tệp (Cell 10):** `q1.parquet` điền khuyết sẵn; `q2..q4.parquet` giữ nguyên `NaN` (`imputation_flag` $\in \{0, -1\}$) và không lọc theo `Target_Hours`. | 12 tệp `q1..q4.parquet` cho 3 phiên bản (`01_ban_tho_18_thuoc_tinh`, `02_ban_nen_tang_22_thuoc_tinh`, `03_ban_tien_xu_ly_27_thuoc_tinh`), `noaa_ais_2025_trip_quarter_manifest.parquet`, `q1_imputation_artifacts.json`. |
-| **Lõi thực nghiệm Engine v2** *(Runner 1 & Runner 2 - Cell 2, `run_expanding_window_experiment`)* | `03_ban_tien_xu_ly_27_thuoc_tinh/q1..q4.parquet` (`MAX_TRIPS_PER_QUARTER = 2,500`, `SEED = 42`) + `weather_rtma_2025_sidecar` (cho M4). | Tách `Dual InnerVal` theo `trip_id` (`Fit` 85%, `ValClean` + `ValCal` 15%); chạy tuần tự chuỗi `M1 -> M2 -> M3 -> M4 -> M5 -> M6 -> Train/Predict 7 mô hình -> M7 Conformal -> evaluate_horizon_stratified` (`All`, `LE_168h`, `GT_168h`). | Bảng CSV (`*_folds.csv`, `*_summary.csv`, `*_horizons.csv`, `m1_common_rows_comparison.csv`, `*_m7_clusters.csv`), `parameters/*_meta.json`, trọng số `saved_models/` và `detailed_predictions/*.parquet`. |
+| **Lõi thực nghiệm Engine v2.1 (3 seeds)** | `03_ban_tien_xu_ly_27_thuoc_tinh/q1..q4.parquet` (`MAX_TRIPS_PER_QUARTER = 2,500`, `SEEDS = [42, 100, 999]`) + `weather_rtma_2025_sidecar` (cho M4). | Tách `80/10/10` (`Fit / ValClean / ValCal`) theo `trip_id`; chạy `B0`, `M1-M8`, `C0-C3`, `M7+` trên 7 mô hình -> đánh giá `All`, `LE_168h`, `GT_168h` và 4 tầng `H1..H4`. | Bảng CSV 3-seed (`*_mean_std.csv`), `parameters/`, trọng số `saved_models/` và `detailed_predictions/seed_42/*.parquet`. |
 
-### 4.2.2. Sơ đồ kiến trúc Engine v2 và điểm kết nối dự kiến với BI Dashboard
+### 4.2.2. Sơ đồ kiến trúc Engine v2.1 (3 seeds) và điểm kết nối dự kiến với BI Dashboard
 
 ```mermaid
 flowchart TD
@@ -80,7 +79,7 @@ flowchart TD
     F --> G["03_ban_tien_xu_ly_27_thuoc_tinh/q1..q4.parquet"]
     W["NOAA RTMA 2025 Weather Sidecar (12 bien)"] --> K
 
-    G --> H["Engine v2: Load QUARTER_CACHE (2,500 trips/quy, seed=42)"]
+    G --> H["Engine v2.1 (3 seeds): Load QUARTER_CACHE (2,500 trips/quy, seed=42)"]
     H --> I["Expanding Window 3 Folds + Dual InnerVal (Fit 85% / ValClean & ValCal 15%)"]
     I --> J["M1 Loc ngoai lai -> M2 Dien khuyet (fit tren Fit) -> M3 Dac trung"]
     J --> K["M4 Ghep thoi tiet RTMA -> M5 Chon loc MI / log1p -> M6 AsymLoss"]
@@ -88,25 +87,25 @@ flowchart TD
     L --> M["M7 Conformal Prediction (hieu chuan tren ValCal tho)"]
     M --> N["Danh gia 3 tang All / LE_168h / GT_168h & Xuat CSV + Meta + Weights"]
 
-    N -. "Diem ket noi du kien (chua xac minh tich hop)" .-> O["BI Dashboard & Web Demo Streamlit (app.py): Du bao ETA, canh bao rui ro, phan bo cau ben"]
+    N -. "Diem ket noi BI Dashboard (Da tich hop 3-Seed)" .-> O["BI Dashboard & Web Demo Streamlit (app.py): Du bao ETA, canh bao rui ro, phan bo cau ben"]
 ```
 
-> **[Mục cần nhóm xác nhận - Điểm kết nối BI Dashboard]:** Kiểm tra thực tế trong workspace (`DS317_R11_Nhom03_HoSoNopDoAn/03_SourceCode/` và `07_Demo/`) cho thấy ứng dụng Web Demo/BI Dashboard (`app.py`) **chưa có mã nguồn trong kho lưu trữ hiện tại** (chỉ có `.gitkeep`, `README.md`, `requirements.txt`, `environment.yml`, `dong_bo_ma_nguon.py`, `kiem_dinh_thong_ke_wilcoxon_dm.py`) và hai gói trọng số `runner1_saved_models.zip`, `runner2_saved_models.zip` cũng chưa có trong workspace cục bộ (đã kiểm kê tại Bước 1). Vì vậy, mũi tên nét đứt từ Engine v2 sang BI Dashboard trong sơ đồ trên là **điểm kết nối dự kiến** (dự kiến nạp `parameters/*_meta.json`, trọng số đã lưu và `demo_sample_3000.parquet`), chưa được xác minh tích hợp thực tế.
+> **[Xác nhận tích hợp BI Dashboard - Web Demo]:** Ứng dụng Web Demo Streamlit ([`Thanh_Vien_02_DoVanLoc/app.py`](../Thanh_Vien_02_DoVanLoc/app.py), đồng bộ vào `DS317_R11_Nhom03_HoSoNopDoAn/03_SourceCode/demo_app/`) đã triển khai hoàn chỉnh, nạp trực tiếp trọng số Fold 3 Seed 42 từ `05_Model/Engine_v2_1_3Seeds/`, hiệu chuẩn khoảng tin cậy Conformal 90% và hiển thị dữ liệu mẫu ẩn danh `demo_sample_3000.parquet`.
 
 ---
 
 ## 4.3. Giao thức chia dữ liệu
 
 ### 4.3.1. Expanding Window 3 Folds theo thời gian
-Để triệt tiêu rò rỉ thời gian (Temporal Data Leakage) và phản ánh đúng bối cảnh triển khai thực tế (dùng quá khứ dự báo tương lai), Engine v2 áp dụng giao thức **Out-of-Time Expanding Window 3 Folds** định nghĩa trong hằng số `EXPANDING_FOLDS` (`DS317_Runner_Song_Song_1_Baseline_M1_M2_M3.ipynb` và `DS317_Runner_Song_Song_2_M4_M5_M6_M7.ipynb`, Cell 2), lấy mẫu tối đa `MAX_TRIPS_PER_QUARTER = 2,500` chuyến mỗi quý (`SEED = 42`):
+Để triệt tiêu rò rỉ thời gian (Temporal Data Leakage) và phản ánh đúng bối cảnh triển khai thực tế (dùng quá khứ dự báo tương lai), Engine v2.1 áp dụng giao thức **Out-of-Time Expanding Window 3 Folds** với 3 seeds (`SEEDS = [42, 100, 999]`), tách ngẫu nhiên không chồng lấn `80% Fit / 10% ValClean / 10% ValCal` theo `trip_id`, lấy mẫu tối đa `MAX_TRIPS_PER_QUARTER = 2,500` chuyến mỗi quý (số dòng dưới đây là bộ **Seed 42**):
 
-| Fold | Tập huấn luyện (`Train_Q`) | Tập đánh giá (`Eval_Q`) | `Fit_Rows` (85% trips, đã lọc sạch) | `ValClean_Rows` (15% trips, Early Stopping) | `ValCal_Rows` (15% trips, hiệu chuẩn thô) | `Eval_Rows` (`B0`, giữ phân phối thô) | `Eval_Trips` |
+| Fold | Tập huấn luyện (`Train_Q`) | Tập đánh giá (`Eval_Q`) | `Fit_Rows` (80% trips, đã lọc sạch) | `ValClean_Rows` (10% trips, Early Stopping) | `ValCal_Rows` (10% trips, hiệu chuẩn thô) | `Eval_Rows` (`B0`, giữ phân phối thô) | `Eval_Trips` |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Fold_1** | `Q1` | `Q2` | `1,832,455` | `393,965` | `393,965` | `3,543,951` | `2,500` |
-| **Fold_2** | `Q1+Q2` | `Q3` | `4,046,198` | `790,088` | `1,191,102` | `3,632,498` | `2,500` |
-| **Fold_3** | `Q1+Q2+Q3` | `Q4` *(Blind Test)* | `6,282,714` | `1,139,475` | `1,738,135` | `3,482,238` | `2,500` |
+| **Fold_1** | `Q1` | `Q2` | `1,701,744` | `244,789` | `420,063` | `3,543,951` | `2,500` |
+| **Fold_2** | `Q1+Q2` | `Q3` | `3,790,168` | `550,823` | `746,847` | `3,632,498` | `2,500` |
+| **Fold_3** | `Q1+Q2+Q3` | `Q4` *(Blind Test)* | `5,859,345` | `810,272` | `1,159,754` | `3,482,238` | `2,500` |
 
-*(Số liệu quy mô dòng xác minh trực tiếp từ `05_Output_Cac_Notebook/07_Runner_Song_Song_1_Baseline_M1_M2_M3/results/00_baseline_b0_folds.csv` và đối chiếu khớp với `Tong_Hop_Ket_Qua_Thuc_Nghiem_Ablation_7_Module.md`, Phần 0.)*
+*(Trung bình `Eval_Rows` qua 9 lượt 3 Seeds × 3 Folds đạt `3,494,499` dòng/Fold; nguồn: `05_Output_Cac_Notebook/09_Notebook_Tach_Le_Tung_Module/00_Baseline/results/baseline_v2_master_horizons_3seeds.csv`.)*
 
 ### 4.3.2. Xử lý chuyến đi vượt ranh giới quý
 Trong `DS317_01_Pipeline_Tien_Xu_Ly_Du_Lieu.ipynb` (Cell 6, Bước 1), trước khi fit bất kỳ tham số nào, hệ thống tính biên thời gian `[min_voyage_time, max_voyage_time]` và `ata_time` của từng `trip_id`. Một chuyến chỉ được gán vào quý thuần túy `Qk_PURE` ($k \in \{1, 2, 3, 4\}$) khi thỏa đồng thời:
@@ -121,20 +120,20 @@ Toàn bộ các chuyến có hành trình hoặc mốc cập bến vắt ngang b
 ### 4.3.3. Cơ chế tách Validation / Calibration (`Dual InnerVal`)
 Trong mỗi fold, hàm `split_train_inner_val_by_trip(df_train, val_trip_ratio=0.15)` (`DS317_Runner_Song_Song_1_Baseline_M1_M2_M3.ipynb`, Cell 2) thực hiện:
 1. Sắp xếp các `trip_id` trong tập train theo `max(ata_time)` tăng dần; chọn `15%` chuyến muộn nhất làm tập `df_val_raw`, `85%` chuyến trước đó làm `df_fit_raw` (kiểm tra `assert len(set(df_fit['trip_id']) & set(df_val['trip_id'])) == 0`).
-2. Từ cùng `df_val_raw`, Engine v2 tách thành **hai luồng xác thực song song (`Dual InnerVal`)** trong `run_expanding_window_experiment`:
+2. Từ cùng `df_val_raw`, Engine v2.1 (3 seeds) tách thành **hai luồng xác thực song song (`Dual InnerVal`)** trong `run_expanding_window_experiment`:
    - **`df_val_clean = m1.fit_transform_train(df_val_raw)`:** Áp dụng đầy đủ bộ lọc huấn luyện (bao gồm lọc tốc độ ngầm định $v_{\text{implied}} \ge 1.62$ kn), dùng cho **Early Stopping** của GBDT và Deep Learning.
    - **`df_val_cal = m1.transform_eval(df_val_raw)`:** Chỉ áp dụng lọc cảm biến đầu vào (`sog`, `status`, `Dist_To_Berth_NM`, `Target_Hours > 0`), **không lọc theo `implied_speed`** để giữ nguyên phân phối đuôi dài giống tập `Eval`, dùng để **hiệu chuẩn độ rộng khoảng tin cậy Conformal Prediction (M7)**.
 
 ### 4.3.4. Dữ liệu dùng để fit tham số tiền xử lý (Zero Leakage)
 - **Ở bước tạo dữ liệu 4 quý (`DS317_01`, Cell 8-10):** Các thống kê tĩnh (`q1_imputation_artifacts.json`, `q1_mmsi_medians.parquet`) chỉ được fit trên `Q1_PURE`; các tệp `q2.parquet`, `q3.parquet`, `q4.parquet` giữ nguyên `NaN` gốc.
-- **Trong từng fold của Engine v2 (`run_expanding_window_experiment`, Cell 2):** Mọi bộ biến đổi có trạng thái gồm `m2 = m2_cls().fit(df_fit_1)`, `m3 = m3_cls().fit(df_fit_2)`, `m4 = m4_cls().fit(df_fit_3)` (median thời tiết RTMA) và `m5 = m5_cls().fit(df_fit_4)` (điểm Mutual Information) đều **chỉ được `fit` duy nhất trên `df_fit`**, sau đó mới `transform` sang `df_val_clean`, `df_val_cal` và `df_eval`. Riêng ở Runner 1 (Cell 5), cờ `RUN_M2_RECOVER_Q1_NANS = True` gọi `_restore_q1_original_nans` để khôi phục `NaN` gốc của Q1 từ bản thô 18 cột trước khi đánh giá các biến thể điền khuyết M2.
+- **Trong từng fold của Engine v2.1 (3 seeds) (`run_expanding_window_experiment`, Cell 2):** Mọi bộ biến đổi có trạng thái gồm `m2 = m2_cls().fit(df_fit_1)`, `m3 = m3_cls().fit(df_fit_2)`, `m4 = m4_cls().fit(df_fit_3)` (median thời tiết RTMA) và `m5 = m5_cls().fit(df_fit_4)` (điểm Mutual Information) đều **chỉ được `fit` duy nhất trên `df_fit`**, sau đó mới `transform` sang `df_val_clean`, `df_val_cal` và `df_eval`. Riêng ở Engine v2.1 (Cell 5), cờ `RUN_M2_RECOVER_Q1_NANS = True` gọi `_restore_q1_original_nans` để khôi phục `NaN` gốc của Q1 từ bản thô 18 cột trước khi đánh giá các biến thể điền khuyết M2.
 
 ---
 
 ## 4.4. Thiết kế thí nghiệm
 
-### 4.4.1. Danh sách 7 mô hình chính thức trong Engine v2
-Theo cấu hình thực chạy `ACTIVE_MODELS` trong cả hai notebook Runner (`DS317_Runner_Song_Song_1_Baseline_M1_M2_M3.ipynb` và `DS317_Runner_Song_Song_2_M4_M5_M6_M7.ipynb`, Cell 1), Engine v2 huấn luyện đồng nhất **7 mô hình** thuộc 2 họ thuật toán:
+### 4.4.1. Danh sách 7 mô hình chính thức trong Engine v2.1 (3 seeds)
+Theo cấu hình thực chạy `ACTIVE_MODELS` trong cả hai notebook Runner (`DS317_Runner_Song_Song_1_Baseline_M1_M2_M3.ipynb` và `DS317_Runner_Song_Song_2_M4_M5_M6_M7.ipynb`, Cell 1), Engine v2.1 (3 seeds) huấn luyện đồng nhất **7 mô hình** thuộc 2 họ thuật toán:
 
 1. **Nhóm Gradient Boosted Decision Trees (3 mô hình, dữ liệu dạng bảng):**
    - `LightGBM`
@@ -144,23 +143,23 @@ Theo cấu hình thực chạy `ACTIVE_MODELS` trong cả hai notebook Runner (`
    - `Bi-LSTM`
    - `PatchTST`
    - `TFT` (*Temporal Fusion Transformer*)
-   - `ST-GNN` (*Spatio-Temporal Graph Neural Network*, đã vá `LayerNorm + Residual` và hoán vị xác định ở Engine v2)
+   - `ST-GNN` (*Spatio-Temporal Graph Neural Network*, đã vá `LayerNorm + Residual` và hoán vị xác định ở Engine v2.1 (3 seeds))
 
-> **[Đã chốt và đồng bộ - Danh sách 7 thuật toán Engine v2]:** Đã cập nhật đồng bộ `Kế hoạch hoàn thiện và phân công công việc cuối kỳ.md` (Phần D, bảng Chương 2) và `DS317_R11_Nhom03_HoSoNopDoAn/05_Model/README.md` theo đúng 7 mô hình thực chạy `ACTIVE_MODELS` của Engine v2 (`LightGBM`, `XGBoost`, `CatBoost`, `Bi-LSTM`, `PatchTST`, `TFT`, `ST-GNN`).
+> **[Đã chốt và đồng bộ - Danh sách 7 thuật toán Engine v2.1 (3 seeds)]:** Đã cập nhật đồng bộ `Kế hoạch hoàn thiện và phân công công việc cuối kỳ.md` (Phần D, bảng Chương 2) và `DS317_R11_Nhom03_HoSoNopDoAn/05_Model/README.md` theo đúng 7 mô hình thực chạy `ACTIVE_MODELS` của Engine v2.1 (3 seeds) (`LightGBM`, `XGBoost`, `CatBoost`, `Bi-LSTM`, `PatchTST`, `TFT`, `ST-GNN`).
 
 ### 4.4.2. Ma trận thiết kế Ablation Study (B0 và M1-M7)
-Tất cả 13 lượt chạy trên Runner 1 (`B0`, `M1`, `M2`, `M3`) và 13 lượt chạy trên Runner 2 (`M4`, `M5`, `M6`, `M7`) đều sử dụng chung lõi `run_expanding_window_experiment` với **20 đặc trưng chuẩn Baseline** (`BASELINE_20_FEATURES` trong Cell 2).
+Tất cả Toàn bộ các biến thể `B0`, `M1..M8`, `EXP0..EXP4`, `C0..C3` trên Engine v2.1 (3 seeds).1 (3 Seeds `[42, 100, 999]`) đều sử dụng chung lõi `run_expanding_window_experiment` với **20 đặc trưng chuẩn Baseline** (`BASELINE_20_FEATURES` trong Cell 2).
 
 | Module / Mã | Mục tiêu | Thay đổi kỹ thuật & các biến thể thực chạy | Cấu hình đối chiếu | Độ đo chính | Tính độc lập / kế thừa |
 | :---: | :--- | :--- | :--- | :--- | :--- |
 | **B0** (`00_Baseline`) | Thiết lập đường cơ sở sạch, không rò rỉ trên 7 mô hình. | 20 đặc trưng cơ sở (`BASELINE_20_FEATURES`), lọc `sog in [1, 40]`, `status not in {1, 5}`, `Dist <= 1800/2300 NM`, lọc `implied_speed >= 1.62 kn` chỉ trên `Train`; loss $L_2$ đối xứng; Conformal toàn cục. | Đường cơ sở chuẩn cho toàn bộ M1-M7. | `MAE_hours`, `RMSE_hours`, `R2`, `AsymCost_w2_5`, `PICP_90_pct`, `MPIW_hours` (`All`/`LE_168h`/`GT_168h`). | Nền gốc (tất cả `m1_cls..m7_cls` ở lớp mặc định). |
-| **M1** (`M1_Outlier`) | Lọc nhiễu bước nhảy tọa độ/tốc độ AIS. | 2 biến thể (Runner 1, Cell 4): `m1_a` (`Module1SpeedCap`: loại bước nhảy suy ra $> 45$ kn trong $(0, 60]$ phút) và `m1_b` (`Module1SpeedConsistency`: loại thêm bước nhảy $> 30$ kn và vượt $\max(\text{SOG}_t, \text{SOG}_{t-1}) > 20$ kn). | So với `B0` qua 2 phép riêng: `Eval` (`*_folds.csv`) và `Common_Rows` (`m1_common_rows_comparison.csv`). | `MAE_hours` (`All`/`LE_168h`), `Delta_MAE_Common_hours`, `Eval_Row_Coverage_pct`, `Eval_Trip_Coverage_pct`. | **Độc lập** với M2-M7. Nội bộ: **`m1_b` kế thừa `m1_a`** (`class Module1SpeedConsistency(Module1SpeedCap)`). |
-| **M2** (`M2_Impute`) | Cải thiện điền khuyết góc hướng, quỹ đạo và kích thước thân vỏ. | 4 biến thể (Runner 1, Cell 5, `RUN_M2_V0 = False`, `RUN_M2_RECOVER_Q1_NANS = True`): `V1_Solo_Goc` (`Module2_V1_CrossAngle`), `V2_Solo_NoiSuy` (`Module2_V2_TrajInterp`), `V3_Solo_HinhHoc` (`Module2_V3_HullGeometry`), `V4_Full_Combined` (`Module2_V4_FullCombined`). | So trực tiếp với `B0` trên cùng tập Eval (`Delta_N = 0`). | `MAE_hours`, `RMSE_hours`, `R2`, `LE168_MAE_hours`. | **Độc lập** với M1, M3-M7. Nội bộ: `V1`, `V2`, `V3` độc lập; **`V4_Full_Combined` tổ hợp `V1 + V2 + V3`**. |
-| **M3** (`M3_Features`) | Tạo đặc trưng vật lý và động học hàng hải. | 6 biến thể (Runner 1, Cell 6): `EXP1_G1` (+7 Berth Kinematics -> 27 feats), `EXP2_G2` (+5 Hydrodynamics -> 25), `EXP3_G3` (+3 Nonlinear ETA -> 23), `EXP4_G4` (+3 Differentials -> 23), `EXP5_G5` (+2 Rolling Stats -> 22), `EXP6_ALL` (gộp 5 nhóm -> 40 feats). | So với `B0` (đóng vai trò `EXP0`, 20 đặc trưng). | `MAE_hours`, `RMSE_hours`, `R2`, `LE168_MAE_hours`, `AsymCost_w2_5`. | **Độc lập** với M1-M2, M4-M7. Nội bộ: `EXP1..EXP5` độc lập; **`EXP6_ALL` tổ hợp cả 5 nhóm**. |
-| **M4** (`M4_RTMA`) | Tích hợp dữ liệu ngoại sinh thời tiết NOAA RTMA 2025. | 1 biến thể `RTMA_32` (Runner 2, Cell 3, `Module4RTMAWeatherEnricher`): ghép sidecar theo `(mmsi, trip_id, base_date_time UTC us)`, bổ sung 12 biến khí tượng (`32` đặc trưng), điền khuyết median chỉ trên `df_fit`. | So với `B0` (`20` đặc trưng không có thời tiết). | `MAE_hours`, `RMSE_hours`, `R2`, `AsymCost_w2_5`, `PICP_90_pct` (đặc biệt trên mùa bão Fold 2 Q3). | **Độc lập** trên nền `B0` (không kế thừa M1-M3). |
-| **M5** (`M5_Selection`) | Giảm chiều bằng Mutual Information và nén đuôi dài bằng `log1p`. | 5 biến thể (Runner 2, Cell 4, `RUN_M5_B0 = False`): `T1_all20_log1p`, `S1_mi16_raw`, `S2_mi12_raw`, `ST1_mi16_log1p`, `ST2_mi12_log1p` (`make_m5_class`, fit MI trên `df_fit`). | So với `B0` (`20` đặc trưng, `Target_Hours` thô). | `LE168_MAE_hours`, `LE168_R2`, `Within_3h_pct`, `MAE_hours`, `RMSE_hours`. | **Độc lập** trên nền `B0`. Nội bộ: `S1`, `S2`, `T1` độc lập; **`ST1`/`ST2` tổ hợp `S + T`**. |
-| **M6** (`M6_AsymLoss`) | Giảm tỷ lệ dự báo sớm (`Underprediction_pct`) và chi phí bất đối xứng. | 6 biến thể quét hệ số $\alpha$ với `loss_type='quad'` (Runner 2, Cell 5, `make_m6_class`): `V0c` ($\alpha=0.0$, `force_custom=True`), `A0.5` ($\alpha=0.5$), `V1` ($\alpha=1.0$), `V2` ($\alpha=1.5$), `A2.0` ($\alpha=2.0$), `V3` ($\alpha=2.5$). | Đối chiếu song song với **`V0c`** (đối chứng cùng nhánh custom objective) và **`B0`**. | `AsymCost_w2_5`, `Underprediction_pct`, `MBE_bias_hours`, `MAE_hours`, `LE168_MAE_hours`. | **Độc lập** trên nền `B0` (6 mức $\alpha$ chạy độc lập, không kế thừa nhau). |
-| **M7** (`M7_Intervals`) | Xây dựng khoảng tin cậy thích ứng theo chặng cự ly và loại tàu. | 1 biến thể `M7_Adaptive` (Runner 2, Cell 6, `Module7AdaptiveClusteringIntervals`): giữ nguyên dự báo điểm `B0`, hiệu chuẩn Conformal trên 8 cụm (`4` chặng `Dist_To_Berth_NM`: `<=25`, `25-75`, `75-250`, `>250 NM` $\times$ `2` nhóm `Is_Tanker=0/1`) bằng `df_val_cal`. | So với `B0` (Conformal toàn cục 1 độ rộng chung). | `PICP_90_pct`, `MPIW_hours` (`All`, `LE_168h`, `GT_168h` và phân rã theo `Stage`/cụm trong `*_m7_clusters.csv`). | **Độc lập** trên nền `B0` (không thay đổi dự báo điểm của `B0`). |
+| **M1** (`M1_Outlier`) | Lọc nhiễu bước nhảy tọa độ/tốc độ AIS. | 2 biến thể (Engine v2.1, Cell 4): `m1_a` (`Module1SpeedCap`: loại bước nhảy suy ra $> 45$ kn trong $(0, 60]$ phút) và `m1_b` (`Module1SpeedConsistency`: loại thêm bước nhảy $> 30$ kn và vượt $\max(\text{SOG}_t, \text{SOG}_{t-1}) > 20$ kn). | So với `B0` qua 2 phép riêng: `Eval` (`*_folds.csv`) và `Common_Rows` (`m1_common_rows_comparison.csv`). | `MAE_hours` (`All`/`LE_168h`), `Delta_MAE_Common_hours`, `Eval_Row_Coverage_pct`, `Eval_Trip_Coverage_pct`. | **Độc lập** với M2-M7. Nội bộ: **`m1_b` kế thừa `m1_a`** (`class Module1SpeedConsistency(Module1SpeedCap)`). |
+| **M2** (`M2_Impute`) | Cải thiện điền khuyết góc hướng, quỹ đạo và kích thước thân vỏ. | 4 biến thể (Engine v2.1, Cell 5, `RUN_M2_V0 = False`, `RUN_M2_RECOVER_Q1_NANS = True`): `V1_Solo_Goc` (`Module2_V1_CrossAngle`), `V2_Solo_NoiSuy` (`Module2_V2_TrajInterp`), `V3_Solo_HinhHoc` (`Module2_V3_HullGeometry`), `V4_Full_Combined` (`Module2_V4_FullCombined`). | So trực tiếp với `B0` trên cùng tập Eval (`Delta_N = 0`). | `MAE_hours`, `RMSE_hours`, `R2`, `LE168_MAE_hours`. | **Độc lập** với M1, M3-M7. Nội bộ: `V1`, `V2`, `V3` độc lập; **`V4_Full_Combined` tổ hợp `V1 + V2 + V3`**. |
+| **M3** (`M3_Features`) | Tạo đặc trưng vật lý và động học hàng hải. | 6 biến thể (Engine v2.1, Cell 6): `EXP1_G1` (+7 Berth Kinematics -> 27 feats), `EXP2_G2` (+5 Hydrodynamics -> 25), `EXP3_G3` (+3 Nonlinear ETA -> 23), `EXP4_G4` (+3 Differentials -> 23), `EXP5_G5` (+2 Rolling Stats -> 22), `EXP6_ALL` (gộp 5 nhóm -> 40 feats). | So với `B0` (đóng vai trò `EXP0`, 20 đặc trưng). | `MAE_hours`, `RMSE_hours`, `R2`, `LE168_MAE_hours`, `AsymCost_w2_5`. | **Độc lập** với M1-M2, M4-M7. Nội bộ: `EXP1..EXP5` độc lập; **`EXP6_ALL` tổ hợp cả 5 nhóm**. |
+| **M4** (`M4_RTMA`) | Tích hợp dữ liệu ngoại sinh thời tiết NOAA RTMA 2025. | 1 biến thể `RTMA_32` (Engine v2.1, Cell 3, `Module4RTMAWeatherEnricher`): ghép sidecar theo `(mmsi, trip_id, base_date_time UTC us)`, bổ sung 12 biến khí tượng (`32` đặc trưng), điền khuyết median chỉ trên `df_fit`. | So với `B0` (`20` đặc trưng không có thời tiết). | `MAE_hours`, `RMSE_hours`, `R2`, `AsymCost_w2_5`, `PICP_90_pct` (đặc biệt trên mùa bão Fold 2 Q3). | **Độc lập** trên nền `B0` (không kế thừa M1-M3). |
+| **M5** (`M5_Selection`) | Giảm chiều bằng Mutual Information và nén đuôi dài bằng `log1p`. | 5 biến thể (Engine v2.1, Cell 4, `RUN_M5_B0 = False`): `T1_all20_log1p`, `S1_mi16_raw`, `S2_mi12_raw`, `ST1_mi16_log1p`, `ST2_mi12_log1p` (`make_m5_class`, fit MI trên `df_fit`). | So với `B0` (`20` đặc trưng, `Target_Hours` thô). | `LE168_MAE_hours`, `LE168_R2`, `Within_3h_pct`, `MAE_hours`, `RMSE_hours`. | **Độc lập** trên nền `B0`. Nội bộ: `S1`, `S2`, `T1` độc lập; **`ST1`/`ST2` tổ hợp `S + T`**. |
+| **M6** (`M6_AsymLoss`) | Giảm tỷ lệ dự báo sớm (`Underprediction_pct`) và chi phí bất đối xứng. | 6 biến thể quét hệ số $\alpha$ với `loss_type='quad'` (Engine v2.1, Cell 5, `make_m6_class`): `V0c` ($\alpha=0.0$, `force_custom=True`), `A0.5` ($\alpha=0.5$), `V1` ($\alpha=1.0$), `V2` ($\alpha=1.5$), `A2.0` ($\alpha=2.0$), `V3` ($\alpha=2.5$). | Đối chiếu song song với **`V0c`** (đối chứng cùng nhánh custom objective) và **`B0`**. | `AsymCost_w2_5`, `Underprediction_pct`, `MBE_bias_hours`, `MAE_hours`, `LE168_MAE_hours`. | **Độc lập** trên nền `B0` (6 mức $\alpha$ chạy độc lập, không kế thừa nhau). |
+| **M7** (`M7_Intervals`) | Xây dựng khoảng tin cậy thích ứng theo chặng cự ly và loại tàu. | 1 biến thể `M7_Adaptive` (Engine v2.1, Cell 6, `Module7AdaptiveClusteringIntervals`): giữ nguyên dự báo điểm `B0`, hiệu chuẩn Conformal trên 8 cụm (`4` chặng `Dist_To_Berth_NM`: `<=25`, `25-75`, `75-250`, `>250 NM` $\times$ `2` nhóm `Is_Tanker=0/1`) bằng `df_val_cal`. | So với `B0` (Conformal toàn cục 1 độ rộng chung). | `PICP_90_pct`, `MPIW_hours` (`All`, `LE_168h`, `GT_168h` và phân rã theo `Stage`/cụm trong `*_m7_clusters.csv`). | **Độc lập** trên nền `B0` (không thay đổi dự báo điểm của `B0`). |
 
 **Kết luận về quan hệ kế thừa trong thiết kế thí nghiệm:** Ở cấp độ liên module, toàn bộ 7 module `M1..M7` được thiết kế **độc lập hoàn toàn trên cùng nền `B0`** (nguyên tắc *"cố định 6 module, chỉ bật 1 module"*) để đo đóng góp biên rạch ròi của từng kỹ thuật. Sự kế thừa/tổ hợp chỉ diễn ra **bên trong một số module đơn lẻ** (`m1_b` kế thừa `m1_a`; `V4` tổ hợp `V1+V2+V3`; `EXP6_ALL` tổ hợp `G1..G5`; `ST1/ST2` tổ hợp `S+T`).
 
@@ -178,7 +177,7 @@ Toàn bộ 13 chỉ số đánh giá cho từng tầng dữ liệu được cài
   - Khi $e_i > 0$ ($\hat{y}_i > y_i$): **Dự báo dư / Overprediction** - mô hình dự báo thời gian còn lại dài hơn thực tế (tàu thực tế đến **sớm hơn** dự báo).
 - **Sai số tuyệt đối trung bình (MAE):**
   $$\text{MAE} = \frac{1}{N}\sum_{i=1}^{N} |e_i| = \frac{1}{N}\sum_{i=1}^{N} |\hat{y}_i - y_i|$$
-- **Các chỉ số bổ trợ cốt lõi trong Engine v2:**
+- **Các chỉ số bổ trợ cốt lõi trong Engine v2.1 (3 seeds):**
   - `RMSE_hours` $= \sqrt{\frac{1}{N}\sum e_i^2}$, `MedAE_hours` $= \text{median}(|e_i|)$, `R2` $= 1 - \frac{\sum e_i^2}{\sum (y_i - \bar{y})^2}$.
   - `MBE_bias_hours` $= \frac{1}{N}\sum e_i$ (độ chệch trung bình có dấu).
   - `Underprediction_pct` $= 100 \times \frac{1}{N}\sum \mathbb{I}(e_i < 0)$ và `Overprediction_pct` $= 100 \times \frac{1}{N}\sum \mathbb{I}(e_i > 0)$.
@@ -186,7 +185,7 @@ Toàn bộ 13 chỉ số đánh giá cho từng tầng dữ liệu được cài
   - `PICP_90_pct` $= 100 \times \frac{1}{N}\sum \mathbb{I}(L_i \le y_i \le U_i)$ và `MPIW_hours` $= \frac{1}{N}\sum (U_i - L_i)$ (cho khoảng dự báo Conformal 90%).
 
 ### 4.5.2. Hàm mất mát bất đối xứng M6 và phía sai số bị phạt theo mã nguồn
-Trong `Module6LossAndAntiBias` (`DS317_Runner_Song_Song_2_M4_M5_M6_M7.ipynb`, Cell 2, các phương thức `numpy_loss`, `torch_loss`, `make_lgb_xgb_objective`), cấu hình thực chạy của Runner 2 sử dụng `loss_type = 'quad'` với tham số phạt $\alpha \in \{0.0, 0.5, 1.0, 1.5, 2.0, 2.5\}$:
+Trong `Module6LossAndAntiBias` (`DS317_Runner_Song_Song_2_M4_M5_M6_M7.ipynb`, Cell 2, các phương thức `numpy_loss`, `torch_loss`, `make_lgb_xgb_objective`), cấu hình thực chạy của Engine v2.1 sử dụng `loss_type = 'quad'` với tham số phạt $\alpha \in \{0.0, 0.5, 1.0, 1.5, 2.0, 2.5\}$:
 
 $$\mathcal{L}_{\text{M6}}(\hat{y}, y; \alpha) = \frac{1}{N}\sum_{i=1}^{N} w(e_i)\, e_i^2, \quad \text{với } e_i = \hat{y}_i - y_i \text{ và } w(e_i) = \begin{cases} 1 + \alpha & \text{nếu } e_i < 0 \\ 1 & \text{nếu } e_i \ge 0 \end{cases}$$
 
@@ -199,20 +198,18 @@ $$\mathcal{L}_{\text{M6}}(\hat{y}, y; \alpha) = \frac{1}{N}\sum_{i=1}^{N} w(e_i)
 
 > **[Đã chốt và xác minh nguyên nhân kỹ thuật M6]:**
 > 1. **Đồng bộ diễn đạt phía bị phạt của M6:** Đã chỉnh sửa `Kế hoạch hoàn thiện và phân công công việc cuối kỳ.md` (Phần B mục 4, dòng 93) khớp hoàn toàn với mã nguồn `err = y_pred - y_true < 0` (`Underprediction`, tức dự báo sớm gây lãng phí nhân công tổ `12` người `56.85 USD/giờ/người` ngồi chờ không tải và bỏ trống cầu bến).
-- **Nhánh `CatBoost Expectile` trong `train_and_predict_model` (`Runner 2`, Cell 2):**
-  - *Thiết kế hàm mục tiêu trong mã nguồn:* Khi chạy M6 (`loss_type == 'quad'`), CatBoost quy đổi `tau = (1.0 + asym_alpha) / (2.0 + asym_alpha)` và truyền `loss_function = f'Expectile:alpha={tau:.6f}'`, nhưng trong Runner 2 đặt **`eval_metric = 'MAE'`** đối xứng khi early stopping.
-  - *Nguyên nhân kết quả Runner 2 cũ ngược chiều & kết quả sau khi vá:* Trước đây do dùng `eval_metric = 'MAE'` đối xứng để dừng sớm, `Expectile` bị kéo về phía tối thiểu hóa `MAE` làm `Underprediction_pct` của CatBoost tăng ngược (`49.81%` ở `B0` / `53.47%` ở `V0c` lên `54.97%` ở `V2`, và `LE_168h` từ `38.08%` lên `43.34%`; ở `cai-tien-loss-m6-317.ipynb` Cell 25 của TV07 khi đổi `eval_metric = loss`, CatBoost `V2` giảm `Early%` `54.47% -> 43.72%`). Hiện `Runner 2` đã sửa sang `eval_metric = loss_fn` và chạy lại trên Kaggle (`runner2_master_summary.csv`): CatBoost M6 hết ngược chiều hoàn toàn (`Underprediction_pct` giảm đều `50.60%` ở `V0c` xuống `40.78%` ở `V3` trên `All`, và `39.10% -> 27.52%` trên `LE_168h`; `AsymCost` giảm `185,560.67 -> 177,685.03`).
+- **Nhánh `CatBoost Expectile` trong `train_and_predict_model` (`Engine v2.1`, Cell 2):**
+  - *Thiết kế hàm mục tiêu trong mã nguồn:* Khi chạy M6 (`loss_type == 'quad'`), CatBoost quy đổi `tau = (1.0 + asym_alpha) / (2.0 + asym_alpha)` và truyền `loss_function = f'Expectile:alpha={tau:.6f}'`, nhưng trong Engine v2.1 đặt **`eval_metric = 'MAE'`** đối xứng khi early stopping.
+  - *Kết quả Engine v2.1 (3 Seeds) sau khi đồng bộ `eval_metric = loss_fn`:* Trong bảng 3-Seed (`m6_v2_master_summary_mean_std.csv`), `CatBoost Expectile` hết ngược chiều hoàn toàn: `Underprediction_pct All` giảm đều từ `49.91%` (`V0c`) xuống **`40.73%`** (`V3_a2.5`), và `LE_168h` giảm từ `37.65%` xuống **`26.15%`**.
 
-### 4.5.3. Phân tầng đánh giá `All` / `LE_168h` / `GT_168h` và 3 nhóm nghiệp vụ trong `LE_168h`
-1. **Phân tầng 3 lớp được cài đặt chính thức trong Engine v2 (`evaluate_horizon_stratified`, Cell 2):**
-   - **`All` (Toàn cục):** Toàn bộ bản tin trên tập `Eval` (trung bình `3,552,895.7` dòng/fold ở `B0`, `100%`), giữ nguyên phân phối thô nhằm bảo đảm đánh giá không cắt cúp (Zero Truncation Bias).
-   - **`LE_168h` ($y_{\text{true}} \le 168\text{h}$, tương đương $\le 7$ ngày):** Tầng tác nghiệp cốt lõi trong điều độ cảng biển, chiếm trung bình **`78.6101%`** tập `Eval` (trung bình `2,791,993.3` dòng/fold).
-   - **`GT_168h` ($y_{\text{true}} > 168\text{h}$):** Nhóm hành trình đuôi dài (tàu neo đậu/chờ bến kéo dài ngoài khơi hoặc chạy nhiều chặng dài ngày), chiếm trung bình **`21.3899%`** tập `Eval` (trung bình `760,902.3` dòng/fold).
+### 4.5.3. Phân tầng đánh giá `All` / `LE_168h` / `GT_168h` và 4 tầng phân rã bổ sung
+1. **Phân tầng 3 lớp được cài đặt chính thức trong Engine v2.1 (`evaluate_horizon_stratified`):**
+   - **`All` (Toàn cục):** Toàn bộ bản tin trên tập `Eval` (trung bình 9 lượt = `3,494,499` dòng/Fold, `100%`), giữ nguyên phân phối thô (Zero Truncation Bias).
+   - **`LE_168h` ($y_{\text{true}} \le 168\text{h}$, tương đương $\le 7$ ngày):** Tầng tác nghiệp cốt lõi trong điều độ cảng biển, chiếm trung bình **`79.05%`** tập `Eval` (3 Seeds × 3 Folds; riêng Fold 3 Seed 42 chiếm `80.26%`).
+   - **`GT_168h` ($y_{\text{true}} > 168\text{h}$):** Nhóm hành trình đuôi dài (tàu neo đậu/chờ bến kéo dài ngoài khơi), chiếm trung bình **`20.95%`** tập `Eval`.
 
-2. **Ba nhóm chân trời nghiệp vụ bên trong tầng `LE_168h` (quy ước đề xuất cho phân tích chuyên sâu):**
-   Theo định hướng nghiệp vụ điều độ cảng biển trong `Kế hoạch hoàn thiện và phân công công việc cuối kỳ.md` (Phần A mục 2.4), tầng `LE_168h` được phân rã tiếp thành 3 nhóm chân trời:
-   - **Nhóm Siêu ngắn hạn / Cận cảng (`< 24h`):** Giai đoạn tàu tiếp cận phao số 0, luồng hoa tiêu và khu vực chờ bến; phục vụ điều phối hoa tiêu, tàu lai dắt (tugboat) và khóa lịch cầu bến tức thời.
-   - **Nhóm Ngắn hạn / Duyên hải (`24h - 72h`):** Giai đoạn tàu chạy ven bờ tiến vào vùng nước cảng; phục vụ lập kế hoạch giải phóng bãi container, điều động ca kíp cẩu giàn STS và xe/sà lan trung chuyển.
-   - **Nhóm Trung hạn / Ngoài khơi (`72h - 168h`):** Giai đoạn tàu hành trình ngoài biển mở, chịu tác động mạnh từ thời tiết/hải lưu (RTMA); phục vụ hoạch định khung giờ cập bến (*berth window*) tổng thể và kiểm soát rủi ro phạt lưu tàu (*demurrage*).
-
-> **[Lưu ý xác minh mã nguồn - Ranh giới 24h và 72h]:** Kiểm tra trực tiếp mã nguồn `DS317_Runner_Song_Song_1_Baseline_M1_M2_M3.ipynb` và `DS317_Runner_Song_Song_2_M4_M5_M6_M7.ipynb` xác nhận **Engine v2 hiện chưa cài đặt ranh giới phân tầng `24h` và `72h`** trong `evaluate_horizon_stratified` (code chỉ tách 3 tầng `All`, `LE_168h` và `GT_168h`; hằng số `24.0` duy nhất trong Runner chỉ là trần kẹp khoảng thời gian `dt_h` của Module M3, còn `72.0` không xuất hiện trong mã nguồn). Do đó, 3 nhóm `< 24h`, `24h - 72h`, `72h - 168h` trong mục này được ghi nhận là **quy ước phân rã nghiệp vụ đề xuất**, cần tính toán bổ sung từ dữ liệu dự báo cấp dòng (`detailed_predictions/*.parquet`) trên Kaggle ở các bước phân tích Chương 5 và kiểm định thống kê.
+2. **Bốn tầng chân trời chi tiết (`H1..H4`) bổ sung (`time_group_4horizons_fold3_seed42.csv` & `wilcoxon_summary_9runs_35variants.csv`):**
+   - **`H1_LE_24h` (`<= 24h`, Cận cảng):** Giai đoạn tiếp cận phao số 0, điều phối hoa tiêu/tàu lai dắt (`33.89%` Fold 3).
+   - **`H2_24_72h` (`24-72h`, Duyên hải):** Điều động ca kíp cẩu giàn STS & bãi container (`27.54%` Fold 3).
+   - **`H3_72_168h` (`72-168h`, Ngoài khơi):** Chịu tác động thời tiết RTMA, hoạch định *berth window* (`18.83%` Fold 3).
+   - **`H4_GT_168h` (`> 168h`, Đuôi dài):** Giám sát rủi ro demurrage & tách chế độ `Regime_DwellRisk` (`19.74%` Fold 3).

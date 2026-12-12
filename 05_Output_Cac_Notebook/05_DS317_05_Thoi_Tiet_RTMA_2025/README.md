@@ -12,7 +12,7 @@ Notebook `DS317_05` giải quyết bài toán làm giàu dữ liệu hàng hải
    - Vận tốc và hướng gió: Thành phần gió đông tây $u_{10}$, thành phần gió nam bắc $v_{10}$, tốc độ gió tổng hợp, góc lệch giữa hướng gió và hướng mũi tàu ($wind\_ship\_angle$).
    - Thành phần gió tác động: Vận tốc gió ngược chiều ($headwind$), vận tốc gió ngang thân tàu ($crosswind$).
    - Điều kiện môi trường biển: Nhiệt độ không khí bề mặt ($TMP_{2m}$), độ ẩm riêng ($SPFH_{2m}$), áp suất khí quyển bề mặt biển ($PRES_{sfc}$), tầm nhìn xa ($VIS_{sfc}$), độ cao mây trần ($HGT_{cld}$).
-3. **Phục vụ Module M4 trong Runner 2:** Cung cấp tập đặc trưng thời tiết phục vụ thực nghiệm 32 biến thể trong `08_Runner_Song_Song_2_M4_M5_M6_M7/`.
+3. **Phục vụ Module M4 & Kết hợp C2/C3:** Cung cấp tập đặc trưng thời tiết phục vụ thực nghiệm `RTMA_32` trong [`09_Notebook_Tach_Le_Tung_Module/M4_Thoi_Tiet_RTMA/`](../09_Notebook_Tach_Le_Tung_Module/README.md) và [`10_Ket_Hop_Module_Va_Lam_Giau_3Seeds/`](../10_Ket_Hop_Module_Va_Lam_Giau_3Seeds/README.md).
 
 ---
 

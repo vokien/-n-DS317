@@ -1,0 +1,2471 @@
+{
+  "notebook_id": "GPU12",
+  "notebook_slug": "export_gpu12_m2_v4_and_m3_g1_g2",
+  "member": "Huỳnh Chí Kiên",
+  "device_group": "gpu",
+  "seeds": [
+    42,
+    100,
+    999
+  ],
+  "models": [
+    "Bi-LSTM",
+    "PatchTST",
+    "TFT",
+    "ST-GNN"
+  ],
+  "variants": [
+    [
+      "M2_Impute",
+      "V4_Full_Combined"
+    ],
+    [
+      "M3_Features",
+      "EXP1_G1_Berth"
+    ],
+    [
+      "M3_Features",
+      "EXP2_G2_Hydrodynamics"
+    ]
+  ],
+  "counts": {
+    "saved_models": 108,
+    "parameters": 135,
+    "detailed_predictions": 135,
+    "execution_flags": 108
+  },
+  "total_files": 486,
+  "total_mb": 7098.034,
+  "files": [
+    {
+      "path": "detailed_predictions/seed_100/eval_meta_m2_impute_v4_full_combined_Fold_1.parquet",
+      "bytes": 61121553,
+      "sha256": "1826d727d45be76d245b08cb7c87c1255c33028c6eef4146d10d6f6df7c71055"
+    },
+    {
+      "path": "detailed_predictions/seed_100/eval_meta_m2_impute_v4_full_combined_Fold_2.parquet",
+      "bytes": 59722244,
+      "sha256": "959c26311d5f14360aa419c66197853ec8ad64efb6addae4842a3cff09edb95a"
+    },
+    {
+      "path": "detailed_predictions/seed_100/eval_meta_m2_impute_v4_full_combined_Fold_3.parquet",
+      "bytes": 55483266,
+      "sha256": "bbe7573bfc61b852f33b09222f15fa32f5058664921b6c5150de08667a80075a"
+    },
+    {
+      "path": "detailed_predictions/seed_100/eval_meta_m3_features_exp1_g1_berth_Fold_1.parquet",
+      "bytes": 61121553,
+      "sha256": "1826d727d45be76d245b08cb7c87c1255c33028c6eef4146d10d6f6df7c71055"
+    },
+    {
+      "path": "detailed_predictions/seed_100/eval_meta_m3_features_exp1_g1_berth_Fold_2.parquet",
+      "bytes": 59722244,
+      "sha256": "959c26311d5f14360aa419c66197853ec8ad64efb6addae4842a3cff09edb95a"
+    },
+    {
+      "path": "detailed_predictions/seed_100/eval_meta_m3_features_exp1_g1_berth_Fold_3.parquet",
+      "bytes": 55483266,
+      "sha256": "bbe7573bfc61b852f33b09222f15fa32f5058664921b6c5150de08667a80075a"
+    },
+    {
+      "path": "detailed_predictions/seed_100/eval_meta_m3_features_exp2_g2_hydrodynamics_Fold_1.parquet",
+      "bytes": 61121553,
+      "sha256": "1826d727d45be76d245b08cb7c87c1255c33028c6eef4146d10d6f6df7c71055"
+    },
+    {
+      "path": "detailed_predictions/seed_100/eval_meta_m3_features_exp2_g2_hydrodynamics_Fold_2.parquet",
+      "bytes": 59722244,
+      "sha256": "959c26311d5f14360aa419c66197853ec8ad64efb6addae4842a3cff09edb95a"
+    },
+    {
+      "path": "detailed_predictions/seed_100/eval_meta_m3_features_exp2_g2_hydrodynamics_Fold_3.parquet",
+      "bytes": 55483266,
+      "sha256": "bbe7573bfc61b852f33b09222f15fa32f5058664921b6c5150de08667a80075a"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m2_impute_v4_full_combined_Fold_1_Bi-LSTM.parquet",
+      "bytes": 55417528,
+      "sha256": "d3415392a9fe28e5f984cb6e7c3e63d012bbdb8740c110e5748a190cee76e4f2"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m2_impute_v4_full_combined_Fold_1_PatchTST.parquet",
+      "bytes": 55019373,
+      "sha256": "0493f0f561d690430bc1ace2d6bdfcb37eb80bdb121acf94980a7157f8b672f8"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m2_impute_v4_full_combined_Fold_1_ST-GNN.parquet",
+      "bytes": 55827649,
+      "sha256": "c34925f603c536e89793f292bb8d3a89324a5633f00d4b33fa88f2c04136804b"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m2_impute_v4_full_combined_Fold_1_TFT.parquet",
+      "bytes": 55764424,
+      "sha256": "15efecb1a160b5208b85533b409a4d228642cb03ab659a03f124af5a8e5af8dd"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m2_impute_v4_full_combined_Fold_2_Bi-LSTM.parquet",
+      "bytes": 54751836,
+      "sha256": "2a3d61a2643d7542f33ac777c5a6f56274b7d6946b674028e9f24c871c78d0f0"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m2_impute_v4_full_combined_Fold_2_PatchTST.parquet",
+      "bytes": 55332392,
+      "sha256": "ea17ca223af7519e7854f1b64646e8ab97cafe1f73dbdc1efcdac0bcc04f09df"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m2_impute_v4_full_combined_Fold_2_ST-GNN.parquet",
+      "bytes": 54027413,
+      "sha256": "a4437588b4fe22ce62ddaa5c9caa129e361660e5dc09236afc6be9a7154ca459"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m2_impute_v4_full_combined_Fold_2_TFT.parquet",
+      "bytes": 54174159,
+      "sha256": "2a21138a4c338590d525930c0b35d0cbce8c093b941c334f9f439fe8d40262d1"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m2_impute_v4_full_combined_Fold_3_Bi-LSTM.parquet",
+      "bytes": 49681057,
+      "sha256": "1e96408e00ffd2fc1ca691a38bfd36973b8684e0902891ed2ad5d15445788eb8"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m2_impute_v4_full_combined_Fold_3_PatchTST.parquet",
+      "bytes": 49467350,
+      "sha256": "796cb5b73ec4068ac426e5c2f9d0f49838adb8d2a0ed691097a104ff1b2ca35d"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m2_impute_v4_full_combined_Fold_3_ST-GNN.parquet",
+      "bytes": 48604556,
+      "sha256": "1eb90b473f357a627242faa6aeabb5dcdf3fae401055df96b663a03213b2b842"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m2_impute_v4_full_combined_Fold_3_TFT.parquet",
+      "bytes": 49163222,
+      "sha256": "b3dc40d847922fc855fd71fd0a601d2e113d3f5f96f66cf0f6a594bc96cab36e"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m3_features_exp1_g1_berth_Fold_1_Bi-LSTM.parquet",
+      "bytes": 56940833,
+      "sha256": "d6d8dbd38b85fa0855fc1c39fe2eecae083d56f2317bd3c81bc53fbcaeb41240"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m3_features_exp1_g1_berth_Fold_1_PatchTST.parquet",
+      "bytes": 56107277,
+      "sha256": "3937ee07423972db9e143b387f90ecf7f221e3dd1826f3467998952dd9c80425"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m3_features_exp1_g1_berth_Fold_1_ST-GNN.parquet",
+      "bytes": 55513720,
+      "sha256": "5b8a666220aa63f79cebecfd2cb59fb6aab0ddad19bff56d6ed9f12e6e236c46"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m3_features_exp1_g1_berth_Fold_1_TFT.parquet",
+      "bytes": 57403683,
+      "sha256": "c69ecd380c847b6a21ac6a5163bbed402005499be6e748dfe407bb2d69a5d86a"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m3_features_exp1_g1_berth_Fold_2_Bi-LSTM.parquet",
+      "bytes": 54833600,
+      "sha256": "6fb7b030db35db9211f11f623875366040dee6b7cb711988cd053e88c2bf2ac9"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m3_features_exp1_g1_berth_Fold_2_PatchTST.parquet",
+      "bytes": 55270673,
+      "sha256": "e3bcb157c6e57dfe5cbd1d10f9a157818d1591be2c9c8fc31a833a813ddfc6d8"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m3_features_exp1_g1_berth_Fold_2_ST-GNN.parquet",
+      "bytes": 54464107,
+      "sha256": "60bb00976457c76559615a03fa1e0c78601c574b8c9702015cd3a8039590c0c3"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m3_features_exp1_g1_berth_Fold_2_TFT.parquet",
+      "bytes": 54934239,
+      "sha256": "064eb6acee1c11b490b6f22c97c7c4b6093d6415b4f25385bd20b91d9f7fa36f"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m3_features_exp1_g1_berth_Fold_3_Bi-LSTM.parquet",
+      "bytes": 49703748,
+      "sha256": "269f5cf895bfcf318ef51e2a9fcf89ae2acdb8f1f0bc806128ce3fbb929b51b3"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m3_features_exp1_g1_berth_Fold_3_PatchTST.parquet",
+      "bytes": 50185115,
+      "sha256": "e3f3abef00794a615f599428b50ac7d7eb4af3b8d55433eea0ff143530c4142c"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m3_features_exp1_g1_berth_Fold_3_ST-GNN.parquet",
+      "bytes": 49244328,
+      "sha256": "371f4d34d2a326ec982e95005153a8fddfdfdd81b213046bc48fd5f5a6df2061"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m3_features_exp1_g1_berth_Fold_3_TFT.parquet",
+      "bytes": 49520460,
+      "sha256": "e82e2353548ded638e990e812fb9e7d10b27b34d68743cfde846205c817925ff"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m3_features_exp2_g2_hydrodynamics_Fold_1_Bi-LSTM.parquet",
+      "bytes": 56250581,
+      "sha256": "a502abdfc349c07b1bcc6e1657dcee2a153b1a8dd9ca1be15163815d4bc49102"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m3_features_exp2_g2_hydrodynamics_Fold_1_PatchTST.parquet",
+      "bytes": 56089826,
+      "sha256": "05d3a77e668337de497465d4aabb6fc05132f595110b9358ee98e52a59e809bd"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m3_features_exp2_g2_hydrodynamics_Fold_1_ST-GNN.parquet",
+      "bytes": 55452715,
+      "sha256": "7d4ce1838309c493e0d007e3c385f7017fca079eeec352e134f79b90617a5136"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m3_features_exp2_g2_hydrodynamics_Fold_1_TFT.parquet",
+      "bytes": 56325088,
+      "sha256": "783da2f76557b461a93f14faea5874edc86110eb1e3a325442b55240750e397f"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m3_features_exp2_g2_hydrodynamics_Fold_2_Bi-LSTM.parquet",
+      "bytes": 54616443,
+      "sha256": "d0a8d1014cd0acfa3041a827b2d4c3fd2613a905e8b5fcc0b90d5fda89237d11"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m3_features_exp2_g2_hydrodynamics_Fold_2_PatchTST.parquet",
+      "bytes": 55606555,
+      "sha256": "ecd21b800c370c2b056269efe60bc943765302731a254698742616865068cb06"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m3_features_exp2_g2_hydrodynamics_Fold_2_ST-GNN.parquet",
+      "bytes": 54030018,
+      "sha256": "88e751f336a788b9a05cfdfede419e7337ab9fcd463d73839572a57ef890a14d"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m3_features_exp2_g2_hydrodynamics_Fold_2_TFT.parquet",
+      "bytes": 53922455,
+      "sha256": "951df9583fc6b6fa1a2297347fef1ef07c6e440126895f56b9bb148aab751b8b"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m3_features_exp2_g2_hydrodynamics_Fold_3_Bi-LSTM.parquet",
+      "bytes": 49145180,
+      "sha256": "411d2024d60c1a775238aaded11127751f5503f9c718b928eab17a1260ea74b1"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m3_features_exp2_g2_hydrodynamics_Fold_3_PatchTST.parquet",
+      "bytes": 49649981,
+      "sha256": "985831d7fe6212dfcb30323706a74d111aa611cd82c7e705d57c2eb08c2f03b1"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m3_features_exp2_g2_hydrodynamics_Fold_3_ST-GNN.parquet",
+      "bytes": 49515920,
+      "sha256": "42593d97b249eef8dfa56e1ad73891dc85806e2fb565f3dbcedf5959ad837d95"
+    },
+    {
+      "path": "detailed_predictions/seed_100/m3_features_exp2_g2_hydrodynamics_Fold_3_TFT.parquet",
+      "bytes": 48930271,
+      "sha256": "d349aa7ec01e68678a6754ef5de41f3fa9058f7e6e75956f3dfbb760698b2994"
+    },
+    {
+      "path": "detailed_predictions/seed_42/eval_meta_m2_impute_v4_full_combined_Fold_1.parquet",
+      "bytes": 60146978,
+      "sha256": "4963defc22b98a4875d95c02ff4dd3d99d24353b7eb07d5bdc6e386da8b2e233"
+    },
+    {
+      "path": "detailed_predictions/seed_42/eval_meta_m2_impute_v4_full_combined_Fold_2.parquet",
+      "bytes": 61302914,
+      "sha256": "7b7b35e5c375d9c84253feef9d3becd72c239d82bf52453b7a418f784330263c"
+    },
+    {
+      "path": "detailed_predictions/seed_42/eval_meta_m2_impute_v4_full_combined_Fold_3.parquet",
+      "bytes": 59126968,
+      "sha256": "1af60b9e24a734f0add1f7052619e6a99a8df88e0c67bcf75c7d4c5108442010"
+    },
+    {
+      "path": "detailed_predictions/seed_42/eval_meta_m3_features_exp1_g1_berth_Fold_1.parquet",
+      "bytes": 60146978,
+      "sha256": "4963defc22b98a4875d95c02ff4dd3d99d24353b7eb07d5bdc6e386da8b2e233"
+    },
+    {
+      "path": "detailed_predictions/seed_42/eval_meta_m3_features_exp1_g1_berth_Fold_2.parquet",
+      "bytes": 61302914,
+      "sha256": "7b7b35e5c375d9c84253feef9d3becd72c239d82bf52453b7a418f784330263c"
+    },
+    {
+      "path": "detailed_predictions/seed_42/eval_meta_m3_features_exp1_g1_berth_Fold_3.parquet",
+      "bytes": 59126968,
+      "sha256": "1af60b9e24a734f0add1f7052619e6a99a8df88e0c67bcf75c7d4c5108442010"
+    },
+    {
+      "path": "detailed_predictions/seed_42/eval_meta_m3_features_exp2_g2_hydrodynamics_Fold_1.parquet",
+      "bytes": 60146978,
+      "sha256": "4963defc22b98a4875d95c02ff4dd3d99d24353b7eb07d5bdc6e386da8b2e233"
+    },
+    {
+      "path": "detailed_predictions/seed_42/eval_meta_m3_features_exp2_g2_hydrodynamics_Fold_2.parquet",
+      "bytes": 61302914,
+      "sha256": "7b7b35e5c375d9c84253feef9d3becd72c239d82bf52453b7a418f784330263c"
+    },
+    {
+      "path": "detailed_predictions/seed_42/eval_meta_m3_features_exp2_g2_hydrodynamics_Fold_3.parquet",
+      "bytes": 59126968,
+      "sha256": "1af60b9e24a734f0add1f7052619e6a99a8df88e0c67bcf75c7d4c5108442010"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m2_impute_v4_full_combined_Fold_1_Bi-LSTM.parquet",
+      "bytes": 54022700,
+      "sha256": "ee7bf705b8887044ad13c3818b8ba329157d1a3e8548bf0f0dff1902cbee5a4c"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m2_impute_v4_full_combined_Fold_1_PatchTST.parquet",
+      "bytes": 51469233,
+      "sha256": "2e0b22e9e93758b08ef11d0c443441aa46654d68fa211b08dc6412dc382162fb"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m2_impute_v4_full_combined_Fold_1_ST-GNN.parquet",
+      "bytes": 53404110,
+      "sha256": "e481d2d70b185504c5b02743439a6f52a11823c7d290be490999f6d1d4c9cc1e"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m2_impute_v4_full_combined_Fold_1_TFT.parquet",
+      "bytes": 54321552,
+      "sha256": "ab053697e175b6ed28a5128852d9103334055799282e276422074308eba9bd8b"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m2_impute_v4_full_combined_Fold_2_Bi-LSTM.parquet",
+      "bytes": 57523861,
+      "sha256": "23043ad3b398001f4a84ddf4176f0cd01075f15ddd6e4f916473f12cda68f27a"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m2_impute_v4_full_combined_Fold_2_PatchTST.parquet",
+      "bytes": 56769103,
+      "sha256": "911581110d1e586023c9fe531b81d51da81daf55a85849807bb8894596d413d0"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m2_impute_v4_full_combined_Fold_2_ST-GNN.parquet",
+      "bytes": 56764703,
+      "sha256": "aee0014ed2e07826827bb47f426a70c2a3ab8f44b01bb8fcb39bed19b14e223c"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m2_impute_v4_full_combined_Fold_2_TFT.parquet",
+      "bytes": 56424931,
+      "sha256": "12f3713c3ab594017695db44d9f1ff6418c727694b6cfddcdd00c693029c5026"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m2_impute_v4_full_combined_Fold_3_Bi-LSTM.parquet",
+      "bytes": 54271056,
+      "sha256": "994a9cf734651e6fb609de822272924a8aea92e635025c98fa49cc47e5fa9f5a"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m2_impute_v4_full_combined_Fold_3_PatchTST.parquet",
+      "bytes": 53158424,
+      "sha256": "a5a0af3a9b1df73387059cebe3a48476b2a46017d4db1f3542a273ba89611a89"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m2_impute_v4_full_combined_Fold_3_ST-GNN.parquet",
+      "bytes": 52855716,
+      "sha256": "5ac7478d520c972732269b2b63144c74907671b1dd1cbfc47f0892ae61e9d2c8"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m2_impute_v4_full_combined_Fold_3_TFT.parquet",
+      "bytes": 52778007,
+      "sha256": "de61276172ed02b3d23c4b3bb22f91c89c7068870df31a8c7a47c06fe120a33f"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m3_features_exp1_g1_berth_Fold_1_Bi-LSTM.parquet",
+      "bytes": 54993618,
+      "sha256": "6d797707eb4297e6bf42b2920cb353d4241981bf96e129ae85d7b2f6c83ea6a0"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m3_features_exp1_g1_berth_Fold_1_PatchTST.parquet",
+      "bytes": 53363581,
+      "sha256": "9ebae9032a0e31f0569fa9d8f0038b7eb35f5351c25fec52f43f2b3d519f8263"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m3_features_exp1_g1_berth_Fold_1_ST-GNN.parquet",
+      "bytes": 53838242,
+      "sha256": "ccb8ef3f00bd278688cd72f5603a1f8c38ebeb5e37e3a0033a7e1258eb21be2a"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m3_features_exp1_g1_berth_Fold_1_TFT.parquet",
+      "bytes": 54509231,
+      "sha256": "7570e76b11424e6f0ff88d947a48bde450b0a850dad53b6198ada05ab7ceef63"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m3_features_exp1_g1_berth_Fold_2_Bi-LSTM.parquet",
+      "bytes": 57011283,
+      "sha256": "37252e352c465e4d3b0c39cc1a103ddc6dc38ef1171850e71e058559e0a0ce7e"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m3_features_exp1_g1_berth_Fold_2_PatchTST.parquet",
+      "bytes": 58205053,
+      "sha256": "e53edd39dfd4b589f7530dd8d010a27af33ed59c7953a27296ee2d4e36d62f49"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m3_features_exp1_g1_berth_Fold_2_ST-GNN.parquet",
+      "bytes": 57353275,
+      "sha256": "0d1fbc3c191aaadfb6391334cf2bd1fad56816b6a80b14de53a0751a84bd4b4d"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m3_features_exp1_g1_berth_Fold_2_TFT.parquet",
+      "bytes": 56787721,
+      "sha256": "2077cb90ccb0009e2fde55aafb7cfba5345197afc2b09809913feffa00024ff5"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m3_features_exp1_g1_berth_Fold_3_Bi-LSTM.parquet",
+      "bytes": 53722094,
+      "sha256": "27abf464f359f40733b7710d17bb7a93c54ca5f06503a9401cb51e8e1c0b2622"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m3_features_exp1_g1_berth_Fold_3_PatchTST.parquet",
+      "bytes": 53466641,
+      "sha256": "0bb5d3b247c8a18c0893a80b4455b9b3f722039ae7606afce899a38c34c36727"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m3_features_exp1_g1_berth_Fold_3_ST-GNN.parquet",
+      "bytes": 53316121,
+      "sha256": "ae008671041407ad3b97136303c6782d45144de989b1637938219effe8b93e8c"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m3_features_exp1_g1_berth_Fold_3_TFT.parquet",
+      "bytes": 53623611,
+      "sha256": "cca7a115d3cc7a110b51e70d5ab6efea8ffa5f71f3045c32fa31fa727390cafc"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m3_features_exp2_g2_hydrodynamics_Fold_1_Bi-LSTM.parquet",
+      "bytes": 53523159,
+      "sha256": "19f5a71269509cf3fef41966c33478bef496e4608914d51e33eab6bce8d8b7ba"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m3_features_exp2_g2_hydrodynamics_Fold_1_PatchTST.parquet",
+      "bytes": 53349492,
+      "sha256": "86b183bd677d4bee270a9e031bc16955b678de558f09711409a2b41d4838048c"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m3_features_exp2_g2_hydrodynamics_Fold_1_ST-GNN.parquet",
+      "bytes": 53892993,
+      "sha256": "7406599eaf226b4cd32cbb80e427aa38250b25bd39f3ed75d3037f260cf72b32"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m3_features_exp2_g2_hydrodynamics_Fold_1_TFT.parquet",
+      "bytes": 53690882,
+      "sha256": "c0560ec852ed520d304d36c00e3d99e5bcfdd6eca573fd05cdc549f2d2797069"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m3_features_exp2_g2_hydrodynamics_Fold_2_Bi-LSTM.parquet",
+      "bytes": 57789716,
+      "sha256": "53594ec875c84afc195107cb86b520d81c69cbfe2f371c32bdabbae199ba5eb1"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m3_features_exp2_g2_hydrodynamics_Fold_2_PatchTST.parquet",
+      "bytes": 56680017,
+      "sha256": "934979ef7a8d948202b1177326731833b274a2596df43895590892181d119e0c"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m3_features_exp2_g2_hydrodynamics_Fold_2_ST-GNN.parquet",
+      "bytes": 55998878,
+      "sha256": "c74cf38e652608dc9bae047214d6f187b0ae53ef69334e60d33c9a31be90e328"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m3_features_exp2_g2_hydrodynamics_Fold_2_TFT.parquet",
+      "bytes": 56778486,
+      "sha256": "a28f3ac56c1b6f68a5133f58ee2ac2f0fdbe7425e34560317cc923f0edde814e"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m3_features_exp2_g2_hydrodynamics_Fold_3_Bi-LSTM.parquet",
+      "bytes": 52786891,
+      "sha256": "f8fbdea74c207734d5ef0ddb8a86518d0deb9dbb3bc18559b38ad07db6356778"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m3_features_exp2_g2_hydrodynamics_Fold_3_PatchTST.parquet",
+      "bytes": 53915456,
+      "sha256": "61921d990cf2161aee6f5cdcb05351a967f28246fb9ecbee8e60b84ff38b5f29"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m3_features_exp2_g2_hydrodynamics_Fold_3_ST-GNN.parquet",
+      "bytes": 52395457,
+      "sha256": "5cc46cb40b9390167c28572bdbeec39545947ebc72ee87f4446f7d1187dfcb70"
+    },
+    {
+      "path": "detailed_predictions/seed_42/m3_features_exp2_g2_hydrodynamics_Fold_3_TFT.parquet",
+      "bytes": 53292141,
+      "sha256": "c65814ecee8f5f14f0caf75f2d12ff53aa8673bd276f57eae4a9d11809cbbcb8"
+    },
+    {
+      "path": "detailed_predictions/seed_999/eval_meta_m2_impute_v4_full_combined_Fold_1.parquet",
+      "bytes": 60764911,
+      "sha256": "906e4e330052dbf648eab8aceca0d61b5ff95f0324a87099a2ae29c85f95f6da"
+    },
+    {
+      "path": "detailed_predictions/seed_999/eval_meta_m2_impute_v4_full_combined_Fold_2.parquet",
+      "bytes": 57291443,
+      "sha256": "aac411e385cffa8a4afc5b9ce3411f49f158eed17454e7dcf5ba2c5889ccb8c0"
+    },
+    {
+      "path": "detailed_predictions/seed_999/eval_meta_m2_impute_v4_full_combined_Fold_3.parquet",
+      "bytes": 58613318,
+      "sha256": "ec743779adb4ac53f5ec347e18d784770f9c8df7c4bbab025b35ff9e37ad88f2"
+    },
+    {
+      "path": "detailed_predictions/seed_999/eval_meta_m3_features_exp1_g1_berth_Fold_1.parquet",
+      "bytes": 60764911,
+      "sha256": "906e4e330052dbf648eab8aceca0d61b5ff95f0324a87099a2ae29c85f95f6da"
+    },
+    {
+      "path": "detailed_predictions/seed_999/eval_meta_m3_features_exp1_g1_berth_Fold_2.parquet",
+      "bytes": 57291443,
+      "sha256": "aac411e385cffa8a4afc5b9ce3411f49f158eed17454e7dcf5ba2c5889ccb8c0"
+    },
+    {
+      "path": "detailed_predictions/seed_999/eval_meta_m3_features_exp1_g1_berth_Fold_3.parquet",
+      "bytes": 58613318,
+      "sha256": "ec743779adb4ac53f5ec347e18d784770f9c8df7c4bbab025b35ff9e37ad88f2"
+    },
+    {
+      "path": "detailed_predictions/seed_999/eval_meta_m3_features_exp2_g2_hydrodynamics_Fold_1.parquet",
+      "bytes": 60764911,
+      "sha256": "906e4e330052dbf648eab8aceca0d61b5ff95f0324a87099a2ae29c85f95f6da"
+    },
+    {
+      "path": "detailed_predictions/seed_999/eval_meta_m3_features_exp2_g2_hydrodynamics_Fold_2.parquet",
+      "bytes": 57291443,
+      "sha256": "aac411e385cffa8a4afc5b9ce3411f49f158eed17454e7dcf5ba2c5889ccb8c0"
+    },
+    {
+      "path": "detailed_predictions/seed_999/eval_meta_m3_features_exp2_g2_hydrodynamics_Fold_3.parquet",
+      "bytes": 58613318,
+      "sha256": "ec743779adb4ac53f5ec347e18d784770f9c8df7c4bbab025b35ff9e37ad88f2"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m2_impute_v4_full_combined_Fold_1_Bi-LSTM.parquet",
+      "bytes": 56073750,
+      "sha256": "81709acb2adc4494e0b2e17ef01c932586e5c247732cee396b9d429bcf6f8b82"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m2_impute_v4_full_combined_Fold_1_PatchTST.parquet",
+      "bytes": 55178437,
+      "sha256": "70c34c25128e0ff2092a1dca15bfd4e7f16503633f871be1bdaeb498d2814f29"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m2_impute_v4_full_combined_Fold_1_ST-GNN.parquet",
+      "bytes": 55622331,
+      "sha256": "180cb2a3a5dd9bab37a3335434fe0656454c416e5ad490df699f8fa882200337"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m2_impute_v4_full_combined_Fold_1_TFT.parquet",
+      "bytes": 55147839,
+      "sha256": "c65535067b25c5f514cb7bee6eec66fdbadb715b7254c684a49536756734c3d0"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m2_impute_v4_full_combined_Fold_2_Bi-LSTM.parquet",
+      "bytes": 51060657,
+      "sha256": "6a1f9660c5f46170bd272b7b0bfc9e134a475e17df9047e279efba9abf9ba345"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m2_impute_v4_full_combined_Fold_2_PatchTST.parquet",
+      "bytes": 52274441,
+      "sha256": "409a5f8174e922df4751d965779136d32f4362bcb4a999299ca023a4e406276e"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m2_impute_v4_full_combined_Fold_2_ST-GNN.parquet",
+      "bytes": 50852199,
+      "sha256": "3bc769b3f3e99ff5912abb7f5ea50209160bedc7402f0a109a905e39b02e94c4"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m2_impute_v4_full_combined_Fold_2_TFT.parquet",
+      "bytes": 51186587,
+      "sha256": "f115e6733a2e9c11d2bf8438188056a04925c8afc7aea9d47f1107058ad23ec9"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m2_impute_v4_full_combined_Fold_3_Bi-LSTM.parquet",
+      "bytes": 53827144,
+      "sha256": "a4d37999474958e3a3b803ddebcd2d683d8ad88bfd1cc5cea9525d6f473a7ae2"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m2_impute_v4_full_combined_Fold_3_PatchTST.parquet",
+      "bytes": 53856735,
+      "sha256": "ace736934dfbf6932b96aef0f621b7908c8721f9896c5708a517d1a1e975538a"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m2_impute_v4_full_combined_Fold_3_ST-GNN.parquet",
+      "bytes": 51884897,
+      "sha256": "c30027cc4444b20b8492f399801696e041daca83ad87d08b30e94ec144dd40a9"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m2_impute_v4_full_combined_Fold_3_TFT.parquet",
+      "bytes": 52871482,
+      "sha256": "82fe09f6d4fe7df113edf1e5ca8229cec455d9980898d79702971459412da2cb"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m3_features_exp1_g1_berth_Fold_1_Bi-LSTM.parquet",
+      "bytes": 55295997,
+      "sha256": "2532596df5a54d26012d2b71999c932db3954e236bb9876ba3e90be4563ced52"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m3_features_exp1_g1_berth_Fold_1_PatchTST.parquet",
+      "bytes": 54915438,
+      "sha256": "c956736f257531750aaa92f240b4a267794e6813ed730c0551148ab114bae844"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m3_features_exp1_g1_berth_Fold_1_ST-GNN.parquet",
+      "bytes": 56116557,
+      "sha256": "a8d97ea367e4a44561fa04f32943b8e7be3b472201b2a31c38af8a64bc461e75"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m3_features_exp1_g1_berth_Fold_1_TFT.parquet",
+      "bytes": 55650972,
+      "sha256": "4156378fbbd22396f3bd31750913784ee112b253568c422953ea8dcfbf46263e"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m3_features_exp1_g1_berth_Fold_2_Bi-LSTM.parquet",
+      "bytes": 52104474,
+      "sha256": "be17ffce802e2b401996f12e99dab978292fc0dbd32d18db22eea5d850624f80"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m3_features_exp1_g1_berth_Fold_2_PatchTST.parquet",
+      "bytes": 50988742,
+      "sha256": "794869ca77b042dc0905580db12b7e64777415832657f5f3b09986fbd6f14a91"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m3_features_exp1_g1_berth_Fold_2_ST-GNN.parquet",
+      "bytes": 51327249,
+      "sha256": "4a4eb08b1edcc715a0f4953f27b8f300c23e42ec78d904b928def78f031db3ec"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m3_features_exp1_g1_berth_Fold_2_TFT.parquet",
+      "bytes": 52423287,
+      "sha256": "e94ad563a83e039f526f3e8f11d19d04468ce48a86dc72074fbfee0f811939e5"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m3_features_exp1_g1_berth_Fold_3_Bi-LSTM.parquet",
+      "bytes": 53416388,
+      "sha256": "999b787d45d8c22d6d3f86fdb3ec81e597967e123847d6103fbcbb877b660892"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m3_features_exp1_g1_berth_Fold_3_PatchTST.parquet",
+      "bytes": 54985190,
+      "sha256": "7b74686f2a9741a496b00a823fa8fe5ee1a4b8e57255e9d56052a1099fb9d5b9"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m3_features_exp1_g1_berth_Fold_3_ST-GNN.parquet",
+      "bytes": 52099984,
+      "sha256": "04738e1a7ec143102f56b4aaf4dfaca2725ea5c96d2bb64771a5e1dd3689ab86"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m3_features_exp1_g1_berth_Fold_3_TFT.parquet",
+      "bytes": 53481419,
+      "sha256": "93d8680f5c97f3d23074504473bf983beb88386ae99063f3271d03162e4872d5"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m3_features_exp2_g2_hydrodynamics_Fold_1_Bi-LSTM.parquet",
+      "bytes": 54502072,
+      "sha256": "f8f861a21f4a5c5fc813b54394ebcee682ef2da151c40a2c25b06be4c9ddbb16"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m3_features_exp2_g2_hydrodynamics_Fold_1_PatchTST.parquet",
+      "bytes": 54157068,
+      "sha256": "a90c459d982f6073e8316e5e037fedeab2cd5a21f308d5f98a7ae9575e3ca106"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m3_features_exp2_g2_hydrodynamics_Fold_1_ST-GNN.parquet",
+      "bytes": 55259812,
+      "sha256": "a25bd2f625ec27af3bb4386639b82712e4dcd908680568dfc202beb10767fb5d"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m3_features_exp2_g2_hydrodynamics_Fold_1_TFT.parquet",
+      "bytes": 55189779,
+      "sha256": "023047220757143a7dcac23d4f56eb54ec63255ac6c06d1e90fb738fb6b91e27"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m3_features_exp2_g2_hydrodynamics_Fold_2_Bi-LSTM.parquet",
+      "bytes": 51529366,
+      "sha256": "3c764a7a18ea93d3e453ec00baf1eae0ac538bd4834c8ed9ac477fb022c704f5"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m3_features_exp2_g2_hydrodynamics_Fold_2_PatchTST.parquet",
+      "bytes": 51463216,
+      "sha256": "f475a447d79e62d5b944888959da08d4ee189baa0e572d9f3bfac6f873526db8"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m3_features_exp2_g2_hydrodynamics_Fold_2_ST-GNN.parquet",
+      "bytes": 51557408,
+      "sha256": "4757a122f0fba4a2505fe89ffc746384a73db7bb2618e8b8b0ddd6262c1867a0"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m3_features_exp2_g2_hydrodynamics_Fold_2_TFT.parquet",
+      "bytes": 51968469,
+      "sha256": "df4892529368da77babbe3ddadb478d2b403deb01f2be15801aa611111219a2e"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m3_features_exp2_g2_hydrodynamics_Fold_3_Bi-LSTM.parquet",
+      "bytes": 52634511,
+      "sha256": "fd4106148fb620b1b09f37c2812610edad641e45bf3e15bf0f3a4acc363af876"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m3_features_exp2_g2_hydrodynamics_Fold_3_PatchTST.parquet",
+      "bytes": 53415217,
+      "sha256": "9ff426008fd12adc8d11d4e32eb6d0e8d6f0c1931a2b287aeb2f4e0071889e61"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m3_features_exp2_g2_hydrodynamics_Fold_3_ST-GNN.parquet",
+      "bytes": 52328088,
+      "sha256": "56fdc969546003d1e688badee955923af9485f26053268fb800712ec95a83d0a"
+    },
+    {
+      "path": "detailed_predictions/seed_999/m3_features_exp2_g2_hydrodynamics_Fold_3_TFT.parquet",
+      "bytes": 52801192,
+      "sha256": "f17e03b1b22c95685d34304eaf6cf1b0789037a51a1d86ed2b8fbe2b03944717"
+    },
+    {
+      "path": "execution_flags/seed_100/m2_impute_v4_full_combined_Fold_1_Bi-LSTM.done",
+      "bytes": 62,
+      "sha256": "8ab1b30e712df40c8d92d80eb82e87a5cead1b90d9b4e66f6906940d9ccee199"
+    },
+    {
+      "path": "execution_flags/seed_100/m2_impute_v4_full_combined_Fold_1_PatchTST.done",
+      "bytes": 64,
+      "sha256": "a312a4228ad05a6b4d88f0da7b4739d70c8c562f88708a4a4b6f81cba4ac60bf"
+    },
+    {
+      "path": "execution_flags/seed_100/m2_impute_v4_full_combined_Fold_1_ST-GNN.done",
+      "bytes": 62,
+      "sha256": "e890020e6e2360dff4092e4a33aefd709837a9a6a7d7b12256be4e2ab3d0ba75"
+    },
+    {
+      "path": "execution_flags/seed_100/m2_impute_v4_full_combined_Fold_1_TFT.done",
+      "bytes": 59,
+      "sha256": "18d949c803c10900605e1439dcb254023d1111a35ad9b1053519be2eb2366732"
+    },
+    {
+      "path": "execution_flags/seed_100/m2_impute_v4_full_combined_Fold_2_Bi-LSTM.done",
+      "bytes": 63,
+      "sha256": "c22fe9e99a7bd90d1e609e562df68c3a582169f9142089bb7aac0e85772e3e66"
+    },
+    {
+      "path": "execution_flags/seed_100/m2_impute_v4_full_combined_Fold_2_PatchTST.done",
+      "bytes": 64,
+      "sha256": "7d635be642412a9dfd09410fbfb582453184478eb621c5fc9aa01d95456c23e2"
+    },
+    {
+      "path": "execution_flags/seed_100/m2_impute_v4_full_combined_Fold_2_ST-GNN.done",
+      "bytes": 61,
+      "sha256": "af7a8314761ad9114e244d47ac2dcba8374086c3e9d0db5689069941e336c414"
+    },
+    {
+      "path": "execution_flags/seed_100/m2_impute_v4_full_combined_Fold_2_TFT.done",
+      "bytes": 59,
+      "sha256": "b7c96e68effa1e80215482d90b12e94ca456122129df01d74b5c994c3876a25b"
+    },
+    {
+      "path": "execution_flags/seed_100/m2_impute_v4_full_combined_Fold_3_Bi-LSTM.done",
+      "bytes": 63,
+      "sha256": "4dd775f902d98b7ff686c1989417ff49b8a676b35b99b73b69a32a05a27b2afb"
+    },
+    {
+      "path": "execution_flags/seed_100/m2_impute_v4_full_combined_Fold_3_PatchTST.done",
+      "bytes": 64,
+      "sha256": "0355a935b0069d50ad97c8ab136c07569530dfdbee19f8c203d4ea1e4a8248f6"
+    },
+    {
+      "path": "execution_flags/seed_100/m2_impute_v4_full_combined_Fold_3_ST-GNN.done",
+      "bytes": 62,
+      "sha256": "35ea890ddde1d1492e92ebae1b03cfed04789088067c627ff2ba5a640c25ce11"
+    },
+    {
+      "path": "execution_flags/seed_100/m2_impute_v4_full_combined_Fold_3_TFT.done",
+      "bytes": 59,
+      "sha256": "7b4ca7cf084ba3ee0850710cb286e031b0ac568f2b7eab8f0fa46668023b83f2"
+    },
+    {
+      "path": "execution_flags/seed_100/m3_features_exp1_g1_berth_Fold_1_Bi-LSTM.done",
+      "bytes": 62,
+      "sha256": "6e231dbb11242326e3b3781ede242839457f0bc610b6dd586147148885aa37db"
+    },
+    {
+      "path": "execution_flags/seed_100/m3_features_exp1_g1_berth_Fold_1_PatchTST.done",
+      "bytes": 63,
+      "sha256": "481dcc976bfae4ff6e7abc2853526d5b7a05e0bfc8d4addefd434a93cd457bb4"
+    },
+    {
+      "path": "execution_flags/seed_100/m3_features_exp1_g1_berth_Fold_1_ST-GNN.done",
+      "bytes": 61,
+      "sha256": "49dd71dfb042392691a962b23a26df5083bf70b0f92d7d0ecccd25940a955bd1"
+    },
+    {
+      "path": "execution_flags/seed_100/m3_features_exp1_g1_berth_Fold_1_TFT.done",
+      "bytes": 58,
+      "sha256": "0048a29d8525cbce27aa0df8219905796045c774ba4c3fa32635bdb717b28fb2"
+    },
+    {
+      "path": "execution_flags/seed_100/m3_features_exp1_g1_berth_Fold_2_Bi-LSTM.done",
+      "bytes": 61,
+      "sha256": "417ff53c7a0614ed20016366df5c83d95767d70bf7596687081d5a4db9cede33"
+    },
+    {
+      "path": "execution_flags/seed_100/m3_features_exp1_g1_berth_Fold_2_PatchTST.done",
+      "bytes": 63,
+      "sha256": "571fba82855326c41426dc71db71ddc883dc47c1522b25b99d4fdc75cdb2c1d1"
+    },
+    {
+      "path": "execution_flags/seed_100/m3_features_exp1_g1_berth_Fold_2_ST-GNN.done",
+      "bytes": 61,
+      "sha256": "e207a348c51de9cbc2102a7834aea03ad9498def8264cbd86cf6d11244e68601"
+    },
+    {
+      "path": "execution_flags/seed_100/m3_features_exp1_g1_berth_Fold_2_TFT.done",
+      "bytes": 58,
+      "sha256": "1f497eb672a42ae043a72aff0ebe3668a87fd3e9d146a177f55f030eb2f27838"
+    },
+    {
+      "path": "execution_flags/seed_100/m3_features_exp1_g1_berth_Fold_3_Bi-LSTM.done",
+      "bytes": 62,
+      "sha256": "2a2bcd4fd8484c9af1443c36dc71892235e28ab132a5b9757003bec5cb0d503d"
+    },
+    {
+      "path": "execution_flags/seed_100/m3_features_exp1_g1_berth_Fold_3_PatchTST.done",
+      "bytes": 63,
+      "sha256": "0cde1d2a6aa66d64a322c230a5020cd0135faa739aef85eaaacac51c0489a8eb"
+    },
+    {
+      "path": "execution_flags/seed_100/m3_features_exp1_g1_berth_Fold_3_ST-GNN.done",
+      "bytes": 61,
+      "sha256": "408d0f225f613bbe3593de3e61c11b902e5fe71f8dd1f8b0620446b9249c52c6"
+    },
+    {
+      "path": "execution_flags/seed_100/m3_features_exp1_g1_berth_Fold_3_TFT.done",
+      "bytes": 57,
+      "sha256": "76ab7e5c0f24fc94452f9a96ebc1136ded484932bd4007f87c65ec926fc10cf0"
+    },
+    {
+      "path": "execution_flags/seed_100/m3_features_exp2_g2_hydrodynamics_Fold_1_Bi-LSTM.done",
+      "bytes": 70,
+      "sha256": "2d4ae765c25b78ef9e84f070d9270d58af6fb0e5eb15f339c1125d7f5c434d83"
+    },
+    {
+      "path": "execution_flags/seed_100/m3_features_exp2_g2_hydrodynamics_Fold_1_PatchTST.done",
+      "bytes": 71,
+      "sha256": "d8667215d18abe51d7076e1558da912f50323d1c7e9efe2e055becee224ed832"
+    },
+    {
+      "path": "execution_flags/seed_100/m3_features_exp2_g2_hydrodynamics_Fold_1_ST-GNN.done",
+      "bytes": 69,
+      "sha256": "7e8b72fff53bed501d9246e197e951edb48a0533901bbeb403d9dbc191993bf5"
+    },
+    {
+      "path": "execution_flags/seed_100/m3_features_exp2_g2_hydrodynamics_Fold_1_TFT.done",
+      "bytes": 65,
+      "sha256": "4dc2d8de61ed48b33d6c2c456321294369f1c66f3b01d3c3f76224d4114053a0"
+    },
+    {
+      "path": "execution_flags/seed_100/m3_features_exp2_g2_hydrodynamics_Fold_2_Bi-LSTM.done",
+      "bytes": 70,
+      "sha256": "08a998078377151210e517c53f99deed9f64380e704358d9b570b847558c9814"
+    },
+    {
+      "path": "execution_flags/seed_100/m3_features_exp2_g2_hydrodynamics_Fold_2_PatchTST.done",
+      "bytes": 71,
+      "sha256": "64a76984fd675b9e2bdd091d8f90c5d51cedededee9b8ffb8557beacc0e315f8"
+    },
+    {
+      "path": "execution_flags/seed_100/m3_features_exp2_g2_hydrodynamics_Fold_2_ST-GNN.done",
+      "bytes": 69,
+      "sha256": "ebb05af1472f02bd98bb004c1dfce4658bd6539851d1b14dab0ece61e8cf8e4d"
+    },
+    {
+      "path": "execution_flags/seed_100/m3_features_exp2_g2_hydrodynamics_Fold_2_TFT.done",
+      "bytes": 66,
+      "sha256": "30dce3122d7a00f0247195dd74f9a7ddde5b5d39ae938f93e83f30e2787e72a1"
+    },
+    {
+      "path": "execution_flags/seed_100/m3_features_exp2_g2_hydrodynamics_Fold_3_Bi-LSTM.done",
+      "bytes": 70,
+      "sha256": "4f639740c0bb5a9410e94a86817fcc03606ae369fb64376f28cb01eeec69c92e"
+    },
+    {
+      "path": "execution_flags/seed_100/m3_features_exp2_g2_hydrodynamics_Fold_3_PatchTST.done",
+      "bytes": 71,
+      "sha256": "bebe73e8818a0425d0e908d5b8c7a58fe72b5f2bf76f7bb021996187700b7b08"
+    },
+    {
+      "path": "execution_flags/seed_100/m3_features_exp2_g2_hydrodynamics_Fold_3_ST-GNN.done",
+      "bytes": 69,
+      "sha256": "9cc79ae40236131dbeac48e7b55bedf7cdd0933e99165e5e4bdcf311acdcd509"
+    },
+    {
+      "path": "execution_flags/seed_100/m3_features_exp2_g2_hydrodynamics_Fold_3_TFT.done",
+      "bytes": 66,
+      "sha256": "98c9b29181f1d107903038895f422a0e71833931564b318da551c6d9e5451f86"
+    },
+    {
+      "path": "execution_flags/seed_42/m2_impute_v4_full_combined_Fold_1_Bi-LSTM.done",
+      "bytes": 62,
+      "sha256": "0f5b73397d1c8e9d3e7f254e6b78ea852d4643d78840d272759a38702fda157a"
+    },
+    {
+      "path": "execution_flags/seed_42/m2_impute_v4_full_combined_Fold_1_PatchTST.done",
+      "bytes": 63,
+      "sha256": "9def0936dc4cf22cf0c482c470ad2a7a51b450a3adfacf7f10250aee84bf3874"
+    },
+    {
+      "path": "execution_flags/seed_42/m2_impute_v4_full_combined_Fold_1_ST-GNN.done",
+      "bytes": 61,
+      "sha256": "dabef869eb6177997ff3d793fdb329a8adacdaf0b7a0d0852a2ace8a39f5d2a1"
+    },
+    {
+      "path": "execution_flags/seed_42/m2_impute_v4_full_combined_Fold_1_TFT.done",
+      "bytes": 58,
+      "sha256": "588ea8d9b1e033498ff4c2cf7240091d680425a7950904fc8f1aba6282a7e313"
+    },
+    {
+      "path": "execution_flags/seed_42/m2_impute_v4_full_combined_Fold_2_Bi-LSTM.done",
+      "bytes": 62,
+      "sha256": "941d248503105134d463aeb96ac306a2201ef91a7b3ba4bf33c761478714c553"
+    },
+    {
+      "path": "execution_flags/seed_42/m2_impute_v4_full_combined_Fold_2_PatchTST.done",
+      "bytes": 63,
+      "sha256": "87495b94161b8a4ea36b99ae2f334329eb446c47922edd6551ac629648a2aa6b"
+    },
+    {
+      "path": "execution_flags/seed_42/m2_impute_v4_full_combined_Fold_2_ST-GNN.done",
+      "bytes": 61,
+      "sha256": "d3630e4ecdb3c7efd4c5729e246a117c4ce6af46d83607a011b3eace900d271b"
+    },
+    {
+      "path": "execution_flags/seed_42/m2_impute_v4_full_combined_Fold_2_TFT.done",
+      "bytes": 58,
+      "sha256": "ccc53862075e5ea5f62f0a4ffd152ac0f10636c9499fe14d50821817c9bf8f01"
+    },
+    {
+      "path": "execution_flags/seed_42/m2_impute_v4_full_combined_Fold_3_Bi-LSTM.done",
+      "bytes": 62,
+      "sha256": "25edb41795ac7c036d99f17e569cb749c8fa4e0b2c683c6860ea9c8e5f9596bd"
+    },
+    {
+      "path": "execution_flags/seed_42/m2_impute_v4_full_combined_Fold_3_PatchTST.done",
+      "bytes": 63,
+      "sha256": "2aeb314cb20d63aea6942a26ceba5646722b6598c30d6edab71645713f1cfd58"
+    },
+    {
+      "path": "execution_flags/seed_42/m2_impute_v4_full_combined_Fold_3_ST-GNN.done",
+      "bytes": 61,
+      "sha256": "d15aa7bd08f76e55c4f5533681dee14b1f114aead3897a3f0913d59b57ce4bd0"
+    },
+    {
+      "path": "execution_flags/seed_42/m2_impute_v4_full_combined_Fold_3_TFT.done",
+      "bytes": 58,
+      "sha256": "7400479c8699c08c5a5d643f34229966a5d697425d342a35e7fac66e0afb4291"
+    },
+    {
+      "path": "execution_flags/seed_42/m3_features_exp1_g1_berth_Fold_1_Bi-LSTM.done",
+      "bytes": 61,
+      "sha256": "5b8c81982645a8711572fd6ad56441f4873f024ac563ceb5425fa6ebc2c8dd8b"
+    },
+    {
+      "path": "execution_flags/seed_42/m3_features_exp1_g1_berth_Fold_1_PatchTST.done",
+      "bytes": 62,
+      "sha256": "d1ecfc47395bcc195d189ea2c442d953aad736d864bbb49cf7c3ece1316da025"
+    },
+    {
+      "path": "execution_flags/seed_42/m3_features_exp1_g1_berth_Fold_1_ST-GNN.done",
+      "bytes": 60,
+      "sha256": "7b7decc0f83ad2f8cc670e76a766447d296a6d76a25a097d5ec8cff159fc4416"
+    },
+    {
+      "path": "execution_flags/seed_42/m3_features_exp1_g1_berth_Fold_1_TFT.done",
+      "bytes": 57,
+      "sha256": "acbb4caa6715e2e8d15d84560ab50c27cdb724ca7bd2a60cbb3edf00220daaea"
+    },
+    {
+      "path": "execution_flags/seed_42/m3_features_exp1_g1_berth_Fold_2_Bi-LSTM.done",
+      "bytes": 61,
+      "sha256": "7eb48a0595457ff2cb88223ca466fc4a7cc27b9207f43bd97735d320e8155d01"
+    },
+    {
+      "path": "execution_flags/seed_42/m3_features_exp1_g1_berth_Fold_2_PatchTST.done",
+      "bytes": 62,
+      "sha256": "a75c838a92c55264110b257c5839bd0865356738911bcd58fc57dadfc7448da2"
+    },
+    {
+      "path": "execution_flags/seed_42/m3_features_exp1_g1_berth_Fold_2_ST-GNN.done",
+      "bytes": 60,
+      "sha256": "c9b67eba990ad431e89ea311ccfef05bd7a68960e6355352e3ff06c638b0e35a"
+    },
+    {
+      "path": "execution_flags/seed_42/m3_features_exp1_g1_berth_Fold_2_TFT.done",
+      "bytes": 57,
+      "sha256": "eb2d412b9dc34998d7b2ba8741a5fd1e3332edf15ed5dcd31b5746c32c0d972f"
+    },
+    {
+      "path": "execution_flags/seed_42/m3_features_exp1_g1_berth_Fold_3_Bi-LSTM.done",
+      "bytes": 60,
+      "sha256": "448331f1065647609e22f15603aa9b75ee0fee9c46ae2bdf4cd503454c33a092"
+    },
+    {
+      "path": "execution_flags/seed_42/m3_features_exp1_g1_berth_Fold_3_PatchTST.done",
+      "bytes": 62,
+      "sha256": "821a9ada8f3f6875fdbddc27795fca61852ab3d58e0578724240fb1c1d5d561c"
+    },
+    {
+      "path": "execution_flags/seed_42/m3_features_exp1_g1_berth_Fold_3_ST-GNN.done",
+      "bytes": 60,
+      "sha256": "83f962207528f36a775b1172378dd62ea02e114079bfa9ad40ab1971892c0a69"
+    },
+    {
+      "path": "execution_flags/seed_42/m3_features_exp1_g1_berth_Fold_3_TFT.done",
+      "bytes": 57,
+      "sha256": "6cacac6fed05d5e3c81a5ef4d061a6250d99fe24bacbc0ef6d707c0f313d2a87"
+    },
+    {
+      "path": "execution_flags/seed_42/m3_features_exp2_g2_hydrodynamics_Fold_1_Bi-LSTM.done",
+      "bytes": 69,
+      "sha256": "47ecdf9530319baa971ac214899f86520b776f012c6b57064386545c0f3a9116"
+    },
+    {
+      "path": "execution_flags/seed_42/m3_features_exp2_g2_hydrodynamics_Fold_1_PatchTST.done",
+      "bytes": 70,
+      "sha256": "1062c32c8208f65ee6075a71667b2fc4fc86a0af250f2535593f22f4f4bcd5f6"
+    },
+    {
+      "path": "execution_flags/seed_42/m3_features_exp2_g2_hydrodynamics_Fold_1_ST-GNN.done",
+      "bytes": 68,
+      "sha256": "1ff0cfb39156529a0475f3b87fc619ca02bedc8babaa2d8d3807508a12363f3d"
+    },
+    {
+      "path": "execution_flags/seed_42/m3_features_exp2_g2_hydrodynamics_Fold_1_TFT.done",
+      "bytes": 65,
+      "sha256": "58abd64e8728e714c805fd663861bdc17f57c2dee1a89b78cff14670627694c5"
+    },
+    {
+      "path": "execution_flags/seed_42/m3_features_exp2_g2_hydrodynamics_Fold_2_Bi-LSTM.done",
+      "bytes": 69,
+      "sha256": "a538bf2cf9a78f0a8b048277b8356d7b4ab384d26bfac84dead8f7286de0591f"
+    },
+    {
+      "path": "execution_flags/seed_42/m3_features_exp2_g2_hydrodynamics_Fold_2_PatchTST.done",
+      "bytes": 70,
+      "sha256": "04a50058c4a44ac90bce56adddbdb49f71cea81d85d7e6a2c6f05d856bdadceb"
+    },
+    {
+      "path": "execution_flags/seed_42/m3_features_exp2_g2_hydrodynamics_Fold_2_ST-GNN.done",
+      "bytes": 68,
+      "sha256": "771aef7de8ff2ca128edf371bfbdfbd7a0f8131c2e6c5076cfe0f6884a375b62"
+    },
+    {
+      "path": "execution_flags/seed_42/m3_features_exp2_g2_hydrodynamics_Fold_2_TFT.done",
+      "bytes": 65,
+      "sha256": "97397e5280dc52731cb98e7bfd29c1d87251fa726c80deb4ebe17dfab4b2fdd1"
+    },
+    {
+      "path": "execution_flags/seed_42/m3_features_exp2_g2_hydrodynamics_Fold_3_Bi-LSTM.done",
+      "bytes": 69,
+      "sha256": "5b5e4566cbdd4ecfdb6b3e8140d7b12c5f854b87af0f080eb8e98de662c30ba6"
+    },
+    {
+      "path": "execution_flags/seed_42/m3_features_exp2_g2_hydrodynamics_Fold_3_PatchTST.done",
+      "bytes": 70,
+      "sha256": "c53ceabd0e4bc4dd9b990b0d30b45ca0d580f2bf0e46377e424f6aaf28fec246"
+    },
+    {
+      "path": "execution_flags/seed_42/m3_features_exp2_g2_hydrodynamics_Fold_3_ST-GNN.done",
+      "bytes": 68,
+      "sha256": "1cee37f2882f749514e455a021548c1a465ffa6d573787d054c1a3f69ef9d375"
+    },
+    {
+      "path": "execution_flags/seed_42/m3_features_exp2_g2_hydrodynamics_Fold_3_TFT.done",
+      "bytes": 65,
+      "sha256": "73b5d1e8418c3484ffc01a8254974368d5e5b8a9eb6badeff562e19bcd20f85e"
+    },
+    {
+      "path": "execution_flags/seed_999/m2_impute_v4_full_combined_Fold_1_Bi-LSTM.done",
+      "bytes": 63,
+      "sha256": "a6f767187c78396c06b8da93e00d8ee9768edaaa2b5ff6063917297467dec870"
+    },
+    {
+      "path": "execution_flags/seed_999/m2_impute_v4_full_combined_Fold_1_PatchTST.done",
+      "bytes": 64,
+      "sha256": "dea02a9154db8d2f037c109775412ead46d104b2eb2fcd6762f9646d6c29715c"
+    },
+    {
+      "path": "execution_flags/seed_999/m2_impute_v4_full_combined_Fold_1_ST-GNN.done",
+      "bytes": 62,
+      "sha256": "09a025c785a8092b7396b237cc7be583f89ce33d9055a03be8c595fc5bc4626c"
+    },
+    {
+      "path": "execution_flags/seed_999/m2_impute_v4_full_combined_Fold_1_TFT.done",
+      "bytes": 59,
+      "sha256": "ae47b7fdf29e998faacd8394f5e062ad876b4df78df67fc73a4c441d02e4cb5a"
+    },
+    {
+      "path": "execution_flags/seed_999/m2_impute_v4_full_combined_Fold_2_Bi-LSTM.done",
+      "bytes": 63,
+      "sha256": "486b8b69ebd54fd5ffae42ae4a0f120a22200151406c302c6131177624ed6e97"
+    },
+    {
+      "path": "execution_flags/seed_999/m2_impute_v4_full_combined_Fold_2_PatchTST.done",
+      "bytes": 64,
+      "sha256": "333c1d4a386de6a24732a2f9deceba1bab03d6345df604459590156f9bbc25d0"
+    },
+    {
+      "path": "execution_flags/seed_999/m2_impute_v4_full_combined_Fold_2_ST-GNN.done",
+      "bytes": 62,
+      "sha256": "98914d8e9ccaa6b5e6f3b4be4afe766f922faab2b95743bf3236b46e11f16f54"
+    },
+    {
+      "path": "execution_flags/seed_999/m2_impute_v4_full_combined_Fold_2_TFT.done",
+      "bytes": 59,
+      "sha256": "0de92c4f79ad40def90e1754fbb31e37b05634fdfd0a113a0bead943b05772ad"
+    },
+    {
+      "path": "execution_flags/seed_999/m2_impute_v4_full_combined_Fold_3_Bi-LSTM.done",
+      "bytes": 63,
+      "sha256": "b31a04ae8ec7c9c3ec4e4d03df057820938f5f21451bb32ca78b23d744967ea7"
+    },
+    {
+      "path": "execution_flags/seed_999/m2_impute_v4_full_combined_Fold_3_PatchTST.done",
+      "bytes": 64,
+      "sha256": "f906aed371ab888ee52967aea111fb3e1dd3faf74fb110329f4988bc5e429050"
+    },
+    {
+      "path": "execution_flags/seed_999/m2_impute_v4_full_combined_Fold_3_ST-GNN.done",
+      "bytes": 62,
+      "sha256": "547fc3bbe39793f3a6bdd2dd6cd8c0053f021b23b073406b136c7f869360509b"
+    },
+    {
+      "path": "execution_flags/seed_999/m2_impute_v4_full_combined_Fold_3_TFT.done",
+      "bytes": 59,
+      "sha256": "07b75f7605b1ae141df64a405cb219a2e244cfd2c9c6ed96a06c7548b137214e"
+    },
+    {
+      "path": "execution_flags/seed_999/m3_features_exp1_g1_berth_Fold_1_Bi-LSTM.done",
+      "bytes": 62,
+      "sha256": "8899d10715d09641c7f5daaa6952550e5df775126a0e70f6723ba3e0b9d92775"
+    },
+    {
+      "path": "execution_flags/seed_999/m3_features_exp1_g1_berth_Fold_1_PatchTST.done",
+      "bytes": 63,
+      "sha256": "6d82852bd23b0499363960ff494a3ba206983376965e098d0d041f55a74d150e"
+    },
+    {
+      "path": "execution_flags/seed_999/m3_features_exp1_g1_berth_Fold_1_ST-GNN.done",
+      "bytes": 61,
+      "sha256": "9bbb0b0da80ca56a26924af49246e2577cea4123e38087747595e53245f603e3"
+    },
+    {
+      "path": "execution_flags/seed_999/m3_features_exp1_g1_berth_Fold_1_TFT.done",
+      "bytes": 58,
+      "sha256": "92587f759064ce955017afd541004c5c75b05c8b0cafe7a7581452314cf048ff"
+    },
+    {
+      "path": "execution_flags/seed_999/m3_features_exp1_g1_berth_Fold_2_Bi-LSTM.done",
+      "bytes": 62,
+      "sha256": "db57abc04e0fea23dbbcf2ab77286401ab56d31dfd5bce1f0e809daa89fed140"
+    },
+    {
+      "path": "execution_flags/seed_999/m3_features_exp1_g1_berth_Fold_2_PatchTST.done",
+      "bytes": 63,
+      "sha256": "244b1164c40e1b86efee0ddf1d90806bcb12e3af3f8e19712d7aee0189d56639"
+    },
+    {
+      "path": "execution_flags/seed_999/m3_features_exp1_g1_berth_Fold_2_ST-GNN.done",
+      "bytes": 61,
+      "sha256": "ca711694532cb0d30daa1ffe4aa96682fdbe4cb3eb1e86820b1420689f71a485"
+    },
+    {
+      "path": "execution_flags/seed_999/m3_features_exp1_g1_berth_Fold_2_TFT.done",
+      "bytes": 58,
+      "sha256": "024adca5d826bd82d2aa25adffc0e9bb47e6eee32853334cc0c2dcdacf536074"
+    },
+    {
+      "path": "execution_flags/seed_999/m3_features_exp1_g1_berth_Fold_3_Bi-LSTM.done",
+      "bytes": 62,
+      "sha256": "55ed5997120f46d9388b740c7a83141d433853f5584b64a183b4727b2c9dbe7a"
+    },
+    {
+      "path": "execution_flags/seed_999/m3_features_exp1_g1_berth_Fold_3_PatchTST.done",
+      "bytes": 63,
+      "sha256": "c256113767aa65a8d6ef496b8f281eba64e7e4c37bec8163d32e87d8c912537e"
+    },
+    {
+      "path": "execution_flags/seed_999/m3_features_exp1_g1_berth_Fold_3_ST-GNN.done",
+      "bytes": 60,
+      "sha256": "38804bc257f058fec3c279e6018137d28464b29802b95578bc96d11cdd7f79d4"
+    },
+    {
+      "path": "execution_flags/seed_999/m3_features_exp1_g1_berth_Fold_3_TFT.done",
+      "bytes": 58,
+      "sha256": "d5bbedba447765a06501a99cd16f3cf2b3e48240ef0a30d093722a90669f0457"
+    },
+    {
+      "path": "execution_flags/seed_999/m3_features_exp2_g2_hydrodynamics_Fold_1_Bi-LSTM.done",
+      "bytes": 70,
+      "sha256": "1b9a92d697bee335a338d402320e7402f317d1f0ab48bb5711ccaea88ff8c4b7"
+    },
+    {
+      "path": "execution_flags/seed_999/m3_features_exp2_g2_hydrodynamics_Fold_1_PatchTST.done",
+      "bytes": 71,
+      "sha256": "9ee68dd3e32c228658bbdfa1ca236e363733500bd59061ebf01e2ae8380e09f1"
+    },
+    {
+      "path": "execution_flags/seed_999/m3_features_exp2_g2_hydrodynamics_Fold_1_ST-GNN.done",
+      "bytes": 69,
+      "sha256": "acc0749132703d315c0b3d7dbdaa3027fdea0df43a46d017796764e3fbcb407c"
+    },
+    {
+      "path": "execution_flags/seed_999/m3_features_exp2_g2_hydrodynamics_Fold_1_TFT.done",
+      "bytes": 66,
+      "sha256": "4a25ab699bce19fa5e873fa7511d1196056bb0de95532cbd4b424f9e9c096531"
+    },
+    {
+      "path": "execution_flags/seed_999/m3_features_exp2_g2_hydrodynamics_Fold_2_Bi-LSTM.done",
+      "bytes": 70,
+      "sha256": "2ad7b166240b9d052358a15d2db8a028d5dcecfe4dad2677e4da2195066b16ee"
+    },
+    {
+      "path": "execution_flags/seed_999/m3_features_exp2_g2_hydrodynamics_Fold_2_PatchTST.done",
+      "bytes": 71,
+      "sha256": "13ab433046f644c51a6a93b9336458eae111eb0da2110a7b05943be5feaca4e8"
+    },
+    {
+      "path": "execution_flags/seed_999/m3_features_exp2_g2_hydrodynamics_Fold_2_ST-GNN.done",
+      "bytes": 69,
+      "sha256": "6039723eae036dcc8b81b946b1b97487fc11bc9396d3bd386e72604fc92b5136"
+    },
+    {
+      "path": "execution_flags/seed_999/m3_features_exp2_g2_hydrodynamics_Fold_2_TFT.done",
+      "bytes": 66,
+      "sha256": "23fae407dfe9d031b1e05daf50d2a240cda661b049aac92c20e63da495146300"
+    },
+    {
+      "path": "execution_flags/seed_999/m3_features_exp2_g2_hydrodynamics_Fold_3_Bi-LSTM.done",
+      "bytes": 70,
+      "sha256": "c966e4f7eae79938af4345c6d17e73dba716cc4492d53184e0a7dfc8cc132676"
+    },
+    {
+      "path": "execution_flags/seed_999/m3_features_exp2_g2_hydrodynamics_Fold_3_PatchTST.done",
+      "bytes": 71,
+      "sha256": "3fdeb53bf60c202312b48c3876f98c87286a92c7f68a62023bb8e2e7c301598c"
+    },
+    {
+      "path": "execution_flags/seed_999/m3_features_exp2_g2_hydrodynamics_Fold_3_ST-GNN.done",
+      "bytes": 69,
+      "sha256": "1cc471661129a2bd657e92bfdfaeaee3e3af66ddebe197b5e0395d0f49a58bc2"
+    },
+    {
+      "path": "execution_flags/seed_999/m3_features_exp2_g2_hydrodynamics_Fold_3_TFT.done",
+      "bytes": 66,
+      "sha256": "4d7bfba4f24438cd8448319119d1f79f9fc7fe35d2912b7fec889399900afd4f"
+    },
+    {
+      "path": "parameters/seed_100/m2_impute_v4_full_combined_Fold_1_Bi-LSTM_meta.json",
+      "bytes": 4895,
+      "sha256": "9ad307d82ea84f93581672a856d95f5db6c478884585c18128635863006786b6"
+    },
+    {
+      "path": "parameters/seed_100/m2_impute_v4_full_combined_Fold_1_PatchTST_meta.json",
+      "bytes": 4899,
+      "sha256": "eea90ec5e6b6c6780d75a87325dc56b8c60a96e0cdc3e045d725ed2b35d87a3a"
+    },
+    {
+      "path": "parameters/seed_100/m2_impute_v4_full_combined_Fold_1_ST-GNN_meta.json",
+      "bytes": 4891,
+      "sha256": "d052f331a2209ff1dcecc5f476d99879c200e23e4396ada1eba3bcd0477aeba1"
+    },
+    {
+      "path": "parameters/seed_100/m2_impute_v4_full_combined_Fold_1_TFT_meta.json",
+      "bytes": 4877,
+      "sha256": "c5f875f200f9501a9371867ad9a05812021eeae56eeb840032d491484e0ec5d5"
+    },
+    {
+      "path": "parameters/seed_100/m2_impute_v4_full_combined_Fold_1_preprocessors.joblib",
+      "bytes": 21662,
+      "sha256": "fa684c351814d6fd5ce8b65b82d5f2474a3d3a9d7aad835a26f63d85501d3159"
+    },
+    {
+      "path": "parameters/seed_100/m2_impute_v4_full_combined_Fold_2_Bi-LSTM_meta.json",
+      "bytes": 4933,
+      "sha256": "a999ed75b0a51badf292c13a07490356e53b69972843b87e88158e88f27d65b8"
+    },
+    {
+      "path": "parameters/seed_100/m2_impute_v4_full_combined_Fold_2_PatchTST_meta.json",
+      "bytes": 4936,
+      "sha256": "4da9b46afe750b91b82b50c331f0e35e13a385b41d0201af9d8f4db8550a0694"
+    },
+    {
+      "path": "parameters/seed_100/m2_impute_v4_full_combined_Fold_2_ST-GNN_meta.json",
+      "bytes": 4930,
+      "sha256": "9b00ab7f9beadd5c3513f946fb89780ffb37960a00b37dfea07100122656378b"
+    },
+    {
+      "path": "parameters/seed_100/m2_impute_v4_full_combined_Fold_2_TFT_meta.json",
+      "bytes": 4916,
+      "sha256": "7bb6a1f05a0109ae0c6db49460f7bdc463fc8bc0df5302ad3bc5881cfba10a62"
+    },
+    {
+      "path": "parameters/seed_100/m2_impute_v4_full_combined_Fold_2_preprocessors.joblib",
+      "bytes": 36349,
+      "sha256": "652b11d7fb2cc8db359c7abd551f26d54d3d1983a608e420b0eac79bb1f2441b"
+    },
+    {
+      "path": "parameters/seed_100/m2_impute_v4_full_combined_Fold_3_Bi-LSTM_meta.json",
+      "bytes": 4939,
+      "sha256": "dff6c62ce6357015ab01a15d01f637db400a489b76060df346ede45560338f3d"
+    },
+    {
+      "path": "parameters/seed_100/m2_impute_v4_full_combined_Fold_3_PatchTST_meta.json",
+      "bytes": 4945,
+      "sha256": "939041e6336013e4afb0910b3a94900d0d9c60b301429d6172895ad5928060be"
+    },
+    {
+      "path": "parameters/seed_100/m2_impute_v4_full_combined_Fold_3_ST-GNN_meta.json",
+      "bytes": 4937,
+      "sha256": "ee03842371dbae3f94510e22f29ece4b31add67c6e088633e9205acc9ffc137c"
+    },
+    {
+      "path": "parameters/seed_100/m2_impute_v4_full_combined_Fold_3_TFT_meta.json",
+      "bytes": 4922,
+      "sha256": "d52677af71b201e5a2897d43aa7f9da019a27fa9ba1aee3005047d4d4ee0af2f"
+    },
+    {
+      "path": "parameters/seed_100/m2_impute_v4_full_combined_Fold_3_preprocessors.joblib",
+      "bytes": 45684,
+      "sha256": "975e75e18be2eed173ccf542e0b1283b81379b743b7fd7104042dc7fcaaa0476"
+    },
+    {
+      "path": "parameters/seed_100/m3_features_exp1_g1_berth_Fold_1_Bi-LSTM_meta.json",
+      "bytes": 5800,
+      "sha256": "3b65293284b5d7abb92f83c4ecb6d448fe74099c1af50bba9ec5c1a4d245b889"
+    },
+    {
+      "path": "parameters/seed_100/m3_features_exp1_g1_berth_Fold_1_PatchTST_meta.json",
+      "bytes": 5804,
+      "sha256": "8f6aad9914eb819ec8917ec3a3400fcd3592b95444a13c0aa224ffb32e7c2b17"
+    },
+    {
+      "path": "parameters/seed_100/m3_features_exp1_g1_berth_Fold_1_ST-GNN_meta.json",
+      "bytes": 5798,
+      "sha256": "97c78dfb2a871673eb883fda43d589cedb15d01e8e21441be70e64f56f40843e"
+    },
+    {
+      "path": "parameters/seed_100/m3_features_exp1_g1_berth_Fold_1_TFT_meta.json",
+      "bytes": 5786,
+      "sha256": "b9eab365376976dd2247a6e342690bdfdbb78be13dc90932d04116f4ba9ed6b6"
+    },
+    {
+      "path": "parameters/seed_100/m3_features_exp1_g1_berth_Fold_1_preprocessors.joblib",
+      "bytes": 21725,
+      "sha256": "0df5f58e0c01fdf64a001059d4873139061806c8da6dc4378a4060794f5c7dd9"
+    },
+    {
+      "path": "parameters/seed_100/m3_features_exp1_g1_berth_Fold_2_Bi-LSTM_meta.json",
+      "bytes": 5834,
+      "sha256": "0f5d95c939ed2bc49d22cace52bf46867ff5506f5f4bddd89068e10cbc0fcbb3"
+    },
+    {
+      "path": "parameters/seed_100/m3_features_exp1_g1_berth_Fold_2_PatchTST_meta.json",
+      "bytes": 5838,
+      "sha256": "2fa715c2d8efadfcef9919a4e6d16f983f68c0060477fa343765bccf53ba3c47"
+    },
+    {
+      "path": "parameters/seed_100/m3_features_exp1_g1_berth_Fold_2_ST-GNN_meta.json",
+      "bytes": 5833,
+      "sha256": "18969cc68d7e1be46591301717bf5ac3c50480a69ade566c4af229177146c302"
+    },
+    {
+      "path": "parameters/seed_100/m3_features_exp1_g1_berth_Fold_2_TFT_meta.json",
+      "bytes": 5821,
+      "sha256": "81e96ab8b3c111f7cfe6a45020845bb26d26e3f4e37e77aa03cf3099629af525"
+    },
+    {
+      "path": "parameters/seed_100/m3_features_exp1_g1_berth_Fold_2_preprocessors.joblib",
+      "bytes": 36414,
+      "sha256": "3a2286b13638ebd2649fd7e12cd7d1733d9433f92bdf6057f997ebe99678eecd"
+    },
+    {
+      "path": "parameters/seed_100/m3_features_exp1_g1_berth_Fold_3_Bi-LSTM_meta.json",
+      "bytes": 5844,
+      "sha256": "b73effc0b85cad26ce88d15b85284e6c0d92287ebb042841dda965d21605ebfe"
+    },
+    {
+      "path": "parameters/seed_100/m3_features_exp1_g1_berth_Fold_3_PatchTST_meta.json",
+      "bytes": 5849,
+      "sha256": "7350ce83ede21133067ef3a8eca484f921786090cc11b7fbe90dbeea3428174c"
+    },
+    {
+      "path": "parameters/seed_100/m3_features_exp1_g1_berth_Fold_3_ST-GNN_meta.json",
+      "bytes": 5836,
+      "sha256": "bf9691a34a6a662f1f0f20eea6ab404f43d0256e2c4db3a0700fa9ec0c0eaf34"
+    },
+    {
+      "path": "parameters/seed_100/m3_features_exp1_g1_berth_Fold_3_TFT_meta.json",
+      "bytes": 5828,
+      "sha256": "3a026b4e03bb823f191849eab016ab2b4c50a95d61f61333df5eb1573e84b821"
+    },
+    {
+      "path": "parameters/seed_100/m3_features_exp1_g1_berth_Fold_3_preprocessors.joblib",
+      "bytes": 45744,
+      "sha256": "c88ddcbf9f6eb66060dcd5683318124d3981198381275f38fe16d49d91dfb69b"
+    },
+    {
+      "path": "parameters/seed_100/m3_features_exp2_g2_hydrodynamics_Fold_1_Bi-LSTM_meta.json",
+      "bytes": 5638,
+      "sha256": "2da30ed71f508c00e074df5375c8897aa8825979998ba57bbefc6a3caf2a9df9"
+    },
+    {
+      "path": "parameters/seed_100/m3_features_exp2_g2_hydrodynamics_Fold_1_PatchTST_meta.json",
+      "bytes": 5641,
+      "sha256": "d4108329fe274fb01b12f20e26690666ab76040ded6a5038027dcfa85b38a3f4"
+    },
+    {
+      "path": "parameters/seed_100/m3_features_exp2_g2_hydrodynamics_Fold_1_ST-GNN_meta.json",
+      "bytes": 5634,
+      "sha256": "749a7810caed5ea818ef71cd85d1c33eb2aa0513f0ce9a0cecd7a100c7829268"
+    },
+    {
+      "path": "parameters/seed_100/m3_features_exp2_g2_hydrodynamics_Fold_1_TFT_meta.json",
+      "bytes": 5619,
+      "sha256": "5ba606525753c0c241a42dd25ca8f155461c846d3c864a2c3331bf69fe3bd5cc"
+    },
+    {
+      "path": "parameters/seed_100/m3_features_exp2_g2_hydrodynamics_Fold_1_preprocessors.joblib",
+      "bytes": 21735,
+      "sha256": "fc9da68a36ba40cce1b1b15228ac3a97e924b81db524937338fd5f1664b61f88"
+    },
+    {
+      "path": "parameters/seed_100/m3_features_exp2_g2_hydrodynamics_Fold_2_Bi-LSTM_meta.json",
+      "bytes": 5679,
+      "sha256": "fa62221b2888598faea26e34243755390d4f7f617459c57656b82c1d13f4e9cd"
+    },
+    {
+      "path": "parameters/seed_100/m3_features_exp2_g2_hydrodynamics_Fold_2_PatchTST_meta.json",
+      "bytes": 5685,
+      "sha256": "b5bcaf67a2c6e09b3148d72f8a3c64e0c5145980de59f37b8b9bc46e8cee18f5"
+    },
+    {
+      "path": "parameters/seed_100/m3_features_exp2_g2_hydrodynamics_Fold_2_ST-GNN_meta.json",
+      "bytes": 5671,
+      "sha256": "d48abcbfd0ec60cb0a5c15f63aa195cf19214a5e7ea5a479e417e51bf998a378"
+    },
+    {
+      "path": "parameters/seed_100/m3_features_exp2_g2_hydrodynamics_Fold_2_TFT_meta.json",
+      "bytes": 5662,
+      "sha256": "a756976f164ad4c5a09463d23ed68cca7e13afea302ecae5f872129bc9453b80"
+    },
+    {
+      "path": "parameters/seed_100/m3_features_exp2_g2_hydrodynamics_Fold_2_preprocessors.joblib",
+      "bytes": 36426,
+      "sha256": "344b9f942f3f52e04daea20a10205cc421da5d45b19cce1b7ee9d2b339f1d0ae"
+    },
+    {
+      "path": "parameters/seed_100/m3_features_exp2_g2_hydrodynamics_Fold_3_Bi-LSTM_meta.json",
+      "bytes": 5682,
+      "sha256": "9b0757d810f39d9f26313742727c0f910236d0f8c6caaf9777d2ac6b9ee9fcc4"
+    },
+    {
+      "path": "parameters/seed_100/m3_features_exp2_g2_hydrodynamics_Fold_3_PatchTST_meta.json",
+      "bytes": 5682,
+      "sha256": "da2cd874fe0c5f62189c8afc75c5bc594233705014180ff51045d56c67237997"
+    },
+    {
+      "path": "parameters/seed_100/m3_features_exp2_g2_hydrodynamics_Fold_3_ST-GNN_meta.json",
+      "bytes": 5675,
+      "sha256": "7bbd6333e856fc86c68634ee3d704b3b07b823bdf87686ef1470bb4cb161e1f7"
+    },
+    {
+      "path": "parameters/seed_100/m3_features_exp2_g2_hydrodynamics_Fold_3_TFT_meta.json",
+      "bytes": 5663,
+      "sha256": "c3cf9c7f040af669aa9ac34b33c7fe7f8f66dc3e9b70081e7a72dbd535ea2320"
+    },
+    {
+      "path": "parameters/seed_100/m3_features_exp2_g2_hydrodynamics_Fold_3_preprocessors.joblib",
+      "bytes": 45750,
+      "sha256": "a85919b40339df73a724e3c4deff870214c8bebbf74125d6e6db99c3dfcd8a89"
+    },
+    {
+      "path": "parameters/seed_42/m2_impute_v4_full_combined_Fold_1_Bi-LSTM_meta.json",
+      "bytes": 4907,
+      "sha256": "b1e47d3051d6efcccf24f629f4765d8d0c801fa952a1d342c71e679b3a2bc32a"
+    },
+    {
+      "path": "parameters/seed_42/m2_impute_v4_full_combined_Fold_1_PatchTST_meta.json",
+      "bytes": 4906,
+      "sha256": "c5e7ec1f3ec5beb5ae29a57e600e6e80c44cd242234d02c4894e1061abe6b2cf"
+    },
+    {
+      "path": "parameters/seed_42/m2_impute_v4_full_combined_Fold_1_ST-GNN_meta.json",
+      "bytes": 4900,
+      "sha256": "0460dcf20faa7abc8ff4e060f37efd6d1ec546aea037434374ea5bd6d23eee4a"
+    },
+    {
+      "path": "parameters/seed_42/m2_impute_v4_full_combined_Fold_1_TFT_meta.json",
+      "bytes": 4891,
+      "sha256": "2487b1262297b023c46ee9de3085e4a614c49f7ae43bcb3e7097bcec31fd8a33"
+    },
+    {
+      "path": "parameters/seed_42/m2_impute_v4_full_combined_Fold_1_preprocessors.joblib",
+      "bytes": 21943,
+      "sha256": "d6fa723fac47712882c33bdcdd12ae74b669a336c1f4248c8c174a31ab8ac077"
+    },
+    {
+      "path": "parameters/seed_42/m2_impute_v4_full_combined_Fold_2_Bi-LSTM_meta.json",
+      "bytes": 4907,
+      "sha256": "8f2376d14337a0b6aaff38513e188eb92d37242d94404f876272e9b3e0435312"
+    },
+    {
+      "path": "parameters/seed_42/m2_impute_v4_full_combined_Fold_2_PatchTST_meta.json",
+      "bytes": 4912,
+      "sha256": "2b85a52e15879f7ac43f973fd5196c3ad28d73d91fa1d151413b6c76b37dcbd8"
+    },
+    {
+      "path": "parameters/seed_42/m2_impute_v4_full_combined_Fold_2_ST-GNN_meta.json",
+      "bytes": 4899,
+      "sha256": "cdded0f36617fd7197741792862b63c9e12afdbfa57bf8cbc95efd99664a2779"
+    },
+    {
+      "path": "parameters/seed_42/m2_impute_v4_full_combined_Fold_2_TFT_meta.json",
+      "bytes": 4891,
+      "sha256": "310f38acb8f02287968f0bde67764a8b84ce744798161b2a8a09c1b3911bd156"
+    },
+    {
+      "path": "parameters/seed_42/m2_impute_v4_full_combined_Fold_2_preprocessors.joblib",
+      "bytes": 36869,
+      "sha256": "763bc9cb1f0a3988203d5d13a08df5588a57cd63ac5a942d65f0f2a95b541ae6"
+    },
+    {
+      "path": "parameters/seed_42/m2_impute_v4_full_combined_Fold_3_Bi-LSTM_meta.json",
+      "bytes": 4937,
+      "sha256": "6599ed4ba4afc89dee9b7eb86b0d8d24d8032531de2c303192a353ef2cf0eafe"
+    },
+    {
+      "path": "parameters/seed_42/m2_impute_v4_full_combined_Fold_3_PatchTST_meta.json",
+      "bytes": 4941,
+      "sha256": "bc9190ea18177b6f73a0bace8f4004e2b84ec41645725b4695140d5ed9ab839f"
+    },
+    {
+      "path": "parameters/seed_42/m2_impute_v4_full_combined_Fold_3_ST-GNN_meta.json",
+      "bytes": 4926,
+      "sha256": "37c815bbd01255b1b1c2fc5ea346e47131036786b135fcb436edae81b5a92f69"
+    },
+    {
+      "path": "parameters/seed_42/m2_impute_v4_full_combined_Fold_3_TFT_meta.json",
+      "bytes": 4922,
+      "sha256": "e8f78580a197925b1a9b0d1443254f4b95b9ebfb45bdcb245bdd05ca3fd00f8b"
+    },
+    {
+      "path": "parameters/seed_42/m2_impute_v4_full_combined_Fold_3_preprocessors.joblib",
+      "bytes": 46014,
+      "sha256": "a49ea56236cb7a7c89c4e51cb71f7489568937ea02d7985fa39b7bca8b1fbde2"
+    },
+    {
+      "path": "parameters/seed_42/m3_features_exp1_g1_berth_Fold_1_Bi-LSTM_meta.json",
+      "bytes": 5809,
+      "sha256": "535186c8efe5a05f6d5472a3b6153c989d6882f7acdad28381a15e4418de1b1a"
+    },
+    {
+      "path": "parameters/seed_42/m3_features_exp1_g1_berth_Fold_1_PatchTST_meta.json",
+      "bytes": 5815,
+      "sha256": "f553a662b45fbf4e7eb3a194ab5d476940671c5c42acbb9f024d5c86d82366f5"
+    },
+    {
+      "path": "parameters/seed_42/m3_features_exp1_g1_berth_Fold_1_ST-GNN_meta.json",
+      "bytes": 5808,
+      "sha256": "8b0834bd9d5a085cfadcd573a1098cf54aefd61d45ed504e70766b018ae53db0"
+    },
+    {
+      "path": "parameters/seed_42/m3_features_exp1_g1_berth_Fold_1_TFT_meta.json",
+      "bytes": 5796,
+      "sha256": "64c35f5fbcf7f00b8c0dc2edb43d537f7f5660b691e312a3dae5909faa889a00"
+    },
+    {
+      "path": "parameters/seed_42/m3_features_exp1_g1_berth_Fold_1_preprocessors.joblib",
+      "bytes": 22009,
+      "sha256": "c1d291fffd75f2240325073e24357fddc6befdb4d8c51b1a54fe41424da6f725"
+    },
+    {
+      "path": "parameters/seed_42/m3_features_exp1_g1_berth_Fold_2_Bi-LSTM_meta.json",
+      "bytes": 5818,
+      "sha256": "8a46833c751e19d5c23464d2c2213d65f428af62ad783758a4ef0dd24b504d44"
+    },
+    {
+      "path": "parameters/seed_42/m3_features_exp1_g1_berth_Fold_2_PatchTST_meta.json",
+      "bytes": 5817,
+      "sha256": "f163bc4b6114802e5f866f891f479e3391d24291b74861ae5558cc0835d0d259"
+    },
+    {
+      "path": "parameters/seed_42/m3_features_exp1_g1_berth_Fold_2_ST-GNN_meta.json",
+      "bytes": 5812,
+      "sha256": "dcdcb6c1714a2e712319ad2df5fb2b1b2747476c45c4b00c051b05e7c8c3d716"
+    },
+    {
+      "path": "parameters/seed_42/m3_features_exp1_g1_berth_Fold_2_TFT_meta.json",
+      "bytes": 5797,
+      "sha256": "f7f5464f7e05263fe82affed4c2b50adcfc9477f561fa00ede42ab5bbfa1d5ae"
+    },
+    {
+      "path": "parameters/seed_42/m3_features_exp1_g1_berth_Fold_2_preprocessors.joblib",
+      "bytes": 36934,
+      "sha256": "cd98f34870c23d905e2ff8b8964abd729d026e606449c85411617df2311cfb9a"
+    },
+    {
+      "path": "parameters/seed_42/m3_features_exp1_g1_berth_Fold_3_Bi-LSTM_meta.json",
+      "bytes": 5843,
+      "sha256": "8d4abfe040125318f38fc1399000911c9d58b84bcdce264274c99ba2ae275010"
+    },
+    {
+      "path": "parameters/seed_42/m3_features_exp1_g1_berth_Fold_3_PatchTST_meta.json",
+      "bytes": 5848,
+      "sha256": "dd9f15bb187f9f96d047f93dbf7516a23e4ea0a5cc6c28b3d10c35decf94907b"
+    },
+    {
+      "path": "parameters/seed_42/m3_features_exp1_g1_berth_Fold_3_ST-GNN_meta.json",
+      "bytes": 5838,
+      "sha256": "03623a83a9bae56d0ddd3911c2246e2b2c1c96ed0341519420120386584da668"
+    },
+    {
+      "path": "parameters/seed_42/m3_features_exp1_g1_berth_Fold_3_TFT_meta.json",
+      "bytes": 5829,
+      "sha256": "237db82ad0c0935514ac6e3fbb9565efd10db30c821c09197780afa242421b0c"
+    },
+    {
+      "path": "parameters/seed_42/m3_features_exp1_g1_berth_Fold_3_preprocessors.joblib",
+      "bytes": 46078,
+      "sha256": "92509ef1f0fcfcfc3afa6c99ab2bbf9189057b9325bbffb6e4fe9bee12dee332"
+    },
+    {
+      "path": "parameters/seed_42/m3_features_exp2_g2_hydrodynamics_Fold_1_Bi-LSTM_meta.json",
+      "bytes": 5646,
+      "sha256": "e7c89f2634725bbc00998595108a3f09d16d87bb0f76028eef3f32ece3450f47"
+    },
+    {
+      "path": "parameters/seed_42/m3_features_exp2_g2_hydrodynamics_Fold_1_PatchTST_meta.json",
+      "bytes": 5646,
+      "sha256": "22f38aee5ffb93cbbd069bc2460e37f257b102c9829860c7771ba45b68000327"
+    },
+    {
+      "path": "parameters/seed_42/m3_features_exp2_g2_hydrodynamics_Fold_1_ST-GNN_meta.json",
+      "bytes": 5641,
+      "sha256": "48ee3313ae5cc885c99a202085615861849a2aacd28d38eace8dc8405a24f959"
+    },
+    {
+      "path": "parameters/seed_42/m3_features_exp2_g2_hydrodynamics_Fold_1_TFT_meta.json",
+      "bytes": 5626,
+      "sha256": "14e2e52c11b4f0631a6f41702fb974593dcad3360883e5289556542d1cae5598"
+    },
+    {
+      "path": "parameters/seed_42/m3_features_exp2_g2_hydrodynamics_Fold_1_preprocessors.joblib",
+      "bytes": 22016,
+      "sha256": "740c68199abdb50260613c1ecc7e20562026ce5972973bc8cf339c196335170d"
+    },
+    {
+      "path": "parameters/seed_42/m3_features_exp2_g2_hydrodynamics_Fold_2_Bi-LSTM_meta.json",
+      "bytes": 5648,
+      "sha256": "0f627e44e340781e41a96f47414f716123a434745d2adfe972820134e8fcd41b"
+    },
+    {
+      "path": "parameters/seed_42/m3_features_exp2_g2_hydrodynamics_Fold_2_PatchTST_meta.json",
+      "bytes": 5651,
+      "sha256": "38bb6a443e3527241d1f9566a9b773b70521eba2adcad2fa5e19c57bc182c007"
+    },
+    {
+      "path": "parameters/seed_42/m3_features_exp2_g2_hydrodynamics_Fold_2_ST-GNN_meta.json",
+      "bytes": 5643,
+      "sha256": "b53421f96c56eb6b211a4ac87742a329922ad76e69779dac1d8fc0de0876bbe6"
+    },
+    {
+      "path": "parameters/seed_42/m3_features_exp2_g2_hydrodynamics_Fold_2_TFT_meta.json",
+      "bytes": 5633,
+      "sha256": "249fa83cf934dfc3859290c0f1555409aaae50cc3301feeb4a4caef2d6540d6d"
+    },
+    {
+      "path": "parameters/seed_42/m3_features_exp2_g2_hydrodynamics_Fold_2_preprocessors.joblib",
+      "bytes": 36941,
+      "sha256": "2d9fcd8446d0cc2aa4e6d4880299e843f776829818ad544bbe6820e01a344047"
+    },
+    {
+      "path": "parameters/seed_42/m3_features_exp2_g2_hydrodynamics_Fold_3_Bi-LSTM_meta.json",
+      "bytes": 5680,
+      "sha256": "256f3b7569c86847bc504dc1058e1fe34f4604217c3d3f517c497cf5a90acdb0"
+    },
+    {
+      "path": "parameters/seed_42/m3_features_exp2_g2_hydrodynamics_Fold_3_PatchTST_meta.json",
+      "bytes": 5683,
+      "sha256": "cc50647a393b56edd61d5e1400ea339854642f4f9dbc4ba36850d8bcfc6be71e"
+    },
+    {
+      "path": "parameters/seed_42/m3_features_exp2_g2_hydrodynamics_Fold_3_ST-GNN_meta.json",
+      "bytes": 5678,
+      "sha256": "c5305e621529dd178bfc5f2cbd071d463e95a04f80bf7366cdf51d8f03c95618"
+    },
+    {
+      "path": "parameters/seed_42/m3_features_exp2_g2_hydrodynamics_Fold_3_TFT_meta.json",
+      "bytes": 5663,
+      "sha256": "98e50349ee35cdca05c99785cbafd99e8a82be36018dc8dd0bbd9489e4f9b355"
+    },
+    {
+      "path": "parameters/seed_42/m3_features_exp2_g2_hydrodynamics_Fold_3_preprocessors.joblib",
+      "bytes": 46087,
+      "sha256": "3cf71e4c6f35e942ae8d8379a12f4a27ee7fc925ee1f4f32726565251da1db0e"
+    },
+    {
+      "path": "parameters/seed_999/m2_impute_v4_full_combined_Fold_1_Bi-LSTM_meta.json",
+      "bytes": 4923,
+      "sha256": "2509aae860cd31ea3d759b2803983320766b08e9bf60865c690f42edbc420733"
+    },
+    {
+      "path": "parameters/seed_999/m2_impute_v4_full_combined_Fold_1_PatchTST_meta.json",
+      "bytes": 4925,
+      "sha256": "ae408a364d444dbb563428b37f2117f7304ec4869dd69c963d21f858d2ff6ff1"
+    },
+    {
+      "path": "parameters/seed_999/m2_impute_v4_full_combined_Fold_1_ST-GNN_meta.json",
+      "bytes": 4915,
+      "sha256": "38ae80fa795795f35fc7cdba8d25be840d65d969e826e9676ce47fd3221a523a"
+    },
+    {
+      "path": "parameters/seed_999/m2_impute_v4_full_combined_Fold_1_TFT_meta.json",
+      "bytes": 4907,
+      "sha256": "9fa403f2f3bed16ac6fd9db05c244903e5d831663846199a2db9e9a3f94e6a59"
+    },
+    {
+      "path": "parameters/seed_999/m2_impute_v4_full_combined_Fold_1_preprocessors.joblib",
+      "bytes": 21879,
+      "sha256": "72d2765c24e858945c56290f62e728e6a5891da3b17057276f6e07bd8bef860d"
+    },
+    {
+      "path": "parameters/seed_999/m2_impute_v4_full_combined_Fold_2_Bi-LSTM_meta.json",
+      "bytes": 4935,
+      "sha256": "a200ffaf437971b450ae430b7fa2a2c9d0c36fbef69bc544576ed6ae9bab467a"
+    },
+    {
+      "path": "parameters/seed_999/m2_impute_v4_full_combined_Fold_2_PatchTST_meta.json",
+      "bytes": 4935,
+      "sha256": "5eefee933d7d4e7b117ff7c918cf7b13c99cc89996a3b6c5998a2500f2594a85"
+    },
+    {
+      "path": "parameters/seed_999/m2_impute_v4_full_combined_Fold_2_ST-GNN_meta.json",
+      "bytes": 4930,
+      "sha256": "277b918f49dc13cca36b0d5851998ea1af892ca9af2f408959ca830b4cfbbf4c"
+    },
+    {
+      "path": "parameters/seed_999/m2_impute_v4_full_combined_Fold_2_TFT_meta.json",
+      "bytes": 4917,
+      "sha256": "bce4e90871e108302dbc74221aee86204872e3ac7f58e67a824182dda0a0d6a8"
+    },
+    {
+      "path": "parameters/seed_999/m2_impute_v4_full_combined_Fold_2_preprocessors.joblib",
+      "bytes": 36631,
+      "sha256": "772f036920fe77103af0b3559aea8987356022dda9dc26f3cfca6bbef6e72627"
+    },
+    {
+      "path": "parameters/seed_999/m2_impute_v4_full_combined_Fold_3_Bi-LSTM_meta.json",
+      "bytes": 4941,
+      "sha256": "2360d39a1b1f6f6cf75ec2da553eb13aba592e113661c379a346d7b443fe1734"
+    },
+    {
+      "path": "parameters/seed_999/m2_impute_v4_full_combined_Fold_3_PatchTST_meta.json",
+      "bytes": 4947,
+      "sha256": "2b75fc81ac9cc76e8197870537de76a98d9093bfd3e624a9370698eeebc36c57"
+    },
+    {
+      "path": "parameters/seed_999/m2_impute_v4_full_combined_Fold_3_ST-GNN_meta.json",
+      "bytes": 4939,
+      "sha256": "36c7be30814ce1a84fd58a3a9a482fd1dd4ac132f5433d0d8ad2b37cf4108d08"
+    },
+    {
+      "path": "parameters/seed_999/m2_impute_v4_full_combined_Fold_3_TFT_meta.json",
+      "bytes": 4926,
+      "sha256": "e23468a0796742ab2cb6fe2037cd838e97f2692413305644ebe77eae3c5ece72"
+    },
+    {
+      "path": "parameters/seed_999/m2_impute_v4_full_combined_Fold_3_preprocessors.joblib",
+      "bytes": 45212,
+      "sha256": "46f1ac5a2a735ec29ee5cc8e5b0b290df573220061a5db783a395a5f34177272"
+    },
+    {
+      "path": "parameters/seed_999/m3_features_exp1_g1_berth_Fold_1_Bi-LSTM_meta.json",
+      "bytes": 5818,
+      "sha256": "6ffb01dc533f32617b0a0cad77edd590d51dcd20be883fb72ef74c389f8ee87b"
+    },
+    {
+      "path": "parameters/seed_999/m3_features_exp1_g1_berth_Fold_1_PatchTST_meta.json",
+      "bytes": 5822,
+      "sha256": "e7b934fc14ff9b6db4b538bcfe2f59dbaf4db230d65d574eea81f2711804ad20"
+    },
+    {
+      "path": "parameters/seed_999/m3_features_exp1_g1_berth_Fold_1_ST-GNN_meta.json",
+      "bytes": 5816,
+      "sha256": "7a1e65621f772b7505626afd4b223760132d978b0d067ff422fe1b88d17f286e"
+    },
+    {
+      "path": "parameters/seed_999/m3_features_exp1_g1_berth_Fold_1_TFT_meta.json",
+      "bytes": 5802,
+      "sha256": "f72eead7e1c12fbb6e42fc05015e177177de52e19e90cdd365a7edb034aa50e7"
+    },
+    {
+      "path": "parameters/seed_999/m3_features_exp1_g1_berth_Fold_1_preprocessors.joblib",
+      "bytes": 21944,
+      "sha256": "489fa84fb8aef85086342581934132949b8611ab36a1991089de5536b53ff3af"
+    },
+    {
+      "path": "parameters/seed_999/m3_features_exp1_g1_berth_Fold_2_Bi-LSTM_meta.json",
+      "bytes": 5846,
+      "sha256": "7481c8bc90a95ac6c213bd8448ae25862302f50f9efedb71f72a7098cea27ae9"
+    },
+    {
+      "path": "parameters/seed_999/m3_features_exp1_g1_berth_Fold_2_PatchTST_meta.json",
+      "bytes": 5845,
+      "sha256": "c8e9e1642b95b1d62d734e456d7081dc747e73a4f58069da3eb8ba0e0112ca56"
+    },
+    {
+      "path": "parameters/seed_999/m3_features_exp1_g1_berth_Fold_2_ST-GNN_meta.json",
+      "bytes": 5842,
+      "sha256": "0d64d7a38cc9d008e381f49cbb501dfbcbbf9817e339065c0a63b09f453d4de2"
+    },
+    {
+      "path": "parameters/seed_999/m3_features_exp1_g1_berth_Fold_2_TFT_meta.json",
+      "bytes": 5829,
+      "sha256": "2da9eea8d1e7764fddc8f5fa30674cf3a08efaa59dd74eaa6302ef1248988f78"
+    },
+    {
+      "path": "parameters/seed_999/m3_features_exp1_g1_berth_Fold_2_preprocessors.joblib",
+      "bytes": 36692,
+      "sha256": "d6c2a849eb5f8daed371ef57622b3f4a9b782943f3a7606c16d1ad9fe1ac43c7"
+    },
+    {
+      "path": "parameters/seed_999/m3_features_exp1_g1_berth_Fold_3_Bi-LSTM_meta.json",
+      "bytes": 5856,
+      "sha256": "c0b79b55df6d2498ea92ea23ff8a820ebebcb28b143e74316d12db3fda4bb5c6"
+    },
+    {
+      "path": "parameters/seed_999/m3_features_exp1_g1_berth_Fold_3_PatchTST_meta.json",
+      "bytes": 5859,
+      "sha256": "0b6d317a0ec5c75df0188f4ad2205eefbeda6fc1e6dfc80dbf4b86818b40878f"
+    },
+    {
+      "path": "parameters/seed_999/m3_features_exp1_g1_berth_Fold_3_ST-GNN_meta.json",
+      "bytes": 5847,
+      "sha256": "b2741dd1d6d89410a0b106238d062039a6ae1357feeb9c3ca699367f54cdae90"
+    },
+    {
+      "path": "parameters/seed_999/m3_features_exp1_g1_berth_Fold_3_TFT_meta.json",
+      "bytes": 5836,
+      "sha256": "32e4c3c62a4899326940df0d72e16ad16659b9ff83488716184732b74e4d0ee1"
+    },
+    {
+      "path": "parameters/seed_999/m3_features_exp1_g1_berth_Fold_3_preprocessors.joblib",
+      "bytes": 45279,
+      "sha256": "eee1d2c21880bf09f26201211a25c72a861debb260bcb49ec018e6d1bf4c36e3"
+    },
+    {
+      "path": "parameters/seed_999/m3_features_exp2_g2_hydrodynamics_Fold_1_Bi-LSTM_meta.json",
+      "bytes": 5657,
+      "sha256": "e0003b6783398b2be6db15efd6417417710e9b431ae9f3219024e60e9121a729"
+    },
+    {
+      "path": "parameters/seed_999/m3_features_exp2_g2_hydrodynamics_Fold_1_PatchTST_meta.json",
+      "bytes": 5662,
+      "sha256": "a58bd7252835ae93b67a1dfa6a5f230747d4b7db17b49e77d9e44dda328aa092"
+    },
+    {
+      "path": "parameters/seed_999/m3_features_exp2_g2_hydrodynamics_Fold_1_ST-GNN_meta.json",
+      "bytes": 5651,
+      "sha256": "1645d4912ef1055e6fadffcefc7db4f6e844839024d76746cdb2ee935b19e104"
+    },
+    {
+      "path": "parameters/seed_999/m3_features_exp2_g2_hydrodynamics_Fold_1_TFT_meta.json",
+      "bytes": 5642,
+      "sha256": "2c8888b3fa58fa851245b94f892e0b219e544993f802a9e6a71bde34a1b42498"
+    },
+    {
+      "path": "parameters/seed_999/m3_features_exp2_g2_hydrodynamics_Fold_1_preprocessors.joblib",
+      "bytes": 21953,
+      "sha256": "2dd64f2129987fc4019d8e51eec1aaa23cd24c489c29fe24c313e9bf5535ee9d"
+    },
+    {
+      "path": "parameters/seed_999/m3_features_exp2_g2_hydrodynamics_Fold_2_Bi-LSTM_meta.json",
+      "bytes": 5681,
+      "sha256": "7a72d2cbd29c58288bef224b9d09d3886a3c05a8b40645ee15b3eea1050f55d5"
+    },
+    {
+      "path": "parameters/seed_999/m3_features_exp2_g2_hydrodynamics_Fold_2_PatchTST_meta.json",
+      "bytes": 5687,
+      "sha256": "25b709b731cd2176afbb0815ed43d37aaa04799be379ba59c14743d0799a092d"
+    },
+    {
+      "path": "parameters/seed_999/m3_features_exp2_g2_hydrodynamics_Fold_2_ST-GNN_meta.json",
+      "bytes": 5678,
+      "sha256": "5a7eeb870dc9004ffc18e719807a2442593324e15f6d1fd79d3f306500d865ac"
+    },
+    {
+      "path": "parameters/seed_999/m3_features_exp2_g2_hydrodynamics_Fold_2_TFT_meta.json",
+      "bytes": 5666,
+      "sha256": "1b9d7274293ddf9b6550721ecdc3c02f4b3c892a6ab355f9b7892f85706854a9"
+    },
+    {
+      "path": "parameters/seed_999/m3_features_exp2_g2_hydrodynamics_Fold_2_preprocessors.joblib",
+      "bytes": 36702,
+      "sha256": "a2fc68ae5365dd1838c98191e040e76bdf696df102dbcb6120941aa577887444"
+    },
+    {
+      "path": "parameters/seed_999/m3_features_exp2_g2_hydrodynamics_Fold_3_Bi-LSTM_meta.json",
+      "bytes": 5679,
+      "sha256": "62a755714a208eb2267658084f275ad0c8f83fb4d6310ba97525b789da409c1c"
+    },
+    {
+      "path": "parameters/seed_999/m3_features_exp2_g2_hydrodynamics_Fold_3_PatchTST_meta.json",
+      "bytes": 5676,
+      "sha256": "d20d1bd47b2e20d62e1f095c31c68e9ab364e56e76f9520436f2950f3973b8f9"
+    },
+    {
+      "path": "parameters/seed_999/m3_features_exp2_g2_hydrodynamics_Fold_3_ST-GNN_meta.json",
+      "bytes": 5676,
+      "sha256": "58739617bc49395b8d13cce7a5950da51e2edc7ce91925f5f4010bb2ef7252de"
+    },
+    {
+      "path": "parameters/seed_999/m3_features_exp2_g2_hydrodynamics_Fold_3_TFT_meta.json",
+      "bytes": 5665,
+      "sha256": "f7182a72ea16cb0f0040fce34a0a0719dbe3409f716a53bc8e4a4aa8bf1f79a7"
+    },
+    {
+      "path": "parameters/seed_999/m3_features_exp2_g2_hydrodynamics_Fold_3_preprocessors.joblib",
+      "bytes": 45287,
+      "sha256": "8add1399b70750c67684d513f47482b24990e7c5b971452c4e741c8b080c2d90"
+    },
+    {
+      "path": "saved_models/seed_100/m2_impute_v4_full_combined_Fold_1_Bi-LSTM.pt",
+      "bytes": 598939,
+      "sha256": "725c7dd2ba7391266ff6e34692268496cc5b5466f3942fb284285d7170692e8f"
+    },
+    {
+      "path": "saved_models/seed_100/m2_impute_v4_full_combined_Fold_1_PatchTST.pt",
+      "bytes": 301525,
+      "sha256": "208d663d9a594633686b433376e76687b70b22b42b86cfa1d378dec15dd24cb9"
+    },
+    {
+      "path": "saved_models/seed_100/m2_impute_v4_full_combined_Fold_1_ST-GNN.pt",
+      "bytes": 106479,
+      "sha256": "ae6e0ca9b0a69e18e3f1739bc08b9a6b0840460a7335c1c2b3d7bc56252ea78a"
+    },
+    {
+      "path": "saved_models/seed_100/m2_impute_v4_full_combined_Fold_1_TFT.pt",
+      "bytes": 163985,
+      "sha256": "c02bef63c14738b48d3ba8f9f8e534529758024fcbe96535ac4f35b2315ab8ec"
+    },
+    {
+      "path": "saved_models/seed_100/m2_impute_v4_full_combined_Fold_2_Bi-LSTM.pt",
+      "bytes": 598939,
+      "sha256": "53ea8585362d20a4abfd6c1db95e8b48a2903715b57355c6699f907ac30946b9"
+    },
+    {
+      "path": "saved_models/seed_100/m2_impute_v4_full_combined_Fold_2_PatchTST.pt",
+      "bytes": 301525,
+      "sha256": "35c4fa7c3a179f4047f4ee19e32cdc806174874c977b7b5c6ca67372d49c65e1"
+    },
+    {
+      "path": "saved_models/seed_100/m2_impute_v4_full_combined_Fold_2_ST-GNN.pt",
+      "bytes": 106479,
+      "sha256": "cd4ba067a7dd5db65c1e1a40860aa180b970c16ced7a08054b6d0eded69ed8ed"
+    },
+    {
+      "path": "saved_models/seed_100/m2_impute_v4_full_combined_Fold_2_TFT.pt",
+      "bytes": 163985,
+      "sha256": "72bbc404ed8f2c3def6487eb796a8abbec98fdcfcf6886401d053b2ed22d2277"
+    },
+    {
+      "path": "saved_models/seed_100/m2_impute_v4_full_combined_Fold_3_Bi-LSTM.pt",
+      "bytes": 598939,
+      "sha256": "cbf7b53e44f0ee6932c97a4d465ed12f546caf8cc540da8d756a9f84457dc07f"
+    },
+    {
+      "path": "saved_models/seed_100/m2_impute_v4_full_combined_Fold_3_PatchTST.pt",
+      "bytes": 301525,
+      "sha256": "294fda9a825f7fbc7e9596e6155bdb3344f101ae1645503633cf7bd755411562"
+    },
+    {
+      "path": "saved_models/seed_100/m2_impute_v4_full_combined_Fold_3_ST-GNN.pt",
+      "bytes": 106479,
+      "sha256": "a15a1a5997a80000a7b78e70a1af4bf5f4486c3b9b104d68677b8d612304950f"
+    },
+    {
+      "path": "saved_models/seed_100/m2_impute_v4_full_combined_Fold_3_TFT.pt",
+      "bytes": 163985,
+      "sha256": "0306a1a33dccdaf428e03d4a7e5bf81dfd8eee47538cb021ae745db0f97202b7"
+    },
+    {
+      "path": "saved_models/seed_100/m3_features_exp1_g1_berth_Fold_1_Bi-LSTM.pt",
+      "bytes": 613569,
+      "sha256": "55981fc1fe70fa991c607b16cbed235472219e0f1f447bf31566c91a3e99d286"
+    },
+    {
+      "path": "saved_models/seed_100/m3_features_exp1_g1_berth_Fold_1_PatchTST.pt",
+      "bytes": 308978,
+      "sha256": "55fdc703fd029b7a67ec699a55e828071bcdbe07a9348c9e40ca8478c9e4a412"
+    },
+    {
+      "path": "saved_models/seed_100/m3_features_exp1_g1_berth_Fold_1_ST-GNN.pt",
+      "bytes": 112156,
+      "sha256": "af81a95709b35574ba0a5a0a4f4e3a6539436f780ce8c7ca9c240af1481b38be"
+    },
+    {
+      "path": "saved_models/seed_100/m3_features_exp1_g1_berth_Fold_1_TFT.pt",
+      "bytes": 172861,
+      "sha256": "f0c2adf1e7aa6cda18cc6b009e80a0d2831ec85dee66a90c4c4a9b79a139a8f6"
+    },
+    {
+      "path": "saved_models/seed_100/m3_features_exp1_g1_berth_Fold_2_Bi-LSTM.pt",
+      "bytes": 613569,
+      "sha256": "f8b91882e91691067401b81927a71b6fb9dc9cd0fef561a517a4234d2a85b7c2"
+    },
+    {
+      "path": "saved_models/seed_100/m3_features_exp1_g1_berth_Fold_2_PatchTST.pt",
+      "bytes": 308978,
+      "sha256": "ea9332a67aebaa1952739e069686a2c2a1d114e9a96937e404bda0ede06c760b"
+    },
+    {
+      "path": "saved_models/seed_100/m3_features_exp1_g1_berth_Fold_2_ST-GNN.pt",
+      "bytes": 112156,
+      "sha256": "b31e2d77df14167231cc00bd7ade2d2e7e83dd12d9b8bbc4ded1057d3e2eb163"
+    },
+    {
+      "path": "saved_models/seed_100/m3_features_exp1_g1_berth_Fold_2_TFT.pt",
+      "bytes": 172861,
+      "sha256": "0ba1d1600cc2a28350babca41b1b1c118ed40785e276ace1d64c479bbc2fc549"
+    },
+    {
+      "path": "saved_models/seed_100/m3_features_exp1_g1_berth_Fold_3_Bi-LSTM.pt",
+      "bytes": 613569,
+      "sha256": "1095c33c0359b44c8dac3ce68241ff69011195646b098c4fe15d42e5bdd17b46"
+    },
+    {
+      "path": "saved_models/seed_100/m3_features_exp1_g1_berth_Fold_3_PatchTST.pt",
+      "bytes": 308978,
+      "sha256": "d451eff2d8605f2e38b5c01e9fb19fa26c0ab8b68b4629b202a25ea253974764"
+    },
+    {
+      "path": "saved_models/seed_100/m3_features_exp1_g1_berth_Fold_3_ST-GNN.pt",
+      "bytes": 112156,
+      "sha256": "98c7e5bd27fbf71a0f59bd111391c5f0c0d9bd6c8cad041282fba03f5b702b32"
+    },
+    {
+      "path": "saved_models/seed_100/m3_features_exp1_g1_berth_Fold_3_TFT.pt",
+      "bytes": 172861,
+      "sha256": "0e324a9e1a6e13c4a0b942435943a7dea20441b5eb8f112e79f05a1590c444d7"
+    },
+    {
+      "path": "saved_models/seed_100/m3_features_exp2_g2_hydrodynamics_Fold_1_Bi-LSTM.pt",
+      "bytes": 609617,
+      "sha256": "c5712f30f572abbb790083bf0c6bd769441811cc054642e20524cce4e4f70d9c"
+    },
+    {
+      "path": "saved_models/seed_100/m3_features_exp2_g2_hydrodynamics_Fold_1_PatchTST.pt",
+      "bytes": 307146,
+      "sha256": "3f3c1e9b26ff1c6eefbbd10e9b4767cd36e4107e1385137707c69d0a5c5d9b33"
+    },
+    {
+      "path": "saved_models/seed_100/m3_features_exp2_g2_hydrodynamics_Fold_1_ST-GNN.pt",
+      "bytes": 110708,
+      "sha256": "6668513c74d4f348e4b8705458a4f1f596624a5e0a9538cf1aee4b553c354c1c"
+    },
+    {
+      "path": "saved_models/seed_100/m3_features_exp2_g2_hydrodynamics_Fold_1_TFT.pt",
+      "bytes": 170461,
+      "sha256": "75a7e1b37d760f2cce40867c05386c722ef5df9d78e0abbbd0c8d1ea3fcc43e4"
+    },
+    {
+      "path": "saved_models/seed_100/m3_features_exp2_g2_hydrodynamics_Fold_2_Bi-LSTM.pt",
+      "bytes": 609617,
+      "sha256": "7e50f0802351452d365bef5169737d4bb19c7c4add4e1e3b426d3ad574ea1a85"
+    },
+    {
+      "path": "saved_models/seed_100/m3_features_exp2_g2_hydrodynamics_Fold_2_PatchTST.pt",
+      "bytes": 307146,
+      "sha256": "f1aacd4aa5c6c1e355eb64d8c78cd5a7df561015c7b6186bd09e34e2f5d33b03"
+    },
+    {
+      "path": "saved_models/seed_100/m3_features_exp2_g2_hydrodynamics_Fold_2_ST-GNN.pt",
+      "bytes": 110708,
+      "sha256": "3978d0503241d28f525f18eb9e3874869106fd1222ee9d34d1790e6da52fcbbb"
+    },
+    {
+      "path": "saved_models/seed_100/m3_features_exp2_g2_hydrodynamics_Fold_2_TFT.pt",
+      "bytes": 170461,
+      "sha256": "4d82651bb78a3ec534791ad96f7c4e399c6095ef695c2f565e16d96efbd1c4e4"
+    },
+    {
+      "path": "saved_models/seed_100/m3_features_exp2_g2_hydrodynamics_Fold_3_Bi-LSTM.pt",
+      "bytes": 609617,
+      "sha256": "853e2b64f97e70ef97348cfa3caff0fa78f1dd6c60ab6c05f8e8c52280b46c6f"
+    },
+    {
+      "path": "saved_models/seed_100/m3_features_exp2_g2_hydrodynamics_Fold_3_PatchTST.pt",
+      "bytes": 307146,
+      "sha256": "9c883559dca2038175bac9ab0d9e111d9c484f4fcfd9bf6ebd6ae4678477a3f4"
+    },
+    {
+      "path": "saved_models/seed_100/m3_features_exp2_g2_hydrodynamics_Fold_3_ST-GNN.pt",
+      "bytes": 110708,
+      "sha256": "d2959f7c0238f422645261bfdfecfa87e165644768bc5b9e6457fac7f123baf1"
+    },
+    {
+      "path": "saved_models/seed_100/m3_features_exp2_g2_hydrodynamics_Fold_3_TFT.pt",
+      "bytes": 170461,
+      "sha256": "a44cade80622d997ecf11f77f4b3d88510fd38f111a4916fbfa8242f75532067"
+    },
+    {
+      "path": "saved_models/seed_42/m2_impute_v4_full_combined_Fold_1_Bi-LSTM.pt",
+      "bytes": 598939,
+      "sha256": "736ab3c35a41473fb1d2cbe0979114ff9349a0a1102ff12791264bc9d76353cf"
+    },
+    {
+      "path": "saved_models/seed_42/m2_impute_v4_full_combined_Fold_1_PatchTST.pt",
+      "bytes": 301525,
+      "sha256": "4c0e3986974471a4498145d754cb6ab7987ea7dde0c43accc00a4cad35de4588"
+    },
+    {
+      "path": "saved_models/seed_42/m2_impute_v4_full_combined_Fold_1_ST-GNN.pt",
+      "bytes": 106479,
+      "sha256": "072f2037d8183a4b1bec9b04e0b888dedaa03ae482dffbb0b2692e1931e46b9f"
+    },
+    {
+      "path": "saved_models/seed_42/m2_impute_v4_full_combined_Fold_1_TFT.pt",
+      "bytes": 163985,
+      "sha256": "06d4de07d893f27515a7ca6667ab0be7c364ac077f8bef92d4653d381e9bb907"
+    },
+    {
+      "path": "saved_models/seed_42/m2_impute_v4_full_combined_Fold_2_Bi-LSTM.pt",
+      "bytes": 598939,
+      "sha256": "31523e8c5f68294d81e53e0ecbc6a9b709725c8e5b877b1076c3d2e94b9f2921"
+    },
+    {
+      "path": "saved_models/seed_42/m2_impute_v4_full_combined_Fold_2_PatchTST.pt",
+      "bytes": 301525,
+      "sha256": "b79dfae4fd95ccae7bd9866a2c918d630f7cbe302b2b3303522a24901c3fe2cc"
+    },
+    {
+      "path": "saved_models/seed_42/m2_impute_v4_full_combined_Fold_2_ST-GNN.pt",
+      "bytes": 106479,
+      "sha256": "9693feee636dc4ea04617cdf21191bbad5e363c899203c6dff7dbdc90882d2c3"
+    },
+    {
+      "path": "saved_models/seed_42/m2_impute_v4_full_combined_Fold_2_TFT.pt",
+      "bytes": 163985,
+      "sha256": "dad4f21ed99d1fc45f49501aec0b65229cba2ce8be2c503100db09cfe0cba689"
+    },
+    {
+      "path": "saved_models/seed_42/m2_impute_v4_full_combined_Fold_3_Bi-LSTM.pt",
+      "bytes": 598939,
+      "sha256": "8cf80f4c4bfc966205f19b1a59ff60dc10b71d52a60347a02806f07260753e2b"
+    },
+    {
+      "path": "saved_models/seed_42/m2_impute_v4_full_combined_Fold_3_PatchTST.pt",
+      "bytes": 301525,
+      "sha256": "210aba200c36f7eb14e7ae674ff813a91ea67aa1b9507876d69e6a78c8c51757"
+    },
+    {
+      "path": "saved_models/seed_42/m2_impute_v4_full_combined_Fold_3_ST-GNN.pt",
+      "bytes": 106479,
+      "sha256": "54f17bb3f14b31e906c60719008eef07e9079d84f947fbdf9bead968bdea3438"
+    },
+    {
+      "path": "saved_models/seed_42/m2_impute_v4_full_combined_Fold_3_TFT.pt",
+      "bytes": 163985,
+      "sha256": "589bc2f92d2ceba503c89f958ded8605aabf019f876a126aaa89007d546baad6"
+    },
+    {
+      "path": "saved_models/seed_42/m3_features_exp1_g1_berth_Fold_1_Bi-LSTM.pt",
+      "bytes": 613569,
+      "sha256": "acfe58bc2036e364114980fcf816f21dd3f53aff5b6a0a61568c4420e7f401aa"
+    },
+    {
+      "path": "saved_models/seed_42/m3_features_exp1_g1_berth_Fold_1_PatchTST.pt",
+      "bytes": 308978,
+      "sha256": "c31231dc15a3b315205ce81bdb97984587d58e917ac75850d0d9829623afd196"
+    },
+    {
+      "path": "saved_models/seed_42/m3_features_exp1_g1_berth_Fold_1_ST-GNN.pt",
+      "bytes": 112156,
+      "sha256": "cde86e4a00f96836aabcdaa58b4acacac66e5d5c014675c1d362bfe1ce872697"
+    },
+    {
+      "path": "saved_models/seed_42/m3_features_exp1_g1_berth_Fold_1_TFT.pt",
+      "bytes": 172861,
+      "sha256": "89c399eca2d1d6a031edeefa33552d9cf72f685b7062da134f4d652b837efd5e"
+    },
+    {
+      "path": "saved_models/seed_42/m3_features_exp1_g1_berth_Fold_2_Bi-LSTM.pt",
+      "bytes": 613569,
+      "sha256": "9662fa584404061c69a56673a68c77662fdaa97f0357c0317f1de3defaefc2ca"
+    },
+    {
+      "path": "saved_models/seed_42/m3_features_exp1_g1_berth_Fold_2_PatchTST.pt",
+      "bytes": 308978,
+      "sha256": "e60c609911f80cbb1a9e6e5641420faea56a614b13cef7cfa218a3b8bf08ed1d"
+    },
+    {
+      "path": "saved_models/seed_42/m3_features_exp1_g1_berth_Fold_2_ST-GNN.pt",
+      "bytes": 112156,
+      "sha256": "c2966c13c05daecddd9a65580c763300a4a090f64d727ba8a4742d5871da28db"
+    },
+    {
+      "path": "saved_models/seed_42/m3_features_exp1_g1_berth_Fold_2_TFT.pt",
+      "bytes": 172861,
+      "sha256": "9121b97450096923f5e5247d6d41d64531a1383dbfe69527015e4dd03ba7891d"
+    },
+    {
+      "path": "saved_models/seed_42/m3_features_exp1_g1_berth_Fold_3_Bi-LSTM.pt",
+      "bytes": 613569,
+      "sha256": "58e8b3a55372c2b3879f0917123e7654921d919be048fe09e66ad7b029740dfc"
+    },
+    {
+      "path": "saved_models/seed_42/m3_features_exp1_g1_berth_Fold_3_PatchTST.pt",
+      "bytes": 308978,
+      "sha256": "8dbd5832d1320af84e2009de461168d89e36d10e5da4c64ed229f52c741da539"
+    },
+    {
+      "path": "saved_models/seed_42/m3_features_exp1_g1_berth_Fold_3_ST-GNN.pt",
+      "bytes": 112156,
+      "sha256": "87771055358e6a0b8f2d2e3aafc00f1306946c12100252be5b2e7081f7be399f"
+    },
+    {
+      "path": "saved_models/seed_42/m3_features_exp1_g1_berth_Fold_3_TFT.pt",
+      "bytes": 172861,
+      "sha256": "85b1acbe126a0dba8e031b0c04801f63c6f1c87e74fac86ffdb3f0a838baa3c8"
+    },
+    {
+      "path": "saved_models/seed_42/m3_features_exp2_g2_hydrodynamics_Fold_1_Bi-LSTM.pt",
+      "bytes": 609617,
+      "sha256": "d55211b91ff51f8a727eb94d74b856bcea6f0f17f20fb7e9ac0b156274787b6c"
+    },
+    {
+      "path": "saved_models/seed_42/m3_features_exp2_g2_hydrodynamics_Fold_1_PatchTST.pt",
+      "bytes": 307146,
+      "sha256": "e052a427fb2af648ba4a92e3542994f39375bfb7233ba60951e749474b2ce412"
+    },
+    {
+      "path": "saved_models/seed_42/m3_features_exp2_g2_hydrodynamics_Fold_1_ST-GNN.pt",
+      "bytes": 110708,
+      "sha256": "f0e726d808e464962d4208f14290301bd7c6e7aaedaadcb1db6652d5778d49db"
+    },
+    {
+      "path": "saved_models/seed_42/m3_features_exp2_g2_hydrodynamics_Fold_1_TFT.pt",
+      "bytes": 170461,
+      "sha256": "dd72c19c24f1b47c20ed6a6188c81b9b9d6b6f83bcb06d309086213d2db56498"
+    },
+    {
+      "path": "saved_models/seed_42/m3_features_exp2_g2_hydrodynamics_Fold_2_Bi-LSTM.pt",
+      "bytes": 609617,
+      "sha256": "849ad0f1f719b6ad785a18bbd7d802cd2991e6e457d935e3058475af610d6f51"
+    },
+    {
+      "path": "saved_models/seed_42/m3_features_exp2_g2_hydrodynamics_Fold_2_PatchTST.pt",
+      "bytes": 307146,
+      "sha256": "901f4c7e21ef43aa755581eed5565ab3d262362482cebce2464763f408e0d64f"
+    },
+    {
+      "path": "saved_models/seed_42/m3_features_exp2_g2_hydrodynamics_Fold_2_ST-GNN.pt",
+      "bytes": 110708,
+      "sha256": "cff575e0a4663420f258ab716e1e57847fb16d35ae3fcea4d2039ae3d7ed98d8"
+    },
+    {
+      "path": "saved_models/seed_42/m3_features_exp2_g2_hydrodynamics_Fold_2_TFT.pt",
+      "bytes": 170461,
+      "sha256": "cc784f600bb63ab141900e1bb8f134fd4a68c319216fe6990bc2c3d4c01dfdcb"
+    },
+    {
+      "path": "saved_models/seed_42/m3_features_exp2_g2_hydrodynamics_Fold_3_Bi-LSTM.pt",
+      "bytes": 609617,
+      "sha256": "a6096e9ffd45f4da9b5a41432b20525819b59919a909ed02444197e2b93b1911"
+    },
+    {
+      "path": "saved_models/seed_42/m3_features_exp2_g2_hydrodynamics_Fold_3_PatchTST.pt",
+      "bytes": 307146,
+      "sha256": "a4513a24b2279304be97bef5c134435247a946e9cca351fe8974e571e9186fc7"
+    },
+    {
+      "path": "saved_models/seed_42/m3_features_exp2_g2_hydrodynamics_Fold_3_ST-GNN.pt",
+      "bytes": 110708,
+      "sha256": "4219c3e4327c7303f3807205fa4241f3b7069b918815a37afce30af57da6865d"
+    },
+    {
+      "path": "saved_models/seed_42/m3_features_exp2_g2_hydrodynamics_Fold_3_TFT.pt",
+      "bytes": 170461,
+      "sha256": "b058ade7fedc67c69e6103358bcb80896b7b7c51d68237d2a108bb2d613596cc"
+    },
+    {
+      "path": "saved_models/seed_999/m2_impute_v4_full_combined_Fold_1_Bi-LSTM.pt",
+      "bytes": 598939,
+      "sha256": "07e119c069c509d664e1c56b6b66635d342d557b25a3904eca0e2ce7d0cb2d7f"
+    },
+    {
+      "path": "saved_models/seed_999/m2_impute_v4_full_combined_Fold_1_PatchTST.pt",
+      "bytes": 301525,
+      "sha256": "b9fc7d34cb899c1c5dfe1272cc8b7095b53b406b547943ea4fbce600a4b8fed2"
+    },
+    {
+      "path": "saved_models/seed_999/m2_impute_v4_full_combined_Fold_1_ST-GNN.pt",
+      "bytes": 106479,
+      "sha256": "1ae8db8a1cb3f918b126bb7aa69eaa10b446b628ccef16685c58af12451cd3e3"
+    },
+    {
+      "path": "saved_models/seed_999/m2_impute_v4_full_combined_Fold_1_TFT.pt",
+      "bytes": 163985,
+      "sha256": "6c4621224a6dae86f3e3032afacd93020bb3852934ff5d50fc5d809403d66687"
+    },
+    {
+      "path": "saved_models/seed_999/m2_impute_v4_full_combined_Fold_2_Bi-LSTM.pt",
+      "bytes": 598939,
+      "sha256": "e4a292fdb5baf9b36d4c4e05b4e8003175f4356da8b12507a1877ff49f972508"
+    },
+    {
+      "path": "saved_models/seed_999/m2_impute_v4_full_combined_Fold_2_PatchTST.pt",
+      "bytes": 301525,
+      "sha256": "b85225dfd2cb8d59ed37123129a4edf092bc6016e63c3e6bda4c7f30ead53b84"
+    },
+    {
+      "path": "saved_models/seed_999/m2_impute_v4_full_combined_Fold_2_ST-GNN.pt",
+      "bytes": 106479,
+      "sha256": "376170b22294723d52b5fdd4f55628e7314c95415cfd6c20409c427d22c01b1e"
+    },
+    {
+      "path": "saved_models/seed_999/m2_impute_v4_full_combined_Fold_2_TFT.pt",
+      "bytes": 163985,
+      "sha256": "dde4a80b35bfc564c5cd954e044142af0eb53704724d027507294f9e110f1ba8"
+    },
+    {
+      "path": "saved_models/seed_999/m2_impute_v4_full_combined_Fold_3_Bi-LSTM.pt",
+      "bytes": 598939,
+      "sha256": "531c955db005b4c4a263499b962a4893b32b30ac0bf6c62aad6bccb699428ffd"
+    },
+    {
+      "path": "saved_models/seed_999/m2_impute_v4_full_combined_Fold_3_PatchTST.pt",
+      "bytes": 301525,
+      "sha256": "a0adc730963b32a38787e0261f87a5b108199fd0787e34c8a75aecacbbf851e0"
+    },
+    {
+      "path": "saved_models/seed_999/m2_impute_v4_full_combined_Fold_3_ST-GNN.pt",
+      "bytes": 106479,
+      "sha256": "b0a7bb3b393a05c4df4d7f45da1a97c9832b157cf635075885225140e4cf643b"
+    },
+    {
+      "path": "saved_models/seed_999/m2_impute_v4_full_combined_Fold_3_TFT.pt",
+      "bytes": 163985,
+      "sha256": "caf1e732262883e50b8281be1cd00a0bb1e7ca276ed3b286bb4bcb2348331878"
+    },
+    {
+      "path": "saved_models/seed_999/m3_features_exp1_g1_berth_Fold_1_Bi-LSTM.pt",
+      "bytes": 613569,
+      "sha256": "955241a5cc088a993d1407172f903f1e20025100eb11a7ec918a57c21b168ae3"
+    },
+    {
+      "path": "saved_models/seed_999/m3_features_exp1_g1_berth_Fold_1_PatchTST.pt",
+      "bytes": 308978,
+      "sha256": "e4a65dbc20943c65fe585a44d7500b10b3318af9e6d31a7d24ceee7cc18ba141"
+    },
+    {
+      "path": "saved_models/seed_999/m3_features_exp1_g1_berth_Fold_1_ST-GNN.pt",
+      "bytes": 112156,
+      "sha256": "a2508714f4230b41ca61e66859949eaf39c2a77d074cc7cb2c06d1b203eda5c4"
+    },
+    {
+      "path": "saved_models/seed_999/m3_features_exp1_g1_berth_Fold_1_TFT.pt",
+      "bytes": 172861,
+      "sha256": "80044908962f91e124dbe0cc4851a44d66333774ed2eaaecb73302d7c4569fa8"
+    },
+    {
+      "path": "saved_models/seed_999/m3_features_exp1_g1_berth_Fold_2_Bi-LSTM.pt",
+      "bytes": 613569,
+      "sha256": "c3eaf3a4e16eeb6f55d0e769d3d0cd8355788e0c7651152be0f50aff3375e1ce"
+    },
+    {
+      "path": "saved_models/seed_999/m3_features_exp1_g1_berth_Fold_2_PatchTST.pt",
+      "bytes": 308978,
+      "sha256": "e4c87f21fed535d479c58c7aaed6e80cb9931c566c0b9d7f32954795ee3028f5"
+    },
+    {
+      "path": "saved_models/seed_999/m3_features_exp1_g1_berth_Fold_2_ST-GNN.pt",
+      "bytes": 112156,
+      "sha256": "fe24075144b9cd99f3f01e16bf781e5673076db2084dccd9d9b128e5612d1d9b"
+    },
+    {
+      "path": "saved_models/seed_999/m3_features_exp1_g1_berth_Fold_2_TFT.pt",
+      "bytes": 172861,
+      "sha256": "72290b94c26614ddebf4968ea5b3acd41bf223f1cc76bd49802146628a3d0538"
+    },
+    {
+      "path": "saved_models/seed_999/m3_features_exp1_g1_berth_Fold_3_Bi-LSTM.pt",
+      "bytes": 613569,
+      "sha256": "b7d6c41412a55ab074d650d97891bd42efdbcd545a60f82457ace3f16d68df62"
+    },
+    {
+      "path": "saved_models/seed_999/m3_features_exp1_g1_berth_Fold_3_PatchTST.pt",
+      "bytes": 308978,
+      "sha256": "4377e8c5e5a96faa3bc5f1f0edb14336ffacf53f39eff35ca820951e0c8ca9e1"
+    },
+    {
+      "path": "saved_models/seed_999/m3_features_exp1_g1_berth_Fold_3_ST-GNN.pt",
+      "bytes": 112156,
+      "sha256": "1671e37258bd942214accfa00cffb850c0efd73127c4b31ec2e727ae29af6fe2"
+    },
+    {
+      "path": "saved_models/seed_999/m3_features_exp1_g1_berth_Fold_3_TFT.pt",
+      "bytes": 172861,
+      "sha256": "6fedcd6041c3dd3acaad4219f03582c9b7d2256f9da2c272028a65b9806906ae"
+    },
+    {
+      "path": "saved_models/seed_999/m3_features_exp2_g2_hydrodynamics_Fold_1_Bi-LSTM.pt",
+      "bytes": 609617,
+      "sha256": "107b5b4e52fa255990b70434e098bfbae8d815f3d7b2fb523b16656c57228532"
+    },
+    {
+      "path": "saved_models/seed_999/m3_features_exp2_g2_hydrodynamics_Fold_1_PatchTST.pt",
+      "bytes": 307146,
+      "sha256": "f42abf532d65ea4c4af54fe6c90884f66d80a31b67e0e6758dc6f552b8513fab"
+    },
+    {
+      "path": "saved_models/seed_999/m3_features_exp2_g2_hydrodynamics_Fold_1_ST-GNN.pt",
+      "bytes": 110708,
+      "sha256": "89de6f1e44e92d092f32fb90c75858fa3d87ae760e4f78faf6252d245c6252d8"
+    },
+    {
+      "path": "saved_models/seed_999/m3_features_exp2_g2_hydrodynamics_Fold_1_TFT.pt",
+      "bytes": 170461,
+      "sha256": "56a190991e2d84005cca42c9ad395546b323829b6faa01325c5168b7e38f8cf6"
+    },
+    {
+      "path": "saved_models/seed_999/m3_features_exp2_g2_hydrodynamics_Fold_2_Bi-LSTM.pt",
+      "bytes": 609617,
+      "sha256": "0f50477a63d34b79bd66ccc35963772854733f6a33ca1bd0dd13a41bc5d5b1dc"
+    },
+    {
+      "path": "saved_models/seed_999/m3_features_exp2_g2_hydrodynamics_Fold_2_PatchTST.pt",
+      "bytes": 307146,
+      "sha256": "07a69929f37165b5fb88e39882ac8418125cb2c6331304292daac4b92fcd315a"
+    },
+    {
+      "path": "saved_models/seed_999/m3_features_exp2_g2_hydrodynamics_Fold_2_ST-GNN.pt",
+      "bytes": 110708,
+      "sha256": "c3d77b5267db11bef265501b2b3ff72f933d0a8f23c045fdebfc6d9cf6efff72"
+    },
+    {
+      "path": "saved_models/seed_999/m3_features_exp2_g2_hydrodynamics_Fold_2_TFT.pt",
+      "bytes": 170461,
+      "sha256": "9d1e56532db54e25cfd08d2f28540bc1c769ec8ad9fa37826febcd84536966b4"
+    },
+    {
+      "path": "saved_models/seed_999/m3_features_exp2_g2_hydrodynamics_Fold_3_Bi-LSTM.pt",
+      "bytes": 609617,
+      "sha256": "a258963fe273707ec658ecfc0687e899bc767343f5f5c52be715e4b5bc25ef2a"
+    },
+    {
+      "path": "saved_models/seed_999/m3_features_exp2_g2_hydrodynamics_Fold_3_PatchTST.pt",
+      "bytes": 307146,
+      "sha256": "db0748b45b042d6c51ce4de39f60be6d8eac66beddff0b4a21b63310399851bd"
+    },
+    {
+      "path": "saved_models/seed_999/m3_features_exp2_g2_hydrodynamics_Fold_3_ST-GNN.pt",
+      "bytes": 110708,
+      "sha256": "5ad779c83c3ee78e3f3486c0c9e34ae4ee5407038bcc5d2be4812a89b7956257"
+    },
+    {
+      "path": "saved_models/seed_999/m3_features_exp2_g2_hydrodynamics_Fold_3_TFT.pt",
+      "bytes": 170461,
+      "sha256": "9038c9a2247dc9d535c50e451064a2e974665cbcd60862b5937dfd93723191a2"
+    }
+  ]
+}

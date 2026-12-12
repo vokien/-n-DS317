@@ -1,0 +1,2 @@
+﻿config,slug,model,num_features,target_mode,unit,fold3_n,repro_mae_all_hours,meta_mae_all_hours,mae_diff_hours,repro_mae_le168_hours,beeswarm_n,base_value_raw,max_additivity_err,mean_additivity_err,additivity_pass,elapsed_sec,top3_features
+M5_ST2,m5_selection_st2_mi12_log1p,CatBoost,12,log1p,log1p_hours,3482238,104.356307,104.3563,7e-06,21.306251,30000,3.3800160331418763,1.509903313490213e-14,1.2735785306764782e-15,True,292.9,"Dist_To_Berth_NM, Area_Proxy, berth_lon"

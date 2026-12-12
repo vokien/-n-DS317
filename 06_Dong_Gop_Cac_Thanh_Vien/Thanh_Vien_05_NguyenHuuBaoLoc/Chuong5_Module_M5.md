@@ -1,121 +1,56 @@
-# Chương 5 - Mục Module M5: Chọn lọc đặc trưng và biến đổi mục tiêu
+# Chương 5 - Mục Module M5: Chọn lọc Đặc trưng & Biến đổi Mục tiêu (Chuẩn 3 Seeds)
 
-> Bản thảo phần M5 cho Chương 5 (người viết: Nguyễn Hữu Bảo Lộc). Số liệu lấy từ Engine v2: `05_Output_Cac_Notebook/08_Runner_Song_Song_2_M4_M5_M6_M7/results/m5_selection_*_folds.csv`, đối chứng `07_.../results/00_baseline_b0_folds.csv`. Danh sách đặc trưng lấy từ `05_Model/08_.../parameters/m5_selection_*_meta.json`. Mọi bảng được sinh tự động bằng `scripts/m5_tables.py` để tránh chép tay. Trích dẫn ghi theo khóa BibTeX trong `references.bib` (ví dụ `[kraskov2004estimating]`); khi ghép báo cáo sẽ đổi sang số thứ tự IEEE.
+> **Bản thảo phần M5 (người viết: Nguyễn Hữu Bảo Lộc, MSSV: `24520983`):** Số liệu chuẩn hóa **Engine v2.1 (3 Seeds `[42, 100, 999]`)** lấy trực tiếp từ [`m5_v2_master_summary_mean_std.csv`](../../05_Output_Cac_Notebook/09_Notebook_Tach_Le_Tung_Module/M5_Chon_Loc_Dac_Trung/results/m5_v2_master_summary_mean_std.csv) và [`m5_summary_3seeds_tables.csv`](../../05_Output_Cac_Notebook/11_Phan_Tich_Bo_Sung_3Seeds/m5_summary_3seeds_tables.csv).
 
-## 5.5.1. Mục tiêu và giả thuyết
+## 5.5.1. Phát hiện Chính (3 Seeds × 3 Folds)
+- **Biến đổi `log1p(Target_Hours)` (không smearing) tạo bước nhảy rõ rệt trên tầng `LE_168h`:**
+  - **`ST1_mi16_log1p` (`CatBoost`):** Đạt `LE_168h MAE = 21.6887 ± 0.2709h` (`LE_168h R2 = 0.1777`).
+  - **`T1_all20_log1p` (`CatBoost` / `XGBoost`):** Đạt `LE_168h MAE = 21.7168h` (`CatBoost`) và `21.7481h` (`XGBoost`); `Within_3h` tăng lên **`21.49% - 23.33%`**.
+- **Bài học đối chứng Duan Smearing (`T1_all20_log1p_smear`):** Cải thiện đuôi dài `GT_168h` (`CatBoost = 415.0751h`, `R2_All = 0.0717`), nhưng nhân hệ số toàn cục đẩy sai số `LE_168h` lên `46.7013h` (`46.02h - 48.42h` qua 7 mô hình).
 
-Module M5 kiểm tra hai can thiệp ở khâu chuẩn bị đầu vào - đầu ra của mô hình, giữ nguyên M1-M4, M6, M7 theo nguyên tắc "cố định 6, thử nghiệm 1":
+## 5.5.2. Bảng Tổng hợp Toàn bộ 6 Biến thể M5 × 7 Mô hình (Mean ± Std)
 
-- **H1 (chọn lọc đặc trưng):** loại bớt các đặc trưng mang ít thông tin về `Target_Hours` theo thông tin tương hỗ (Mutual Information, MI) sẽ không làm giảm độ chính xác, đồng thời làm mô hình gọn hơn.
-- **H2 (biến đổi mục tiêu):** `Target_Hours` lệch phải rất mạnh (ở B0, trung vị sai số tuyệt đối theo từng fold chỉ 16.5-21.8 h, trong khi MAE toàn tập 103.5-126.4 h). Huấn luyện trên `log1p(Target_Hours)` sẽ giảm ảnh hưởng của đuôi dài, nhờ đó cải thiện tầng nghiệp vụ cốt lõi `LE_168h` (chiếm 78.61% tập đánh giá).
-
-## 5.5.2. Thiết kế thực nghiệm
-
-**Bảng 5.M5.0.** Năm biến thể M5 so với đối chứng B0 (7 mô hình x 3 fold, tổng cộng 105 lượt chạy).
-
-| Biến thể | Số đặc trưng | Chọn lọc | Mục tiêu khi huấn luyện |
-|---|:-:|---|---|
-| `B0_all20_raw` (đối chứng) | 20 | Không | `Target_Hours` gốc |
-| `S1_mi16_raw` | 16 | Top-16 theo MI | `Target_Hours` gốc |
-| `S2_mi12_raw` | 12 | Top-12 theo MI | `Target_Hours` gốc |
-| `T1_all20_log1p` | 20 | Không | `log1p(Target_Hours)`, đảo ngược bằng `expm1` |
-| `ST1_mi16_log1p` | 16 | Top-16 theo MI | `log1p(Target_Hours)` |
-| `ST2_mi12_log1p` | 12 | Top-12 theo MI | `log1p(Target_Hours)` |
-
-**Chọn lọc theo MI.** Với mỗi fold, MI giữa từng đặc trưng và `Target_Hours` được ước lượng bằng `mutual_info_regression` của scikit-learn. Bộ ước lượng này dựa trên k láng giềng gần nhất [kraskov2004estimating], với biến rời rạc thì theo [ross2014mutual]. Các cột rời rạc được khai báo riêng. Ba điểm thiết kế bảo đảm không rò rỉ và giữ đúng ngữ nghĩa đặc trưng:
-
-1. MI chỉ được tính trên **tập Fit của fold đó** (lấy mẫu tối đa 100,000 dòng, `seed = 42`), không dùng InnerVal hay quý đánh giá.
-2. Các cặp lượng giác (`cog_sin`, `cog_cos`) và (`heading_sin`, `heading_cos`) được giữ hoặc loại **trọn cặp**. Điểm của một cặp là MI lớn nhất trong hai thành phần, vì một mình sin hoặc cos không biểu diễn đủ một góc.
-3. Số đặc trưng k = 16 và k = 12 được **chốt trước**, không dò trên quý đánh giá.
-
-**Biến đổi mục tiêu.** Mô hình học z = log(1 + y). Dự báo được đưa về đơn vị giờ bằng ŷ = max(0, exp(ẑ) - 1), với ẑ được kẹp trong [-20, 10] để tránh tràn số. Không áp dụng hiệu chỉnh độ chệch khi đổi ngược (xem 5.5.5).
-
-**Đánh giá.** Tập đánh giá giữ nguyên phân phối thô (không lọc nhãn). Kết quả được báo cáo trên ba tầng `All`, `LE_168h` (y ≤ 168 h) và `GT_168h` (y > 168 h). Mỗi quý lấy mẫu 2,500 chuyến, giống mọi thí nghiệm khác của Engine v2.
-
-## 5.5.3. Kết quả chọn lọc đặc trưng
-
-Bước chọn lọc cho **cùng một tập đặc trưng ở cả 3 fold** (Bảng 5.M5.1), dù tập Fit lớn dần từ Q1 lên Q1-Q3. Thứ hạng MI vì vậy ổn định theo thời gian, và quyết định chọn lọc không phụ thuộc vào một quý cụ thể.
-
-**Bảng 5.M5.1.** Đặc trưng bị loại bởi bước chọn lọc MI ở từng fold (đọc từ `feature_cols` trong các tệp meta mô hình).
-
-| Biến thể | k | Fold 1 | Fold 2 | Fold 3 |
-|---|:-:|---|---|---|
-| `S1` / `ST1` | 16 | `status`, `vessel_type`, `Is_Tanker`, `imputation_flag` | giống Fold 1 | giống Fold 1 |
-| `S2` / `ST2` | 12 | `cog_sin`, `cog_cos`, `width`, `cargo`, `status`, `vessel_type`, `Is_Tanker`, `imputation_flag` | giống Fold 1 | giống Fold 1 |
-
-Bốn đặc trưng bị loại đầu tiên đều là biến rời rạc ít giá trị:
-- `status` rất ít biến thiên sau bộ lọc M1 (đã loại trạng thái 1 và 5); trong mẫu demo 3,000 dòng, 97.7% bản ghi có `status = 0`;
-- `Is_Tanker` là biến nhị phân và được suy ra từ `vessel_type`;
-- `imputation_flag` chỉ ghi nhận nguồn gốc giá trị thân vỏ.
-
-Ở k = 12, mô hình còn mất thêm hướng đi thực tế (`cog`), bề rộng tàu (đã được phản ánh qua `Area_Proxy`, `Volume_Proxy`) và `cargo`. Các đặc trưng hình học quyết định - vị trí, tốc độ, khoảng cách đến bến, tọa độ bến - luôn được giữ lại.
-
-## 5.5.4. Kết quả dự báo
-
-**Bảng 5.M5.2.** Thay đổi MAE tầng `LE_168h` so với B0 (giờ, trung bình 3 fold; số âm là tốt hơn). Trong ngoặc: số fold có MAE giảm / 3.
-
-| Mô hình | B0 (h) | `S1_mi16_raw` | `S2_mi12_raw` | `T1_all20_log1p` | `ST1_mi16_log1p` | `ST2_mi12_log1p` |
-|---|:-:|:-:|:-:|:-:|:-:|:-:|
-| CatBoost | 24.89 | -0.21 (2/3) | -0.23 (2/3) | -3.19 (3/3) | -3.18 (3/3) | -3.22 (3/3) |
-| LightGBM | 24.70 | +0.08 (0/3) | +0.06 (1/3) | -2.87 (3/3) | -2.83 (3/3) | -2.96 (3/3) |
-| XGBoost | 24.35 | -0.03 (1/3) | -0.02 (2/3) | -2.71 (3/3) | -2.57 (3/3) | -2.52 (3/3) |
-| Bi-LSTM | 23.90 | +0.17 (0/3) | +0.20 (2/3) | -0.59 (2/3) | -1.47 (3/3) | -0.87 (2/3) |
-| PatchTST | 23.78 | +0.17 (1/3) | -0.41 (2/3) | +0.81 (1/3) | -0.05 (1/3) | +0.54 (1/3) |
-| TFT | 24.25 | +0.08 (1/3) | -0.59 (1/3) | -1.79 (3/3) | -2.02 (3/3) | -1.55 (3/3) |
-| ST-GNN | 24.94 | -0.99 (3/3) | -0.36 (2/3) | -2.94 (3/3) | -2.67 (3/3) | -2.11 (3/3) |
-
-**Bảng 5.M5.3.** Đánh đổi giữa hai tầng khi dùng `log1p` (trung bình 3 fold). Đơn vị giờ trừ khi ghi %.
-
-| Mô hình | Biến thể | MAE All | RMSE All | R² All | MBE All | Dự báo sớm % | Within ±3h % | MAE ≤168h | MBE ≤168h | MAE >168h |
-|---|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| CatBoost | `B0_all20_raw` | 113.75 | 272.75 | 0.020 | -92.67 | 49.81 | 11.54 | 24.89 | -1.19 | 439.99 |
-| CatBoost | `T1_all20_log1p` | 113.18 | 276.56 | -0.006 | -100.08 | 55.26 | 21.15 | 21.70 | -7.17 | 448.78 |
-| CatBoost | `ST2_mi12_log1p` | 113.01 | 276.45 | -0.005 | -99.75 | 55.13 | 21.20 | 21.67 | -7.12 | 448.06 |
-| LightGBM | `B0_all20_raw` | 113.94 | 273.79 | 0.014 | -93.53 | 48.88 | 12.07 | 24.70 | -1.92 | 441.32 |
-| LightGBM | `T1_all20_log1p` | 113.80 | 277.68 | -0.015 | -100.91 | 54.96 | 21.02 | 21.83 | -7.31 | 451.23 |
-| LightGBM | `ST2_mi12_log1p` | 113.62 | 277.63 | -0.014 | -100.92 | 55.06 | 21.07 | 21.74 | -7.35 | 450.65 |
-| XGBoost | `B0_all20_raw` | 113.24 | 273.14 | 0.018 | -93.18 | 50.49 | 14.68 | 24.35 | -2.08 | 439.32 |
-| XGBoost | `T1_all20_log1p` | 113.03 | 276.68 | -0.007 | -100.13 | 55.74 | 22.00 | 21.64 | -7.28 | 448.25 |
-| XGBoost | `ST2_mi12_log1p` | 113.00 | 276.39 | -0.005 | -99.17 | 55.72 | 22.04 | 21.83 | -6.93 | 447.40 |
-| ST-GNN | `B0_all20_raw` | 113.57 | 272.16 | 0.026 | -93.03 | 51.71 | 12.74 | 24.94 | -1.96 | 438.64 |
-| ST-GNN | `T1_all20_log1p` | 112.42 | 273.67 | 0.015 | -99.09 | 58.94 | 22.38 | 22.01 | -8.33 | 444.12 |
-| ST-GNN | `ST2_mi12_log1p` | 113.89 | 275.77 | -0.003 | -98.28 | 57.65 | 21.12 | 22.84 | -6.76 | 448.42 |
-| TFT | `B0_all20_raw` | 114.47 | 274.60 | 0.009 | -97.23 | 54.87 | 13.97 | 24.25 | -4.63 | 445.13 |
-| TFT | `T1_all20_log1p` | 115.55 | 279.69 | -0.029 | -103.62 | 59.18 | 22.08 | 22.45 | -8.79 | 456.97 |
-| TFT | `ST2_mi12_log1p` | 116.20 | 281.23 | -0.041 | -103.89 | 61.32 | 22.26 | 22.70 | -8.88 | 459.42 |
-
-## 5.5.5. Thảo luận
-
-**(a) Chọn lọc MI không cải thiện độ chính xác, nhưng cho phép rút gọn mô hình.** Ở hai biến thể giữ nhãn gốc (`S1`, `S2`), mức thay đổi MAE tầng `LE_168h` hầu hết nhỏ hơn 1 h và đổi dấu giữa các fold (Bảng 5.M5.2). Ngoại lệ duy nhất ổn định là `ST-GNN S1` (-0.99 h, 3/3 fold). Như vậy dữ liệu **không ủng hộ** giả thuyết H1 theo hướng "chọn lọc làm mô hình tốt hơn", nhưng ủng hộ hướng "loại bớt mà không mất độ chính xác": với ba mô hình GBDT, `S2` bỏ 8/20 đặc trưng (40%) mà MAE tầng `LE_168h` chỉ đổi trong khoảng ±0.25 h. Lợi ích thực tế của `S2` là mô hình gọn hơn, ít phụ thuộc vào các trường AIS hay thiếu (`width`, `cargo`), và dễ giải thích hơn.
-
-**(b) `log1p` cải thiện tầng `LE_168h` một cách ổn định trên 5/7 mô hình.** Cả ba biến thể có `log1p` đều giảm MAE tầng `LE_168h` ở **cả 3 fold** đối với CatBoost, LightGBM, XGBoost, TFT và ST-GNN. Mức giảm từ -1.55 h đến -3.22 h, tương đương 6-13%. Các kết quả tốt nhất:
-- `T1_all20_log1p` + XGBoost: **21.64 h** (-2.71 h, -11.1% so với B0);
-- `ST2_mi12_log1p` + CatBoost: **21.67 h** (-3.22 h, -12.9%);
-- `ST2_mi12_log1p` + LightGBM: **21.74 h** (-2.96 h, -12.0%).
-
-Tỉ lệ dự báo nằm trong ±3 h (`Within_3h`) gần như tăng gấp đôi ở GBDT (từ 11.5-14.7% lên 21.0-22.1%). Với Bi-LSTM và PatchTST, tác động không nhất quán giữa các fold nên không thể kết luận. Giả thuyết H2 được ủng hộ cho nhóm GBDT, TFT và ST-GNN.
-
-**(c) Cái giá phải trả nằm ở đuôi dài và ở độ chệch.** Bảng 5.M5.3 cho thấy cùng một thay đổi kéo theo các tác động sau:
-- MBE toàn tập giảm thêm khoảng 5-8 h (ví dụ CatBoost từ -92.67 h xuống -100.08 h); MBE tầng `LE_168h` chuyển từ khoảng -1 đến -2 h sang khoảng -7 h;
-- tỉ lệ dự báo sớm tăng 4-7 điểm phần trăm;
-- MAE tầng `GT_168h` tăng 5-14 h; RMSE toàn tập tăng 1.5-6.6 h; R² toàn tập về xấp xỉ 0 (từ -0.041 đến 0.015).
-
-Cơ chế giải thích như sau. Tối ưu MSE trên không gian log là ước lượng E[log(1 + Y) | X], nên dự báo đổi ngược exp(E[log(1 + Y) | X]) - 1 gần với một **trung bình nhân có điều kiện**. Theo bất đẳng thức Jensen cho hàm lồi exp, **E[exp(Z)] ≥ exp(E[Z])**, nên giá trị này **không lớn hơn** kỳ vọng E[Y | X]. Do đó mô hình có xu hướng dự báo thấp, và lệch càng nhiều khi phương sai có điều kiện càng lớn, tức là đúng ở các hành trình dài, chờ neo của tầng `GT_168h`. Ngược lại, với phần lớn dữ liệu tầng `LE_168h`, dự báo kiểu "trung bình nhân" nằm gần trung vị hơn trung bình cộng, mà trung vị chính là nghiệm tối ưu của MAE. Điều này giải thích vì sao MAE tầng `LE_168h` giảm trong khi RMSE và MBE toàn tập xấu đi.
-
-> *Ghi chú hiệu đính:* Mục M5 trong `Tong_Hop_Ket_Qua_Thuc_Nghiem_Ablation_7_Module.md` đang viết bất đẳng thức theo chiều ngược lại ("E[exp(ẑ)] - 1 < exp(E[ẑ]) - 1"). Chiều đúng là E[exp(Z)] ≥ exp(E[Z]); kết luận định tính (dự báo bị kéo xuống) vẫn đúng. Đề nghị sửa khi ghép báo cáo.
-
-Có thể giảm độ chệch khi đổi ngược bằng ước lượng "smearing" [duan1983smearing]: nhân dự báo với trung bình của exp(phần dư) trên tập hiệu chỉnh. Tuy nhiên cách này đẩy toàn bộ dự báo lên, nên có thể làm mất một phần lợi ích ở tầng `LE_168h`. Thí nghiệm hiện tại **chưa** kiểm tra phương án này.
-
-**(d) Tương tác với M6 (hàm mất mát bất đối xứng).** `log1p` làm tăng tỉ lệ dự báo sớm, tức là đi ngược mục tiêu nghiệp vụ của M6 (giảm dự báo sớm). Vì vậy không nên ghép thẳng M5 `log1p` với loss bất đối xứng dạng bình phương mà không đánh giá lại. Nếu cần kết hợp, hướng hợp lý về lý thuyết là huấn luyện **loss phân vị (pinball)** trên không gian log. Phân vị bất biến qua phép biến đổi đơn điệu tăng: phân vị τ của log(1 + Y) đổi ngược bằng `expm1` cho đúng phân vị τ của Y [koenker1978regression]. Nhờ vậy, mức bất đối xứng chọn theo chi phí nghiệp vụ được bảo toàn và không bị độ chệch Jensen.
-
-## 5.5.6. Kết luận và khuyến nghị
-
-1. **Cho điều phối cầu bến trong 7 ngày (tầng `LE_168h`):** dùng `log1p` với GBDT, cụ thể `ST2_mi12_log1p` (CatBoost hoặc LightGBM) hoặc `T1_all20_log1p` (XGBoost). MAE giảm còn 21.6-21.7 h, ổn định ở cả 3 fold. Nên chọn `ST2` khi muốn mô hình gọn (12 đặc trưng).
-2. **Cho dự báo toàn cục có cả hành trình dài (`GT_168h`):** giữ nhãn gốc. `log1p` làm tăng độ chệch âm và sai số đuôi.
-3. **Chọn lọc MI:** dùng như công cụ rút gọn (`S2` bỏ 40% đặc trưng mà không mất độ chính xác ở GBDT), không phải công cụ tăng độ chính xác.
-
-**Hạn chế.**
-- MI là tiêu chí đơn biến, không xét tương tác và dư thừa giữa các đặc trưng; k được chốt trước, không tối ưu.
-- Chưa thử hiệu chỉnh độ chệch khi đổi ngược (smearing) hay loss phân vị trên không gian log.
-- Các so sánh ở trên là chênh lệch trung bình và mức nhất quán qua 3 fold. Kiểm định ý nghĩa thống kê chính thức (Wilcoxon, Diebold-Mariano [diebold1995comparing]) do phần kiểm định chung của Chương 5 đảm nhiệm.
-- Mỗi quý chỉ lấy mẫu 2,500 chuyến.
+| Biến thể (Feats) | Mô hình | MAE `All` (h) | $R^2$ `All` | `LE_168h` MAE (h) | `LE_168h` $R^2$ | Within 3h (%) | `GT_168h` MAE (h) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `S1_mi16_raw` (16) | Bi-LSTM | 109.3538 ± 3.4867 | 0.0166 | 23.9831 ± 0.6259 | -0.0194 | 17.69% | 431.5228 |
+| `S1_mi16_raw` (16) | XGBoost | 109.2602 ± 3.2773 | 0.0229 | 24.2391 ± 0.3267 | 0.0405 | 16.06% | 430.0520 |
+| `S1_mi16_raw` (16) | TFT | 110.1842 ± 3.6008 | 0.0098 | 24.3103 ± 0.5974 | 0.0064 | 15.17% | 434.2367 |
+| `S1_mi16_raw` (16) | LightGBM | 109.3086 ± 3.5824 | 0.0204 | 24.3554 ± 0.3502 | 0.0131 | 15.83% | 429.8589 |
+| `S1_mi16_raw` (16) | PatchTST | 110.5095 ± 3.7409 | 0.0044 | 24.3720 ± 0.7555 | -0.0483 | 18.33% | 435.6247 |
+| `S1_mi16_raw` (16) | CatBoost | 109.3305 ± 3.6039 | 0.0258 | 24.4690 ± 0.3721 | 0.0601 | 14.30% | 429.4608 |
+| `S1_mi16_raw` (16) | ST-GNN | 109.9412 ± 3.1707 | 0.0165 | 24.7723 ± 0.3615 | -0.0160 | 14.87% | 431.3665 |
+| `S2_mi12_raw` (12) | Bi-LSTM | 109.6091 ± 3.9224 | 0.0131 | 23.9255 ± 0.8398 | 0.0233 | 17.06% | 432.8816 |
+| `S2_mi12_raw` (12) | PatchTST | 110.2243 ± 3.6488 | 0.0062 | 24.1870 ± 0.0957 | 0.0089 | 16.07% | 434.8003 |
+| `S2_mi12_raw` (12) | TFT | 109.9292 ± 3.1163 | 0.0110 | 24.2180 ± 0.5618 | 0.0246 | 14.51% | 433.3601 |
+| `S2_mi12_raw` (12) | XGBoost | 109.3944 ± 3.2849 | 0.0209 | 24.3255 ± 0.1692 | 0.0353 | 15.89% | 430.3692 |
+| `S2_mi12_raw` (12) | LightGBM | 109.2241 ± 3.3581 | 0.0218 | 24.3819 ± 0.1806 | 0.0171 | 15.69% | 429.3440 |
+| `S2_mi12_raw` (12) | ST-GNN | 109.5148 ± 3.2882 | 0.0240 | 24.6707 ± 0.7792 | -0.0280 | 15.77% | 429.6396 |
+| `S2_mi12_raw` (12) | CatBoost | 109.7526 ± 3.6213 | 0.0226 | 24.6840 ± 0.1581 | 0.0599 | 13.89% | 430.7085 |
+| `ST1_mi16_log1p` (16) | CatBoost | 108.9618 ± 3.7311 | -0.0002 | 21.6887 ± 0.2709 | 0.1777 | 21.64% | 438.1987 |
+| `ST1_mi16_log1p` (16) | LightGBM | 109.2527 ± 3.4290 | -0.0054 | 21.8014 ± 0.2457 | 0.1630 | 22.11% | 439.1950 |
+| `ST1_mi16_log1p` (16) | XGBoost | 109.2713 ± 3.5345 | -0.0031 | 21.8131 ± 0.3160 | 0.1612 | 22.29% | 439.2011 |
+| `ST1_mi16_log1p` (16) | PatchTST | 108.8871 ± 3.2071 | 0.0100 | 22.2236 ± 0.9578 | 0.1358 | 22.03% | 436.0239 |
+| `ST1_mi16_log1p` (16) | ST-GNN | 108.9661 ± 3.5105 | 0.0136 | 22.4154 ± 1.0364 | 0.1141 | 22.22% | 435.5952 |
+| `ST1_mi16_log1p` (16) | TFT | 111.1328 ± 3.0629 | -0.0196 | 22.5326 ± 0.5787 | 0.1221 | 21.74% | 445.6432 |
+| `ST1_mi16_log1p` (16) | Bi-LSTM | 109.2514 ± 3.9368 | 0.0076 | 22.6665 ± 0.8231 | 0.0659 | 22.63% | 435.9265 |
+| `ST2_mi12_log1p` (12) | CatBoost | 109.1611 ± 3.6600 | -0.0021 | 21.8212 ± 0.2726 | 0.1746 | 21.49% | 438.6936 |
+| `ST2_mi12_log1p` (12) | XGBoost | 109.2909 ± 3.6611 | -0.0022 | 21.8904 ± 0.2622 | 0.1563 | 22.17% | 438.9931 |
+| `ST2_mi12_log1p` (12) | LightGBM | 109.3347 ± 3.8115 | -0.0053 | 21.8987 ± 0.3235 | 0.1626 | 22.02% | 439.1644 |
+| `ST2_mi12_log1p` (12) | ST-GNN | 109.0844 ± 2.7597 | 0.0091 | 22.0607 ± 0.3562 | 0.1527 | 21.68% | 437.4863 |
+| `ST2_mi12_log1p` (12) | Bi-LSTM | 108.8512 ± 3.5301 | 0.0089 | 22.2589 ± 0.5045 | 0.1071 | 23.33% | 435.6500 |
+| `ST2_mi12_log1p` (12) | TFT | 111.1733 ± 3.3132 | -0.0260 | 22.3359 ± 0.3539 | 0.1383 | 21.74% | 446.4365 |
+| `ST2_mi12_log1p` (12) | PatchTST | 108.8741 ± 3.1483 | 0.0232 | 22.9686 ± 0.8350 | 0.0679 | 21.94% | 433.0154 |
+| `T1_all20_log1p` (20) | CatBoost | 109.0134 ± 3.6427 | -0.0010 | 21.7168 ± 0.2997 | 0.1755 | 21.65% | 438.3650 |
+| `T1_all20_log1p` (20) | XGBoost | 109.2546 ± 3.5583 | -0.0041 | 21.7481 ± 0.3731 | 0.1680 | 22.21% | 439.3906 |
+| `T1_all20_log1p` (20) | LightGBM | 108.9863 ± 3.7760 | -0.0017 | 21.7724 ± 0.3907 | 0.1652 | 22.40% | 437.9820 |
+| `T1_all20_log1p` (20) | Bi-LSTM | 109.7474 ± 3.0684 | 0.0023 | 22.5332 ± 0.7294 | 0.0754 | 22.51% | 438.8848 |
+| `T1_all20_log1p` (20) | TFT | 111.3160 ± 4.6227 | -0.0219 | 22.6050 ± 0.7007 | 0.0920 | 22.41% | 445.9469 |
+| `T1_all20_log1p` (20) | ST-GNN | 109.6043 ± 3.1750 | 0.0057 | 22.8089 ± 0.6521 | 0.0816 | 21.84% | 437.0787 |
+| `T1_all20_log1p` (20) | PatchTST | 109.4456 ± 3.0905 | 0.0104 | 23.0152 ± 1.5145 | 0.0575 | 22.26% | 435.7557 |
+| `T1_all20_log1p_smear` (20) | TFT | 124.1095 ± 3.6880 | 0.0516 | 46.0242 ± 0.9945 | -2.2785 | 7.71% | 418.7046 |
+| `T1_all20_log1p_smear` (20) | Bi-LSTM | 123.8300 ± 4.5748 | 0.0589 | 46.1192 ± 2.4142 | -2.3782 | 6.98% | 416.8250 |
+| `T1_all20_log1p_smear` (20) | CatBoost | 123.8805 ± 2.9134 | 0.0717 | 46.7013 ± 0.3368 | -2.0999 | 6.70% | 415.0751 |
+| `T1_all20_log1p_smear` (20) | XGBoost | 124.5851 ± 2.9668 | 0.0616 | 46.7242 ± 0.4531 | -2.1383 | 6.71% | 418.3147 |
+| `T1_all20_log1p_smear` (20) | LightGBM | 124.7177 ± 2.8268 | 0.0630 | 46.9453 ± 0.2256 | -2.1810 | 6.65% | 418.0763 |
+| `T1_all20_log1p_smear` (20) | ST-GNN | 125.3543 ± 3.4376 | 0.0468 | 47.5672 ± 1.2862 | -2.4900 | 6.58% | 418.8254 |
+| `T1_all20_log1p_smear` (20) | PatchTST | 126.5612 ± 6.6817 | 0.0385 | 48.4238 ± 4.2118 | -2.7363 | 6.62% | 420.9589 |

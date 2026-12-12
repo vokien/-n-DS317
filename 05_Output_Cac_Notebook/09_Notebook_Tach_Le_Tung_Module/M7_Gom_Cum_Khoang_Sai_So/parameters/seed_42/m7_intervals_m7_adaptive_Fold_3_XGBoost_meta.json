@@ -1,0 +1,171 @@
+{
+  "engine_version": "v2.1_3seeds_export",
+  "seed": 42,
+  "experiment": "M7_Intervals",
+  "variant": "M7_Adaptive",
+  "slug": "m7_intervals_m7_adaptive",
+  "fold": "Fold_3",
+  "train_quarters": [
+    "Q1",
+    "Q2",
+    "Q3"
+  ],
+  "eval_quarter": "Q4",
+  "model": "XGBoost",
+  "format": "xgboost_json",
+  "device_used": "cpu",
+  "weight_relpath": "saved_models/seed_42/m7_intervals_m7_multi_Fold_3_XGBoost.json",
+  "preprocessor_relpath": "parameters/seed_42/m7_intervals_m7_multi_Fold_3_preprocessors.joblib",
+  "eval_meta_relpath": "detailed_predictions/seed_42/eval_meta_m7_intervals_m7_multi_Fold_3.parquet",
+  "prediction_relpath": "detailed_predictions/seed_42/m7_intervals_m7_adaptive_Fold_3_XGBoost.parquet",
+  "num_features": 20,
+  "feature_cols": [
+    "longitude",
+    "latitude",
+    "sog",
+    "cog_sin",
+    "cog_cos",
+    "heading_sin",
+    "heading_cos",
+    "length",
+    "width",
+    "draft",
+    "cargo",
+    "Area_Proxy",
+    "Volume_Proxy",
+    "status",
+    "vessel_type",
+    "Is_Tanker",
+    "berth_lon",
+    "berth_lat",
+    "Dist_To_Berth_NM",
+    "imputation_flag"
+  ],
+  "target_mode": "raw",
+  "smearing_factor": 1.0,
+  "init_score_base": 0.0,
+  "base_score": null,
+  "best_iteration": 231,
+  "loss_type": "quad",
+  "asym_alpha": 0.0,
+  "is_custom_objective": false,
+  "conformal_q90": {
+    "m7_class": "Module7AdaptiveClusteringIntervals",
+    "alpha_interval": 0.1,
+    "q_low": -47.19374160766601,
+    "q_high": 1066.8454980134964,
+    "cluster_q_low": [
+      -4.3653146624565125,
+      -6.3401545763015745,
+      -7.2429280281066895,
+      -8.794044971466064,
+      -18.438473224639893,
+      -24.2785382270813,
+      -76.55570678710937,
+      -111.875239944458
+    ],
+    "cluster_q_high": [
+      738.160397529602,
+      903.3171085357666,
+      679.7279964447022,
+      913.2265414714813,
+      1089.0059852600098,
+      880.7478446960449,
+      1177.8202453613278,
+      1115.3853240966796
+    ],
+    "stage_low": [
+      -4.961532783508301,
+      -7.642678642272948,
+      -20.139586687088013,
+      -85.61678771972656
+    ],
+    "stage_high": [
+      747.9212448835373,
+      771.0821363449093,
+      1065.02506942749,
+      1155.2255714416501
+    ],
+    "cluster_counts": [
+      107621,
+      46808,
+      168529,
+      58180,
+      233332,
+      101436,
+      259885,
+      183963
+    ]
+  },
+  "hyperparameters": {
+    "n_estimators": 1000,
+    "learning_rate": 0.05,
+    "max_depth": 6,
+    "tree_method": "hist",
+    "random_state": 42,
+    "n_jobs": -1,
+    "early_stopping_rounds": 50,
+    "eval_metric": "mae",
+    "device": "cpu"
+  },
+  "preprocessor_summary": {
+    "m2_class": "Module2Imputer",
+    "m2_flags": {
+      "use_cross_angle": false,
+      "use_traj_interp": false,
+      "use_hull_geometry": false
+    },
+    "m5_class": "Module5FeatureTargetSelector",
+    "m5_k_features": null,
+    "m5_target_transform": "raw",
+    "m8_class": "Module8ClusterEnrichment",
+    "m8_output_features": [],
+    "feature_cols": [
+      "longitude",
+      "latitude",
+      "sog",
+      "cog_sin",
+      "cog_cos",
+      "heading_sin",
+      "heading_cos",
+      "length",
+      "width",
+      "draft",
+      "cargo",
+      "Area_Proxy",
+      "Volume_Proxy",
+      "status",
+      "vessel_type",
+      "Is_Tanker",
+      "berth_lon",
+      "berth_lat",
+      "Dist_To_Berth_NM",
+      "imputation_flag"
+    ],
+    "m2_global_medians": {
+      "length": 200.0,
+      "width": 32.0,
+      "draft": 8.899999618530273
+    }
+  },
+  "split_rows": {
+    "fit": 5859345,
+    "val_clean": 810272,
+    "val_cal": 1159754,
+    "eval_ref": 3482238,
+    "eval_ref_trips": 2500,
+    "eval": 3482238,
+    "eval_trips": 2500
+  },
+  "train_sec": 141.49,
+  "sanity_metrics": {
+    "All_MAE_hours": 104.5779,
+    "All_RMSE_hours": 258.5451,
+    "LE168_MAE_hours": 23.2746,
+    "LE168_R2": 0.1434,
+    "LE168_PICP_90_pct": 95.2061,
+    "LE168_MPIW_hours": 995.1291,
+    "LE168_Underprediction_pct": 44.8668,
+    "GT168_MAE_hours": 435.154
+  }
+}

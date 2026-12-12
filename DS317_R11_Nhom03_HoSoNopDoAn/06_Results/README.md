@@ -8,10 +8,12 @@ Thư mục này là kho dữ liệu thực nghiệm trung tâm của toàn bộ 
 
 ```text
 06_Results/
-├── Baseline_Ridge/      <- 1 bảng CSV đo lỗi của mô hình cơ sở Baseline Ridge
-├── Runner_v2/           <- 84 bảng CSV số liệu thực nghiệm chính thức Engine v2 (Runner 1 & Runner 2)
-├── DAMA_26_Dac_Trung/   <- 29 tệp số liệu & biểu đồ kiểm toán 6 chiều chất lượng dữ liệu DAMA
-├── BTVN_TongHop/        <- 102 tệp bảng biểu, biểu đồ kiểm kê dữ liệu 3 phiên bản & BTVN
+├── Baseline_Ridge/        <- 1 bảng CSV đo lỗi của mô hình cơ sở Baseline Ridge
+├── Engine_v2_1_3Seeds/    <- 813 tệp (341.64 MB): 09_Modules, 10_Combined_Enrichment, 11_Phan_Tich_Bo_Sung_3Seeds (216 tệp: shap_3m/ 177 tệp, wilcoxon 35 cặp x 9 lượt, bt5_clustering/ 16 tệp, PSI/JSD, DAMA theo quý + fig7, ổn định 9 lượt, 4 tầng Fold 3, charts 300 DPI, ROI Excel), error cases, parity & inventory
+├── DAMA_26_Dac_Trung/     <- 29 tệp số liệu & biểu đồ kiểm toán 6 chiều chất lượng dữ liệu DAMA
+├── BTVN_TongHop/          <- 99 tệp (2.40 MB) bảng biểu, biểu đồ kiểm kê dữ liệu 3 phiên bản & BTVN
+├── Tai_Lap_Bai_Bao_Nen_Tang_Optuna_Q1/ <- 6 tệp (.csv, .json) kết quả tái lập & tinh chỉnh Optuna 9 mô hình bài báo nền tảng trên Q1
+├── experiment_log.csv     <- Nhật ký thực nghiệm tổng hợp 303 dòng (chuẩn 3-seed)
 └── README.md
 ```
 
@@ -21,24 +23,29 @@ Thư mục này là kho dữ liệu thực nghiệm trung tâm của toàn bộ 
 
 | Phân hệ kết quả | Số lượng tệp | Định dạng | Nội dung chính và Vai trò trong Báo cáo |
 | :--- | :---: | :---: | :--- |
-| **`Baseline_Ridge/`** | 1 tệp | CSV | `benchmark_results_raw_complete_case.csv`: Mốc đối chuẩn tối thiểu trên tập dữ liệu thô ($MAE = 43.12h$, $RMSE = 88.54h$). Trích dẫn tại **Mục 5.1 Báo cáo**. |
-| **`Runner_v2/`** | **84 tệp** | CSV | **Trọng tâm của đồ án (Engine v2):** Bao gồm đầy đủ kết quả của 7 mô hình x 13 biến thể x 3 Fold từ cả Runner 1 (42 CSV: `00_baseline_*`, `m1_*`, `m2_*`, `m3_*`, `runner1_master_*`) và Runner 2 (42 CSV: `m4_*`, `m5_*`, `m6_*`, `m7_*`, `runner2_master_*`). Trích dẫn tại **Mục 5.2 - 5.5 Báo cáo**. |
+| **`Baseline_Ridge/`** | 1 tệp | CSV | `benchmark_results_raw_complete_case.csv`: Mốc đối chuẩn tối thiểu trên tập dữ liệu thô (`Dummy_Median_RawCC`: $MAE = 152.09h$, $RMSE = 288.99h$; `Ridge_Alpha1_RawCC`: $MAE = 175.34h$, $RMSE = 280.74h$, $N_{\text{test}} = 44,348,487$). Trích dẫn tại **Mục 5.1 Báo cáo**. |
+| **`Engine_v2_1_3Seeds/`** | **813 tệp (341.64 MB)** | CSV / MD / TXT / PNG / PDF / XLSX | **Trọng tâm của đồ án (Engine v2.1 - 3 Seeds `42, 100, 999`):** Gồm `09_Modules/` (`00_Baseline` + `M1`..`M8`), `10_Combined_Enrichment/` (`Lam_Giau_3Seeds` + `Ket_Hop_Module_3Seeds` `C0..C3`), `11_Phan_Tich_Bo_Sung_3Seeds/` (**216 tệp, 239.24 MB**: `shap_3m/` 24 lượt trên ~3.48M dòng, `wilcoxon_full_35variants_9runs_6horizons.csv` 21,924 dòng & `wilcoxon_summary_9runs_35variants.csv` 2,436 nhóm, `bt5_clustering/` 16 tệp, PSI/JSD, DAMA theo quý + `fig7`, M5 3-seed, ổn định 9 lượt, 4 tầng Fold 3, biểu đồ `charts/`, `Maritime_Logistics_ROI_Model_3Seeds.xlsx`), kèm `error_analysis_case_studies_3seeds_fold3.csv` (20 chuyến), `parameters_summary_3seeds.csv`, `parity_audit_cpu_vs_gpu_3seeds.csv` (2,268 lượt, `49/49` notebook) và `pull_inventory_49_notebooks.md`. Đối chiếu với [`Tong_Hop_Ket_Qua_Thuc_Nghiem_Ablation_7_Module.md`](../../03_Bao_Cao_Va_Ket_Qua_Thuc_Nghiem/Tong_Hop_Ket_Qua_Thuc_Nghiem_Ablation_7_Module.md). |
+| **`experiment_log.csv`** | **1 tệp (303 dòng)** | CSV | Nhật ký thực nghiệm tổng hợp chuẩn hóa (từ `Baseline_Ridge` đến `M1..M8`, `Lam_Giau_3Seeds`, `C0..C3`), dùng làm nguồn trực tiếp cho Tab 4 Demo Streamlit. |
 | **`DAMA_26_Dac_Trung/`** | **29 tệp** | CSV / PNG | Bảng tổng hợp điểm 6 chiều DAMA (`DAMA/dama_comparison_raw_vs_prep27.csv`), từ điển 27 thuộc tính (`DICTIONARY/`), tương quan Pearson $r = +0.35068$ full & Spearman $\rho = +0.62287$ mẫu (`CORRELATION/`), kiểm định ràng buộc (`VALIDATION/`) và 6 biểu đồ (`CHARTS/`). Trích dẫn tại **Chương 3 Báo cáo** và tích hợp trên Web Demo. |
-| **`BTVN_TongHop/`** | **102 tệp** | CSV / PNG / MD | 60 bảng CSV đối chuẩn 3 phiên bản dữ liệu (`RAW18`, `Base22`, `Prep27`), 24 biểu đồ PNG trực quan hóa, và báo cáo kiểm toán tổng hợp. Trích dẫn tại **BTVN BT1-BT5 và Phụ lục Báo cáo**. |
-| **TỔNG CỘNG** | **216 tệp** | - | **Số liệu minh bạch, chuẩn xác, sẵn sàng kiểm tra chéo 100%** |
+| **`BTVN_TongHop/`** | **99 tệp (2.40 MB)** | CSV / PNG / JSON / MD | Toàn bộ bảng đối chuẩn 3 phiên bản dữ liệu (`RAW18`, `Base22`, `Prep27`), 24 biểu đồ PNG trực quan hóa, JSON metadata và báo cáo `DAMA/README.md`, `REPORTS/Muc_6_5_6_6.md`. Trích dẫn tại **BTVN BT1-BT5 và Phụ lục Báo cáo**. |
+| **`Tai_Lap_Bai_Bao_Nen_Tang_Optuna_Q1/`** | **6 tệp (13.54 KB)** | CSV / JSON | Kết quả tái lập & tinh chỉnh Optuna (`25` trials/mô hình) 9 mô hình SOTA từ bài báo nền tảng trên Q1 (`tuankietquach/run-kichbang`): `optuna_sota_summary.csv`, `best_hyperparams_sota_q1.json`, `checkpoint_reports.json`, `experiment_manifest.json`, `all_missing_fit_features.json`, `sota_q1_GRU_trials.csv`. Đối chiếu tại [`Tai_Lap_Bai_Bao_Nen_Tang_Optuna_Q1.md`](../../03_Bao_Cao_Va_Ket_Qua_Thuc_Nghiem/Tai_Lap_Bai_Bao_Nen_Tang_Optuna_Q1.md). |
+| **TỔNG CỘNG** | **943 tệp (344.75 MB)** | - | **Chưa tính `README.md`; 100% dưới ngưỡng 95 MB/file cho GitHub** |
 
 ---
 
-## 3. Bản Đồ Tra Cứu Số Liệu Cốt Lõi cho Thành Viên Viết Báo Cáo
+## 3. Bản Đồ Tra Cứu Số Liệu Cốt Lõi (Chuẩn 3 Seeds `Mean ± Std`)
 
 Khi soạn thảo các mục phân tích trong Báo cáo Đồ án Cuối kỳ và Slide, các thành viên tra cứu trực tiếp theo bảng dưới đây:
 
-- **Bảng tổng hợp đối chuẩn 7 mô hình:** Mở tệp `Runner_v2/runner2_master_summary.csv` và `Runner_v2/runner2_master_horizons.csv`.
-- **Số liệu mô hình tốt nhất trên tầng hữu dụng (`Runner_v2/runner2_master_summary.csv`):**
-  - Tầng $\le 168.0$ giờ (`LE_168h`): `XGBoost` (`M5_Selection T1_all20_log1p`) đạt $MAE = 21.6383h$, $RMSE = 37.1509h$, $R^2 = 0.1754$ ($MAE$ toàn cục `All` = `113.0314h`); `CatBoost` (`M5_Selection T1_all20_log1p`) đạt $MAE = 21.7041h$, $RMSE = 37.2420h$, $R^2 = 0.1712$ (`All MAE = 113.4404h`); `LightGBM` (`M5_Selection ST2_mi12_log1p`) đạt $MAE = 21.7363h$, $RMSE = 37.1702h$, $R^2 = 0.1747$.
-- **Số liệu kiểm định giả thuyết ý nghĩa thống kê:** Chạy script [`DS317_R11_Nhom03_HoSoNopDoAn/03_SourceCode/kiem_dinh_thong_ke_wilcoxon_dm.py`](../03_SourceCode/kiem_dinh_thong_ke_wilcoxon_dm.py) để xuất các giá trị $p-value$ so sánh với Baseline B0.
-- **Số liệu độ đo mất mát bất đối xứng (M6):** Tra cứu tại `Runner_v2/m6_asymloss_*_summary.csv` (trên `LightGBM`, `Underprediction_pct` giảm từ `48.89%` (`V0c`) xuống `41.17%` (`V3`) ở tầng `All` và `36.91% -> 27.71%` ở `LE_168h`; trên `CatBoost`, giảm từ `50.60%` (`V0c`) xuống `40.78%` (`V3`) ở `All` và `39.10% -> 27.52%` ở `LE_168h`).
-- **Số liệu độ phủ Conformal Prediction (M7):** Tra cứu tại `Runner_v2/m7_intervals_m7_adaptive_summary.csv` ghi nhận độ phủ thực tế $PICP_{90}$ ở tầng `LE_168h` đạt `88.78% - 89.07%` (PatchTST/Bi-LSTM/TFT; kiểm tra chi tiết 7 mô hình trong file CSV).
+- **Báo cáo tổng hợp đầy đủ 3-seed:** [`../../03_Bao_Cao_Va_Ket_Qua_Thuc_Nghiem/Tong_Hop_Ket_Qua_Thuc_Nghiem_Ablation_7_Module.md`](../../03_Bao_Cao_Va_Ket_Qua_Thuc_Nghiem/Tong_Hop_Ket_Qua_Thuc_Nghiem_Ablation_7_Module.md).
+- **Kỷ lục Kết hợp Đa Module (`Engine_v2_1_3Seeds/10_Combined_Enrichment/Ket_Hop_Module_3Seeds/results/combined_3seed_mean_std.csv`):**
+  - Toàn cục `All` tốt nhất (`C2_Plus_M4_M8`): **`CatBoost`** đạt `MAE_All = 106.1229 ± 4.2787h` (`R2_All = 0.0619`, `AsymCost = 169,832.40`); **`XGBoost`** đạt `106.4498 ± 3.6860h`.
+  - Tầng điều phối cầu bến `LE_168h` tốt nhất (`C3_Full_Log1p`): **`XGBoost`** đạt `LE_168h MAE = 20.8892 ± 0.3608h` (`LE_168h R2 = 0.2237`, `MAE_All = 106.8563 ± 3.8754h`), **`CatBoost`** đạt `20.9493 ± 0.3003h` (`LE_168h R2 = 0.2286`), **`LightGBM`** đạt `21.0606 ± 0.2414h` (`LE_168h R2 = 0.2069`).
+- **Module đơn lẻ `M5` (`M5_Chon_Loc_Dac_Trung/results/m5_v2_master_summary_mean_std.csv`):**
+  - `ST1_mi16_log1p CatBoost` đạt `LE_168h MAE = 21.6887h` (`LE_168h R2 = 0.1777`); `T1_all20_log1p CatBoost` đạt `21.7168h` (`LE_168h R2 = 0.1755`); `T1_all20_log1p XGBoost` đạt `21.7481h` (`LE_168h R2 = 0.1680`).
+- **Số liệu kiểm định Wilcoxon theo `trip_id` (Holm-Bonferroni):** Tra cứu sẵn tại `m1_v2_common_rows_3seed_summary_delta.csv`, `enrichment_vs_baseline_3seed_delta.csv`, `combined_vs_baseline_3seed_common_rows_delta.csv` và script [`DS317_R11_Nhom03_HoSoNopDoAn/03_SourceCode/kiem_dinh_thong_ke_wilcoxon_dm.py`](../03_SourceCode/kiem_dinh_thong_ke_wilcoxon_dm.py).
+- **Mất mát bất đối xứng (`M6_Mat_Mat_Bat_Doi_Xung/results/m6_v2_master_summary_mean_std.csv`):** Tại `V3_a2.5` vs `V0c_a0.0`, `Underprediction_pct` của `CatBoost` giảm từ `49.91% -> 40.73%` (`All`) và `38.57% -> 27.91%` (`LE_168h`); của `LightGBM` giảm từ `49.59% -> 41.71%` (`All`) và `38.23% -> 28.84%` (`LE_168h`).
+- **Độ phủ Conformal Prediction (`M7_Gom_Cum_Khoang_Sai_So/results/m7_v2_master_summary_mean_std.csv`):** `M7_Adaptive` trên 7 mô hình đạt `PICP_90` toàn cục `90.90% - 91.57%`, tầng `LE_168h` đạt `92.97% - 93.67%`, đồng thời thu hẹp `MPIW` từ `1,028.84h - 1,041.58h` xuống `948.37h - 956.26h`.
 
 ---
 

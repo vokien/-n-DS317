@@ -1,0 +1,8 @@
+﻿metric,value
+raw_pre_split_total_rows,320776922.0
+raw18_split_train_rows,161303132.0
+raw18_split_test_rows,47319756.0
+raw_dama_total_rows,208622888.0
+base22_total_rows,96998859.0
+base22_non_cargo_missing,5924374.0
+base22_pearson_dist_target,0.35067645867654634

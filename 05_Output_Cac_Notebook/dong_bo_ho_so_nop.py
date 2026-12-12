@@ -1,10 +1,10 @@
 """Kiem ke output cac notebook va dong bo ho so nop do an DS317.
 
-Script nay quet toan bo 9 thu muc con trong 05_Output_Cac_Notebook/,
-thong ke so luong file thuc te (bo qua .gitkeep), phan dinh ro rang giua
-file so lieu thuc nghiem (results), tham so cau hinh mo hinh (parameters),
-va trong so (saved_models); dong thoi dong bo cac tep nhe sang
-thu muc nop do an DS317_R11_Nhom03_HoSoNopDoAn/.
+Script nay quet cac thu muc con trong 05_Output_Cac_Notebook/,
+thong ke so luong file thuc te (bo qua .gitkeep va README.md), phan
+dinh giua file so lieu thuc nghiem (results), tham so mo hinh
+(parameters), manifest va trong so (saved_models); dong thoi dong bo
+cac tep nhe sang DS317_R11_Nhom03_HoSoNopDoAn/.
 """
 
 import argparse
@@ -15,14 +15,21 @@ import sys
 
 MAX_SYNC_BYTES = 95 * 1024 * 1024
 
-RUNNER_DIRS = (
-    "07_Runner_Song_Song_1_Baseline_M1_M2_M3",
-    "08_Runner_Song_Song_2_M4_M5_M6_M7",
+ENGINE_3SEED_SOURCES = (
+    ("09_Notebook_Tach_Le_Tung_Module", "09_Modules"),
+    ("10_Ket_Hop_Module_Va_Lam_Giau_3Seeds", "10_Combined_Enrichment"),
+)
+SUMMARY_3SEED_FILES = (
+    "parameters_summary_3seeds.csv",
+    "parity_audit_cpu_vs_gpu_3seeds.csv",
+    "pull_inventory_49_notebooks.md",
+    "error_analysis_case_studies_3seeds_fold3.csv",
 )
 
-RESULT_EXTENSIONS = {".csv", ".json", ".md", ".png", ".txt"}
-PARAMETER_EXTENSIONS = {".csv", ".json", ".txt"}
-MODEL_EXTENSIONS = {".cbm", ".joblib", ".json", ".pt", ".txt", ".zip"}
+RESULT_EXTENSIONS = {".csv", ".json", ".md", ".pdf", ".png", ".txt", ".xlsx"}
+PARAMETER_EXTENSIONS = {".csv", ".joblib", ".json", ".txt"}
+MODEL_EXTENSIONS = {".cbm", ".joblib", ".json", ".pt", ".txt"}
+MANIFEST_EXTENSIONS = {".json"}
 
 
 def inventory_outputs(output_root: Path) -> list[tuple[str, int, int]]:
@@ -60,6 +67,7 @@ def _collect_dir_files(
     allowed_exts: set[str] | None,
     sync_pairs: list[tuple[Path, Path]],
     skipped_large: list[tuple[Path, int]],
+    excluded_names: set[str] | None = None,
 ) -> None:
     """Thu thap file hop le tu mot thu muc nguon sang thu muc dich.
 
@@ -71,14 +79,17 @@ def _collect_dir_files(
             None neu lay tat ca file.
         sync_pairs (list[tuple[Path, Path]]): Danh sach cap nguon-dich.
         skipped_large (list[tuple[Path, int]]): Danh sach file qua lon.
+        excluded_names (set[str] | None): Ten tep can bo qua khi copy.
     """
     if not src_dir.exists():
         return
+    skip_names = excluded_names or set()
     for src in sorted(src_dir.rglob("*")):
         if (
             not src.is_file()
             or src.name == ".gitkeep"
             or src.name.lower() == "readme.md"
+            or src.name in skip_names
         ):
             continue
         if allowed_exts is not None:
@@ -92,6 +103,98 @@ def _collect_dir_files(
         sync_pairs.append((src, dst_dir / rel))
 
 
+def _collect_engine_3seeds(
+    output_root: Path,
+    model_dest: Path,
+    result_dest: Path,
+    max_bytes: int,
+    sync_pairs: list[tuple[Path, Path]],
+    skipped_large: list[tuple[Path, int]],
+) -> None:
+    """Thu thap ket qua, tham so va trong so Engine v2.1 (3 seeds).
+
+    Bo qua detailed_predictions/*.parquet, execution_flags/ va file ZIP
+    de dam bao dung luong nhe va khong vuot nguong GitHub 100 MB.
+
+    Args:
+        output_root (Path): Duong dan 05_Output_Cac_Notebook.
+        model_dest (Path): Thu muc dich 05_Model.
+        result_dest (Path): Thu muc dich 06_Results.
+        max_bytes (int): Nguong dung luong toi da (byte).
+        sync_pairs (list[tuple[Path, Path]]): Danh sach cap nguon-dich.
+        skipped_large (list[tuple[Path, int]]): Danh sach file qua lon.
+    """
+    model_3s = model_dest / "Engine_v2_1_3Seeds"
+    result_3s = result_dest / "Engine_v2_1_3Seeds"
+
+    for src_name, dst_group in ENGINE_3SEED_SOURCES:
+        src_group = output_root / src_name
+        if not src_group.exists():
+            continue
+        for sub in sorted(src_group.iterdir()):
+            if not sub.is_dir():
+                continue
+            _collect_dir_files(
+                src_dir=sub / "results",
+                dst_dir=result_3s / dst_group / sub.name / "results",
+                max_bytes=max_bytes,
+                allowed_exts=RESULT_EXTENSIONS,
+                sync_pairs=sync_pairs,
+                skipped_large=skipped_large,
+            )
+            _collect_dir_files(
+                src_dir=sub / "parameters",
+                dst_dir=model_3s / dst_group / sub.name / "parameters",
+                max_bytes=max_bytes,
+                allowed_exts=PARAMETER_EXTENSIONS,
+                sync_pairs=sync_pairs,
+                skipped_large=skipped_large,
+            )
+            _collect_dir_files(
+                src_dir=sub / "saved_models",
+                dst_dir=model_3s / dst_group / sub.name / "saved_models",
+                max_bytes=max_bytes,
+                allowed_exts=MODEL_EXTENSIONS,
+                sync_pairs=sync_pairs,
+                skipped_large=skipped_large,
+            )
+            _collect_dir_files(
+                src_dir=sub / "manifests",
+                dst_dir=model_3s / dst_group / sub.name / "manifests",
+                max_bytes=max_bytes,
+                allowed_exts=MANIFEST_EXTENSIONS,
+                sync_pairs=sync_pairs,
+                skipped_large=skipped_large,
+            )
+
+    for fname in SUMMARY_3SEED_FILES:
+        src = output_root / fname
+        if not src.is_file():
+            continue
+        size = src.stat().st_size
+        if size > max_bytes:
+            skipped_large.append((src, size))
+            continue
+        sync_pairs.append((src, result_3s / fname))
+        if fname == "parameters_summary_3seeds.csv":
+            sync_pairs.append((src, model_3s / fname))
+
+    exp_log = output_root / "experiment_log.csv"
+    if exp_log.is_file() and exp_log.stat().st_size <= max_bytes:
+        sync_pairs.append((exp_log, result_dest / "experiment_log.csv"))
+
+    sup_dir = output_root / "11_Phan_Tich_Bo_Sung_3Seeds"
+    if sup_dir.is_dir():
+        _collect_dir_files(
+            src_dir=sup_dir,
+            dst_dir=result_3s / "11_Phan_Tich_Bo_Sung_3Seeds",
+            max_bytes=max_bytes,
+            allowed_exts=RESULT_EXTENSIONS,
+            sync_pairs=sync_pairs,
+            skipped_large=skipped_large,
+        )
+
+
 def collect_sync_pairs(
     output_root: Path,
     submission_root: Path,
@@ -100,9 +203,9 @@ def collect_sync_pairs(
     """Thu thap danh sach cap nguon-dich can dong bo va file qua lon.
 
     Dong bo cac phan luu tru:
-    1. So lieu ket qua (results) -> 06_Results/
-    2. Tham so mo hinh (parameters) -> 05_Model/.../parameters/
-    3. Trong so mo hinh (saved_models) -> 05_Model/.../saved_models/
+    1. Engine v2.1 (3 seeds) trong 09_ va 10_ -> Engine_v2_1_3Seeds/
+    2. Baseline Ridge (04_DS317_04_Baseline_Ridge)
+    3. Kiem ke DAMA va tong hop BTVN
 
     Args:
         output_root (Path): Duong dan 05_Output_Cac_Notebook.
@@ -119,39 +222,15 @@ def collect_sync_pairs(
     model_dest = submission_root / "05_Model"
     result_dest = submission_root / "06_Results"
 
-    # 1. Cac Runner song song v2 (07 va 08)
-    for runner_name in RUNNER_DIRS:
-        runner_dir = output_root / runner_name
-
-        # Trong so mo hinh
-        _collect_dir_files(
-            src_dir=runner_dir / "saved_models",
-            dst_dir=model_dest / runner_name / "saved_models",
-            max_bytes=max_bytes,
-            allowed_exts=MODEL_EXTENSIONS,
-            sync_pairs=sync_pairs,
-            skipped_large=skipped_large,
-        )
-
-        # Tham so, sieu tham so va metadata cau hinh
-        _collect_dir_files(
-            src_dir=runner_dir / "parameters",
-            dst_dir=model_dest / runner_name / "parameters",
-            max_bytes=max_bytes,
-            allowed_exts=PARAMETER_EXTENSIONS,
-            sync_pairs=sync_pairs,
-            skipped_large=skipped_large,
-        )
-
-        # So lieu thuc nghiem do luong
-        _collect_dir_files(
-            src_dir=runner_dir / "results",
-            dst_dir=result_dest / "Runner_v2",
-            max_bytes=max_bytes,
-            allowed_exts=RESULT_EXTENSIONS,
-            sync_pairs=sync_pairs,
-            skipped_large=skipped_large,
-        )
+    # 1. Bo ket qua & mo hinh chinh thuc Engine v2.1 (3 seeds)
+    _collect_engine_3seeds(
+        output_root=output_root,
+        model_dest=model_dest,
+        result_dest=result_dest,
+        max_bytes=max_bytes,
+        sync_pairs=sync_pairs,
+        skipped_large=skipped_large,
+    )
 
     # 2. Baseline Ridge (04_DS317_04_Baseline_Ridge)
     baseline_dir = output_root / "04_DS317_04_Baseline_Ridge"
@@ -181,10 +260,14 @@ def collect_sync_pairs(
             skipped_large=skipped_large,
         )
 
-    # 3. Cac nguon du lieu kiem ke va BTVN tong hop
+    # 3. Cac nguon du lieu kiem ke, BTVN va tai lap bai bao nen tang
     extra_sources = (
         ("02_DS317_02_Kham_Pha_DAMA_26_Dac_Trung", "DAMA_26_Dac_Trung"),
         ("06_DS317_Tong_Hop_Xuat_So_Lieu_BTVN", "BTVN_TongHop"),
+        (
+            "12_Tai_Lap_Bai_Bao_Nen_Tang_Optuna_Q1",
+            "Tai_Lap_Bai_Bao_Nen_Tang_Optuna_Q1",
+        ),
     )
     for src_name, dst_name in extra_sources:
         _collect_dir_files(
@@ -194,6 +277,7 @@ def collect_sync_pairs(
             allowed_exts=RESULT_EXTENSIONS,
             sync_pairs=sync_pairs,
             skipped_large=skipped_large,
+            excluded_names={"split_trips.csv"},
         )
 
     return sync_pairs, skipped_large

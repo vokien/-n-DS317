@@ -16,7 +16,8 @@ Thư mục này là nơi quy tập các tài liệu phân tích, báo cáo chuy�
 
 ```text
 03_Bao_Cao_Va_Ket_Qua_Thuc_Nghiem/
-├── Tong_Hop_Ket_Qua_Thuc_Nghiem_Ablation_7_Module.md  <- Văn bản phân tích tổng hợp cốt lõi (97.5 KB)
+├── Tong_Hop_Ket_Qua_Thuc_Nghiem_Ablation_7_Module.md  <- Văn bản phân tích tổng hợp cốt lõi (3 Seeds, ~84 KB)
+├── Tai_Lap_Bai_Bao_Nen_Tang_Optuna_Q1.md              <- Báo cáo kết quả tái lập 9 mô hình từ bài báo nền tảng trên Q1
 ├── Bao_cao_Modules/                                  <- Báo cáo chuyên đề Word các module
 │   ├── Bao_cao_Thuc_nghiem_Module_M3_Ablation_Study.docx
 │   ├── BaoCao_M5.docx
@@ -28,8 +29,9 @@ Thư mục này là nơi quy tập các tài liệu phân tích, báo cáo chuy�
 
 |  STT  | Tên tệp tin                                         | Định dạng | Dung lượng | Nội dung phân tích chính                                                                                                                                                                                                                                                                                                                                                                                     |
 | :---: | :-------------------------------------------------- | :-------: | :--------: | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|   1   | `Tong_Hop_Ket_Qua_Thuc_Nghiem_Ablation_7_Module.md` | Markdown  |  ~97.5 KB  | **Văn bản tổng hợp toàn diện Engine v2:**• Phân tích hiệu quả Baseline B0 và chuỗi 7 Module thực nghiệm (M1-M7).• Bảng đối chiếu số liệu 7 thuật toán qua 3 phân tầng thời gian (`All`, `LE_168h`, `GT_168h`).• Giải thích cơ chế triệt tiêu trễ tàu từ Asymmetric Loss M6 và độ phủ tin cậy Conformal M7.• Kiểm định ý nghĩa thống kê ($p < 0.001$) và bài toán quy đổi tài chính doanh nghiệp USD ($ROI$). |
+|   1   | `Tong_Hop_Ket_Qua_Thuc_Nghiem_Ablation_7_Module.md` | Markdown  |  ~84 KB   | **Văn bản tổng hợp toàn diện Engine v2.1 (3 Seeds `42, 100, 999`):** • Phân tích Baseline B0, Ablation 8 Module (`M1`–`M8`) và Kết hợp tích lũy (`C0`–`C3`). • Bảng đối chiếu `Mean ± Std` qua 7 thuật toán và 3 phân tầng (`All`, `LE_168h`, `GT_168h`). • Kiểm toán parity (`2,268` lượt), kiểm định Wilcoxon theo `trip_id` + Holm-Bonferroni, mất mát bất đối xứng `M6` và độ phủ Conformal `M7`. |
 |   2   | [`Bao_cao_Modules/`](Bao_cao_Modules/README.md)     |  Thư mục  |     -      | Chứa 3 báo cáo chuyên đề Word chi tiết về Module M3, M5, M6 (kèm lưu ý chuẩn hóa dữ liệu từ Engine v1 sang Engine v2).                                                                                                                                                                                                                                                                                       |
+|   3   | [`Tai_Lap_Bai_Bao_Nen_Tang_Optuna_Q1.md`](Tai_Lap_Bai_Bao_Nen_Tang_Optuna_Q1.md) | Markdown | ~6 KB | **Báo cáo tái lập & tinh chỉnh Optuna 9 mô hình bài báo nền tảng trên Q1 (`tuankietquach/run-kichbang`):** Tabular (`LightGBM`, `XGBoost`, `CatBoost`, `RandomForest`), `Stacked_Ensemble_GBDT`, DL (`VATP_CNN_Attn_LSTM`, `TCN`, `GRU`, `BiLSTM_Attention`) kèm bộ siêu tham số tối ưu và lưu ý phương pháp luận tách biệt `Val_Optuna` Q1. |
 
 ---
 
@@ -37,8 +39,8 @@ Thư mục này là nơi quy tập các tài liệu phân tích, báo cáo chuy�
 
 Căn cứ theo văn bản chỉ đạo tại [`00_Quan_Ly_Va_Tai_Lieu_Chung/Kế hoạch hoàn thiện và phân công công việc cuối kỳ.md`](<../00_Quan_Ly_Va_Tai_Lieu_Chung/K%E1%BA%BF%20ho%E1%BA%A1ch%20ho%C3%A0n%20thi%E1%BB%87n%20v%C3%A0%20ph%C3%A2n%20c%C3%B4ng%20c%C3%B4ng%20vi%E1%BB%87c%20cu%E1%BB%91i%20k%E1%BB%B3.md>):
 
-- **Nguồn số liệu chuẩn duy nhất (Source of Truth):** Toàn bộ số liệu chính thức phục vụ nghiệm thu đồ án được trích xuất từ kho lưu trữ [`05_Output_Cac_Notebook/`](../05_Output_Cac_Notebook/README.md) (đặc biệt là 2 thư mục `07_Runner_Song_Song_1_Baseline_M1_M2_M3/results/` và `08_Runner_Song_Song_2_M4_M5_M6_M7/results/`).
-- **Các báo cáo chuyên đề cũ trong `Bao_cao_Modules/`:** Một số bảng số liệu trong 3 tệp Word cũ còn lưu số liệu của đợt chạy Engine v1 ban đầu. Khi đưa vào Báo cáo 7 chương cuối kỳ, các thành viên phụ trách **bắt buộc phải lấy số liệu mới nhất của Engine v2** đã được chuẩn hóa trong tệp `Tong_Hop_Ket_Qua_Thuc_Nghiem_Ablation_7_Module.md`.
+- **Nguồn số liệu chuẩn duy nhất (Source of Truth):** Toàn bộ số liệu chính thức phục vụ nghiệm thu đồ án được trích xuất từ kho lưu trữ [`05_Output_Cac_Notebook/`](../05_Output_Cac_Notebook/README.md) (trọng tâm là [`09_Notebook_Tach_Le_Tung_Module/`](../05_Output_Cac_Notebook/09_Notebook_Tach_Le_Tung_Module/README.md) và [`10_Ket_Hop_Module_Va_Lam_Giau_3Seeds/`](../05_Output_Cac_Notebook/10_Ket_Hop_Module_Va_Lam_Giau_3Seeds/README.md) chuẩn Engine v2.1 - 3 Seeds).
+- **Các báo cáo chuyên đề cũ trong `Bao_cao_Modules/`:** Một số bảng số liệu trong 3 tệp Word cũ còn lưu số liệu của đợt chạy ban đầu. Khi đưa vào Báo cáo 7 chương cuối kỳ, các thành viên phụ trách **bắt buộc phải lấy số liệu mới nhất chuẩn 3-seed của Engine v2.1** đã được tổng hợp trong tệp `Tong_Hop_Ket_Qua_Thuc_Nghiem_Ablation_7_Module.md`.
 
 ---
 

@@ -11,11 +11,11 @@ Kho lưu trữ tổng hợp toàn bộ bài tập, tài liệu quản lý, mã n
   - **NOAA AIS 2025 (Full Year, Q1-Q4):** `320,776,922` bản ghi thô gốc (`pre-split`) -> `208,622,888` bản ghi thô sau chia quý (`01_ban_tho_18_thuoc_tinh`: `161,303,132` Q1-Q3 + `47,319,756` Q4) -> `96,998,859` bản ghi đã chuẩn hóa (`03_ban_tien_xu_ly_27_thuoc_tinh`: `72,806,385` Q1-Q3 + `24,192,474` Q4).
   - **NOAA RTMA 2025 Sidecar:** Dữ liệu thời tiết hàng hải phục vụ Module 4 (`M4_RTMA`).
 - **7 Mô hình đối sánh:** `LightGBM`, `XGBoost`, `CatBoost`, `Bi-LSTM`, `TFT`, `PatchTST`, `ST-GNN`.
-- **Giao thức đánh giá (Engine v2 - 3-Fold Expanding Window):**
+- **Giao thức đánh giá (Engine v2.1 - Chuẩn 3 Seeds `[42, 100, 999]` × 3-Fold Expanding Window, Zero Leakage):**
   - Fold 1: Train `Q1` -> Eval `Q2`
   - Fold 2: Train `Q1+Q2` -> Eval `Q3`
   - Fold 3: Train `Q1+Q2+Q3` -> Eval `Q4`
-  - Tổng cộng **26 thí nghiệm** x **7 mô hình** = **182 cặp biến thể - mô hình** (**546 lượt chạy/fold**) hoàn tất trên Kaggle GPU `Tesla T4 x2`, chấm điểm tách biệt tầng `All`, `LE_168h` (`<= 168h`) và `GT_168h` (`> 168h`).
+  - Tách rời `80% Fit / 10% Val_ES / 10% Val_Cal` theo `trip_id`, khôi phục NaN gốc `Q1`; **`49/49` notebook xuất model** (`2,268` lượt kiểm toán parity), **`24` lượt TreeSHAP toàn tập ~3.48M dòng Fold 3** và **`21,924` dòng kiểm định Wilcoxon (`35` cặp đối chứng × `7` mô hình × `9` lượt × `6` tầng: `All`, `LE_168h`, `H1..H4`)**.
 
 ---
 
@@ -34,21 +34,24 @@ DS317_DoAn_Nhom03_TongHop/
 │   └── BT5_Gom_Nhom_Va_Ngoai_Lai/
 ├── 02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/
 │   ├── 01_Pipeline_Tien_Xu_Ly_Va_BTVN/        # Notebooks DS317_01..05 & tổng hợp số liệu BTVN
-│   ├── 02_Runner_Song_Song_Chinh_Thuc_v2/     # 2 Runner song song chính thức chạy Engine v2
-│   └── 03_Notebook_Tach_Le_Tung_Module/       # 8 Notebook tách lẻ độc lập (00_Baseline + M1..M7)
+│   ├── 03_Notebook_Tach_Le_Tung_Module/       # 9 Notebook tách lẻ độc lập chạy 3 seed (00_Baseline + M1..M8, *_3Seeds.ipynb)
+│   ├── 04_Ket_Hop_Module_Va_Lam_Giau_3Seeds/  # 2 Notebook đối chứng M8 & kết hợp tích lũy C0..C3 (3 seeds)
+│   ├── 05_Notebook_Xuat_Model_3Seeds/         # 49 Notebook xuất tham số, trọng số Fold 3 & detailed_predictions 3-seed
+│   └── 06_Notebook_SHAP_Va_Kiem_Dinh_3Seeds/  # 11 Notebook TreeSHAP (~3.48M dòng, 24 lượt) & Wilcoxon (35 cặp x 9 lượt)
 ├── 03_Bao_Cao_Va_Ket_Qua_Thuc_Nghiem/
 │   ├── Tong_Hop_Ket_Qua_Thuc_Nghiem_Ablation_7_Module.md
-│   └── Bao_cao_Modules/                       # Báo cáo chi tiết các module (M3, M5, M6)
+│   └── Bao_cao_Modules/                       # Báo cáo chi tiết các module (M3, M5, M6 chuẩn 3-seed)
 ├── 04_So_Lieu_Kiem_Ke_Va_Bieu_Do/
 │   └── Hinh_Anh_Bieu_Do_Chung/                # Biểu đồ EDA, trực quan hóa & thống kê nhận xét
-├── 05_Output_Cac_Notebook/                    # Kho tập trung output của tất cả notebook (9 thư mục con + script đồng bộ)
+├── 05_Output_Cac_Notebook/                    # Kho tập trung output (9 thư mục con + script kéo & đồng bộ)
 │   ├── README.md                              # Bảng ánh xạ notebook -> thư mục output & quy tắc Git
+│   ├── keo_artifacts_kaggle_3seeds.py         # Kéo chọn lọc artifacts 49/49 notebook 3-seed từ Kaggle
 │   ├── dong_bo_ho_so_nop.py                   # Kiểm kê & đồng bộ file nhẹ sang hồ sơ nộp đồ án
 │   ├── 01_DS317_01_Pipeline_Tien_Xu_Ly/ ... 05_DS317_05_Thoi_Tiet_RTMA_2025/
-│   ├── 06_DS317_Tong_Hop_Xuat_So_Lieu_BTVN/   # 102 file kiểm kê DAMA, benchmark & waterfall hiện có
-│   ├── 07_Runner_Song_Song_1_Baseline_M1_M2_M3/  # 42 CSV kết quả + saved_models/ + detailed_predictions/
-│   ├── 08_Runner_Song_Song_2_M4_M5_M6_M7/        # 42 CSV kết quả + saved_models/ + detailed_predictions/
-│   └── 09_Notebook_Tach_Le_Tung_Module/       # Khung lưu output cho 8 notebook tách lẻ (00_Baseline + M1..M7)
+│   ├── 06_DS317_Tong_Hop_Xuat_So_Lieu_BTVN/   # 108 file kiểm kê DAMA, benchmark & waterfall
+│   ├── 09_Notebook_Tach_Le_Tung_Module/       # Kết quả 3-seed tách lẻ (00_Baseline + M1..M8)
+│   ├── 10_Ket_Hop_Module_Va_Lam_Giau_3Seeds/  # Kết quả 3-seed làm giàu (EXP0..EXP4) & kết hợp (C0..C3)
+│   └── 11_Phan_Tich_Bo_Sung_3Seeds/           # SHAP 3.48M, Wilcoxon 35 cặp x 9 lượt, PSI/JSD, BT5 clustering, ROI Excel, charts 300 DPI
 └── DS317_R11_Nhom03_HoSoNopDoAn/              # Khung 8 thư mục nộp đồ án chuẩn môn học DS317
 ```
 
@@ -66,13 +69,16 @@ Do giới hạn dung lượng tệp của GitHub (cảnh báo từ 50 MB và ch�
 
 **Lưu ý ngoại lệ:** Tệp mẫu thực nghiệm BT5 `01_Bai_Tap_Ve_Nha_Chinh_Thuc/BT5_Gom_Nhom_Va_Ngoai_Lai/Ket_Qua_Thuc_Nghiem/ais_sample_clustering_outlier.parquet` (`1.55 MB`) vẫn được giữ nguyên trong repo.
 
-Khi chạy trên **Kaggle Notebook**, các Runner v2 tự động tìm dữ liệu tại các đường dẫn đầu vào sau:
+Khi chạy trên **Kaggle Notebook**, các notebook thực nghiệm **Engine v2.1 (3 seeds)** tự động tìm dữ liệu tại các đường dẫn đầu vào sau:
 - **Bộ dữ liệu AIS Parquet:**
   - `/kaggle/input/noaa-ais-2025-full-year-tin-x-l-nn-tng`
   - `/kaggle/input/datasets/kienvo134/` (tìm đệ quy `/kaggle/input/**/{version_name}/q1.parquet` và `/kaggle/input/**/01_ban_tho_18_thuoc_tinh/q1.parquet`)
 - **Bộ dữ liệu thời tiết RTMA 2025:**
   - `/kaggle/input/datasets/kienvo134/dataset-noaa-rtma-2025/`
   - `/kaggle/input/dataset-noaa-rtma-2025/weather_rtma_2025_sidecar`
+- **2 Bộ dữ liệu Benchmark 5 Khoảng & M7+ Full Artifacts (Engine v2.1 - 3 Seeds, công bố bổ sung trên Kaggle):**
+  - **Dataset 1 - Benchmark 5 khoảng rời (`v2`):** [`kienvo134/ds317-5horizons-benchmark-3seeds`](https://www.kaggle.com/datasets/kienvo134/ds317-5horizons-benchmark-3seeds) (`14` files CSV + Parquet ZSTD, `11.17 MB`) — Tổng hợp toàn bộ **`36` cấu hình gốc + `7` biến thể M7+ × `7` mô hình × `9` lượt `Seed × Fold` × `8` tầng** (`All`, `LE_168h`, `GT_168h`, `H1_LE_24h [0,24]h`, `H2a_24_48h (24,48]h`, `H2b_48_72h (48,72]h`, `H3_72_168h (72,168]h`, `H4_GT_168h >168h`: `21,672` run rows, `2,408` `mean_std` rows, `59,535` Wilcoxon -> `6,615` Holm rows) cùng bộ `m7_plus_*_12strata`.
+  - **Dataset 2 - M7+ Safe Conformal 3-Seeds Full Artifacts:** [`kienvo134/ds317-m7-plus-3seeds-artifacts`](https://www.kaggle.com/datasets/kienvo134/ds317-m7-plus-3seeds-artifacts) (`412` files, `11,282.50 MB`, xác thực SHA-256) — Hợp nhất đầy đủ 7 mô hình (`GBDT` + `DL`) cho 7 biến thể M7+ Conformal, bao gồm `results/` (`5,292` run rows, `588` summary rows, `735` Holm rows với **`663/735` đạt `9/9` Holm `p < 0.05`**), `saved_models/`, `parameters/`, `detailed_predictions/` (wide `float32` ZSTD), `execution_flags/`, `m7_plus_demo_calibrator_seed42_fold3.joblib` và `export_manifest.json`.
 
 Nếu chạy cục bộ trên máy cá nhân, thành viên cần đồng bộ các thư mục dữ liệu từ nguồn lưu trữ nhóm (xem liên kết tại `00_Quan_Ly_Va_Tai_Lieu_Chung/Nhom_03.txt`) và đặt cạnh thư mục notebook hoặc trỏ lại biến đường dẫn cấu hình đầu notebook.
 
@@ -82,31 +88,31 @@ Nếu chạy cục bộ trên máy cá nhân, thành viên cần đồng bộ c�
 
 1. **Tiền xử lý & Kiểm kê dữ liệu (tham khảo):**
    - Chạy lần lượt các notebook trong `02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/01_Pipeline_Tien_Xu_Ly_Va_BTVN/` (`DS317_01` đến `DS317_05`).
-2. **Chạy toàn bộ thực nghiệm chính thức (Khuyến nghị trên Kaggle GPU T4 x2):**
-   - Mở 2 session Kaggle song song và chạy hai notebook trong `02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/02_Runner_Song_Song_Chinh_Thuc_v2/`:
-     - `DS317_Runner_Song_Song_1_Baseline_M1_M2_M3.ipynb` -> xuất `runner1_results.zip`, `saved_models/` và `detailed_predictions/`.
-     - `DS317_Runner_Song_Song_2_M4_M5_M6_M7.ipynb` -> xuất `runner2_results.zip`, `saved_models/` và `detailed_predictions/`.
-3. **Chạy hoặc kiểm thử riêng từng Module:**
-   - Sử dụng các notebook trong `02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/03_Notebook_Tach_Le_Tung_Module/` (`DS317_Thuc_Nghiem_00_Baseline.ipynb` và `DS317_Thuc_Nghiem_M1..M7_*.ipynb`), thuận tiện khi thành viên phụ trách module cần tái lập hoặc tinh chỉnh độc lập.
-4. **Lưu trữ tập trung output & đồng bộ hồ sơ nộp đồ án:**
-   - Sau khi các notebook chạy xong trên Kaggle, giải nén và đặt output vào đúng thư mục đích trong [`05_Output_Cac_Notebook/`](05_Output_Cac_Notebook/README.md), sau đó kiểm tra bằng `python 05_Output_Cac_Notebook/dong_bo_ho_so_nop.py --dry-run` trước khi đồng bộ sang `DS317_R11_Nhom03_HoSoNopDoAn/`.
+2. **Chạy thực nghiệm từng Module & Kết hợp (Khuyến nghị trên Kaggle GPU T4):**
+   - Chạy các notebook 3-seed trong `02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/03_Notebook_Tach_Le_Tung_Module/` (`*_3Seeds.ipynb`) và `04_Ket_Hop_Module_Va_Lam_Giau_3Seeds/`. Mỗi notebook tự động chạy `SEEDS = [42, 100, 999]`, tính `Mean +/- Std` qua 3-Fold Expanding Window.
+3. **Lưu trữ tập trung output & đồng bộ hồ sơ nộp đồ án:**
+   - Kéo output chuẩn từ Kaggle bằng `python 05_Output_Cac_Notebook/keo_artifacts_kaggle_3seeds.py`, sau đó kiểm tra bằng `python 05_Output_Cac_Notebook/dong_bo_ho_so_nop.py --dry-run` trước khi đồng bộ sang `DS317_R11_Nhom03_HoSoNopDoAn/`.
 
 ---
 
-## 5. Tóm Tắt Kết Quả Nổi Bật (Engine v2)
+## 5. Tóm Tắt Kết Quả Nổi Bật (Engine v2.1 - Chuẩn 3 Seeds `42, 100, 999`)
 
-Chi tiết đầy đủ cho toàn bộ 182 cặp biến thể - mô hình được trình bày tại:
-- [Báo cáo tổng hợp Ablation 7 Module](03_Bao_Cao_Va_Ket_Qua_Thuc_Nghiem/Tong_Hop_Ket_Qua_Thuc_Nghiem_Ablation_7_Module.md)
+Bảng dưới đây tổng hợp kết quả chính thức từ bộ **3 seeds (`Mean ± Std`)** lưu tại [`05_Output_Cac_Notebook/09_Notebook_Tach_Le_Tung_Module/`](05_Output_Cac_Notebook/09_Notebook_Tach_Le_Tung_Module/README.md) và [`05_Output_Cac_Notebook/10_Ket_Hop_Module_Va_Lam_Giau_3Seeds/`](05_Output_Cac_Notebook/10_Ket_Hop_Module_Va_Lam_Giau_3Seeds/README.md). Chi tiết đầy đủ cho toàn bộ ma trận thực nghiệm được trình bày tại:
+- [Báo cáo tổng hợp Ablation & Kết hợp Module (3 Seeds)](03_Bao_Cao_Va_Ket_Qua_Thuc_Nghiem/Tong_Hop_Ket_Qua_Thuc_Nghiem_Ablation_7_Module.md)
 
-| Hạng mục / Module | Biến thể & Mô hình tiêu biểu | Chỉ số nổi bật (Trung bình 3 Fold) | Ý nghĩa kỹ thuật |
+| Hạng mục / Module | Biến thể & Mô hình tiêu biểu | Chỉ số nổi bật (`Mean ± Std`, 3 Seeds × 3 Folds) | Ý nghĩa kỹ thuật |
 | :--- | :--- | :--- | :--- |
-| **Baseline B0 (All)** | `Bi-LSTM` .. `PatchTST` (7 mô hình) | MAE `113.12h - 114.85h`, RMSE `272.16h - 276.24h` | Thiết lập chuẩn đối chứng không rò rỉ nhãn trên tập Eval thô |
-| **Baseline B0 (`LE_168h`)** | 7 mô hình (`y_true <= 168h`, ~78.61% tập Eval) | MAE `23.78h - 24.94h`, `PICP_90` `92.71% - 93.87%` | Dự báo hành trình ngắn/trung bình ổn định, độ phủ cao |
-| **M3 - Tạo đặc trưng** | `EXP1_G1` (`XGBoost`) | MAE `110.12h`, RMSE `267.11h`, `R2 = 0.0610` | Đạt MAE toàn tập thấp nhất toàn hệ thống |
-| **M4 - Thời tiết RTMA** | `RTMA_32` (`TFT`) | MAE `110.85h`, RMSE `268.39h`, `PICP_90 = 87.25%` | Thời tiết giúp cải thiện mạnh `TFT` so với B0 (`114.47h`) |
-| **M5 - Chọn lọc & `log1p`** | `T1_all20_log1p` (`XGBoost`), `ST2_mi12_log1p` (`CatBoost`) | `LE_168h` MAE `21.64h` (`XGBoost`), `21.67h` (`CatBoost`) | Giảm sai số tầng ngắn hạn xuống mức thấp nhất hệ thống |
-| **M6 - Mất mát bất đối xứng** | `V3` (`TFT`) | `AsymCost_w2_5 = 173,123.40`, `Underprediction = 44.52%` | Giảm phạt trễ so với `V0c` (`182,932.49`, `56.56%`) và B0 (`188,214.14`) |
-| **M7 - Khoảng tin cậy thích nghi** | `M7_Adaptive` (7 mô hình) | `MPIW = 688.93h - 697.61h`, `PICP_90 = 83.91% - 84.48%` | Thu hẹp bề rộng khoảng tin cậy so với B0 (`730.71h - 738.32h`) |
+| **Baseline B0 (`All`)** | `XGBoost` .. `TFT` (7 mô hình) | `MAE_All` `109.1404 ± 3.1548h` (`XGB`) .. `110.8330 ± 3.7653h` (`TFT`) | Thiết lập chuẩn đối chứng Zero-Leakage trên tập Eval chuẩn |
+| **Baseline B0 (`LE_168h`)** | 7 mô hình (`y_true <= 168h`, `79.05%` Eval) | `MAE` `24.2287 ± 0.3602h` (`XGB`) .. `24.8272 ± 0.7269h` (`ST-GNN`) | Dự báo hành trình ngắn/trung hạn ổn định, độ phủ cao |
+| **M3 - Tạo đặc trưng** | `EXP1_G1_Berth` (`CatBoost`) | `MAE_All = 106.2916h` (`-2.9192h` vs B0), `LE_168h = 23.4310h` (`R2 = 0.1303`) | Bộ động học hướng cảng mang lại mức giảm lỗi mạnh nhất ở M3 |
+| **M4 - Thời tiết RTMA** | `RTMA_32` (`TFT`) | `MAE_All = 107.6600h` (`-3.1730h`), `Std` giảm `3.77h -> 0.73h` | Khí tượng RTMA giúp `TFT` ổn định mạnh giữa các seed |
+| **M5 - Chọn lọc & `log1p`** | `ST1_mi16_log1p` / `T1_all20_log1p` (`CatBoost`) | `LE_168h MAE = 21.6887h` (`ST1 Cat`, `R2 = 0.1777`), `21.7168h` (`T1 Cat`) | Biến đổi mục tiêu `log1p` hạ sâu sai số tầng điều độ `<= 168h` |
+| **M6 - Mất mát bất đối xứng** | `V3_a2.5` (`CatBoost` / `ST-GNN` vs `V0c`) | `CatBoost AsymCost = 169,712.74`, `Under_pct = 40.73%` (`-9.18 pp` vs `V0c`) | Giảm tỷ lệ dự báo sớm gây trễ cầu bến trên cả `7/7` mô hình |
+| **M7 - Khoảng tin cậy thích ứng** | `M7_Adaptive` (8 cụm, 7 mô hình) | `MPIW = 948.37h - 956.26h`, `PICP_90 All = 90.90% - 91.57%` (`LE_168h` `92.97% - 93.67%`) | Thu hẹp dải tin cậy `77.6h - 87.0h` so với `M7_Global` mà giữ độ phủ `> 90%` |
+| **M8 - Chuỗi quá khứ `C10`** | `EXP2_TH2b_C10` (`CatBoost` / `XGBoost`) | `Cat MAE_All = 107.2588 ± 3.7419h` (`9/9` Sig, `p = 1.15e-49`), `XGB LE = 23.3905h` | Thắng `3/3` seeds trên cả `7/7` mô hình với Wilcoxon theo `trip_id` |
+| **Kết hợp `C2` & `C3`** | `C2_Plus_M4_M8` (`Cat`) / `C3_Full_Log1p` (`XGB`) | `C2 Cat MAE_All = 106.1229 ± 4.2787h` (`R2 0.0619`); **`C3 XGB LE_168h = 20.8892 ± 0.3608h`** (`R2 0.2237`, `9/9`) | Phối hợp đa module lập kỷ lục cả toàn cục `All` lẫn điều phối `LE_168h` |
+| **M7+ Safe Conformal (`12` strata)** | `E4_Asym_Norm_0.030_0.070` (7 mô hình) | `H1..H3` (`<=168h`): `MPIW` giảm còn `134.52h..629.98h` (vs `785.55h..1,054.04h`), `663/735` cặp `9/9` Holm `p < 0.05` | Thu hẹp mạnh dải dự đoán & giảm chi phí cảng có kiểm soát cho `79.05%` lưu lượng `<=168h` |
+| **Benchmark 5 Khoảng Rời** | `H1 [0,24]h` .. `H4 >168h` (`36+7` cấu hình) | `C3` dẫn đầu `H1..H3` (`TFT 4.060h`, `XGB 14.214h / 25.869h`, `Cat 56.508h`); `T1 Cat` dẫn đầu `H4` (`415.835h`) | Phân tách rạch ròi ưu thế `log1p` ở `<=168h` và giới hạn đuôi dài `>168h` |
 
 ---
 

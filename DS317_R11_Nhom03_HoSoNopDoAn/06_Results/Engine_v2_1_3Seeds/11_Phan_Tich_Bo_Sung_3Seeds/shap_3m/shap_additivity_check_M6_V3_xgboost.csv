@@ -1,0 +1,2 @@
+﻿config,slug,model,num_features,target_mode,unit,fold3_n,repro_mae_all_hours,meta_mae_all_hours,mae_diff_hours,repro_mae_le168_hours,beeswarm_n,base_value_raw,max_additivity_err,mean_additivity_err,additivity_pass,elapsed_sec,top3_features
+M6_V3,m6_asymloss_v3_a2.5,XGBoost,20,raw,hours,3482238,106.866213,106.868,0.001787,28.498467,30000,111.24202728271484,0.0011167039192514494,4.537738179320487e-05,False,116.4,"Dist_To_Berth_NM, sog, draft"

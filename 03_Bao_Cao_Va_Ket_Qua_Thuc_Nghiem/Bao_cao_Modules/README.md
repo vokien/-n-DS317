@@ -22,4 +22,4 @@ Thư mục này lưu trữ các báo cáo thực nghiệm chuyên đề độc l
 > - Để đảm bảo tính trung thực, chuẩn xác và đồng nhất cho toàn bộ Đồ án cuối kỳ, khi trích dẫn nội dung từ 3 tài liệu này vào **Chương 5 của Báo cáo Đồ án Cuối kỳ**, các thành viên phụ trách **bắt buộc phải cập nhật và sử dụng số liệu Engine v2 mới nhất**.
 > - Nguồn số liệu Engine v2 đối chứng:
 >   - Bảng tổng hợp Markdown: [`../Tong_Hop_Ket_Qua_Thuc_Nghiem_Ablation_7_Module.md`](../Tong_Hop_Ket_Qua_Thuc_Nghiem_Ablation_7_Module.md)
->   - Kho số liệu Runner: [`../../05_Output_Cac_Notebook/07_Runner_Song_Song_1_Baseline_M1_M2_M3/results/`](../../05_Output_Cac_Notebook/07_Runner_Song_Song_1_Baseline_M1_M2_M3/results/) và [`../../05_Output_Cac_Notebook/08_Runner_Song_Song_2_M4_M5_M6_M7/results/`](../../05_Output_Cac_Notebook/08_Runner_Song_Song_2_M4_M5_M6_M7/results/).
+>   - Kho số liệu 3-seed chính thức: [`../../05_Output_Cac_Notebook/09_Notebook_Tach_Le_Tung_Module/`](../../05_Output_Cac_Notebook/09_Notebook_Tach_Le_Tung_Module/README.md) và [`../../05_Output_Cac_Notebook/10_Ket_Hop_Module_Va_Lam_Giau_3Seeds/`](../../05_Output_Cac_Notebook/10_Ket_Hop_Module_Va_Lam_Giau_3Seeds/README.md).

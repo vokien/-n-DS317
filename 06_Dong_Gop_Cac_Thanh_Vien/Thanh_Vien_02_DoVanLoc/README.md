@@ -23,7 +23,7 @@
 
 ### 2.1. Đã có sẵn - KHÔNG phân công (chỉ sử dụng/trích dẫn)
 - Dữ liệu mẫu Demo: [`demo_sample_3000.csv`](../../DS317_R11_Nhom03_HoSoNopDoAn/04_Data/demo_sample_3000.csv), [`.parquet`](../../DS317_R11_Nhom03_HoSoNopDoAn/04_Data/demo_sample_3000.parquet).
-- Trọng số: [`runner1_saved_models.zip`](../../05_Output_Cac_Notebook/runner1_saved_models.zip), [`runner2_saved_models.zip`](../../05_Output_Cac_Notebook/runner2_saved_models.zip).
+- Trọng số 3-Seed: [`05_Model/Engine_v2_1_3Seeds/`](../../DS317_R11_Nhom03_HoSoNopDoAn/05_Model/README.md) (bao gồm `C3_Full_Log1p`, `C2_Plus_M4_M8`, `M5`, `M4`, `M7`, `M6`, `B0` và `m7_plus_demo_calibrator_seed42_fold3.joblib`).
 - Số liệu DAMA: [`DAMA_26_Dac_Trung/`](../../DS317_R11_Nhom03_HoSoNopDoAn/06_Results/DAMA_26_Dac_Trung/) (29 tệp); mockup giao diện: [`Hinh_PL1_Mockup_Demo_Streamlit.png`](../../04_So_Lieu_Kiem_Ke_Va_Bieu_Do/Hinh_Anh_Bieu_Do_Chung/Hinh_PL1_Mockup_Demo_Streamlit.png).
 
 ---

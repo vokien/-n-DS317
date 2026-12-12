@@ -8,8 +8,8 @@ Module nay tai su dung truc tiep cac ham trong
 ca 6 phan tang: ``All``, ``LE_168h``, ``GT_168h``, ``<24h``, ``24-72h``,
 ``72-168h``.
 
-Ho tro ghep cap doc lap giua 2 thu muc Runner 1 (``00_baseline_b0``..M3)
-va Runner 2 (M4..M7), dong thoi ho tro kiem dinh do rong khoang du bao
+Ho tro ghep cap doc lap giua 2 thu muc Nhóm cơ sở/M1-M3 (``00_baseline_b0``..M3)
+va Nhóm M4-M8/Combined (M4..M7), dong thoi ho tro kiem dinh do rong khoang du bao
 ``MPIW_width`` giua ``m7_intervals_m7_adaptive`` va ``00_baseline_b0``.
 """
 
@@ -541,8 +541,8 @@ def run_statistical_suite(
     runner_dirs = {"runner1": r1_dir, "runner2": r2_dir}
     specs = comparisons or DEFAULT_COMPARISON_SPECS
 
-    print(f"[INFO] Runner 1 detailed_predictions: {r1_dir}")
-    print(f"[INFO] Runner 2 detailed_predictions: {r2_dir}")
+    print(f"[INFO] Nhóm cơ sở/M1-M3 detailed_predictions: {r1_dir}")
+    print(f"[INFO] Nhóm M4-M8/Combined detailed_predictions: {r2_dir}")
     print(f"[INFO] So cap doi sanh: {len(specs)} | Models: {len(models)} | Folds: {len(folds)}")
 
     # Nap cache eval_meta theo (runner_key, fold)
@@ -667,8 +667,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(
         description="Chay kiem dinh Wilcoxon, DM va Paired Bootstrap tren 6 phan tang."
     )
-    parser.add_argument("--runner1-dir", required=True, help="Thu muc Runner 1")
-    parser.add_argument("--runner2-dir", required=True, help="Thu muc Runner 2")
+    parser.add_argument("--runner1-dir", required=True, help="Thu muc Nhóm cơ sở/M1-M3")
+    parser.add_argument("--runner2-dir", required=True, help="Thu muc Nhóm M4-M8/Combined")
     parser.add_argument("--output-dir", required=True, help="Thu muc luu ket qua")
     parser.add_argument("--stat-module", default=None, help="Duong dan file wilcoxon_dm.py")
     parser.add_argument("--n-boot", type=int, default=DEFAULT_N_BOOT)

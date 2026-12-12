@@ -1,0 +1,3 @@
+﻿config,slug,model,num_features,target_mode,unit,fold3_n,repro_mae_all_hours,meta_mae_all_hours,mae_diff_hours,repro_mae_le168_hours,beeswarm_n,base_value_raw,max_additivity_err,mean_additivity_err,additivity_pass,elapsed_sec,top3_features
+M8_EXP2_C10,m8_enrichment_exp2_th2b_c10,CatBoost,25,raw,hours,3482238,102.582081,102.6301,0.048019,22.371062,30000,63.383950785764334,1.8189894035458565e-12,5.742810944990937e-14,True,193.3,"Dist_To_Berth_NM, eta_kinematic_prior, closing_speed_past"
+M8_EXP4_Clean,m8_enrichment_exp4_cleantrain,CatBoost,50,raw,hours,3482238,102.360154,102.4224,0.062246,22.363475,30000,63.396401561649796,2.1600499167107046e-12,6.160786892396757e-14,True,257.2,"eta_cluster_moe_oof, Dist_To_Berth_NM, closing_speed_past"

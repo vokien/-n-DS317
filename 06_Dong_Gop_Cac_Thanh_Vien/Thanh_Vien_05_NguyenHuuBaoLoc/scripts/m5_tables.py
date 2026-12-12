@@ -2,9 +2,9 @@
 
 Cách dùng:
     python m5_tables.py <thư mục gốc repo -n-DS317-main> <file .md đầu ra>
-Nguồn: 05_Output_Cac_Notebook/07_.../results/00_baseline_b0_folds.csv
-       05_Output_Cac_Notebook/08_.../results/m5_selection_*_folds.csv
-       DS317_R11_Nhom03_HoSoNopDoAn/05_Model/08_.../parameters/m5_selection_*_meta.json
+Nguồn: 05_Output_Cac_Notebook/09_Notebook_Tach_Le_Tung_Module/00_Baseline/results/
+       05_Output_Cac_Notebook/09_Notebook_Tach_Le_Tung_Module/M5_Chon_Loc_Dac_Trung/results/
+       DS317_R11_Nhom03_HoSoNopDoAn/05_Model/Engine_v2_1_3Seeds/09_Modules/M5_Chon_Loc_Dac_Trung/parameters/seed_42/
 """
 
 import glob
@@ -27,11 +27,11 @@ def f(x, nd=2, sign=False):
 
 
 def main(root: Path, out: Path) -> None:
-    res1 = root / '05_Output_Cac_Notebook/07_Runner_Song_Song_1_Baseline_M1_M2_M3/results'
-    res2 = root / '05_Output_Cac_Notebook/08_Runner_Song_Song_2_M4_M5_M6_M7/results'
-    meta_dir = root / 'DS317_R11_Nhom03_HoSoNopDoAn/05_Model/08_Runner_Song_Song_2_M4_M5_M6_M7/parameters'
+    res1 = root / '05_Output_Cac_Notebook/09_Notebook_Tach_Le_Tung_Module/00_Baseline/results'
+    res2 = root / '05_Output_Cac_Notebook/09_Notebook_Tach_Le_Tung_Module/M5_Chon_Loc_Dac_Trung/results'
+    meta_dir = root / 'DS317_R11_Nhom03_HoSoNopDoAn/05_Model/Engine_v2_1_3Seeds/09_Modules/M5_Chon_Loc_Dac_Trung/parameters/seed_42'
 
-    b0 = pd.read_csv(res1 / '00_baseline_b0_folds.csv').assign(Variant='B0_all20_raw')
+    b0 = pd.read_csv(res1 / 'baseline_v2_master_summary_3seeds.csv').assign(Variant='B0_all20_raw')
     m5 = pd.concat([pd.read_csv(p) for p in sorted(res2.glob('m5_selection_*_folds.csv'))])
     df = pd.concat([b0, m5], ignore_index=True)
     key = ['Fold', 'Model']

@@ -1,92 +1,23 @@
-# Chương 5: Đánh giá Khoảng Tin cậy Phân cụm (M7), Kiểm định Thống kê và Hiệu quả Kinh tế ROI
+# Chương 5: Đánh giá Khoảng Tin cậy Phân cụm (`M7`), Kiểm định Wilcoxon 35 Cặp & ROI (Chuẩn 3 Seeds)
 
-> **Tóm tắt ý chính Chương 5:**
-> 1. **Về quản trị rủi ro (`M7_Adaptive`):** Việc chia 8 cụm theo khoảng cách và loại tàu giúp rút ngắn **`62.28 giờ`** độ rộng khoảng dự phòng cầu bến trong cửa sổ 7 ngày (`LE_168h`), đặc biệt cắt giảm tới **`172.66 giờ` (`-35.15%`)** ở nhóm sát cảng `<24h` mà vẫn giữ độ phủ chuẩn `~89-91%`.
-> 2. **Về độ tin cậy thống kê (`Bước 2`):** Qua `2,268` phép kiểm định (Wilcoxon, Diebold-Mariano HAC và Paired Bootstrap `2,000` lần), các cải tiến chủ lực của **M4 (`72-168h`)**, **M5 (`<72h`)**, **M6 (`All`/`GT_168h`)** và **M7 (`MPIW`)** đều đạt mức tin cậy cao nhất ($p < 0.001$) trên cả **7 mô hình** qua cả **3 Folds**.
-> 3. **Về hiệu quả kinh tế (`ROI Excel`):** Mô hình quy đổi tài chính cho một cảng quy mô `2,400` chuyến/năm ước tính mang lại lợi ích ròng từ **`$711,420/năm`** *(kịch bản Thận trọng, hoàn vốn sau `2.42 tháng`)* đến **`$2,362,388/năm`** *(kịch bản Trung tâm, hoàn vốn `0.72 tháng`)*.
-
----
-
-## 5.1. Đánh giá Khoảng Tin cậy An toàn 90% (`M7_Adaptive`)
-
-### 5.1.1. Thu gọn Độ rộng Khoảng dự báo và Đưa Độ phủ về Chuẩn 90%
-
-`M7_Adaptive` giữ nguyên giá trị dự báo điểm của `B0`, nhưng thay thế một biên độ chung cứng nhắc bằng 8 mức đệm riêng biệt theo 4 chặng đường và 2 loại tàu (`Cargo` vs `Tanker`). Kết quả trung bình 3 Folds trên cả 7 mô hình cho thấy sự hợp lý rõ rệt:
-
-| Tầng đánh giá | `B0` Bao phủ thật (`PICP_90`) | `M7` Bao phủ thật (`PICP_90`) | `B0` Độ rộng (`MPIW`) | `M7` Độ rộng (`MPIW`) | Thay đổi độ rộng | Ý nghĩa vận hành |
-|---|---|---|---:|---:|---:|---|
-| **`All`** *(Toàn bộ)* | `85.76 - 87.04%` | `83.91 - 84.48%` | `730.71 - 738.32h` | `688.93 - 697.61h` | **`-42.15h`** TB | Rút gọn trung bình hơn `42 giờ` khoảng chờ dư thừa. |
-| **`LE_168h`** *(7 ngày)* | `92.71 - 93.87%` | `88.56 - 89.15%` | `728.09 - 736.07h` | `665.92 - 675.24h` | **`-62.28h`** TB | Đưa độ phủ về đúng vùng `~89%` mục tiêu, tiết kiệm `62.28h` đệm bến. |
-| **`GT_168h`** *(>7 ngày)* | `59.73 - 61.45%` | `65.43 - 67.34%` | `738.88 - 746.79h` | `767.28 - 777.42h` | `+29.12h` TB | Tự động mở rộng thêm đệm ở vùng xa để vá phần bị thiếu hụt độ phủ. |
-
-Khi soi kỹ vào **3 nhóm thời gian** trong `LE_168h`, cơ chế phân bổ lại của `M7` phát huy tác dụng rất rõ:
-- **Nhóm `<24h`:** Ở mô hình nền `B0`, độ phủ bị đẩy lên dư thừa quá mức (`99.40 - 99.88%`) với độ rộng vô lý tới `714.07 - 724.88h`. `M7_Adaptive` nén độ rộng xuống còn `545.96 - 550.05h` (**giảm tới `-172.66h`**, tức `-35.15%`) trong khi vẫn giữ độ phủ đúng chuẩn **`89.05 - 91.17%`**.
-- **Nhóm `24-72h`:** Giữ ổn định độ phủ quanh **`90.20 - 92.15%`** với độ rộng `742.73 - 758.07h`.
-- **Nhóm `72-168h`:** Nới nhẹ thêm `+28.64h` để kéo độ phủ từ mức thiếu (`78.40 - 80.69%`) lên **`81.75 - 82.87%`**.
-
-![So sánh độ phủ PICP_90 và độ rộng MPIW của M7 và B0 qua 3 nhóm thời gian](../time_group_analysis/fig_m7_intervals.png)
-
-### 5.1.2. Hiện tượng Biến động theo Mùa qua 3 Folds & Phân biệt Tàu hàng vs Tàu dầu
-
-Kiểm tra từng Fold giải thích tại sao khoảng tin cậy toàn cục ở `B0` lại dễ bị hỏng khi thời tiết hoặc lượng tàu cuối năm biến động:
-- Ở **`Fold_1`** (giai đoạn đầu năm tương đối ổn định), độ rộng của `B0` chỉ khoảng `110.48h` trên `LE_168h`, còn `M7` điều chỉnh nhẹ lên `118.09h` để cải thiện độ phủ vùng xa (`GT_168h` tăng từ `10.83%` lên `29.01%`).
-- Sang **`Fold_2`** và **`Fold_3`** (giai đoạn biến động mạnh), các ca sai số cực lớn ở ngoài khơi kéo độ rộng dùng chung của `B0` trên `LE_168h` vọt lên **`1,073.12h`** (`~45 ngày`) và **`1,012.39h`** (`~42 ngày`)! Nhờ tách riêng các tàu xa bờ thành cụm độc lập, `M7` cô lập được vùng biến động và kéo độ rộng trung bình xuống còn `939.34h` (giảm **`-133.78h`** ở `Fold_2`) và `951.74h` (giảm **`-60.65h`** ở `Fold_3`).
-
-Tổng hợp theo 8 cụm từ `m7_intervals_m7_adaptive_m7_clusters.csv` (trên dữ liệu gồm `68.13%` tàu hàng `Cargo` và `31.87%` tàu dầu `Tanker`) cũng cho thấy đặc thù rất quan trọng giữa hai loại tàu:
-- Ở hai chặng gần bờ (`Stage_0 <= 25 NM` và `Stage_1 25-75 NM`), tàu dầu **Tanker** có hành vi chờ cảng và độ bất định cao hơn tàu hàng (`MPIW = 610.94h` và `664.86h` so với `374.73h` và `431.85h` của `Cargo`). Do giá thuê ngày của tàu dầu đắt gấp hơn 2 lần tàu hàng, việc tách riêng cụm Tanker giúp bảo vệ chính xác hơn rủi ro chậm bến cho nhóm tàu đắt tiền này.
+> **Tóm tắt ý chính (Engine v2.1 - 3 Seeds `[42, 100, 999]`):**
+> 1. **`M7_Adaptive` (8 cụm cự ly × loại tàu):** Trên cả 7 mô hình (3 Seeds × 3 Folds), `M7_Adaptive` giữ độ phủ **`PICP_90 All = 90.90% - 91.57%`** (`LE_168h = 92.97% - 93.67%`), đồng thời thu hẹp độ rộng `MPIW` toàn cục **`77.60h - 87.03h`** (`1,028.84h - 1,041.58h` xuống **`948.37h - 956.26h`**) và thu hẹp tầng `LE_168h` trung bình **`-105.08h`** (riêng cận cảng `H1_LE_24h` thu hẹp **`-236.80h`**).
+> 2. **Kiểm định Wilcoxon Holm-Bonferroni toàn diện (`35` cặp × `7` mô hình × `9` lượt × `6` tầng = `21,924` dòng):** `C3_Full_Log1p` (`LE_168h`) thắng **`9/9`** lượt theo chuyến ở cả `CatBoost` (`-3.3751h`, `p = 1.00e-107`) và `XGBoost` (`-3.3831h`, `p = 5.97e-99`).
+> 3. **Mô hình ROI 3-Seed (`Maritime_Logistics_ROI_Model_3Seeds.xlsx`):** Kịch bản `Base` (`2,400` lượt/năm) đạt Tổng giá trị kinh tế gộp **`\$2,053,612.32/năm`**, Chi phí MLOps **`\$150,000.00/năm`**, Lợi ích ròng **`\$1,903,612.32/năm`**, **`ROI = 1,269.07%`**, hoàn vốn sau **`0.88 tháng`**.
 
 ---
 
-## 5.2. Tổng hợp Kết quả Kiểm định Thống kê Chính thức
+## 5.1. Đánh giá Khoảng Tin cậy `M7_Adaptive` vs `M7_Global` (3 Seeds × 3 Folds)
+| Mô hình | Global `PICP_90` All | Adaptive `PICP_90` All | Global `MPIW` All | Adaptive `MPIW` All | $\Delta$ `MPIW` All | Adaptive `LE_168` PICP | Adaptive `LE_168` MPIW |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **CatBoost** | 92.58% | 91.35% | 1028.84h | 948.37h | **-80.47h** | 93.49% | 925.01h |
+| **XGBoost** | 92.46% | 91.42% | 1029.93h | 950.26h | **-79.67h** | 93.59% | 926.46h |
+| **Bi-LSTM** | 92.40% | 90.90% | 1037.89h | 951.10h | **-86.79h** | 92.97% | 927.41h |
+| **ST-GNN** | 92.25% | 91.15% | 1039.39h | 952.36h | **-87.03h** | 93.33% | 928.81h |
+| **LightGBM** | 92.55% | 91.57% | 1030.78h | 953.18h | **-77.60h** | 93.67% | 928.98h |
+| **PatchTST** | 92.38% | 91.52% | 1038.39h | 954.33h | **-84.06h** | 93.51% | 930.00h |
+| **TFT** | 92.41% | 91.39% | 1041.58h | 956.26h | **-85.32h** | 93.37% | 932.02h |
 
-Hệ thống chạy kiểm định cặp đôi trên dữ liệu dự báo từng dòng gồm `2,268` phép thử theo Fold (`756` kết quả tổng hợp 3 Folds) cho **15 cặp so sánh x 7 mô hình x 6 phân tầng**. Kết quả cho thấy các cải thiện đều chắc chắn ở ngưỡng $p < 0.001$ trên cả 3 phương pháp (`Wilcoxon`, `DM HAC` và `Paired Bootstrap 2,000` lần):
-
-| Cặp so sánh | Chỉ số kiểm định | Vùng dữ liệu | Số mô hình đạt $p < 0.001$ (cả 3 Folds) | Mức thay đổi TB | Kết luận thực chứng |
-|---|---|---|---:|---:|---|
-| **`B0` vs `M5 (T1)`** | `MAE` | `<24h` | **`7 / 7`** | **`-2.36h` (`-30.50%`)** | `M5` cải thiện chắc chắn ở cả 7 mô hình gần bờ (`TFT` giảm `-2.48h`, `LightGBM` `-3.26h`). |
-| **`B0` vs `M5 (T1)`** | `MAE` | `24-72h` | **`7 / 7`** | **`-2.11h` (`-9.54%`)** | Giảm ổn định trên cả 7 mô hình (`XGBoost` giảm `-2.77h`). |
-| **`M4` vs `M5 (T1)`** | `MAE` | `<24h` & `24-72h` | **`7 / 7`** | `-3.14h` / `-2.15h` | Khẳng định `M5` vượt trội hơn hẳn `M4` khi tàu dưới 72 giờ. |
-| **`B0` vs `M4 (RTMA)`** | `MAE` | `72-168h` | **`7 / 7`** | `-0.96h` (`-1.47%`) | `TFT` giảm sâu nhất **`-8.07h`** (`DM = -153.18`, $p < 0.0001$, $p_{\text{boot}} = 0.0005$). |
-| **`M5 (T1)` vs `M6 (V3)`** | `AsymCost` | `All` & `GT_168h` | **`7 / 7`** | `-4.91%` / `-5.15%` | `M6` giảm rõ rệt chi phí phạt bất đối xứng trên toàn tập và ngoài khơi xa. |
-| **`B0` vs `M7_Adaptive`** | Độ rộng `MPIW` | `LE_168h` & `<24h` | **`7 / 7`** | **`-62.28h`** / **`-172.66h`** | Thu hẹp khoảng tin cậy rõ rệt (`LightGBM LE_168h`: `DM = -481.95`, $p_{\text{boot}} = 0.0005$). |
-
----
-
-## 5.3. Quy đổi Hiệu quả Kinh tế sang Tiền (`Maritime_Logistics_ROI_Model.xlsx`)
-
-### 5.3.1. Cơ sở Tham số Vận hành Cảng
-
-Mô hình tài chính mô phỏng một terminal cảng cỡ trung bình phục vụ `2,400` lượt tàu/năm (biên độ từ `1,800` đến `3,200` lượt), áp dụng các đơn giá tham chiếu trong kế hoạch chung của nhóm:
-- Lương nhân công cảng `ILWU`: **`56.85 USD/giờ`** (`12` người/tổ cẩu cho mỗi lượt điều phối, biên độ `45 - 68 USD/giờ`).
-- Giá thuê / lưu tàu theo ngày: Tàu hàng `Cargo` **`22,500 USD/ngày`** (`15,800 - 35,000 USD`), tàu dầu `Tanker` **`55,000 USD/ngày`** (`35,000 - 90,500 USD`). Với tỷ trọng tàu dầu `31.87%` từ dữ liệu thực tế, đơn giá thuê tàu bình quân gia quyền là **`32,860 USD/ngày`** (`1,369.17 USD/giờ`).
-- Chi phí đầu tư, vận hành hạ tầng đám mây & duy trì mô hình AI hàng năm: **`150,000 USD/năm`** (`120,000 - 180,000 USD/năm`).
-
-### 5.3.2. Kết quả Ước tính Lợi ích hàng năm (Kịch bản Trung tâm `Base`)
-
-| Nguồn tạo giá trị | Cải tiến AI đóng góp | Giá trị `Base` (`USD/năm`) | Tỷ trọng | Ý nghĩa kinh tế trực tiếp |
-|---|---|---:|---:|---|
-| 1. Chặng `<24h` | `TFT M5_ST1` (giảm `2.84h` MAE) | `$465,842` | `18.54%` | Giảm thời gian chờ của đội hoa tiêu, tàu lai và cổng bãi. |
-| 2. Chặng `24-72h` | `CatBoost M5_T1` (giảm `2.47h` MAE) | `$360,299` | `14.34%` | Giảm lãng phí giờ công tổ cẩu ILWU do phải hủy hoặc đổi ca. |
-| 3. Chặng `72-168h` | `TFT M4_RTMA` (giảm `8.07h` MAE) | `$590,901` | `23.52%` | Tối ưu lịch cầu bến và tốc độ hành trình, giảm phí lưu tàu ngoài khơi. |
-| 4. Quản trị bến (`M7`) | `M7_Adaptive` (gọn `62.28h` MPIW) | `$896,777` | `35.69%` | Giảm giờ đệm giữ bến dư thừa, tăng năng lực tiếp nhận tàu. |
-| 5. Giảm báo sớm (`M6`) | `LightGBM M6_V3` (`-9.19 điểm %` báo sớm) | `$198,569` | `7.90%` | Lợi ích tránh gọi ca khẩn cấp (đã trừ chi phí tăng tàu chờ nhẹ). |
-| **Tổng Lợi ích Gộp** | **Tổng cả 5 nguồn** | **`$2,512,388`** | **`100.00%`** | |
-| Chi phí hệ thống AI | Cloud, RTMA pipeline, MLOps | `$150,000` | - | |
-| **Tiền Lãi Ròng (`Net`)** | **Tổng lợi ích - Chi phí AI** | **`$2,362,388`** | - | **Hoàn vốn chỉ trong `0.72 tháng`** (`ROI = 1,574.9%`). |
-
-**Kiểm tra biên an toàn qua 3 kịch bản:**
-- **Kịch bản Thận trọng (`Conservative`):** Ngay cả khi áp dụng mức lương/thuê tàu thấp nhất và tỷ lệ tận dụng chỉ đạt `6% - 15%`, mô hình vẫn tạo ra tổng lợi ích `$891,420/năm`, sau khi trừ `$180,000` chi phí AI vẫn còn **lãi ròng `$711,420/năm`** (`ROI = 395.2%`, **hoàn vốn sau `2.42 tháng`**, tức chưa đầy 1 quý).
-- **Kịch bản Lạc quan (`Optimistic`):** Tổng lợi ích đạt `$6,476,723/năm`, **lãi ròng `$6,356,723/năm`** (`ROI = 5,297.3%`, hoàn vốn sau `0.22 tháng`).
-
----
-
-## 5.4. Đề xuất Kiến trúc Triển khai Thực tế (Kết hợp Theo Cự ly)
-
-Thay vì dùng một mô hình duy nhất cho mọi tình huống, nhóm đề xuất vận hành hệ thống theo **nguyên tắc định tuyến theo cự ly thời gian** để tận dụng thế mạnh riêng của từng module:
-
-1. **Dự báo giờ cập bến (`Point ETA`):**
-   - Khi tàu ở cự ly **gần và vừa (`<72h`)**: dùng **`M5 (log1p)`** trên `TFT` hoặc `XGBoost`/`CatBoost` để đạt độ chính xác cao nhất (`MAE` chỉ `4.05h` ở `<24h`, tỷ lệ sát trong 3 giờ lên tới `59.2%`).
-   - Khi tàu còn **ngoài khơi (`72-168h`)**: chuyển sang **`TFT M4 (thời tiết RTMA)`** để tận dụng dữ liệu gió và sóng biển giúp giảm hơn `8 giờ` sai số.
-2. **Đóng gói Khoảng An toàn & Quản trị Chi phí:**
-   - Gắn mặc định **`M7_Adaptive`** phân cụm theo `(chặng hải trình x loại tàu)` cho mọi dự báo nhằm thu hẹp `62.28h` độ rộng cầu bến và bảo vệ nhóm tàu dầu (`Tanker`) giá thuê cao.
-   - Kích hoạt có chọn lọc **`LightGBM M6_V3`** tại các ca điều độ cực kỳ nhạy cảm với chi phí gọi công nhân hụt hoặc ở vùng dự báo dài hạn (`GT_168h`).
+## 5.2. Kiểm định Thống kê & ROI 3-Seed
+- Toàn bộ kết quả kiểm định 35 biến thể × 9 lượt được xuất tại [`statistical_test_results.xlsx`](../statistical_tests/stat_test_results_bundle/statistical_test_results.xlsx) (khớp 100% với [`wilcoxon_summary_9runs_35variants.csv`](../../../05_Output_Cac_Notebook/11_Phan_Tich_Bo_Sung_3Seeds/wilcoxon_summary_9runs_35variants.csv)).
+- Chi tiết quy đổi kinh tế 3 kịch bản được lưu tại [`Maritime_Logistics_ROI_Model_3Seeds.xlsx`](../../../05_Output_Cac_Notebook/11_Phan_Tich_Bo_Sung_3Seeds/Maritime_Logistics_ROI_Model_3Seeds.xlsx) và [`Maritime_Logistics_ROI_Model.xlsx`](../roi_model/Maritime_Logistics_ROI_Model.xlsx).

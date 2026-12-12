@@ -1,0 +1,135 @@
+# Cau hinh Ung dung Trung Tam Dieu Do Cau Ben & Du Bao ETA Hang Hai (3 Seeds - Engine v2.1)
+
+app:
+  title: "Trung Tâm Điều Độ Cầu Bến & Dự Báo ETA (3 Seeds)"
+  subtitle: "Hệ thống Hỗ trợ Lập lịch Cầu bến Just-In-Time (AIS & Thời tiết RTMA | Chuẩn 3 Seeds | Conformal 90%)"
+  layout: "wide"
+
+paths:
+  local_demo_parquet: "data/demo_sample_3000.parquet"
+  local_demo_csv: "data/demo_sample_3000.csv"
+  demo_parquet: "DS317_R11_Nhom03_HoSoNopDoAn/04_Data/demo_sample_3000.parquet"
+  demo_csv: "DS317_R11_Nhom03_HoSoNopDoAn/04_Data/demo_sample_3000.csv"
+  dama_dir: "DS317_R11_Nhom03_HoSoNopDoAn/06_Results/DAMA_26_Dac_Trung"
+  results_3seeds_dir: "DS317_R11_Nhom03_HoSoNopDoAn/06_Results/Engine_v2_1_3Seeds"
+  experiment_log_csv: "DS317_R11_Nhom03_HoSoNopDoAn/06_Results/experiment_log.csv"
+  drift_csv: "DS317_R11_Nhom03_HoSoNopDoAn/06_Results/Engine_v2_1_3Seeds/11_Phan_Tich_Bo_Sung_3Seeds/drift_monitoring_psi_jsd_3seeds.csv"
+  model_dir: "DS317_R11_Nhom03_HoSoNopDoAn/05_Model/Engine_v2_1_3Seeds"
+  ridge_dir: "DS317_R11_Nhom03_HoSoNopDoAn/05_Model/04_Baseline_Ridge"
+  calibrator_rel: "09_Modules/M7_Plus_Conformal_3Seeds/parameters/m7_plus_demo_calibrator_seed42_fold3.joblib"
+  calibrator_name: "m7_plus_demo_calibrator_seed42_fold3.joblib"
+  m7_plus_summary_csv: "DS317_R11_Nhom03_HoSoNopDoAn/06_Results/Engine_v2_1_3Seeds/09_Modules/M7_Plus_Conformal_3Seeds/results/m7_plus_7models_summary_mean_std.csv"
+  acctempo_summary_csv: "DS317_R11_Nhom03_HoSoNopDoAn/06_Results/Engine_v2_1_3Seeds/11_Phan_Tich_Bo_Sung_3Seeds/acctempo_diagnostic_summary.csv"
+  wape_mase_csv: "DS317_R11_Nhom03_HoSoNopDoAn/06_Results/Engine_v2_1_3Seeds/11_Phan_Tich_Bo_Sung_3Seeds/wape_mase_summary_3seeds.csv"
+
+berth_profiles:
+  "Cảng 2 Bến (Bến 1 Tàu hàng, Bến 2 Tàu dầu)":
+    cargo_berths: ["Bến 1 (Tàu hàng)"]
+    tanker_berths: ["Bến 2 (Tàu dầu)"]
+  "Tổ hợp 4 Bến chuyên dụng (1A/1B Tàu hàng, 2A/2B Tàu dầu)":
+    cargo_berths: ["Bến 1A (Tàu hàng)", "Bến 1B (Tàu hàng)"]
+    tanker_berths: ["Bến 2A (Tàu dầu)", "Bến 2B (Tàu dầu)"]
+
+models:
+  default_key: "c3_full_xgboost"
+  candidates:
+    c3_full_xgboost:
+      label: "Mô hình Tốt nhất <= 7 ngày (C3 Full + M8 + Log1p - XGBoost)"
+      tech_label: "C3_Full_Log1p - XGBoost (3-Seed LE_168h MAE 20.89h, R2 0.2237)"
+      module_rel: "10_Combined_Enrichment/Ket_Hop_Module_3Seeds"
+      meta_rel: "10_Combined_Enrichment/Ket_Hop_Module_3Seeds/parameters/seed_42/combined_modules_c3_full_log1p_Fold_3_XGBoost_meta.json"
+      weight_rel: "10_Combined_Enrichment/Ket_Hop_Module_3Seeds/saved_models/seed_42/combined_modules_c3_full_log1p_Fold_3_XGBoost.json"
+      preprocessor_rel: "10_Combined_Enrichment/Ket_Hop_Module_3Seeds/parameters/seed_42/combined_modules_c3_full_log1p_Fold_3_preprocessors.joblib"
+      preprocessor_name: "combined_modules_c3_full_log1p_Fold_3_preprocessors.joblib"
+      weight_name: "combined_modules_c3_full_log1p_Fold_3_XGBoost.json"
+      format: "xgboost_json"
+    c2_plus_catboost:
+      label: "Mô hình Tốt nhất Toàn hành trình (C2 Plus M4+M8 - CatBoost)"
+      tech_label: "C2_Plus_M4_M8 - CatBoost (3-Seed All MAE 106.12h, LE_168h 23.21h)"
+      module_rel: "10_Combined_Enrichment/Ket_Hop_Module_3Seeds"
+      meta_rel: "10_Combined_Enrichment/Ket_Hop_Module_3Seeds/parameters/seed_42/combined_modules_c2_plus_m4_m8_Fold_3_CatBoost_meta.json"
+      weight_rel: "10_Combined_Enrichment/Ket_Hop_Module_3Seeds/saved_models/seed_42/combined_modules_c2_plus_m4_m8_Fold_3_CatBoost.cbm"
+      preprocessor_rel: "10_Combined_Enrichment/Ket_Hop_Module_3Seeds/parameters/seed_42/combined_modules_c2_plus_m4_m8_Fold_3_preprocessors.joblib"
+      preprocessor_name: "combined_modules_c2_plus_m4_m8_Fold_3_preprocessors.joblib"
+      weight_name: "combined_modules_c2_plus_m4_m8_Fold_3_CatBoost.cbm"
+      format: "catboost_cbm"
+    m5_t1_catboost:
+      label: "Dự báo Ngắn-Trung hạn chuẩn 3-Seed (Tối ưu tàu đến <= 7 ngày)"
+      tech_label: "M5 T1_all20_log1p - CatBoost (3-Seed LE_168h MAE 21.72h)"
+      module_rel: "09_Modules/M5_Chon_Loc_Dac_Trung"
+      meta_rel: "09_Modules/M5_Chon_Loc_Dac_Trung/parameters/seed_42/m5_selection_t1_all20_log1p_Fold_3_CatBoost_meta.json"
+      weight_rel: "09_Modules/M5_Chon_Loc_Dac_Trung/saved_models/seed_42/m5_selection_t1_all20_log1p_Fold_3_CatBoost.cbm"
+      weight_name: "m5_selection_t1_all20_log1p_Fold_3_CatBoost.cbm"
+      format: "catboost_cbm"
+    m5_st2_catboost:
+      label: "Dự báo Gọn nhẹ 12 Đặc trưng (Tối ưu tàu đến <= 7 ngày)"
+      tech_label: "M5 ST2_mi12_log1p - CatBoost (3-Seed LE_168h MAE 21.82h)"
+      module_rel: "09_Modules/M5_Chon_Loc_Dac_Trung"
+      meta_rel: "09_Modules/M5_Chon_Loc_Dac_Trung/parameters/seed_42/m5_selection_st2_mi12_log1p_Fold_3_CatBoost_meta.json"
+      weight_rel: "09_Modules/M5_Chon_Loc_Dac_Trung/saved_models/seed_42/m5_selection_st2_mi12_log1p_Fold_3_CatBoost.cbm"
+      weight_name: "m5_selection_st2_mi12_log1p_Fold_3_CatBoost.cbm"
+      format: "catboost_cbm"
+    m4_rtma_catboost:
+      label: "Dự báo Kết hợp Thời tiết Biển RTMA (CatBoost)"
+      tech_label: "M4 RTMA_32 - CatBoost (3-Seed All MAE 109.22h)"
+      module_rel: "09_Modules/M4_Thoi_Tiet_RTMA"
+      meta_rel: "09_Modules/M4_Thoi_Tiet_RTMA/parameters/seed_42/m4_rtma_rtma_32_Fold_3_CatBoost_meta.json"
+      weight_rel: "09_Modules/M4_Thoi_Tiet_RTMA/saved_models/seed_42/m4_rtma_rtma_32_Fold_3_CatBoost.cbm"
+      weight_name: "m4_rtma_rtma_32_Fold_3_CatBoost.cbm"
+      format: "catboost_cbm"
+    m7_adaptive_catboost:
+      label: "Dự báo kèm Biên an toàn Thích ứng 8 cụm (CatBoost)"
+      tech_label: "M7_Adaptive Conformal 8 cụm - CatBoost (3-Seed MPIW 948.37h)"
+      module_rel: "09_Modules/M7_Gom_Cum_Khoang_Sai_So"
+      meta_rel: "09_Modules/M7_Gom_Cum_Khoang_Sai_So/parameters/seed_42/m7_intervals_m7_adaptive_Fold_3_CatBoost_meta.json"
+      weight_rel: "09_Modules/M7_Gom_Cum_Khoang_Sai_So/saved_models/seed_42/m7_intervals_m7_multi_Fold_3_CatBoost.cbm"
+      weight_name: "m7_intervals_m7_multi_Fold_3_CatBoost.cbm"
+      format: "catboost_cbm"
+    m6_v3_catboost:
+      label: "Dự báo Ưu tiên chống trễ cầu bến (CatBoost V3)"
+      tech_label: "M6 AsymLoss V3 (a=2.5) - CatBoost (3-Seed Underpred 40.73%)"
+      module_rel: "09_Modules/M6_Mat_Mat_Bat_Doi_Xung"
+      meta_rel: "09_Modules/M6_Mat_Mat_Bat_Doi_Xung/parameters/seed_42/m6_asymloss_v3_a2.5_Fold_3_CatBoost_meta.json"
+      weight_rel: "09_Modules/M6_Mat_Mat_Bat_Doi_Xung/saved_models/seed_42/m6_asymloss_v3_a2.5_Fold_3_CatBoost.cbm"
+      weight_name: "m6_asymloss_v3_a2.5_Fold_3_CatBoost.cbm"
+      format: "catboost_cbm"
+    m6_v3_lightgbm:
+      label: "Dự báo Ưu tiên chống trễ cầu bến (LightGBM V3)"
+      tech_label: "M6 AsymLoss V3 (a=2.5) - LightGBM (3-Seed Underpred 41.71%)"
+      module_rel: "09_Modules/M6_Mat_Mat_Bat_Doi_Xung"
+      meta_rel: "09_Modules/M6_Mat_Mat_Bat_Doi_Xung/parameters/seed_42/m6_asymloss_v3_a2.5_Fold_3_LightGBM_meta.json"
+      weight_rel: "09_Modules/M6_Mat_Mat_Bat_Doi_Xung/saved_models/seed_42/m6_asymloss_v3_a2.5_Fold_3_LightGBM.txt"
+      weight_name: "m6_asymloss_v3_a2.5_Fold_3_LightGBM.txt"
+      format: "lightgbm_txt"
+    b0_xgboost:
+      label: "Mô hình Cơ sở 3-Seed Baseline B0 (XGBoost)"
+      tech_label: "00_Baseline B0 - XGBoost (3-Seed All MAE 109.14h, LE_168h 24.23h)"
+      module_rel: "09_Modules/00_Baseline"
+      meta_rel: "09_Modules/00_Baseline/parameters/seed_42/00_baseline_b0_Fold_3_XGBoost_meta.json"
+      weight_rel: "09_Modules/00_Baseline/saved_models/seed_42/00_baseline_b0_Fold_3_XGBoost.json"
+      weight_name: "00_baseline_b0_Fold_3_XGBoost.json"
+      format: "xgboost_json"
+    ridge_baseline:
+      label: "Mô hình Tuyến tính Cơ sở Tối thiểu (Ridge)"
+      tech_label: "04 Baseline Ridge (Raw Complete-Case MAE 175.34h)"
+      module_rel: "04_Baseline_Ridge"
+      meta_rel: "parameters/raw_baseline_metadata.json"
+      weight_rel: "saved_models/ridge_raw_cc_model.joblib"
+      weight_name: "ridge_raw_cc_model.joblib"
+      scaler_name: "scaler_raw_cc.joblib"
+      format: "sklearn_joblib"
+
+business:
+  demurrage_usd_per_day_min: 15800
+  demurrage_usd_per_day_default: 22500
+  demurrage_usd_per_day_max: 90500
+  ilwu_labor_usd_per_hour: 56.85
+  default_gang_size: 12
+  delay_warn_hours: 2.0
+  delay_critical_hours: 6.0
+  berth_turnaround_buffer_hours: 4.0
+
+horizons:
+  ultra_short_max_h: 24.0
+  short_max_h: 72.0
+  medium_max_h: 168.0

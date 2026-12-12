@@ -1,592 +1,771 @@
-# TỔNG HỢP KẾT QUẢ THỰC NGHIỆM ABLATION STUDY 7 MODULE - DỰ BÁO ETA HÀNG HẢI (NOAA AIS 2025)
+# TỔNG HỢP KẾT QUẢ THỰC NGHIỆM ABLATION STUDY & KẾT HỢP MODULE (3 SEEDS) - DỰ BÁO ETA HÀNG HẢI (NOAA AIS 2025)
 
 **Học phần:** DS317 - Khai phá Dữ liệu trong Doanh nghiệp (UIT - ĐHQG-HCM)
 **Nhóm thực hiện:** Nhóm 03 (7 thành viên)
-**Nguồn dữ liệu chuẩn hóa (Engine v2):** [`05_Output_Cac_Notebook/07_Runner_Song_Song_1_Baseline_M1_M2_M3/results/`](../05_Output_Cac_Notebook/07_Runner_Song_Song_1_Baseline_M1_M2_M3/results/runner1_master_summary.csv) (`runner1_master_summary.csv`, `m1_common_rows_comparison.csv`), [`05_Output_Cac_Notebook/08_Runner_Song_Song_2_M4_M5_M6_M7/results/`](../05_Output_Cac_Notebook/08_Runner_Song_Song_2_M4_M5_M6_M7/results/runner2_master_summary.csv) (`runner2_master_summary.csv`, `m7_intervals_m7_adaptive_m7_clusters.csv`) và benchmark điền khuyết thuộc tính thân vỏ tại [`05_Output_Cac_Notebook/06_DS317_Tong_Hop_Xuat_So_Lieu_BTVN/IMPUTE_BENCHMARK/table_6_1_mask_recover.csv`](../05_Output_Cac_Notebook/06_DS317_Tong_Hop_Xuat_So_Lieu_BTVN/IMPUTE_BENCHMARK/table_6_1_mask_recover.csv).
+**Nguồn dữ liệu chuẩn hóa (Engine v2.1 - 3 Seeds `SEEDS = [42, 100, 999]`):** [`05_Output_Cac_Notebook/09_Notebook_Tach_Le_Tung_Module/`](../05_Output_Cac_Notebook/09_Notebook_Tach_Le_Tung_Module/README.md) (`00_Baseline`, `M1`..`M8`), [`05_Output_Cac_Notebook/10_Ket_Hop_Module_Va_Lam_Giau_3Seeds/`](../05_Output_Cac_Notebook/10_Ket_Hop_Module_Va_Lam_Giau_3Seeds/README.md) (`Lam_Giau_3Seeds`, `Ket_Hop_Module_3Seeds`), kiểm toán tham số & parity [`parity_audit_cpu_vs_gpu_3seeds.csv`](../05_Output_Cac_Notebook/parity_audit_cpu_vs_gpu_3seeds.csv) và benchmark điền khuyết thuộc tính thân vỏ [`table_6_1_mask_recover.csv`](../05_Output_Cac_Notebook/06_DS317_Tong_Hop_Xuat_So_Lieu_BTVN/IMPUTE_BENCHMARK/table_6_1_mask_recover.csv).
 
 ---
 
-## PHẦN 0: BỐI CẢNH, MÔI TRƯỜNG & GIAO THỨC ĐÁNH GIÁ ĐA TẦNG (ENGINE V2)
+## PHẦN 0: BỐI CẢNH, GIAO THỨC ENGINE V2.1 (3 SEEDS) & KIỂM TOÁN PARITY
 
-- **Mục tiêu:** Thực hiện nghiên cứu bóc tách (**Ablation Study** theo nguyên tắc *"Cố định 6 Module, chỉ thử nghiệm 1 Module"*) nhằm định lượng chính xác đóng góp độc lập của từng Module (`M1` đến `M7`) vào bài toán dự báo thời gian còn lại đến khi cập cảng (`Target_Hours`) trên dữ liệu quỹ đạo tàu biển **NOAA AIS 2025** (`03_ban_tien_xu_ly_27_thuoc_tinh/q1..q4.parquet`).
-- **Giao thức Expanding Window 3 Folds & Quy mô dữ liệu:**
-
-  - **Fold 1 (Q1 $\rightarrow$ Q2):** `Fit = 1,832,455` | `ValClean = 393,965` | `ValCal = 393,965` | `Eval Q2 = 3,543,951` dòng (`2,500` trips/quý).
-  - **Fold 2 (Q1+Q2 $\rightarrow$ Q3):** `Fit = 4,046,198` | `ValClean = 790,088` | `ValCal = 1,191,102` | `Eval Q3 = 3,632,498` dòng.
-  - **Fold 3 (Q1+Q2+Q3 $\rightarrow$ Q4 Blind Test):** `Fit = 6,282,714` | `ValClean = 1,139,475` | `ValCal = 1,738,135` | `Eval Q4 = 3,482,238` dòng.
-- **Bản chất Phân tầng Đánh giá Đa tầng (`All` vs `LE_168h` vs `GT_168h`):**
-
-  - Tập `Eval` được giữ nguyên vẹn phân phối thô (Zero Target Leakage, trừ riêng bảng đối soát `Common_Rows` của `M1` lọc độ phủ ~99.57%) và đánh giá song song trên 3 tầng:
-    - **`All` (Toàn cục):** Trung bình `3,552,895.7` dòng/fold (~3.55M dòng/fold).
-    - **`LE_168h` (`y_true <= 168h`, cự ly hàng hải mục tiêu $\le 7$ ngày):** Chiếm trung bình **`78.6101%`** tập Eval (Fold 1: `2,799,536` dòng / `78.9948%`; Fold 2: `2,781,585` dòng / `76.5750%`; Fold 3: `2,794,859` dòng / `80.2604%`; trung bình **`2,791,993.3`** dòng/fold $\approx 2.79\text{M}$ dòng/fold). Đây là tầng nghiệp vụ cốt lõi cho điều phối cầu bến.
-    - **`GT_168h` (`y_true > 168h`, nhóm đuôi dài tàu neo đậu/chờ bến kéo dài ngoài khơi hoặc chạy nhiều chặng):** Chiếm trung bình **`21.3899%`** tập Eval (Fold 1: `744,415` dòng / `21.0052%`; Fold 2: `850,913` dòng / `23.4250%`; Fold 3: `687,379` dòng / `19.7396%`; trung bình **`760,902.3`** dòng/fold $\approx 761\text{k}$ dòng/fold).
-- **Quy ước dấu trong báo cáo:** Chênh lệch $\Delta = \text{Biến thể} - \text{Baseline B0}$ (riêng `M6` đối chiếu song song cả với `V0c` và `B0`). Với `MAE`, `RMSE`, `AsymCost`, `Under_pct`, `MPIW`: số **âm** là giảm sai số / thu hẹp dải / giảm trễ; với `R2`, `Within_3h`, `PICP_90`: số **dương** là tăng chất lượng.
-
----
-
-## PHẦN 1: BẢNG ĐỐI CHUẨN BASELINE TOÀN CỤC (`00_Baseline / B0`)
-
-### 1.1. Kết quả Toàn cục `All` - Trung bình 3 Fold (`Num_Features = 20`, `Coverage = 100%`)
-
-| Mô hình      | MAE (h) $\downarrow$ | RMSE (h) $\downarrow$ | MedAE (h) $\downarrow$ | $R^2$ $\uparrow$ |   MBE (h)    | Under_pct (%) | Within 3h (%) $\uparrow$ | AsymCost (w=2.5) $\downarrow$ | PICP 90% (%) |   MPIW (h)   |  Train (s)  |
-| :----------- | :------------------: | :-------------------: | :--------------------: | :--------------: | :----------: | :-----------: | :----------------------: | :---------------------------: | :----------: | :----------: | :---------: |
-| **Bi-LSTM**  |     **113.1153**     |       272.9811        |      **17.5620**       |      0.0193      |   -95.1275   |    56.9438    |         18.6743          |         185,410.6797          |   86.0379    |   738.3210   |   96.4533   |
-| **XGBoost**  |       113.2425       |       273.1417        |        18.9863         |      0.0185      |   -93.1755   |    50.4878    |         14.6802          |         185,874.4906          | **87.0417**  | **730.7092** |   13.7133   |
-| **ST-GNN**   |       113.5725       |     **272.1598**      |        20.3129         |    **0.0256**    |   -93.0319   |    51.7130    |         12.7396          |       **184,647.5114**        |   85.7554    |   731.3261   |   45.0800   |
-| **CatBoost** |       113.7515       |       272.7526        |        19.6984         |      0.0205      | **-92.6665** |    49.8122    |         11.5425          |         185,281.8157          |   86.7834    |   731.6757   | **11.8133** |
-| **LightGBM** |       113.9426       |       273.7924        |        19.4639         |      0.0138      |   -93.5284   |  **48.8837**  |         12.0671          |         186,787.0552          |   86.8549    |   733.2461   |   37.5733   |
-| **TFT**      |       114.4738       |       274.6010        |        18.5850         |      0.0086      |   -97.2334   |    54.8705    |         13.9654          |         188,214.1392          |   86.0459    |   736.1401   |   87.9600   |
-| **PatchTST** |       114.8535       |       276.2390        |        18.1955         |     -0.0045      |  -100.2798   |    61.9436    |       **18.7964**        |         190,446.9687          |   86.2018    |   737.7322   |   69.4900   |
-
-### 1.2. Đối sánh Phân tầng Chi tiết `LE_168h` (78.6101%) vs `GT_168h` (21.3899%) - Trung bình 3 Fold
-
-| Mô hình      | `LE_168h` MAE (h) | `LE_168h` RMSE (h) | `LE_168h` $R^2$ | `LE_168h` MBE (h) | `LE_168h` PICP (%) | `LE_168h` MPIW (h) | `GT_168h` MAE (h) | `GT_168h` RMSE (h) | `GT_168h` $R^2$ | `GT_168h` MBE (h) | `GT_168h` PICP (%) | `GT_168h` MPIW (h) |
-| :----------- | :---------------: | :----------------: | :-------------: | :---------------: | :----------------: | :----------------: | :---------------: | :----------------: | :-------------: | :---------------: | :----------------: | :----------------: |
-| **PatchTST** |    **23.7802**    |      40.5219       |     0.0169      |      -7.3021      |      93.1823       |      735.8004      |     449.1927      |      592.3880      |     -1.3766     |     -441.7018     |      60.0598       |      744.9169      |
-| **Bi-LSTM**  |      23.8958      |      42.2272       |     -0.0679     |      -4.9274      |      92.9725       |      736.0691      |     440.4914      |      584.8011      |     -1.3171     |     -426.3045     |      59.9770       |      746.7903      |
-| **TFT**      |      24.2458      |      40.7800       |     0.0070      |      -4.6338      |      92.9350       |      734.0852      |     445.1293      |      588.4977      |     -1.3467     |     -436.5654     |      60.1111       |      743.8703      |
-| **XGBoost**  |      24.3528      |      40.3471       |     0.0239      |      -2.0819      |    **93.8661**     |    **728.0932**    |     439.3150      |      585.5819      |     -1.3239     |     -427.4081     |    **61.4475**     |      740.4424      |
-| **LightGBM** |      24.6989      |      40.0999       |     0.0375      |      -1.9155      |      93.7208       |      731.2192      |     441.3221      |      587.0621      |     -1.3355     |     -429.7179     |      61.0822       |      740.7399      |
-| **CatBoost** |      24.8934      |    **39.8827**     |   **0.0480**    |    **-1.1915**    |      93.7526       |      729.4144      |     439.9912      |      584.9996      |     -1.3188     |     -428.6571     |      60.6436       |      740.0885      |
-| **ST-GNN**   |      24.9443      |      40.1060       |     0.0406      |      -1.9586      |      92.7132       |      729.2895      |   **438.6427**    |    **583.4354**    |   **-1.3063**   |     -427.1587     |      59.7304       |    **738.8757**    |
-
-### 1.3. Chi tiết từng Fold của Baseline (`00_baseline_b0_folds.csv`)
-
-| Fold (Eval) | Mô hình  | MAE `All` (h) | RMSE `All` (h) | $R^2$ `All` | MBE `All` (h) | AsymCost (w=2.5) | PICP `All` (%) | MPIW `All` (h) | `LE_168h` MAE (h) | `LE_168h` PICP (%) | `GT_168h` PICP (%) | Train (s) |
-| :---------- | :------- | :-----------: | :------------: | :---------: | :-----------: | :--------------: | :------------: | :------------: | :---------------: | :----------------: | :----------------: | :-------: |
-| Fold 1 (Q2) | LightGBM |   112.1439    |    272.8434    |   0.0129    |   -89.1112    |    185,033.65    |    75.3899     |    118.4920    |      25.8121      |      92.1289       |      12.4390       |   10.39   |
-| Fold 1 (Q2) | XGBoost  | **110.8749**  |  **271.8307**  | **0.0202**  | **-88.4455**  |  **183,546.61**  |  **75.6889**   |    112.3292    |      25.1074      |    **92.2620**     |    **13.3618**     |   6.66    |
-| Fold 1 (Q2) | CatBoost |   112.9242    |    273.0164    |   0.0116    |   -88.9331    |    185,354.24    |    75.1908     |    118.6078    |      26.2470      |      92.2012       |      11.2194       | **4.36**  |
-| Fold 1 (Q2) | Bi-LSTM  |   112.2437    |    273.6513    |   0.0070    |   -92.1004    |    185,893.38    |    73.6214     |  **106.0414**  |      25.0713      |      90.7311       |       9.2768       |   58.16   |
-| Fold 1 (Q2) | PatchTST |   115.9296    |    281.4516    |   -0.0504   |   -102.7451   |    197,551.32    |    73.6469     |    117.0048    |    **23.9620**    |      90.4829       |      10.3313       |   38.07   |
-| Fold 1 (Q2) | TFT      |   113.2143    |    275.2316    |   -0.0045   |   -95.3533    |    188,481.85    |    73.8744     |    111.1404    |      24.8720      |      91.0763       |       9.1828       |   50.22   |
-| Fold 1 (Q2) | ST-GNN   |   112.7603    |    272.9086    |   0.0124    |   -89.6568    |    185,220.39    |    73.8527     |    112.3629    |      26.0378      |      90.8284       |      10.0115       |   28.32   |
-| Fold 2 (Q3) | LightGBM |   125.5176    |    290.8002    |   0.0213    |   -102.9139   |    209,902.23    |    91.2968     |   1,068.8377   |      25.0265      |      92.9559       |      85.8734       |   43.33   |
-| Fold 2 (Q3) | XGBoost  |   125.2989    |    290.3430    |   0.0244    |   -102.5020   |    209,227.70    |    91.2363     |   1,069.5496   |      25.0900      |      92.9959       |      85.4845       | **12.40** |
-| Fold 2 (Q3) | CatBoost | **123.5935**  |  **286.8324**  | **0.0478**  | **-100.8774** |  **204,209.62**  |    91.0401     |   1,062.3720   |      24.8454      |      92.7937       |      85.3077       |   17.17   |
-| Fold 2 (Q3) | Bi-LSTM  |   123.6254    |    288.3382    |   0.0378    |   -104.1381   |    206,129.04    |    90.3476     |   1,091.9317   |    **23.8126**    |      91.8306       |      85.4999       |   98.51   |
-| Fold 2 (Q3) | PatchTST |   124.3552    |    289.3976    |   0.0307    |   -106.1714   |    208,216.79    |    90.9532     |   1,076.0506   |      24.2183      |      92.9383       |      84.4641       |   80.00   |
-| Fold 2 (Q3) | TFT      |   126.3907    |    293.0346    |   0.0062    |   -108.4840   |    213,753.10    |    90.2482     |   1,079.1572   |      23.9346      |      91.4757       |    **86.2358**     |   86.24   |
-| Fold 2 (Q3) | ST-GNN   |   123.7537    |    288.6225    |   0.0359    |   -102.1913   |    207,124.47    |  **91.5853**   | **1,056.8736** |      24.1403      |    **93.6094**     |      84.9689       |   45.10   |
-| Fold 3 (Q4) | LightGBM |   104.1662    |    257.7337    |   0.0072    |   -88.5602    |    165,425.29    |    93.8779     |   1,012.4087   |      23.2582      |      96.0776       |      84.9341       |   59.00   |
-| Fold 3 (Q4) | XGBoost  |   103.5537    |    257.2513    |   0.0109    |   -88.5791    |    164,849.16    |  **94.1998**   |   1,010.2488   |      22.8611      |      96.3404       |    **85.4962**     |   22.08   |
-| Fold 3 (Q4) | CatBoost |   104.7367    |    258.4091    |   0.0020    |   -88.1891    |    166,281.59    |    94.1194     |   1,014.0472   |      23.5878      |      96.2630       |      85.4038       | **13.91** |
-| Fold 3 (Q4) | Bi-LSTM  | **103.4767**  |    256.9537    |   0.0132    |   -89.1439    |    164,209.62    |    94.1447     |   1,016.9898   |    **22.8035**    |    **96.3558**     |      85.1543       |  132.69   |
-| Fold 3 (Q4) | PatchTST |   104.2756    |    257.8677    |   0.0062    |   -91.9230    |    165,572.80    |    94.0054     |   1,020.1411   |      23.1604      |      96.1257       |      85.3840       |   90.40   |
-| Fold 3 (Q4) | TFT      |   103.8165    |    255.5369    |   0.0240    |   -87.8629    |    162,407.46    |    94.0149     |   1,018.1228   |      23.9307      |      96.2531       |      84.9147       |  127.42   |
-| Fold 3 (Q4) | ST-GNN   |   104.2034    |  **254.9485**  | **0.0285**  | **-87.2475**  |  **161,597.67**  |    91.8282     | **1,006.9781** |      24.6549      |      93.7017       |      84.2107       |   61.82   |
-
-### Nhận định tổng quan về Baseline (Engine v2)
-
-1. **Hiệu năng phân tầng `LE_168h` đạt chuẩn mục tiêu (~24h):** Trên `78.6101%` dữ liệu hành hải thực chất ($\le 168\text{ h}$), toàn bộ 7 mô hình đạt MAE trong khoảng **`23.7802h - 24.9443h`** (`PatchTST 23.78h`, `Bi-LSTM 23.90h`, `TFT 24.25h`, `XGBoost 24.35h`, `LightGBM 24.70h`, `CatBoost 24.89h`, `ST-GNN 24.94h`), độ phủ `PICP_90` đạt **`92.71% - 93.87%`** - khớp hoàn toàn với ngưỡng mục tiêu `~24.37h` của đề tài. Phần MAE toàn cục `~113.1h - 114.9h` và `MBE ~ -93h` đến chủ yếu từ nhóm `GT_168h` (`21.39%` mẫu neo chờ dài ngày, `MAE ~ 438.6h - 449.2h`, `MBE ~ -426h đến -442h`).
-2. **`ST-GNN` được hồi phục hoàn toàn:** Nhờ `LayerNorm + Residual + deterministic permutation`, `ST-GNN` chuyển từ trạng thái suy sụp `161.4022h` ở v1 về **`113.5725h`** (`MAE_All`), **`272.1598h`** (`RMSE_All` thấp nhất), **`0.0256`** (`R2_All` cao nhất), **`184,647.51`** (`AsymCost` thấp nhất nhóm Baseline) và **`24.9443h`** trên `LE_168h`.
-3. **Bước nhảy `PICP_90` nhờ `Dual InnerVal`:** Ở Fold 1 (ValCal là Q1 ngắn ngày thiếu đuôi dài), `PICP_90` đạt `73.62% - 75.69%` (`LE_168h PICP` đã đạt `90.48% - 92.26%`, riêng `GT_168h` là `9.18% - 13.36%`). Từ Fold 2 (`ValCal = 1,191,102`) và Fold 3 (`ValCal = 1,738,135`), `Dual InnerVal` bắt trọn phân phối đuôi dài tự nhiên, đưa `PICP_90` toàn cục lên **`90.25% - 91.59%`** (Fold 2) và **`91.83% - 94.20%`** (Fold 3), đạt trung bình 3 Fold **`85.76% - 87.04%`**.
+- **Mục tiêu & Giao thức 3-Seed:** Thực hiện nghiên cứu bóc tách (**Ablation Study** theo nguyên tắc *"Cố định các thành phần nền, chỉ thử nghiệm 1 Module tại một thời điểm"*) và thực nghiệm **kết hợp tích lũy đa module (`C0` → `C3`)** trên cùng bộ **3 hạt giống ngẫu nhiên `SEEDS = [42, 100, 999]`**, báo cáo toàn bộ độ đo theo chuẩn **`Mean ± Std`** (độ lệch chuẩn mẫu `ddof=1`).
+- **Các chuẩn hóa cốt lõi của Engine v2.1 (Zero Leakage):**
+  - Khôi phục NaN gốc của Q1 (`RECOVER_Q1_RAW_NANS = True` kèm `_restore_q1_original_nans`) trên toàn bộ các notebook.
+  - Tách rời hoàn toàn 3 tập theo `trip_id` với tỷ lệ **80% `Fit` / 10% `Val_ES` / 10% `Val_Cal`** (không rò rỉ chuyến hay tương lai giữa huấn luyện, dừng sớm và hiệu chuẩn conformal).
+  - `ST-GNN` sử dụng đồ thị quy nạp nhân quả `[B, T, T]` trên cửa sổ 12 bước quá khứ (không trộn cạnh xuyên batch/tương lai); các mô hình Deep Learning huấn luyện với cyclic pre-permuted buffer `250,000` dòng/epoch.
+  - Vá `CatBoost Expectile` (`eval_metric = loss_function` thay vì `'MAE'` đối xứng) và `LightGBM` custom objective (`metric = 'None'` tránh dừng sớm sai lệch) trong Module `M6`.
+- **Quy mô dữ liệu 3-Fold Expanding Window (trung bình 3 seeds, `2,500` trips/quý):**
+  - **Fold_1 (`Q2`):** `Fit = 1,688,636 ± 29,235` | `ValClean = 253,806 ± 19,361` | `ValCal = 404,660 ± 14,774` | `Eval = 3,577,840 ± 31,957` dòng (`LE_168h = 78.77%`).
+  - **Fold_2 (`Q3`):** `Fit = 3,772,336 ± 17,484` | `ValClean = 535,587 ± 13,206` | `ValCal = 780,990 ± 32,904` | `Eval = 3,507,668 ± 131,748` dòng (`LE_168h = 78.38%`).
+  - **Fold_3 (`Q4`):** `Fit = 5,861,864 ± 9,125` | `ValClean = 776,890 ± 29,458` | `ValCal = 1,106,817 ± 68,032` | `Eval = 3,397,989 ± 113,341` dòng (`LE_168h = 80.02%`).
+- **Phân tầng Đánh giá Đa tầng (`All` vs `LE_168h` vs `GT_168h`, trung bình 9 lượt Fold × Seed):**
+  - **`All` (Toàn cục):** Trung bình **`3,494,499.0`** dòng/fold.
+  - **`LE_168h` (`y_true <= 168h`, cự ly $\le 7$ ngày):** Trung bình **`2,761,685.3`** dòng/fold (chiếm **`79.0547%`** tập Eval) - tầng nghiệp vụ cốt lõi cho điều độ cầu bến.
+  - **`GT_168h` (`y_true > 168h`, đuôi dài neo chờ nhiều ngày/hành trình xa):** Trung bình **`732,813.7`** dòng/fold (chiếm **`20.9453%`** tập Eval).
+- **Kiểm toán Parity Đầy đủ 49/49 Notebook Xuất Model (`CPU*` vs `GPU*` trên `2,268` lượt đối chiếu trong `parity_audit_cpu_vs_gpu_3seeds.csv`):**
+  - `CatBoost` (`cpu`, `324` lượt): trung bình `|ΔMAE All| = 0.371445h`, tối đa `2.309165h`.
+  - `LightGBM` (`cpu`, `324` lượt): trung bình `|ΔMAE All| = 0.061725h`, tối đa `1.276807h`.
+  - `XGBoost` (`cpu`, `324` lượt): trung bình `|ΔMAE All| = 0.271639h`, tối đa `1.929993h`.
+  - `Bi-LSTM` (`cuda`, `324` lượt): trung bình `|ΔMAE All| = 0.000024h`, tối đa `0.000050h`.
+  - `PatchTST` (`cuda`, `324` lượt): trung bình `|ΔMAE All| = 0.000025h`, tối đa `0.000050h`.
+  - `ST-GNN` (`cuda`, `324` lượt): trung bình `|ΔMAE All| = 0.000026h`, tối đa `0.000050h`.
+  - `TFT` (`cuda`, `324` lượt): trung bình `|ΔMAE All| = 0.000024h`, tối đa `0.000050h`.
+  - *Ghi chú kỹ thuật:* Tất cả 4 mô hình Deep Learning (`Bi-LSTM`, `PatchTST`, `ST-GNN`, `TFT`) trên GPU khớp tuyệt đối tới `0.000050h` trên toàn bộ **`1,296/1,296` lượt** (`100%` ma trận thực nghiệm). Nhánh `LightGBM` (`156/324` lượt khớp `<= 0.0001h`, `251/324` `<= 0.01h`), `XGBoost` (`hist/cpu` vs `hist/cuda`) và `CatBoost` (`border_count=254` CPU vs `128` GPU) có dao động nhẹ do khác biệt phần cứng VM Kaggle (`CPU` vs `GPU`) và số luồng song song `n_jobs=-1` (đã đối chứng `split_rows` khớp 100%). Báo cáo dưới đây sử dụng đồng nhất bộ bảng CSV 3-seed chuẩn GPU trong `09_...` và `10_...` để đảm bảo tính nhất quán tuyệt đối giữa cả 7 mô hình.
+- **Quy ước dấu trong báo cáo:** Chênh lệch $\Delta = \text{Biến thể} - \text{Baseline B0}$ (riêng `M6` đối chiếu với `V0c_a0.0`, `M7` đối chiếu giữa `M7_Adaptive` và `M7_Global`). Với `MAE`, `RMSE`, `AsymCost`, `Under_pct`, `MPIW`: số **âm** là tốt hơn; với `R2`, `Within_3h`, `PICP_90`: số **dương** là tăng chất lượng.
 
 ---
 
-## PHẦN 2: BÁO CÁO THỰC NGHIỆM CHI TIẾT TỪNG MODULE (`M1` ĐẾN `M7`)
+## PHẦN 1: BẢNG ĐỐI CHUẨN BASELINE TOÀN CỤC (`00_Baseline / B0` - 3 Seeds)
 
-### M1: Lọc Ngoại lai & Làm sạch Nhiễu AIS (`DS317_Thuc_Nghiem_M1_Loc_Ngoai_Lai.ipynb`)
+### 1.1. Kết quả Toàn cục `All` - Trung bình 3 Seed × 3 Fold (`Num_Features = 20`, `Coverage = 100%`)
 
-- **Thành viên phụ trách:** Huỳnh Chí Kiên
-- **Cấu hình thử nghiệm (`m1_a`, `m1_b`):**
-  - **Baseline (`B0`):** Giới hạn `sog` $\in [1.0, 40.0]$ kn, loại `status` $\in \{1.0, 5.0\}$, `Dist_To_Berth_NM` $\le 1800$ (Tanker) / $\le 2300$ (Cargo), lọc tốc độ ngầm định $\ge 1.62$ kn chỉ trên `Train` (Zero Target Leakage trên `Eval`).
-  - **`m1_a` (`Module1SpeedCap`):** Bổ sung lọc bước nhảy tọa độ giữa 2 bản tin liên tiếp cùng `(mmsi, trip_id)` cách nhau $(0, 60]$ phút khi vận tốc trắc địa suy ra $> 45\text{ kn}$ (cơ chế Z-Score/ngưỡng vật lý bước nhảy).
-  - **`m1_b` (`Module1SpeedConsistency`):** Áp dụng `m1_a` và loại thêm điểm dị thường cục bộ khi vận tốc suy ra $> 30\text{ kn}$ đồng thời vượt $\max(\text{SOG}_t, \text{SOG}_{t-1})$ trên $20\text{ kn}$.
+| Mô hình | MAE `All` (h) $\downarrow$ | RMSE `All` (h) $\downarrow$ | MedAE (h) $\downarrow$ | $R^2$ $\uparrow$ | MBE (h) | Under_pct (%) | Within 3h (%) $\uparrow$ | AsymCost (w=2.5) $\downarrow$ | PICP 90% (%) | MPIW (h) | Train (s) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **XGBoost** | **109.1404 ± 3.1548** | 266.5306 ± 5.4512 | 18.7784 | 0.0239 | -89.2174 | 51.0206 | 15.9378 | 176,706.7003 | 92.4572 | 1,029.9297 | 12.08 |
+| **CatBoost** | 109.2108 ± 3.7896 | **266.0463 ± 5.8798** | 19.3024 | **0.0275** | **-88.9976** | 51.3580 | 14.5702 | **176,153.8986** | 92.5432 | **1,028.8282** | **11.54** |
+| **LightGBM** | 109.2787 ± 3.4220 | 266.9728 ± 5.4893 | 18.6222 | 0.0207 | -89.4429 | **50.2059** | 15.6059 | 177,316.0832 | **92.5492** | 1,030.7819 | 58.67 |
+| **Bi-LSTM** | 110.2456 ± 3.6418 | 268.9209 ± 5.7471 | **17.8428** | 0.0062 | -92.2779 | 55.9346 | **17.2130** | 179,909.6866 | 92.4000 | 1,037.8891 | 45.10 |
+| **ST-GNN** | 110.3789 ± 3.0587 | 267.5510 ± 5.6825 | 19.4656 | 0.0159 | -90.8013 | 54.2146 | 13.5204 | 177,957.5353 | 92.2485 | 1,039.3893 | 25.84 |
+| **PatchTST** | 110.8157 ± 3.7863 | 269.7528 ± 5.9631 | 17.8607 | -0.0002 | -95.2481 | 64.9437 | 16.9852 | 181,190.5197 | 92.3794 | 1,038.3948 | 51.23 |
+| **TFT** | 110.8330 ± 3.7653 | 269.3919 ± 5.6428 | 18.4539 | 0.0025 | -94.0546 | 57.4893 | 14.7641 | 180,762.7409 | 92.4075 | 1,041.5795 | 56.92 |
 
-#### Bảng 2.1a: Kết quả M1 trung bình 3 Fold trên toàn bộ 7 mô hình (`Eval` phân tầng)
+### 1.2. Đối sánh Phân tầng Chi tiết `LE_168h` (79.05%) vs `GT_168h` (20.95%) - Trung bình 3 Seed × 3 Fold
 
-| Biến thể | Mô hình      | MAE `All` (h) | RMSE `All` (h) | $R^2$ `All` | AsymCost (w=2.5) | PICP `All` (%) | MPIW `All` (h) | `LE_168h` MAE (h) | `LE_168h` PICP (%) | Row Cov (%) | Trip Cov (%) |
-| :------- | :----------- | :-----------: | :------------: | :---------: | :--------------: | :------------: | :------------: | :---------------: | :----------------: | :---------: | :----------: |
-| `m1_a`   | Bi-LSTM      |   113.3808    |    273.2433    |   0.0174    |   185,727.2953   |    86.4060     |    742.7516    |      24.2556      |      93.3213       |   99.5814   |   100.0000   |
-| `m1_a`   | **CatBoost** | **112.9462**  |  **271.9007**  | **0.0268**  | **184,137.7014** |    86.9193     |  **729.4523**  |      24.5072      |      93.8109       |   99.5814   |   100.0000   |
-| `m1_a`   | LightGBM     |   114.0076    |    273.7601    |   0.0139    |   186,757.6352   |  **87.0122**   |    733.1714    |      24.8243      |    **93.9455**     |   99.5814   |   100.0000   |
-| `m1_a`   | PatchTST     |   115.0621    |    277.2170    |   -0.0110   |   191,988.0324   |    85.8854     |    736.9315    |    **23.3951**    |      92.5733       |   99.5814   |   100.0000   |
-| `m1_a`   | ST-GNN       |   113.5550    |    272.4333    |   0.0237    |   184,834.5052   |    86.3857     |    744.0637    |      24.8007      |      93.1911       |   99.5814   |   100.0000   |
-| `m1_a`   | TFT          |   114.6786    |    274.7473    |   0.0061    |   188,140.4978   |    86.0018     |    745.5390    |      24.1850      |      92.9017       |   99.5814   |   100.0000   |
-| `m1_a`   | XGBoost      |   113.1134    |    272.7477    |   0.0213    |   185,316.4681   |    86.8095     |    733.2603    |      24.3802      |      93.5599       |   99.5814   |   100.0000   |
-| `m1_b`   | Bi-LSTM      |   113.7244    |    274.8640    |   0.0061    |   188,264.2859   |    86.1538     |    739.5753    |    **24.0707**    |      93.0993       |   99.5727   |   100.0000   |
-| `m1_b`   | CatBoost     |   113.1210    |    271.9501    |   0.0265    |   184,259.1370   |  **86.9184**   |    730.9629    |      24.6758      |    **93.8163**     |   99.5727   |   100.0000   |
-| `m1_b`   | LightGBM     |   114.2035    |    274.0207    |   0.0118    |   187,108.0730   |    86.8832     |    735.6798    |      24.8393      |      93.8111       |   99.5727   |   100.0000   |
-| `m1_b`   | PatchTST     |   114.8154    |    274.9988    |   0.0049    |   188,590.0114   |    85.7469     |    731.1715    |      24.9621      |      92.7369       |   99.5727   |   100.0000   |
-| `m1_b`   | **ST-GNN**   | **112.4901**  |  **270.4818**  | **0.0378**  | **182,132.6335** |    85.8187     |  **730.8685**  |      24.6927      |      92.8112       |   99.5727   |   100.0000   |
-| `m1_b`   | TFT          |   115.3656    |    276.2715    |   -0.0042   |   190,507.6062   |    85.9978     |    733.3627    |      24.4081      |      92.8480       |   99.5727   |   100.0000   |
-| `m1_b`   | XGBoost      |   112.9910    |    272.5832    |   0.0224    |   185,042.8192   |    86.8335     |    732.8109    |      24.4145      |      93.6050       |   99.5727   |   100.0000   |
+| Mô hình | `LE_168h` MAE (h) | `LE_168h` RMSE (h) | `LE_168h` $R^2$ | `LE_168h` MBE (h) | `LE_168h` PICP (%) | `LE_168h` MPIW (h) | `GT_168h` MAE (h) | `GT_168h` RMSE (h) | `GT_168h` $R^2$ | `GT_168h` MBE (h) | `GT_168h` PICP (%) | `GT_168h` MPIW (h) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **XGBoost** | 24.2287 ± 0.3602 | 40.3966 | 0.0324 | -2.6641 | 94.4955 | 1,027.9355 | 429.5572 ± 8.4283 | 577.1980 | -1.2732 | -415.8729 | 84.7259 | 1,037.5002 |
+| **Bi-LSTM** | 24.2674 ± 0.3701 | 41.6549 | -0.0294 | -4.8743 | 94.3568 | 1,036.0672 | 434.6191 ± 9.8041 | 582.0796 | -1.3127 | -421.9051 | 84.9904 | 1,044.8122 |
+| **LightGBM** | 24.3099 ± 0.2588 | 40.6287 | 0.0209 | -2.7240 | 94.5544 | 1,028.9219 | 429.8895 ± 9.0557 | 578.1041 | -1.2805 | -416.6566 | 84.9380 | 1,037.8511 |
+| **TFT** | 24.4106 ± 0.5648 | 40.9807 | 0.0043 | -5.6993 | 94.1387 | 1,039.8623 | 436.8420 ± 9.7720 | 583.3053 | -1.3220 | -427.3784 | 85.8336 | 1,048.1037 |
+| **CatBoost** | 24.4361 ± 0.2830 | 39.8753 | 0.0576 | -2.4062 | 94.5345 | 1,026.7158 | 428.9945 ± 10.1395 | 576.2273 | -1.2660 | -415.6459 | 84.9966 | 1,036.8459 |
+| **PatchTST** | 24.5884 ± 0.5270 | 42.0940 | -0.0506 | -7.5954 | 94.2699 | 1,036.5584 | 436.1790 ± 10.9983 | 583.8371 | -1.3261 | -425.9562 | 85.2147 | 1,045.3809 |
+| **ST-GNN** | 24.8272 ± 0.7269 | 41.3341 | -0.0133 | -4.0613 | 94.2047 | 1,037.5969 | 433.1312 ± 9.4401 | 579.1462 | -1.2895 | -418.0881 | 84.8553 | 1,046.2022 |
 
-#### Bảng 2.1b: Đối soát công bằng trên tập giao dòng chung `Common_Rows` (`m1_common_rows_comparison.csv`, trung bình 3 Fold)
+### 1.3. Chi tiết từng Fold của Baseline `B0` (Trung bình 3 Seed `42, 100, 999`)
 
-*(Trong đó $\Delta = \text{Var} - \text{Base}$ trên cùng tập dòng giao: `m1_a` trung bình `3,537,966.0` dòng/fold, loại trung bình `14,929.7` dòng/fold; `m1_b` trung bình `3,537,656.3` dòng/fold, loại trung bình `15,239.3` dòng/fold; Trip Coverage = `100.0%`)*
+| Fold (Eval) | Mô hình | MAE `All` (h) | RMSE `All` (h) | $R^2$ `All` | MBE `All` (h) | AsymCost (w=2.5) | PICP `All` (%) | MPIW `All` (h) | `LE_168h` MAE (h) | `LE_168h` PICP (%) | `GT_168h` PICP (%) | Train (s) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Fold_1 (Q2) | XGBoost | 108.9486 ± 0.9029 | 265.6921 | 0.0152 | -87.0338 | 175,329.62 | 91.5111 | 962.9574 | 24.9501 ± 0.4455 | 93.9785 | 82.3142 | 5.77 |
+| Fold_1 (Q2) | CatBoost | 109.3212 ± 1.0726 | 265.5871 | 0.0159 | -86.9139 | 175,185.55 | 91.5440 | 967.0359 | 25.3197 ± 0.2454 | 93.9469 | 82.5804 | 5.60 |
+| Fold_1 (Q2) | LightGBM | 109.3007 ± 1.0697 | 266.6723 | 0.0079 | -87.5443 | 176,578.96 | 91.3610 | 964.1175 | 25.1435 ± 0.3526 | 93.6380 | 82.8697 | 18.56 |
+| Fold_1 (Q2) | Bi-LSTM | 110.3791 ± 1.6565 | 268.3195 | -0.0046 | -91.6279 | 178,847.52 | 92.0693 | 960.1565 | 24.8865 ± 1.0912 | 94.4214 | 83.2836 | 34.43 |
+| Fold_1 (Q2) | ST-GNN | 111.4936 ± 1.0166 | 269.5340 | -0.0135 | -90.3697 | 180,297.51 | 91.8779 | 971.0053 | 25.2313 ± 1.6722 | 94.3992 | 82.4823 | 16.62 |
+| Fold_1 (Q2) | PatchTST | 111.5250 ± 1.9940 | 270.4142 | -0.0200 | -94.0813 | 181,901.60 | 92.4387 | 977.3115 | 25.4546 ± 0.4869 | 94.7551 | 83.7978 | 39.61 |
+| Fold_1 (Q2) | TFT | 112.1711 ± 2.5521 | 271.1556 | -0.0256 | -94.9415 | 182,888.70 | 92.2390 | 980.3807 | 25.5759 ± 0.6263 | 94.2513 | 84.7338 | 41.04 |
+| Fold_2 (Q3) | XGBoost | 113.9603 ± 9.0394 | 274.8723 | 0.0424 | -92.0124 | 187,729.39 | 92.1644 | 1,084.7836 | 24.5379 ± 0.9028 | 93.9089 | 85.7840 | 11.33 |
+| Fold_2 (Q3) | CatBoost | 114.0605 ± 10.7607 | 274.2082 | 0.0473 | -91.9733 | 187,083.10 | 92.2885 | 1,077.0599 | 24.6983 ± 0.8223 | 94.0431 | 85.8886 | 9.95 |
+| Fold_2 (Q3) | LightGBM | 114.1084 ± 9.7179 | 275.1395 | 0.0407 | -92.1045 | 188,196.51 | 92.2990 | 1,075.9647 | 24.6842 ± 0.6054 | 94.1145 | 85.6584 | 36.89 |
+| Fold_2 (Q3) | Bi-LSTM | 114.4475 ± 10.1765 | 277.0296 | 0.0275 | -93.7106 | 190,754.49 | 91.6004 | 1,065.8275 | 24.4277 ± 0.6323 | 93.6192 | 84.1769 | 49.61 |
+| Fold_2 (Q3) | ST-GNN | 113.7175 ± 9.7305 | 273.5059 | 0.0518 | -93.4162 | 185,998.40 | 91.1443 | 1,064.4609 | 24.8155 ± 0.8758 | 92.8619 | 84.8905 | 31.60 |
+| Fold_2 (Q3) | PatchTST | 114.3753 ± 9.1734 | 276.5100 | 0.0309 | -96.8805 | 190,252.16 | 91.1707 | 1,068.1817 | 24.6826 ± 1.1767 | 92.9129 | 84.7961 | 54.43 |
+| Fold_2 (Q3) | TFT | 113.9959 ± 9.7341 | 275.7020 | 0.0365 | -96.3659 | 189,357.98 | 91.3593 | 1,068.6833 | 23.8340 ± 0.8570 | 93.0274 | 85.2240 | 63.43 |
+| Fold_3 (Q4) | XGBoost | 104.5124 ± 1.4086 | 259.0273 | 0.0140 | -88.6059 | 167,061.10 | 93.6962 | 1,042.0481 | 23.1981 ± 0.1209 | 95.5990 | 86.0796 | 19.13 |
+| Fold_3 (Q4) | CatBoost | 104.2506 ± 1.3278 | 258.3436 | 0.0192 | -88.1056 | 166,193.04 | 93.7970 | 1,042.3888 | 23.2903 ± 0.2248 | 95.6136 | 86.5206 | 19.08 |
+| Fold_3 (Q4) | LightGBM | 104.4271 ± 1.8096 | 259.1066 | 0.0134 | -88.6799 | 167,172.78 | 93.9875 | 1,052.2635 | 23.1019 ± 0.1617 | 95.9107 | 86.2859 | 120.56 |
+| Fold_3 (Q4) | Bi-LSTM | 105.9102 ± 1.0264 | 261.4136 | -0.0043 | -91.4953 | 170,127.05 | 93.5302 | 1,087.6834 | 23.4882 ± 0.6848 | 95.0297 | 87.5107 | 51.27 |
+| Fold_3 (Q4) | ST-GNN | 105.9257 ± 1.2103 | 259.6132 | 0.0093 | -88.6182 | 167,576.70 | 93.7234 | 1,082.7015 | 24.4349 ± 1.4067 | 95.3529 | 87.1930 | 29.28 |
+| Fold_3 (Q4) | PatchTST | 106.5467 ± 0.9019 | 262.3343 | -0.0115 | -94.7826 | 171,417.80 | 93.5287 | 1,069.6912 | 23.6281 ± 0.8370 | 95.1419 | 87.0502 | 59.65 |
+| Fold_3 (Q4) | TFT | 106.3321 ± 1.6550 | 261.3181 | -0.0035 | -90.8563 | 170,041.54 | 93.6242 | 1,075.6746 | 23.8221 ± 0.5685 | 95.1373 | 87.5429 | 66.28 |
 
-| Biến thể | Mô hình      | Base MAE Common (h) | Var MAE Common (h) | $\Delta\text{MAE}$ Common (h) | $\Delta\text{LE}_{168}$ MAE (h) | $\Delta\text{GT}_{168}$ MAE (h) | $\Delta\text{RMSE}$ Common (h) | Row Cov (%) | Fewer Rows/Fold |
-| :------- | :----------- | :-----------------: | :----------------: | :---------------------------: | :-----------------------------: | :-----------------------------: | :----------------------------: | :---------: | :-------------: |
-| `m1_a`   | **CatBoost** |      113.7411       |    **112.9463**    |          **-0.7948**          |           **-0.3846**           |           **-2.4217**           |          **-0.8687**           |   99.5814   |    14,929.7     |
-| `m1_a`   | XGBoost      |      113.2383       |      113.1134      |            -0.1249            |             +0.0257             |             -0.7248             |            -0.4151             |   99.5814   |    14,929.7     |
-| `m1_a`   | ST-GNN       |      113.5707       |      113.5550      |            -0.0157            |             -0.1534             |             +0.3919             |            +0.2577             |   99.5814   |    14,929.7     |
-| `m1_a`   | LightGBM     |      113.9396       |      114.0076      |            +0.0680            |             +0.1260             |             -0.1256             |            -0.0574             |   99.5814   |    14,929.7     |
-| `m1_a`   | PatchTST     |      114.8513       |      115.0621      |            +0.2109            |             -0.3953             |             +2.1700             |            +0.9564             |   99.5814   |    14,929.7     |
-| `m1_a`   | TFT          |      114.4648       |      114.6786      |            +0.2138            |             -0.0742             |             +1.7885             |            +0.1469             |   99.5814   |    14,929.7     |
-| `m1_a`   | Bi-LSTM      |      113.1116       |      113.3808      |            +0.2691            |             +0.3472             |             +0.1086             |            +0.2524             |   99.5814   |    14,929.7     |
-| `m1_b`   | **ST-GNN**   |      113.5677       |    **112.4901**    |          **-1.0776**          |           **-0.2614**           |           **-4.2681**           |          **-1.6896**           |   99.5727   |    15,239.3     |
-| `m1_b`   | CatBoost     |      113.7383       |      113.1210      |            -0.6173            |             -0.2159             |             -2.2568             |            -0.8157             |   99.5727   |    15,239.3     |
-| `m1_b`   | XGBoost      |      113.2355       |      112.9910      |            -0.2446            |             +0.0600             |             -1.3770             |            -0.5760             |   99.5727   |    15,239.3     |
-| `m1_b`   | PatchTST     |      114.8484       |      114.8154      |            -0.0330            |             +1.1718             |             -4.5914             |            -1.2581             |   99.5727   |    15,239.3     |
-| `m1_b`   | LightGBM     |      113.9369       |      114.2035      |            +0.2666            |             +0.1411             |             +0.7569             |            +0.2066             |   99.5727   |    15,239.3     |
-| `m1_b`   | Bi-LSTM      |      113.1086       |      113.7244      |            +0.6158            |             +0.1622             |             +2.3130             |            +1.8772             |   99.5727   |    15,239.3     |
-| `m1_b`   | TFT          |      114.4617       |      115.3656      |            +0.9039            |             +0.1490             |             +4.0534             |            +1.6755             |   99.5727   |    15,239.3     |
+### Nhận định tổng quan về Baseline B0 (Engine v2.1 - 3 Seeds)
 
-- **Khác biệt & Luận giải nguyên nhân:**
-  - Bộ lọc giữ trọn vẹn `100%` số chuyến (`2,500` trips/fold) với độ phủ bản tin đạt **`99.5814%`** (`m1_a`) và **`99.5727%`** (`m1_b`).
-  - Trên `Common_Rows` đối soát công bằng: **`m1_a`** cải thiện rõ nhất trên `CatBoost` (`-0.7948h` MAE, giảm trên cả `LE_168h -0.3846h` và `GT_168h -2.4217h`) và giúp `PatchTST` giảm `-0.3953h` ở `LE_168h` (`23.3951h`). Trong khi đó **`m1_b`** cải thiện mạnh nhất cho **`ST-GNN`** (**`-1.0776h` MAE**, **`-1.6896h` RMSE**, đạt `112.4901h` và `R2 = 0.0378`) vì loại bỏ các cú nhảy GPS cục bộ phá hỏng cửa sổ đồ thị `12` bước thời gian.
+1. **Hiệu năng phân tầng `LE_168h` ổn định qua 3 seed:** Trên `79.05%` dữ liệu điều độ cầu bến ($\le 168\text{ h}$), toàn bộ 7 mô hình đạt MAE từ **`24.2287h`** (`XGBoost`) đến **`24.8272h`** (`ST-GNN`), với độ lệch chuẩn qua 3 seed rất nhỏ (`Std = 0.2588h - 0.7269h`), độ phủ `LE_168h PICP_90` đạt **`94.14% - 94.55%`**.
+2. **Nhóm GBDT dẫn đầu toàn cục ở cấu hình cơ sở:** Trên 3 seed, **`XGBoost`** đạt `MAE_All` thấp nhất **`109.1404 ± 3.1548h`** và **`LE_168h MAE` thấp nhất (`24.2287 ± 0.3602h`)**, theo sát bởi **`CatBoost`** (`109.2108h`, **`R2_All = 0.0275`**, **`AsymCost = 176,153.90`** thấp nhất nhóm Baseline ở `CatBoost`) và **`LightGBM`** (`109.2787h`).
+3. **Độ phủ Conformal 90% đạt chuẩn mục tiêu toàn cục nhờ tách `80/10/10`:** Do cả 3 Fold đều có `Val_Cal` tách rời (`404.7k - 1,106.8k` dòng), `PICP_90` toàn cục đạt **`92.25% - 92.55%`** (ngay Fold 1 đã đạt `91.36% - 92.44%`), với khoảng `GT_168h PICP` đạt **`84.73% - 85.83%`**.
 
 ---
 
-### M2: Điền khuyết Dữ liệu (`DS317_Thuc_Nghiem_M2_Dien_Khuyet.ipynb`)
+## PHẦN 2: BÁO CÁO THỰC NGHIỆM CHI TIẾT TỪNG MODULE (`M1`–`M8`) VÀ KẾT HỢP (`C0`–`C3`)
 
-- **Thành viên phụ trách:** Đỗ Văn Lộc
-- **Cấu hình thử nghiệm:**
-  - **Mask-and-Recover Benchmark (`20` lần lặp, `table_6_1_mask_recover.csv`):** Đánh giá khôi phục thuộc tính tĩnh `draft`, `length`, `width` bằng `cascade_3level` (`mmsi -> vessel_type -> group`) so với `type_min30`, `group`, `global`, `zero`.
-  - **ETA Ablation trên 7 mô hình (Engine v2, 3 Folds, `Num_Features = 20`):** `V1_Solo_Goc` (bù trừ chéo `heading <-> cog`, bỏ gán $0^\circ$), `V2_Solo_NoiSuy` (nội suy tuyến tính chuỗi quán tính theo chuyến), `V3_Solo_HinhHoc` (ràng buộc hình học thân vỏ $W > 0.35L \rightarrow W \approx 0.16L, \text{Draft} \approx 0.45W$), và `V4_Full_Combined` (tổ hợp `V1 + V2 + V3`).
+### M1: Lọc Ngoại lai & Làm sạch Nhiễu AIS (`DS317_Thuc_Nghiem_M1_Loc_Ngoai_Lai_3Seeds.ipynb`)
+
+- **Thành viên phụ trách:** Huỳnh Chí Kiên *(Export: Lê Sỹ Liêm `CPU17`/`CPU18`, `GPU08`)*
+- **Cấu hình thử nghiệm (`m1_a`, `m1_b` vs `baseline` nội bộ):** Lọc bước nhảy GPS tuần tự nhân quả trong `trip_id` khi khoảng thời gian `(0, 60]` phút có vận tốc trắc địa suy ra `> 45 kn` (`m1_a`), hoặc `> 30 kn` & vượt `max(SOG_t, SOG_{t-1}) > 20 kn` (`m1_b`).
+
+#### Bảng 2.1a: Kết quả M1 trung bình 3 Seed × 3 Fold (`Eval` phân tầng)
+
+| Biến thể | Mô hình | MAE `All` (h) | RMSE `All` (h) | $R^2$ `All` | AsymCost (w=2.5) | PICP `All` (%) | MPIW `All` (h) | `LE_168h` MAE (h) | `LE_168h` PICP (%) | Row Cov (%) | Trip Cov (%) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `m1_a` | XGBoost | 109.0194 ± 3.4361 | 266.3609 | 0.0250 | 176,494.6768 | 92.6101 | 1,030.7222 | 24.1111 ± 0.2541 | 94.6725 | 99.6447 | 100.0000 |
+| `m1_a` | CatBoost | 109.2989 ± 3.2530 | 266.2102 | 0.0259 | 176,363.7941 | 92.3183 | 1,030.6093 | 24.4775 ± 0.4897 | 94.1994 | 99.6447 | 100.0000 |
+| `m1_a` | LightGBM | 109.3702 ± 3.7180 | 267.0868 | 0.0195 | 177,451.1488 | 92.2949 | 1,030.6961 | 24.3224 ± 0.1927 | 94.3052 | 99.6447 | 100.0000 |
+| `m1_a` | Bi-LSTM | 109.7589 ± 3.7262 | 267.7656 | 0.0146 | 178,274.5569 | 92.3251 | 1,037.9185 | 24.5048 ± 0.1913 | 94.3300 | 99.6447 | 100.0000 |
+| `m1_a` | ST-GNN | 110.2551 ± 3.6758 | 267.5784 | 0.0158 | 178,079.4888 | 92.2208 | 1,035.3542 | 24.9646 ± 0.7305 | 94.1380 | 99.6447 | 100.0000 |
+| `m1_a` | PatchTST | 110.9596 ± 3.7959 | 269.5254 | 0.0015 | 180,934.8095 | 92.4925 | 1,045.7095 | 24.7722 ± 0.3514 | 94.1877 | 99.6447 | 100.0000 |
+| `m1_a` | TFT | 110.9091 ± 3.8331 | 269.0351 | 0.0051 | 180,159.0730 | 92.3016 | 1,050.2754 | 24.9509 ± 0.7649 | 94.0272 | 99.6447 | 100.0000 |
+| `m1_b` | XGBoost | 109.2962 ± 3.3625 | 266.7180 | 0.0223 | 176,955.0675 | 92.5460 | 1,032.9365 | 24.2725 ± 0.4169 | 94.5850 | 99.6313 | 100.0000 |
+| `m1_b` | CatBoost | 109.1021 ± 3.4844 | 265.9022 | 0.0281 | 175,951.7073 | 92.3526 | 1,029.7310 | 24.3755 ± 0.2418 | 94.2831 | 99.6313 | 100.0000 |
+| `m1_b` | LightGBM | 109.2684 ± 3.6866 | 266.9058 | 0.0210 | 177,219.0545 | 92.4094 | 1,030.4074 | 24.4179 ± 0.2861 | 94.4306 | 99.6313 | 100.0000 |
+| `m1_b` | Bi-LSTM | 109.6040 ± 3.3852 | 267.8074 | 0.0145 | 178,399.3874 | 92.3993 | 1,036.1550 | 24.2575 ± 0.3046 | 94.3896 | 99.6313 | 100.0000 |
+| `m1_b` | ST-GNN | 110.3672 ± 3.5617 | 267.6092 | 0.0153 | 178,026.9736 | 92.3520 | 1,029.3853 | 24.9616 ± 0.4375 | 94.3900 | 99.6313 | 100.0000 |
+| `m1_b` | PatchTST | 110.7569 ± 3.6210 | 269.8739 | -0.0012 | 181,397.1565 | 92.1265 | 1,041.4493 | 24.3816 ± 0.3446 | 93.8465 | 99.6313 | 100.0000 |
+| `m1_b` | TFT | 111.2724 ± 3.6353 | 269.7735 | -0.0006 | 181,164.4549 | 92.5050 | 1,043.4753 | 24.8881 ± 0.6279 | 94.3172 | 99.6313 | 100.0000 |
+
+#### Bảng 2.1b: Đối soát `Common_Rows` 3-Seed & Kiểm định Wilcoxon theo `trip_id` (Holm-Bonferroni)
+
+| Biến thể | Mô hình | Base MAE Common (h) | Var MAE Common (h) | $\Delta\text{MAE}$ Common (h) | Wins (Seed / 9 Fold×Seed) | $\Delta\text{LE}_{168}$ MAE (h) | Median $p_{\text{Holm}}$ (`All`) | Sig $p<0.05$ (`All`) | Median $p_{\text{Holm}}$ (`LE168`) | Sig $p<0.05$ (`LE168`) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `m1_a` | Bi-LSTM | 110.2360 | 109.7589 | -0.4771 ± 0.2154 | 3/3 (5/9) | 0.2361 ± 0.4800 | 6.23e-05 | 5/9 | 1.02e-06 | 6/9 |
+| `m1_a` | ST-GNN | 110.3702 | 110.2551 | -0.1150 ± 1.2190 | 1/3 (5/9) | 0.1335 ± 0.4994 | 0.0042 | 5/9 | 1.87e-05 | 6/9 |
+| `m1_a` | XGBoost | 109.1274 | 109.0195 | -0.1080 ± 0.2486 | 2/3 (5/9) | -0.1121 ± 0.1296 | 0.0219 | 5/9 | 0.0069 | 6/9 |
+| `m1_a` | TFT | 110.8224 | 110.9091 | 0.0867 ± 0.0393 | 0/3 (4/9) | 0.5370 ± 0.3210 | 0.4270 | 3/9 | 0.0029 | 6/9 |
+| `m1_a` | LightGBM | 109.2662 | 109.3702 | 0.1040 ± 0.2810 | 1/3 (3/9) | 0.0179 ± 0.1182 | 7.86e-05 | 7/9 | 7.10e-07 | 7/9 |
+| `m1_a` | CatBoost | 109.1832 | 109.2988 | 0.1156 ± 0.7505 | 1/3 (3/9) | 0.0439 ± 0.3033 | 3.22e-07 | 8/9 | 8.06e-10 | 7/9 |
+| `m1_a` | PatchTST | 110.8074 | 110.9596 | 0.1522 ± 0.7660 | 2/3 (4/9) | 0.1792 ± 0.1822 | 3.19e-08 | 6/9 | 0.0001 | 6/9 |
+| `m1_b` | Bi-LSTM | 110.2208 | 109.6040 | -0.6169 ± 0.3463 | 3/3 (6/9) | -0.0070 ± 0.3600 | 0.0063 | 5/9 | 0.0006 | 7/9 |
+| `m1_b` | CatBoost | 109.1680 | 109.1021 | -0.0659 ± 0.3439 | 1/3 (4/9) | -0.0539 ± 0.1477 | 1.52e-07 | 7/9 | 0.0001 | 7/9 |
+| `m1_b` | PatchTST | 110.7922 | 110.7569 | -0.0353 ± 0.4185 | 2/3 (6/9) | -0.2074 ± 0.2228 | 0.1152 | 4/9 | 7.33e-05 | 5/9 |
+| `m1_b` | ST-GNN | 110.3554 | 110.3672 | 0.0118 ± 0.8526 | 1/3 (5/9) | 0.1349 ± 0.3602 | 5.01e-10 | 8/9 | 9.95e-07 | 8/9 |
+| `m1_b` | LightGBM | 109.2511 | 109.2684 | 0.0174 ± 0.2972 | 1/3 (4/9) | 0.1175 ± 0.0504 | 2.67e-13 | 6/9 | 5.53e-14 | 7/9 |
+| `m1_b` | XGBoost | 109.1123 | 109.2962 | 0.1838 ± 0.4216 | 1/3 (3/9) | 0.0534 ± 0.1121 | 2.46e-05 | 7/9 | 0.0029 | 7/9 |
+| `m1_b` | TFT | 110.8068 | 111.2724 | 0.4656 ± 0.3937 | 0/3 (2/9) | 0.4791 ± 0.1329 | 7.14e-05 | 6/9 | 0.0021 | 7/9 |
+
+- **Nhận định M1 (3 Seeds):**
+  - Độ phủ chuyến đạt **`100.00%`** (`2,500` trips/fold), độ phủ dòng đạt **`99.63% - 99.64%`**.
+  - Trên tập giao dòng chung `Common_Rows`: **`m1_a`** giúp **`Bi-LSTM`** giảm **`-0.4771 ± 0.2154h`** (thắng `3/3` seeds), và giúp `XGBoost` giảm cả toàn cục (`-0.1080h`) lẫn `LE_168h` (`-0.1121h`); **`m1_b`** giúp **`Bi-LSTM`** giảm **`-0.6169 ± 0.3463h`** (thắng `3/3` seeds, `6/9` lượt Fold×Seed, `Median p_Holm = 0.0063`) và giúp `PatchTST` đạt `-0.2074h` trên `LE_168h`. Tuy nhiên tác động đơn lẻ của M1 lên GBDT qua 3 seed ở mức khiêm tốn.
+
+---
+
+### M2: Điền khuyết Dữ liệu Nhân quả (`DS317_Thuc_Nghiem_M2_Dien_Khuyet_3Seeds.ipynb`)
+
+- **Thành viên phụ trách:** Đỗ Văn Lộc & Huỳnh Chí Kiên *(Export: Lê Sỹ Liêm `CPU19`/`CPU20`, Huỳnh Chí Kiên `CPU27`–`CPU29`, `GPU08`, `GPU11`, `GPU12`)*
+- **Lưu ý chuẩn hóa Engine v2.1:** Đã vá điền khuyết quỹ đạo `M2._apply_traj_interp` theo chiều nhân quả `groupby('trip', sort=False).ffill(limit=6)` (triệt tiêu nội suy nhìn tương lai) và bảo toàn `NaN` ở góc gốc khi chưa dùng bù trừ chéo.
 
 #### Bảng 2.2a: Kết quả Mask-and-Recover khôi phục thuộc tính thân vỏ (`table_6_1_mask_recover.csv`, 20 lần lặp)
 
-| Thuộc tính | Chiến lược         |  MAE Mean  | MAE Std |  RMSE Mean  | RMSE Std |
-| :--------- | :----------------- | :--------: | :-----: | :---------: | :------: |
-| `draft`    | **cascade_3level** | **1.1066** | 0.0137  | **1.6641**  |  0.0238  |
-| `draft`    | type_min30         |   1.7409   | 0.0191  |   2.3115    |  0.0261  |
-| `draft`    | group              |   1.9429   | 0.0213  |   2.4819    |  0.0280  |
-| `draft`    | global             |   1.9442   | 0.0215  |   2.4793    |  0.0279  |
-| `draft`    | zero               |   9.1273   | 0.0205  |   9.4572    |  0.0215  |
-| `length`   | **cascade_3level** | **7.0706** | 0.2936  | **24.6253** |  0.7714  |
-| `length`   | type_min30         |  42.0505   | 0.4669  |   60.2855   |  0.5396  |
-| `length`   | group              |  49.1388   | 0.4650  |   68.5434   |  0.5105  |
-| `length`   | global             |  50.2464   | 0.4634  |   67.9146   |  0.5313  |
-| `length`   | zero               |  217.7869  | 0.5768  |  227.3555   |  0.5796  |
-| `width`    | **cascade_3level** | **0.9837** | 0.0457  | **3.4945**  |  0.1251  |
-| `width`    | type_min30         |   5.8873   | 0.0717  |   8.2469    |  0.0731  |
-| `width`    | group / global     |   6.2909   | 0.0762  |   8.7656    |  0.0709  |
-| `width`    | zero               |  32.7209   | 0.1053  |   33.8669   |  0.1093  |
+| Thuộc tính | Chiến lược | MAE Mean | MAE Std | RMSE Mean | RMSE Std |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| `draft` | `cascade_3level` | 1.0601 | 0.0158 | 1.5758 | 0.0236 |
+| `draft` | `global` | 1.8857 | 0.0177 | 2.4029 | 0.0214 |
+| `draft` | `group` | 1.8843 | 0.0176 | 2.4055 | 0.0215 |
+| `draft` | `type_min30` | 1.6909 | 0.0178 | 2.2396 | 0.0236 |
+| `draft` | `zero` | 8.9389 | 0.0215 | 9.2562 | 0.0227 |
+| `length` | `cascade_3level` | 7.3964 | 0.2977 | 24.9425 | 0.6947 |
+| `length` | `global` | 50.2317 | 0.5359 | 67.3899 | 0.5998 |
+| `length` | `group` | 48.5986 | 0.5527 | 67.6371 | 0.6012 |
+| `length` | `type_min30` | 42.0608 | 0.5924 | 60.2209 | 0.7551 |
+| `length` | `zero` | 214.7378 | 0.7019 | 224.5125 | 0.7356 |
+| `width` | `cascade_3level` | 1.0374 | 0.0462 | 3.4762 | 0.0928 |
+| `width` | `global` | 6.2669 | 0.0682 | 8.6645 | 0.0655 |
+| `width` | `group` | 6.2669 | 0.0682 | 8.6645 | 0.0655 |
+| `width` | `type_min30` | 5.9251 | 0.0716 | 8.1887 | 0.0818 |
+| `width` | `zero` | 32.1043 | 0.0680 | 33.2528 | 0.0688 |
 
-#### Bảng 2.2b: Kết quả ETA trung bình 3 Fold của 4 biến thể M2 trên toàn bộ 7 mô hình (Engine v2)
+#### Bảng 2.2b: Kết quả ETA 4 biến thể M2 (Trung bình 3 Seed × 3 Fold, đối chiếu `V0_Baseline` nội bộ M2)
 
-| Biến thể           | Mô hình     | MAE `All` (h) | $\Delta\text{MAE}$ vs B0 | RMSE `All` (h) | $R^2$ `All` | AsymCost (w=2.5) | PICP `All` (%) | MPIW `All` (h) | `LE_168h` MAE (h) | `LE_168h` $R^2$ |
-| :----------------- | :---------- | :-----------: | :----------------------: | :------------: | :---------: | :--------------: | :------------: | :------------: | :---------------: | :-------------: |
-| `V1_Solo_Goc`      | Bi-LSTM     |   114.0872    |     +0.9719 (+0.86%)     |    274.7736    |   0.0068    |   188,151.9633   |    86.0342     |    736.9990    |      24.4622      |     -0.0321     |
-| `V1_Solo_Goc`      | CatBoost    |   113.4273    |     -0.3242 (-0.29%)     |    272.4129    |   0.0233    |   184,898.7954   |  **86.9700**   |    729.6873    |      24.6823      |   **0.0597**    |
-| `V1_Solo_Goc`      | LightGBM    |   113.8674    |     -0.0752 (-0.07%)     |    273.7262    |   0.0143    |   186,715.8171   |    86.7075     |    731.7242    |      24.6804      |     0.0424      |
-| `V1_Solo_Goc`      | PatchTST    |   115.9515    |     +1.0980 (+0.96%)     |    277.8675    |   -0.0159   |   192,752.3392   |    85.7567     |    730.6835    |      24.2300      |     -0.0231     |
-| `V1_Solo_Goc`      | ST-GNN      |   113.3953    |     -0.1772 (-0.16%)     |  **272.1900**  | **0.0256**  | **184,665.8644** |    86.1659     |  **726.9808**  |      24.7354      |     0.0287      |
-| `V1_Solo_Goc`      | TFT         |   114.6009    |     +0.1271 (+0.11%)     |    275.2917    |   0.0027    |   189,074.3075   |    86.1378     |    737.7168    |    **23.9556**    |     0.0248      |
-| `V1_Solo_Goc`      | XGBoost     | **113.1214**  |     -0.1211 (-0.11%)     |    272.8599    |   0.0204    |   185,395.8838   |    86.6093     |    729.1955    |      24.3422      |     0.0075      |
-| `V2_Solo_NoiSuy`   | Bi-LSTM     |   113.6957    |     +0.5804 (+0.51%)     |    274.2235    |   0.0111    |   187,567.7539   |    85.9327     |    741.7666    |      24.2882      |     -0.0036     |
-| `V2_Solo_NoiSuy`   | CatBoost    |   113.6998    |     -0.0517 (-0.05%)     |    272.6387    |   0.0216    |   185,194.9555   |  **86.9023**   |    730.3131    |      24.7966      |   **0.0579**    |
-| `V2_Solo_NoiSuy`   | LightGBM    |   113.9331    |     -0.0095 (-0.01%)     |    273.8803    |   0.0131    |   186,907.7347   |    86.6602     |    733.1838    |      24.7437      |     0.0384      |
-| `V2_Solo_NoiSuy`   | PatchTST    |   115.5056    |     +0.6521 (+0.57%)     |    277.2929    |   -0.0120   |   191,930.5641   |    85.7467     |    734.0588    |    **23.9650**    |     0.0286      |
-| `V2_Solo_NoiSuy`   | **ST-GNN**  | **113.1118**  |   **-0.4607 (-0.41%)**   |  **271.9287**  | **0.0271**  | **184,138.4369** |    84.9150     |  **727.0053**  |      24.7706      |     0.0116      |
-| `V2_Solo_NoiSuy`   | TFT         |   115.2046    |     +0.7308 (+0.64%)     |    275.9821    |   -0.0022   |   189,986.0216   |    85.9451     |    738.2177    |      24.2789      |     0.0039      |
-| `V2_Solo_NoiSuy`   | XGBoost     |   113.2065    |     -0.0360 (-0.03%)     |    273.1638    |   0.0184    |   185,898.9781   |    86.6895     |    728.1749    |      24.3267      |     0.0142      |
-| `V3_Solo_HinhHoc`  | Bi-LSTM     |   113.5900    |     +0.4747 (+0.42%)     |    274.1110    |   0.0113    |   186,916.6917   |    86.0691     |    727.9759    |      24.0261      |     -0.0693     |
-| `V3_Solo_HinhHoc`  | CatBoost    |   113.5796    |     -0.1719 (-0.15%)     |    272.5086    |   0.0225    |   185,017.7824   |  **86.9111**   |    729.3582    |      24.7785      |     0.0625      |
-| `V3_Solo_HinhHoc`  | LightGBM    |   113.9344    |     -0.0082 (-0.01%)     |    273.9058    |   0.0129    |   186,947.8179   |    86.8731     |    733.0425    |      24.6059      |     0.0421      |
-| `V3_Solo_HinhHoc`  | PatchTST    |   115.5473    |     +0.6938 (+0.60%)     |    276.8638    |   -0.0090   |   191,267.6483   |    86.0685     |    730.4715    |      24.3291      |     -0.0107     |
-| `V3_Solo_HinhHoc`  | ST-GNN      |   113.3237    |     -0.2488 (-0.22%)     |  **271.8649**  | **0.0280**  | **184,110.4392** |    85.0692     |  **727.1056**  |      24.9168      |     -0.0089     |
-| `V3_Solo_HinhHoc`  | TFT         |   116.9782    |     +2.5044 (+2.19%)     |    279.7625    |   -0.0293   |   195,615.7818   |    86.2159     |    741.2457    |    **23.4941**    |   **0.0629**    |
-| `V3_Solo_HinhHoc`  | **XGBoost** | **113.2424**  |     -0.0001 (-0.00%)     |    273.0856    |   0.0188    |   185,741.6745   |    86.7783     |    729.8238    |      24.3798      |     0.0112      |
-| `V4_Full_Combined` | Bi-LSTM     |   113.8415    |     +0.7262 (+0.64%)     |    273.7944    |   0.0140    |   186,810.8173   |    85.9580     |    730.3022    |      24.5876      |     -0.0547     |
-| `V4_Full_Combined` | CatBoost    |   113.5598    |     -0.1917 (-0.17%)     |    272.4731    |   0.0228    | **184,970.2514** |  **86.9436**   |    730.4503    |      24.7745      |   **0.0564**    |
-| `V4_Full_Combined` | LightGBM    |   113.9572    |     +0.0146 (+0.01%)     |    273.9164    |   0.0129    |   186,992.0148   |    86.7986     |    732.4505    |      24.6981      |     0.0496      |
-| `V4_Full_Combined` | PatchTST    |   115.6599    |     +0.8064 (+0.70%)     |    277.0046    |   -0.0100   |   191,494.0049   |    86.0770     |    737.7347    |      24.2749      |     -0.0040     |
-| `V4_Full_Combined` | ST-GNN      |   113.5139    |     -0.0586 (-0.05%)     |  **272.4512**  | **0.0236**  |   185,036.6252   |    85.8956     |  **727.0954**  |      24.8639      |     0.0374      |
-| `V4_Full_Combined` | TFT         |   114.3655    |     -0.1083 (-0.09%)     |    274.9050    |   0.0057    |   188,555.1338   |    86.1102     |    736.1074    |    **23.8723**    |     0.0309      |
-| `V4_Full_Combined` | **XGBoost** | **113.0928**  |   **-0.1497 (-0.13%)**   |    272.8545    |   0.0205    |   185,447.2870   |    86.8152     |    731.6272    |      24.4219      |     0.0129      |
+| Biến thể | Mô hình | MAE `All` (h) | $\Delta\text{MAE}$ vs `V0` | RMSE `All` (h) | $R^2$ `All` | AsymCost (w=2.5) | PICP `All` (%) | `LE_168h` MAE (h) | `LE_168h` $R^2$ |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `V1_Solo_Goc` | XGBoost | 109.1870 ± 3.0725 | +0.0466 (+0.04%) | 266.6901 | 0.0227 | 176,925.7715 | 92.5920 | 24.2246 ± 0.2912 | 0.0334 |
+| `V1_Solo_Goc` | CatBoost | 109.3847 ± 3.7560 | +0.1928 (+0.18%) | 266.3417 | 0.0252 | 176,563.6505 | 92.4583 | 24.4516 ± 0.3059 | 0.0641 |
+| `V1_Solo_Goc` | LightGBM | 109.1229 ± 3.5665 | -0.1558 (-0.14%) | 266.6952 | 0.0227 | 176,921.0905 | 92.6994 | 24.3005 ± 0.2892 | 0.0192 |
+| `V1_Solo_Goc` | Bi-LSTM | 110.2828 ± 3.5867 | +0.0372 (+0.03%) | 269.0397 | 0.0054 | 180,067.7482 | 92.2300 | 24.2492 ± 0.3644 | -0.0282 |
+| `V1_Solo_Goc` | ST-GNN | 110.7848 ± 2.8905 | +0.4059 (+0.37%) | 268.1719 | 0.0113 | 178,868.5616 | 92.2958 | 25.1361 ± 0.5235 | -0.0239 |
+| `V1_Solo_Goc` | PatchTST | 110.8634 ± 3.2284 | +0.0477 (+0.04%) | 269.8548 | -0.0008 | 181,310.9562 | 92.0928 | 24.5173 ± 0.4588 | -0.0441 |
+| `V1_Solo_Goc` | TFT | 110.9470 ± 3.2606 | +0.1139 (+0.10%) | 269.6458 | 0.0006 | 181,083.9757 | 92.4141 | 24.4338 ± 0.5059 | 0.0044 |
+| `V2_Solo_NoiSuy` | XGBoost | 109.2289 ± 3.4096 | +0.0885 (+0.08%) | 266.6157 | 0.0234 | 176,864.4545 | 92.5661 | 24.2078 ± 0.4071 | 0.0385 |
+| `V2_Solo_NoiSuy` | CatBoost | 109.1596 ± 3.6111 | -0.0323 (-0.03%) | 266.0943 | 0.0270 | 176,193.9953 | 92.4263 | 24.3741 ± 0.2165 | 0.0604 |
+| `V2_Solo_NoiSuy` | LightGBM | 109.1199 ± 3.5906 | -0.1588 (-0.15%) | 266.6656 | 0.0229 | 176,870.7749 | 92.6464 | 24.3402 ± 0.2293 | 0.0167 |
+| `V2_Solo_NoiSuy` | Bi-LSTM | 110.0304 ± 3.8103 | -0.2152 (-0.20%) | 268.4169 | 0.0096 | 179,350.5559 | 92.3615 | 24.2303 ± 0.7587 | -0.0022 |
+| `V2_Solo_NoiSuy` | ST-GNN | 110.5714 ± 3.1089 | +0.1925 (+0.17%) | 268.0275 | 0.0124 | 178,730.3500 | 92.4827 | 24.8984 ± 0.5703 | -0.0070 |
+| `V2_Solo_NoiSuy` | PatchTST | 111.3145 ± 3.7777 | +0.4989 (+0.45%) | 270.6402 | -0.0070 | 182,493.9365 | 92.3212 | 24.3898 ± 0.5071 | -0.0248 |
+| `V2_Solo_NoiSuy` | TFT | 111.2655 ± 3.4188 | +0.4324 (+0.39%) | 270.2228 | -0.0038 | 181,896.2098 | 92.2915 | 24.4392 ± 0.2472 | -0.0039 |
+| `V3_Solo_HinhHoc` | XGBoost | 109.3033 ± 3.2966 | +0.1629 (+0.15%) | 266.7994 | 0.0219 | 177,078.2115 | 92.5577 | 24.2406 ± 0.3501 | 0.0369 |
+| `V3_Solo_HinhHoc` | CatBoost | 108.9703 ± 3.2589 | -0.2216 (-0.20%) | 265.8265 | 0.0289 | 175,831.2280 | 92.3658 | 24.3194 ± 0.2868 | 0.0659 |
+| `V3_Solo_HinhHoc` | LightGBM | 109.3913 ± 3.5235 | +0.1126 (+0.10%) | 267.0800 | 0.0198 | 177,441.6220 | 92.5759 | 24.4040 ± 0.2062 | 0.0181 |
+| `V3_Solo_HinhHoc` | Bi-LSTM | 110.6323 ± 3.6358 | +0.3867 (+0.35%) | 269.1863 | 0.0042 | 180,144.6185 | 91.9746 | 24.5142 ± 0.6003 | -0.0591 |
+| `V3_Solo_HinhHoc` | ST-GNN | 110.3642 ± 2.7139 | -0.0148 (-0.01%) | 267.5126 | 0.0160 | 177,867.8184 | 92.2682 | 24.9098 ± 0.7167 | -0.0351 |
+| `V3_Solo_HinhHoc` | PatchTST | 111.2461 ± 3.3405 | +0.4305 (+0.39%) | 269.7008 | 0.0000 | 180,959.3197 | 92.3909 | 25.1540 ± 0.4218 | -0.1128 |
+| `V3_Solo_HinhHoc` | TFT | 110.8668 ± 3.4095 | +0.0337 (+0.03%) | 269.3662 | 0.0025 | 180,712.8936 | 92.3691 | 24.4807 ± 0.5106 | 0.0218 |
+| `V4_Full_Combined` | XGBoost | 109.3721 ± 3.6299 | +0.2317 (+0.21%) | 266.7672 | 0.0221 | 177,026.3478 | 92.6278 | 24.3465 ± 0.2990 | 0.0283 |
+| `V4_Full_Combined` | CatBoost | 109.2584 ± 3.7195 | +0.0666 (+0.06%) | 266.1656 | 0.0265 | 176,309.7658 | 92.5075 | 24.4673 ± 0.1697 | 0.0617 |
+| `V4_Full_Combined` | LightGBM | 109.3839 ± 3.6530 | +0.1052 (+0.10%) | 267.1075 | 0.0197 | 177,490.2235 | 92.5967 | 24.3775 ± 0.3450 | 0.0170 |
+| `V4_Full_Combined` | Bi-LSTM | 109.8007 ± 3.9804 | -0.4449 (-0.40%) | 267.9567 | 0.0135 | 178,561.7997 | 91.9904 | 24.4761 ± 0.7354 | -0.0483 |
+| `V4_Full_Combined` | ST-GNN | 110.6152 ± 2.6761 | +0.2362 (+0.21%) | 267.8329 | 0.0135 | 178,316.9816 | 92.2114 | 25.2622 ± 0.8947 | -0.0410 |
+| `V4_Full_Combined` | PatchTST | 111.0693 ± 3.6760 | +0.2537 (+0.23%) | 269.9640 | -0.0016 | 181,520.9487 | 92.2491 | 24.5272 ± 1.0382 | -0.0383 |
+| `V4_Full_Combined` | TFT | 111.1651 ± 3.1812 | +0.3321 (+0.30%) | 269.5061 | 0.0016 | 180,825.4822 | 92.1537 | 24.8702 ± 0.5945 | -0.0371 |
 
-- **Khác biệt & Luận giải nguyên nhân:**
-  - `cascade_3level` khôi phục thuộc tính tĩnh vượt trội (`length` MAE `42.05m -> 7.07m`, `width` `5.89m -> 0.98m`, `draft` `1.74m -> 1.11m`).
-  - Trong ETA 7 mô hình, **`V2_Solo_NoiSuy`** giúp `ST-GNN` đạt MAE thấp nhất nhóm M2 (`113.1118h`, `-0.4607h` so B0) do lấp khoảng trống liên tục trong chuỗi 12 bước; trong khi **`V4_Full_Combined`** duy trì độ ổn định đồng đều nhất trên cả GBDT (`XGBoost 113.0928h`, `CatBoost 113.5598h`) lẫn `TFT` (`MAE_All -0.1083h`, đặc biệt `LE_168h MAE` giảm `-0.3735h` xuống `23.8723h`) và bảo toàn tính toàn vẹn vật lý đầu vào cho `M3`.
-
----
-
-### M3: Tạo Đặc trưng Mới (`DS317_Thuc_Nghiem_M3_Tao_Dac_Trung.ipynb`)
-
-- **Thành viên phụ trách:** Quách Tuấn Kiệt
-- **Cấu hình thử nghiệm (`6` biến thể × `7` mô hình × `3` Folds = `126` runs):**
-  - `EXP1_G1` (27 feats, +7 *Berth Kinematics*: `bearing_to_berth`, `approach_cos`, `approach_sin`, `v_closing`, `v_cross`, `delta_lon`, `delta_lat`).
-  - `EXP2_G2` (25 feats, +5 *Hydrodynamics*).
-  - `EXP3_G3` (23 feats, +3 *Nonlinear ETA*: `eta_kinematic_hours`, `eta_closing_hours`, `log_dist_to_berth`).
-  - `EXP4_G4` (23 feats, +3 *Differentials*: `acc_sog`, `rot_approx`, `dist_rate_ratio`).
-  - `EXP5_G5` (22 feats, +2 *Rolling Stats* 3 bước).
-  - `EXP6_ALL` (40 feats, gộp cả 5 nhóm).
-
-#### Bảng 2.3: Kết quả Master Ablation Study M3 (Trung bình 3 Fold - 42 cấu hình × mô hình)
-
-| Biến thể (Feats) | Mô hình      | MAE `All` (h) | $\Delta\text{MAE}$ vs B0 | RMSE `All` (h) | $R^2$ `All` | AsymCost (w=2.5) | PICP `All` (%) | `LE_168h` MAE (h) | $\Delta\text{LE}_{168}$ MAE | `LE_168h` $R^2$ |  Train (s)  |
-| :--------------- | :----------- | :-----------: | :----------------------: | :------------: | :---------: | :--------------: | :------------: | :---------------: | :-------------------------: | :-------------: | :---------: |
-| `EXP1_G1` (27)   | Bi-LSTM      |   111.9606    |     -1.1547 (-1.02%)     |    271.4138    |   0.0304    |   183,496.3219   |    86.1224     |      23.3933      |      -0.5025 (-2.10%)       |     0.0445      |   76.4300   |
-| `EXP1_G1` (27)   | CatBoost     |   110.2058    |   **-3.5457 (-3.12%)**   |  **266.8379**  | **0.0627**  | **177,375.5740** |    86.5146     |      23.5466      |      -1.3468 (-5.41%)       |     0.1221      | **11.9733** |
-| `EXP1_G1` (27)   | LightGBM     |   111.1134    |     -2.8292 (-2.48%)     |    268.3554    |   0.0521    |   179,426.4216   |    86.5679     |      23.7801      |      -0.9188 (-3.72%)       |     0.0885      |   51.2333   |
-| `EXP1_G1` (27)   | PatchTST     |   113.0030    |     -1.8505 (-1.61%)     |    272.9989    |   0.0190    |   185,994.8338   |    86.5159     |      23.3776      |      -0.4026 (-1.69%)       |     0.0437      |   83.2500   |
-| `EXP1_G1` (27)   | ST-GNN       |   110.7295    |     -2.8430 (-2.50%)     |    269.1011    |   0.0468    |   180,386.3739   |  **86.9869**   |      23.3466      |    **-1.5977 (-6.41%)**     |     0.0567      |   67.0900   |
-| `EXP1_G1` (27)   | TFT          |   114.0201    |     -0.4537 (-0.40%)     |    274.9479    |   0.0048    |   188,787.4665   |    86.0071     |    **22.9302**    |      -1.3156 (-5.43%)       |   **0.1314**    |   87.2733   |
-| `EXP1_G1` (27)   | **XGBoost**  | **110.1231**  |     -3.1194 (-2.75%)     |    267.1126    |   0.0610    |   177,665.4546   |    86.2438     |      23.5078      |      -0.8450 (-3.47%)       |     0.0664      |   17.4900   |
-| `EXP2_G2` (25)   | Bi-LSTM      |   113.4734    |     +0.3581 (+0.32%)     |    272.3603    |   0.0231    |   184,437.6971   |    86.3537     |      24.5923      |      +0.6965 (+2.91%)       |     -0.0807     |   88.7633   |
-| `EXP2_G2` (25)   | CatBoost     |   113.4954    |     -0.2561 (-0.23%)     |    272.5444    |   0.0220    |   184,917.8168   |  **86.8698**   |      24.7887      |      -0.1047 (-0.42%)       |     0.0174      | **12.3000** |
-| `EXP2_G2` (25)   | LightGBM     |   114.0610    |     +0.1184 (+0.10%)     |    273.7049    |   0.0142    |   186,593.4475   |    86.8096     |      24.8615      |      +0.1626 (+0.66%)       |     0.0234      |   57.0667   |
-| `EXP2_G2` (25)   | PatchTST     |   115.4661    |     +0.6126 (+0.53%)     |    277.5750    |   -0.0137   |   192,342.7889   |    85.0723     |    **23.8933**    |      +0.1131 (+0.48%)       |   **0.0430**    |   73.6733   |
-| `EXP2_G2` (25)   | **ST-GNN**   | **113.2051**  |   **-0.3674 (-0.32%)**   |  **270.7018**  | **0.0360**  | **182,032.7875** |    85.2542     |      25.5897      |      +0.6454 (+2.59%)       |     -0.1012     |   60.9633   |
-| `EXP2_G2` (25)   | TFT          |   114.8900    |     +0.4162 (+0.36%)     |    275.4272    |   0.0012    |   189,037.9055   |    86.1348     |      24.3531      |      +0.1073 (+0.44%)       |     -0.0270     |   94.0200   |
-| `EXP2_G2` (25)   | XGBoost      |   113.8321    |     +0.5896 (+0.52%)     |    273.7052    |   0.0144    |   186,559.9256   |    86.5081     |      24.5478      |      +0.1950 (+0.80%)       |     -0.0106     |   14.9900   |
-| `EXP3_G3` (23)   | Bi-LSTM      |   112.1035    |     -1.0118 (-0.89%)     |    271.2193    |   0.0322    |   182,967.8484   |    85.7516     |      23.7005      |      -0.1953 (-0.82%)       |     -0.0119     |   85.6633   |
-| `EXP3_G3` (23)   | **CatBoost** | **111.3310**  |   **-2.4205 (-2.13%)**   |  **268.9697**  | **0.0478**  | **180,251.0904** |  **86.9920**   |      23.8602      |    **-1.0332 (-4.15%)**     |     0.0966      | **13.9167** |
-| `EXP3_G3` (23)   | LightGBM     |   112.3611    |     -1.5815 (-1.39%)     |    270.9238    |   0.0341    |   183,009.3393   |    86.6185     |      24.0150      |      -0.6839 (-2.77%)       |   **0.1164**    |   45.6767   |
-| `EXP3_G3` (23)   | PatchTST     |   115.6201    |     +0.7666 (+0.67%)     |    276.6720    |   -0.0079   |   190,891.3356   |    86.0821     |      24.8673      |      +1.0871 (+4.57%)       |     -0.0529     |   82.1233   |
-| `EXP3_G3` (23)   | ST-GNN       |   111.9303    |     -1.6422 (-1.45%)     |    269.5399    |   0.0439    |   180,708.8080   |    85.7521     |      24.2895      |      -0.6548 (-2.63%)       |     -0.0346     |   63.0633   |
-| `EXP3_G3` (23)   | TFT          |   113.1234    |     -1.3504 (-1.18%)     |    271.8615    |   0.0273    |   183,995.8606   |    85.7791     |      24.4103      |      +0.1645 (+0.68%)       |     -0.0925     |   94.5000   |
-| `EXP3_G3` (23)   | XGBoost      |   111.3336    |     -1.9089 (-1.69%)     |    269.3867    |   0.0451    |   180,820.8371   |    86.6625     |    **23.6696**    |      -0.6832 (-2.81%)       |     0.0707      |   14.9833   |
-| `EXP4_G4` (23)   | Bi-LSTM      |   112.3439    |     -0.7714 (-0.68%)     |    271.7358    |   0.0286    |   183,901.5607   |    85.8510     |      23.4983      |      -0.3975 (-1.66%)       |     -0.0227     |   76.4667   |
-| `EXP4_G4` (23)   | CatBoost     |   111.7516    |     -1.9999 (-1.76%)     |    269.3558    |   0.0450    |   180,756.1810   |  **86.7538**   |      23.9557      |    **-0.9377 (-3.77%)**     |   **0.1266**    | **11.5300** |
-| `EXP4_G4` (23)   | LightGBM     |   112.1114    |     -1.8312 (-1.61%)     |    270.1725    |   0.0393    |   181,862.0655   |    86.5899     |      24.0897      |      -0.6092 (-2.47%)       |     0.0943      |   54.2200   |
-| `EXP4_G4` (23)   | PatchTST     |   114.6597    |     -0.1938 (-0.17%)     |    275.7996    |   -0.0011   |   189,987.6759   |    86.0110     |    **23.4203**    |      -0.3599 (-1.51%)       |     0.0684      |   75.5000   |
-| `EXP4_G4` (23)   | ST-GNN       |   112.0198    |     -1.5527 (-1.37%)     |    269.3434    |   0.0452    |   180,479.3044   |    85.8270     |      24.8705      |      -0.0738 (-0.30%)       |     -0.0029     |   56.1600   |
-| `EXP4_G4` (23)   | TFT          |   113.9537    |     -0.5201 (-0.45%)     |    274.2343    |   0.0110    |   187,815.2479   |    86.2327     |      23.7308      |      -0.5150 (-2.12%)       |     0.0708      |   87.5533   |
-| `EXP4_G4` (23)   | **XGBoost**  | **110.8377**  |   **-2.4048 (-2.12%)**   |  **268.5120**  | **0.0512**  | **179,515.6117** |    86.6748     |      23.5712      |      -0.7816 (-3.21%)       |     0.0697      |   16.9733   |
-| `EXP5_G5` (22)   | Bi-LSTM      |   113.3465    |     +0.2312 (+0.20%)     |    274.5535    |   0.0085    |   188,005.4386   |    86.3564     |    **23.4157**    |      -0.4801 (-2.01%)       |     0.0659      |   72.8333   |
-| `EXP5_G5` (22)   | CatBoost     |   113.5715    |     -0.1800 (-0.16%)     |    272.5146    |   0.0225    |   184,986.0684   |    86.8329     |      24.7594      |      -0.1340 (-0.54%)       |     0.0541      | **12.8067** |
-| `EXP5_G5` (22)   | LightGBM     |   114.1194    |     +0.1768 (+0.16%)     |    273.9875    |   0.0123    |   187,079.1114   |  **86.8871**   |      24.8049      |      +0.1060 (+0.43%)       |     0.0532      |   37.5967   |
-| `EXP5_G5` (22)   | PatchTST     |   114.6294    |     -0.2241 (-0.20%)     |    275.2374    |   0.0032    |   189,033.6767   |    86.0909     |      24.3031      |      +0.5229 (+2.20%)       |     -0.0038     |   77.1100   |
-| `EXP5_G5` (22)   | **ST-GNN**   | **112.9135**  |   **-0.6590 (-0.58%)**   |  **271.2052**  | **0.0329**  | **183,234.3997** |    86.0830     |      24.5525      |      -0.3918 (-1.57%)       |     0.0119      |   57.3100   |
-| `EXP5_G5` (22)   | TFT          |   115.1756    |     +0.7018 (+0.61%)     |    276.4600    |   -0.0056   |   190,854.8066   |    86.1249     |      23.5774      |    **-0.6684 (-2.76%)**     |   **0.1088**    |   88.1800   |
-| `EXP5_G5` (22)   | XGBoost      |   112.9967    |     -0.2458 (-0.22%)     |    272.8304    |   0.0208    |   185,422.9456   |    86.6218     |      24.3109      |      -0.0419 (-0.17%)       |     0.0140      |   15.9833   |
-| `EXP6_ALL` (40)  | Bi-LSTM      |   111.7751    |     -1.3402 (-1.18%)     |    270.0705    |   0.0398    |   181,562.5188   |    86.0480     |      24.1947      |      +0.2989 (+1.25%)       |     -0.0121     |   73.0733   |
-| `EXP6_ALL` (40)  | **CatBoost** | **110.1599**  |   **-3.5916 (-3.16%)**   |  **266.9477**  | **0.0618**  | **177,457.6599** |  **86.9670**   |      23.5338      |    **-1.3596 (-5.46%)**     |   **0.1097**    | **13.7967** |
-| `EXP6_ALL` (40)  | LightGBM     |   110.9315    |     -3.0111 (-2.64%)     |    268.3328    |   0.0524    |   179,294.8520   |    86.5476     |      23.6693      |      -1.0296 (-4.17%)       |     0.0745      |   56.3933   |
-| `EXP6_ALL` (40)  | PatchTST     |   115.0399    |     +0.1864 (+0.16%)     |    275.5185    |   0.0011    |   189,538.3510   |    85.7882     |      24.1771      |      +0.3969 (+1.67%)       |     0.0073      |   88.9733   |
-| `EXP6_ALL` (40)  | ST-GNN       |   112.4021    |     -1.1704 (-1.03%)     |    270.1966    |   0.0398    |   182,036.6081   |    86.2523     |      24.4496      |      -0.4947 (-1.98%)       |     0.0252      |   55.1367   |
-| `EXP6_ALL` (40)  | TFT          |   113.7918    |     -0.6820 (-0.60%)     |    274.3537    |   0.0093    |   187,832.0134   |    86.1761     |      23.4513      |      -0.7945 (-3.28%)       |     0.0657      |   93.0233   |
-| `EXP6_ALL` (40)  | XGBoost      |   110.1945    |     -3.0480 (-2.69%)     |    267.6365    |   0.0572    |   178,394.6650   |    86.2252     |    **23.2125**    |      -1.1403 (-4.68%)       |     0.0875      |   25.1967   |
-
-- **Khác biệt & Luận giải nguyên nhân:**
-  - **`EXP1_G1` (+7 biến động học hướng cảng) mang lại bước nhảy MAE tốt nhất toàn cục trên GBDT & ST-GNN:** `XGBoost` đạt **`110.1231h`** (`-3.1194h` / `-2.75%`, `RMSE -6.0291h`, `AsymCost -4.42%`), `CatBoost` đạt **`110.2058h`** (`-3.5457h` / `-3.12%`, **`R2 = 0.0627`** cao nhất nhóm Feature, `RMSE = 266.8379h`), `ST-GNN` đạt `110.7295h` (`-2.8430h`, `LE_168h MAE -1.5977h` / `-6.41%`), và **`TFT` trên `LE_168h` giảm xuống `22.9302h`** (`-1.3156h` / `-5.43%`, **`LE_168h R2 = 0.1314`**). Vector vận tốc hướng tâm `v_closing` giúp mọi họ mô hình nhận diện tàu chạy lệch hướng/né bão ngay lập tức.
-  - **`EXP6_ALL` (40 đặc trưng) duy trì đỉnh cao ổn định:** `CatBoost` đạt **`110.1599h`** (`-3.5916h` / `-3.16%`, `RMSE 266.9477h`, `R2 = 0.0618`, `LE_168h MAE 23.5338h`, `LE_168h PICP 94.0216%`), `XGBoost` đạt `110.1945h` (với **`LE_168h MAE 23.2125h`**), `LightGBM` `110.9315h` (`-3.0111h`), `Bi-LSTM` `111.7751h` (`-1.3402h`).
-  - **`EXP3_G3` & `EXP4_G4`** giảm chắc chắn `1.55h - 2.42h` trên GBDT và ST-GNN nhờ physical inductive bias (`eta_closing_hours`, `acc_sog`, `rot_approx`), trong khi `EXP2_G2` và `EXP5_G5` đứng cô lập ít hiệu quả vì thiếu bối cảnh gió/sóng (chưa nối M4) và cửa sổ rolling 3 bước quá ngắn.
+- **Nhận định M2 (3 Seeds):**
+  - `cascade_3level` khôi phục thuộc tính thân vỏ chính xác vượt trội so với `type_min30` (`length` MAE `42.0608m -> 7.3964m`, `width` `5.9251m -> 1.0374m`, `draft` `1.6909m -> 1.0601m`).
+  - Khi loại bỏ hoàn toàn nội suy tương lai (chỉ dùng `ffill`), tác động đơn lẻ của M2 lên ETA dao động nhẹ quanh mốc Baseline (`V3_Solo_HinhHoc CatBoost`: `108.9703 ± 3.2589h`, `-0.2216h`; `V4_Full_Combined Bi-LSTM`: `109.8007 ± 3.9804h`, `-0.4449h`; `V2_Solo_NoiSuy LightGBM`: `109.1199 ± 3.5906h`, `-0.1588h`), nhưng giữ vai trò **tiền điều kiện chất lượng dữ liệu** để các phép tính góc/hình học của `M3` không bị `NaN` hoặc `0.0` giả tạo.
 
 ---
 
-### M4: Tích hợp Dữ liệu Ngoại sinh Thời tiết RTMA 2025 (`DS317_Thuc_Nghiem_M4_Thoi_Tiet_RTMA.ipynb`)
+### M3: Tạo Đặc trưng Mới (`DS317_Thuc_Nghiem_M3_Tao_Dac_Trung_3Seeds.ipynb`)
 
-- **Thành viên phụ trách:** Võ Đình Kiên *(Nhóm trưởng)*
-- **Cấu hình thử nghiệm (`RTMA_32`, `Num_Features = 32`):**
-  - Kết nối `weather_rtma_2025_sidecar` (`10,904,427` dòng tra cứu) theo khóa `(mmsi, trip_id, base_date_time UTC us)`, bổ sung **12 biến khí tượng RTMA** (`rtma_domain`, `weather_missing_flag`, `rtma_TMP_C`, `rtma_DPT_C`, `rtma_PRES_hpa`, `rtma_VIS_nm`, `rtma_WIND_knots`, `rtma_GUST_knots`, `rtma_wdir_sin`, `rtma_wdir_cos`, `rtma_headwind_knots`, `rtma_crosswind_knots`), kết hợp Train-Only Median Imputation trên `df_fit`.
-  - Độ phủ khớp sidecar: Fold 1 Eval `Q2` khớp `73.64%` (`missing_flag=1: 27.46%`), Fold 2 Eval `Q3` khớp `71.19%` (`missing_flag=1: 29.38%`), Fold 3 Eval `Q4` khớp `100.00%` (`missing_flag=1: 0.76%`).
+- **Thành viên phụ trách:** Quách Tuấn Kiệt *(Export: `CPU30`–`CPU35`, `GPU12`–`GPU14`)*
+- **Cấu hình (`6` biến thể × `7` mô hình × `3` Seeds × `3` Folds = `378` lượt):** `EXP1_G1_Berth` (27 feats), `EXP2_G2_Hydrodynamics` (25 feats), `EXP3_G3_NonlinearETA` (23 feats), `EXP4_G4_Differentials` (23 feats), `EXP5_G5_RollingStats` (22 feats), `EXP6_ALL_Combined` (40 feats).
 
-#### Bảng 2.4a: Kết quả M4 trung bình 3 Fold cho cả 7 mô hình (`RTMA_32`, đối chiếu với Baseline B0)
+#### Bảng 2.3: Kết quả Master Ablation Study M3 (Trung bình 3 Seed × 3 Fold, so với Baseline B0)
 
-| Mô hình | MAE `All` (h) | $\Delta\text{MAE}$ vs B0 | RMSE `All` (h) | $R^2$ `All` | MBE `All` (h) | Under_pct (%) | AsymCost (w=2.5) | $\Delta\text{Asym}$ (%) | PICP `All` (%) | MPIW `All` (h) | `LE_168h` MAE (h) | `LE_168h` PICP (%) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **TFT** | **110.8467** | **-3.6271 (-3.17%)** | **268.3875** | **0.0482** | **-87.9146** | 49.8799 | **178,635.1576** | **-5.09%** | **87.2501** | **717.1615** | 24.4858 | **94.6210** |
-| **ST-GNN** | 113.2619 | -0.3106 (-0.27%) | 271.4625 | 0.0299 | -93.7180 | 57.0628 | 183,300.6507 | -0.73% | 86.0882 | 725.9262 | 24.8661 | 92.9408 |
-| **XGBoost** | 113.4876 | +0.2451 (+0.22%) | 273.7947 | 0.0134 | -94.0008 | 51.6130 | 186,766.0479 | +0.48% | 86.7708 | 733.2192 | 24.3318 | 93.4903 |
-| **CatBoost** | 113.7550 | +0.0035 (+0.00%) | 272.8302 | 0.0206 | -93.4733 | 50.7786 | 185,572.2238 | +0.16% | 86.6022 | 728.9270 | 24.6409 | 93.5755 |
-| **LightGBM** | 113.8136 | -0.1290 (-0.11%) | 273.9117 | 0.0128 | -93.9209 | **49.4659** | 187,076.0527 | +0.15% | 86.3651 | 729.8026 | 24.5442 | 93.1431 |
-| **Bi-LSTM** | 114.7879 | +1.6726 (+1.48%) | 274.3978 | 0.0094 | -95.7900 | 56.8217 | 187,341.7277 | +1.04% | 85.0151 | 733.5178 | 25.1191 | 91.5579 |
-| **PatchTST** | 115.4851 | +0.6316 (+0.55%) | 277.0341 | -0.0096 | -101.3320 | 61.5898 | 191,618.9902 | +0.62% | 85.3415 | 733.4549 | **24.0183** | 91.9348 |
+| Biến thể (Feats) | Mô hình | MAE `All` (h) | $\Delta\text{MAE}$ vs B0 | RMSE `All` (h) | $R^2$ `All` | AsymCost (w=2.5) | `LE_168h` MAE (h) | $\Delta\text{LE}_{168}$ MAE | `LE_168h` $R^2$ | Train (s) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `EXP1_G1_Berth` (27) | XGBoost | 106.4830 ± 3.1498 | -2.6574 (-2.43%) | 261.9651 | 0.0566 | 170,607.2216 | 23.4228 ± 0.2197 | -0.8059 (-3.33%) | 0.0871 | 17.20 |
+| `EXP1_G1_Berth` (27) | CatBoost | 106.2916 ± 3.6147 | -2.9192 (-2.67%) | 261.1839 | 0.0623 | 169,735.2733 | 23.4310 ± 0.2873 | -1.0051 (-4.11%) | 0.1303 | 10.34 |
+| `EXP1_G1_Berth` (27) | LightGBM | 106.8366 ± 3.6707 | -2.4421 (-2.23%) | 262.3823 | 0.0537 | 171,186.0428 | 23.5451 ± 0.2634 | -0.7648 (-3.15%) | 0.0846 | 52.15 |
+| `EXP1_G1_Berth` (27) | Bi-LSTM | 107.8291 ± 3.7411 | -2.4165 (-2.19%) | 264.9152 | 0.0354 | 174,755.9328 | 23.3872 ± 0.3440 | -0.8803 (-3.63%) | 0.0700 | 40.13 |
+| `EXP1_G1_Berth` (27) | ST-GNN | 107.7222 ± 3.2931 | -2.6567 (-2.41%) | 262.8668 | 0.0498 | 171,820.9506 | 24.1510 ± 0.4325 | -0.6762 (-2.72%) | 0.0514 | 23.19 |
+| `EXP1_G1_Berth` (27) | PatchTST | 109.1063 ± 3.4144 | -1.7094 (-1.54%) | 266.9213 | 0.0207 | 177,571.1484 | 23.6358 ± 0.3531 | -0.9526 (-3.87%) | 0.0565 | 48.42 |
+| `EXP1_G1_Berth` (27) | TFT | 109.2498 ± 4.1372 | -1.5832 (-1.43%) | 267.5513 | 0.0163 | 178,487.5043 | 23.4088 ± 0.5400 | -1.0018 (-4.10%) | 0.0861 | 51.34 |
+| `EXP2_G2_Hydrodynamics` (25) | XGBoost | 109.3828 ± 3.6492 | +0.2423 (+0.22%) | 267.0040 | 0.0204 | 177,354.6982 | 24.2293 ± 0.1709 | +0.0006 (+0.00%) | 0.0328 | 13.19 |
+| `EXP2_G2_Hydrodynamics` (25) | CatBoost | 109.5157 ± 3.8547 | +0.3049 (+0.28%) | 266.6313 | 0.0232 | 176,936.9415 | 24.5842 ± 0.2788 | +0.1481 (+0.61%) | 0.0476 | 11.12 |
+| `EXP2_G2_Hydrodynamics` (25) | LightGBM | 109.3491 ± 3.9737 | +0.0703 (+0.06%) | 266.8802 | 0.0215 | 177,132.2862 | 24.4331 ± 0.3043 | +0.1232 (+0.51%) | 0.0051 | 57.07 |
+| `EXP2_G2_Hydrodynamics` (25) | Bi-LSTM | 109.8843 ± 3.6381 | -0.3613 (-0.33%) | 268.1687 | 0.0118 | 178,781.5477 | 24.3770 ± 0.4607 | +0.1096 (+0.45%) | -0.0694 | 49.38 |
+| `EXP2_G2_Hydrodynamics` (25) | ST-GNN | 111.0752 ± 3.3181 | +0.6963 (+0.63%) | 268.3805 | 0.0100 | 179,015.1392 | 25.3009 ± 0.6432 | +0.4736 (+1.91%) | -0.0784 | 22.36 |
+| `EXP2_G2_Hydrodynamics` (25) | PatchTST | 110.8252 ± 3.8576 | +0.0096 (+0.01%) | 269.6830 | 0.0001 | 181,113.4382 | 24.5435 ± 0.2088 | -0.0450 (-0.18%) | -0.0439 | 50.24 |
+| `EXP2_G2_Hydrodynamics` (25) | TFT | 111.2298 ± 3.0398 | +0.3968 (+0.36%) | 270.2313 | -0.0038 | 181,846.5352 | 24.4059 ± 0.7156 | -0.0047 (-0.02%) | -0.0213 | 56.27 |
+| `EXP3_G3_NonlinearETA` (23) | XGBoost | 107.4658 ± 3.5571 | -1.6746 (-1.53%) | 263.6695 | 0.0445 | 172,932.7618 | 23.5618 ± 0.4170 | -0.6669 (-2.75%) | 0.0793 | 11.69 |
+| `EXP3_G3_NonlinearETA` (23) | CatBoost | 107.5020 ± 3.8786 | -1.7088 (-1.56%) | 263.0336 | 0.0492 | 172,174.9474 | 23.8953 ± 0.2542 | -0.5409 (-2.21%) | 0.0899 | 12.04 |
+| `EXP3_G3_NonlinearETA` (23) | LightGBM | 107.6394 ± 3.6559 | -1.6393 (-1.50%) | 263.9418 | 0.0426 | 173,243.7277 | 23.7232 ± 0.2887 | -0.5867 (-2.41%) | 0.0607 | 52.34 |
+| `EXP3_G3_NonlinearETA` (23) | Bi-LSTM | 109.0250 ± 3.7325 | -1.2206 (-1.11%) | 267.2387 | 0.0185 | 177,841.8313 | 23.6231 ± 0.6853 | -0.6443 (-2.66%) | 0.0102 | 40.98 |
+| `EXP3_G3_NonlinearETA` (23) | ST-GNN | 109.0965 ± 2.8626 | -1.2825 (-1.16%) | 265.2403 | 0.0325 | 174,850.4618 | 24.7709 ± 1.0643 | -0.0564 (-0.23%) | -0.0272 | 22.42 |
+| `EXP3_G3_NonlinearETA` (23) | PatchTST | 111.5302 ± 3.6588 | +0.7146 (+0.64%) | 270.2098 | -0.0037 | 181,924.3514 | 24.9139 ± 0.5341 | +0.3255 (+1.32%) | -0.0433 | 46.08 |
+| `EXP3_G3_NonlinearETA` (23) | TFT | 109.9619 ± 3.3440 | -0.8711 (-0.79%) | 267.6074 | 0.0156 | 178,212.1695 | 24.2480 ± 0.6803 | -0.1626 (-0.67%) | -0.0348 | 57.09 |
+| `EXP4_G4_Differentials` (23) | XGBoost | 107.4210 ± 3.2513 | -1.7195 (-1.58%) | 263.6444 | 0.0447 | 172,857.5690 | 23.5616 ± 0.2859 | -0.6671 (-2.75%) | 0.0860 | 12.38 |
+| `EXP4_G4_Differentials` (23) | CatBoost | 107.4154 ± 3.5743 | -1.7954 (-1.64%) | 263.0032 | 0.0492 | 172,093.5601 | 23.7150 ± 0.1412 | -0.7211 (-2.95%) | 0.1148 | 11.53 |
+| `EXP4_G4_Differentials` (23) | LightGBM | 107.5090 ± 3.5518 | -1.7697 (-1.62%) | 263.9148 | 0.0427 | 173,219.8655 | 23.6624 ± 0.2585 | -0.6475 (-2.66%) | 0.0743 | 54.95 |
+| `EXP4_G4_Differentials` (23) | Bi-LSTM | 108.3445 ± 3.9190 | -1.9011 (-1.72%) | 265.8378 | 0.0289 | 175,888.2947 | 23.5366 ± 0.5216 | -0.7308 (-3.01%) | 0.0278 | 44.78 |
+| `EXP4_G4_Differentials` (23) | ST-GNN | 108.4003 ± 3.3511 | -1.9787 (-1.79%) | 264.0791 | 0.0410 | 173,283.9609 | 24.4457 ± 0.4507 | -0.3815 (-1.54%) | 0.0270 | 24.49 |
+| `EXP4_G4_Differentials` (23) | PatchTST | 109.7778 ± 3.1361 | -1.0379 (-0.94%) | 267.7847 | 0.0142 | 178,501.5038 | 24.4413 ± 0.9095 | -0.1471 (-0.60%) | -0.0330 | 49.28 |
+| `EXP4_G4_Differentials` (23) | TFT | 109.4870 ± 3.3123 | -1.3460 (-1.21%) | 266.7482 | 0.0216 | 177,115.8684 | 24.2902 ± 0.4110 | -0.1204 (-0.49%) | -0.0057 | 56.31 |
+| `EXP5_G5_RollingStats` (22) | XGBoost | 109.3605 ± 3.2843 | +0.2200 (+0.20%) | 266.8188 | 0.0218 | 177,098.5162 | 24.2481 ± 0.2981 | +0.0194 (+0.08%) | 0.0414 | 11.59 |
+| `EXP5_G5_RollingStats` (22) | CatBoost | 109.4266 ± 4.0042 | +0.2158 (+0.20%) | 266.4332 | 0.0246 | 176,697.3160 | 24.5076 ± 0.3387 | +0.0715 (+0.29%) | 0.0617 | 9.49 |
+| `EXP5_G5_RollingStats` (22) | LightGBM | 109.3101 ± 3.4979 | +0.0314 (+0.03%) | 266.9949 | 0.0206 | 177,339.1746 | 24.3462 ± 0.3770 | +0.0363 (+0.15%) | 0.0184 | 48.88 |
+| `EXP5_G5_RollingStats` (22) | Bi-LSTM | 110.4915 ± 2.9548 | +0.2459 (+0.22%) | 269.4780 | 0.0019 | 180,795.0649 | 24.2364 ± 0.5018 | -0.0311 (-0.13%) | 0.0100 | 41.88 |
+| `EXP5_G5_RollingStats` (22) | ST-GNN | 109.7658 ± 2.7867 | -0.6132 (-0.56%) | 266.2021 | 0.0254 | 175,844.6669 | 25.0075 ± 0.2254 | +0.1802 (+0.73%) | -0.0831 | 26.45 |
+| `EXP5_G5_RollingStats` (22) | PatchTST | 110.7962 ± 3.2815 | -0.0195 (-0.02%) | 269.3132 | 0.0030 | 180,569.0232 | 24.5913 ± 0.6465 | +0.0028 (+0.01%) | -0.0384 | 49.36 |
+| `EXP5_G5_RollingStats` (22) | TFT | 110.6368 ± 3.4881 | -0.1962 (-0.18%) | 267.8679 | 0.0137 | 178,595.1915 | 24.9273 ± 1.0833 | +0.5166 (+2.12%) | -0.0291 | 59.70 |
+| `EXP6_ALL_Combined` (40) | XGBoost | 106.5286 ± 3.1651 | -2.6118 (-2.39%) | 262.2865 | 0.0543 | 171,099.2418 | 23.2350 ± 0.0970 | -0.9937 (-4.10%) | 0.1115 | 21.87 |
+| `EXP6_ALL_Combined` (40) | CatBoost | 106.4888 ± 3.5587 | -2.7220 (-2.49%) | 261.4691 | 0.0604 | 170,122.8403 | 23.5415 ± 0.2169 | -0.8947 (-3.66%) | 0.1216 | 12.62 |
+| `EXP6_ALL_Combined` (40) | LightGBM | 106.6973 ± 3.6629 | -2.5814 (-2.36%) | 262.3022 | 0.0543 | 171,058.8859 | 23.4562 ± 0.2502 | -0.8537 (-3.51%) | 0.0869 | 75.83 |
+| `EXP6_ALL_Combined` (40) | Bi-LSTM | 108.2770 ± 3.4853 | -1.9686 (-1.79%) | 265.9099 | 0.0282 | 176,072.6068 | 23.4282 ± 0.4205 | -0.8392 (-3.46%) | 0.0428 | 40.11 |
+| `EXP6_ALL_Combined` (40) | ST-GNN | 108.1443 ± 3.3214 | -2.2347 (-2.02%) | 264.0455 | 0.0416 | 173,420.5415 | 24.0963 ± 0.3885 | -0.7309 (-2.94%) | 0.0339 | 22.85 |
+| `EXP6_ALL_Combined` (40) | PatchTST | 109.4897 ± 2.8833 | -1.3260 (-1.20%) | 266.6610 | 0.0223 | 177,030.8283 | 24.4085 ± 0.4187 | -0.1800 (-0.73%) | -0.0277 | 46.88 |
+| `EXP6_ALL_Combined` (40) | TFT | 109.0646 ± 3.8636 | -1.7684 (-1.60%) | 266.5199 | 0.0238 | 176,809.8195 | 24.1126 ± 0.9293 | -0.2980 (-1.22%) | -0.0194 | 54.89 |
 
-#### Bảng 2.4b: Chi tiết từng Fold của M4 (`m4_rtma_rtma_32_folds.csv`) & Chênh lệch so với Baseline B0
+- **Nhận định M3 (3 Seeds):**
+  - **`EXP1_G1_Berth` (+7 biến động học hướng cảng)** đạt đỉnh cao toàn cục ở nhóm đặc trưng: **`CatBoost`** hạ `MAE_All` xuống **`106.2916 ± 3.6147h`** (`-2.9192 (-2.67%)` vs B0, `R2_All = 0.0623`, `LE_168h R2 = 0.1303`), đồng thời kéo cả `XGBoost` (`106.4830h`), `LightGBM` (`106.8366h`), `ST-GNN` (`107.7222h`) và `Bi-LSTM` (`107.8291h`) giảm mạnh so với Baseline.
+  - **`EXP6_ALL_Combined` (40 feats)** đạt `LE_168h MAE` tốt nhất nhóm M3 trên **`XGBoost`**: **`23.2350 ± 0.0970h`** (`-0.9937 (-4.10%)`), `CatBoost` `106.4888h` và `LightGBM` `106.6973h`. Hai nhóm `EXP3_G3` và `EXP4_G4` giảm ổn định trên các mô hình GBDT, còn `EXP2_G2` và `EXP5_G5` đứng riêng ít tác dụng.
 
-| Fold (Eval) | Mô hình | B0 MAE `All` | M4 MAE `All` | $\Delta\text{MAE}$ | M4 RMSE `All` | $\Delta\text{RMSE}$ | M4 AsymCost | $\Delta\text{Asym}$ | M4 PICP `All` (%) | `LE_168h` MAE | `LE_168h` PICP (%) | Train (s) |
+---
+
+### M4: Tích hợp Dữ liệu Ngoại sinh Thời tiết RTMA 2025 (`DS317_Thuc_Nghiem_M4_Thoi_Tiet_RTMA_3Seeds.ipynb`)
+
+- **Thành viên phụ trách:** Võ Đình Kiên *(Export: `CPU02`, `GPU01`)*
+- **Cấu hình (`RTMA_32`, `Num_Features = 32`):** Bổ sung 12 biến khí tượng NOAA RTMA (`rtma_TMP_C`, `rtma_WIND_knots`, `rtma_GUST_knots`, `rtma_headwind_knots`, `rtma_crosswind_knots`, ...) từ sidecar `10,904,427` dòng (học Median imputation chỉ trên `df_fit`).
+
+#### Bảng 2.4a: Kết quả M4 trung bình 3 Seed × 3 Fold (`RTMA_32` vs Baseline B0)
+
+| Mô hình | MAE `All` (h) | $\Delta\text{MAE}$ vs B0 | RMSE `All` (h) | $R^2$ `All` | MBE (h) | AsymCost (w=2.5) | $\Delta\text{Asym}$ (%) | PICP `All` (%) | MPIW `All` (h) | `LE_168h` MAE (h) | `LE_168h` PICP (%) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **TFT** | 107.6600 ± 0.7326 | -3.1730 (-2.86%) | 262.7056 | 0.0491 | -85.4432 | 171,329.3530 | -5.22% | 92.3668 | 1,032.2965 | 25.0622 ± 1.2394 | 94.0516 |
+| **LightGBM** | 108.8862 ± 3.7228 | -0.3925 (-0.36%) | 266.6444 | 0.0229 | -89.5967 | 176,932.6474 | -0.22% | 92.3605 | 1,027.7435 | 23.9544 ± 0.3194 | 94.3151 |
+| **CatBoost** | 109.2203 ± 3.7014 | +0.0095 (+0.01%) | 266.2801 | 0.0257 | -89.7055 | 176,530.1035 | +0.21% | 92.1257 | 1,030.0394 | 24.2075 ± 0.3433 | 94.0157 |
+| **XGBoost** | 109.2497 ± 3.2902 | +0.1092 (+0.10%) | 266.7989 | 0.0218 | -89.8141 | 177,140.7015 | +0.25% | 92.1815 | 1,032.4510 | 24.0934 ± 0.3730 | 94.1189 |
+| **ST-GNN** | 109.5798 ± 4.6188 | -0.7992 (-0.72%) | 265.9591 | 0.0280 | -89.5094 | 175,914.0433 | -1.15% | 92.5238 | 1,036.4629 | 24.7625 ± 0.6746 | 94.5341 |
+| **Bi-LSTM** | 111.0328 ± 2.7108 | +0.7872 (+0.71%) | 269.8501 | -0.0006 | -93.7409 | 181,207.1717 | +0.72% | 92.0760 | 1,048.4073 | 24.4238 ± 0.6703 | 93.9254 |
+| **PatchTST** | 111.1987 ± 3.8934 | +0.3830 (+0.35%) | 270.2825 | -0.0040 | -97.0805 | 182,114.6741 | +0.51% | 92.5179 | 1,051.8822 | 24.1788 ± 0.3862 | 94.1069 |
+
+#### Bảng 2.4b: Chi tiết từng Fold của M4 (Trung bình 3 Seed, đối chiếu B0 cùng Fold)
+
+| Fold (Eval) | Mô hình | B0 MAE `All` | M4 MAE `All` | $\Delta\text{MAE}$ | M4 RMSE `All` | M4 AsymCost | $\Delta\text{Asym}$ (%) | `LE_168h` MAE | `LE_168h` PICP (%) | Train (s) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Fold_1 (Q2) | XGBoost | 108.9486 | 109.0824 | +0.1338 (+0.12%) | 265.7804 | 175,463.88 | +0.08% | 25.0946 | 93.5969 | 9.15 |
+| Fold_1 (Q2) | CatBoost | 109.3212 | 109.4555 | +0.1343 (+0.12%) | 265.8735 | 175,664.98 | +0.27% | 25.2313 | 93.6365 | 5.10 |
+| Fold_1 (Q2) | LightGBM | 109.3007 | 109.0873 | -0.2134 (-0.20%) | 266.2310 | 176,020.55 | -0.32% | 25.1699 | 93.4446 | 23.58 |
+| Fold_1 (Q2) | Bi-LSTM | 110.3791 | 111.7435 | +1.3644 (+1.24%) | 268.3458 | 178,770.69 | -0.04% | 26.2334 | 93.7385 | 37.52 |
+| Fold_1 (Q2) | ST-GNN | 111.4936 | 107.9213 | -3.5723 (-3.20%) | 260.4596 | 168,096.38 | -6.77% | 26.2023 | 94.4804 | 18.72 |
+| Fold_1 (Q2) | PatchTST | 111.5250 | 111.2068 | -0.3182 (-0.29%) | 269.1333 | 180,344.30 | -0.86% | 24.9438 | 94.8731 | 36.25 |
+| Fold_1 (Q2) | TFT | 112.1711 | 105.7809 | -6.3902 (-5.70%) | 255.3722 | 161,197.31 | -11.86% | 27.5804 | 93.9466 | 45.37 |
+| Fold_2 (Q3) | XGBoost | 113.9603 | 113.5216 | -0.4387 (-0.38%) | 274.7160 | 187,768.91 | +0.02% | 23.7021 | 94.4538 | 18.61 |
+| Fold_2 (Q3) | CatBoost | 114.0605 | 113.6163 | -0.4442 (-0.39%) | 274.1638 | 187,151.63 | +0.04% | 23.9250 | 94.1257 | 10.61 |
+| Fold_2 (Q3) | LightGBM | 114.1084 | 112.7865 | -1.3219 (-1.16%) | 274.1852 | 187,074.17 | -0.60% | 23.3385 | 94.4933 | 61.28 |
+| Fold_2 (Q3) | Bi-LSTM | 114.4475 | 115.3665 | +0.9190 (+0.80%) | 279.5943 | 194,449.78 | +1.94% | 23.5080 | 93.9011 | 48.37 |
+| Fold_2 (Q3) | ST-GNN | 113.7175 | 114.6496 | +0.9322 (+0.82%) | 277.2691 | 191,251.75 | +2.82% | 23.4197 | 94.5277 | 24.34 |
+| Fold_2 (Q3) | PatchTST | 114.3753 | 115.5526 | +1.1773 (+1.03%) | 279.6031 | 194,888.09 | +2.44% | 23.3913 | 93.8695 | 48.29 |
+| Fold_2 (Q3) | TFT | 113.9959 | 109.8433 | -4.1526 (-3.64%) | 269.8254 | 180,672.07 | -4.59% | 23.2388 | 93.7711 | 63.98 |
+| Fold_3 (Q4) | XGBoost | 104.5124 | 105.1450 | +0.6326 (+0.61%) | 259.9004 | 168,189.32 | +0.68% | 23.4834 | 94.3059 | 27.21 |
+| Fold_3 (Q4) | CatBoost | 104.2506 | 104.5892 | +0.3386 (+0.32%) | 258.8032 | 166,773.70 | +0.35% | 23.4661 | 94.2850 | 24.11 |
+| Fold_3 (Q4) | LightGBM | 104.4271 | 104.7848 | +0.3577 (+0.34%) | 259.5172 | 167,703.23 | +0.32% | 23.3550 | 95.0074 | 118.28 |
+| Fold_3 (Q4) | Bi-LSTM | 105.9102 | 105.9885 | +0.0782 (+0.07%) | 261.6103 | 170,401.04 | +0.16% | 23.5300 | 94.1366 | 47.18 |
+| Fold_3 (Q4) | ST-GNN | 105.9257 | 106.1683 | +0.2426 (+0.23%) | 260.1486 | 168,394.00 | +0.49% | 24.6656 | 94.5942 | 29.49 |
+| Fold_3 (Q4) | PatchTST | 106.5467 | 106.8368 | +0.2900 (+0.27%) | 262.1111 | 171,111.63 | -0.18% | 24.2014 | 93.5780 | 52.16 |
+| Fold_3 (Q4) | TFT | 106.3321 | 107.3560 | +1.0239 (+0.96%) | 262.9193 | 172,118.68 | +1.22% | 24.3673 | 94.4370 | 62.45 |
+
+- **Nhận định M4 (3 Seeds):**
+  - **`TFT` bứt phá dẫn đầu toàn nhóm M4:** Đạt `MAE_All` **`107.6600 ± 0.7326h`** (`-3.1730 (-2.86%)` so với B0 TFT), đồng thời **giảm Std qua 3 seed từ `3.7653h` xuống chỉ còn `0.7326h`**! `R2_All` đạt **`0.0491`**, `AsymCost` giảm `-5.22%` xuống **`171,329.35`**.
+  - **Tác động theo mùa/mô hình:** `TFT` hưởng lợi vượt trội ở Fold 1 (`112.1711 -> 105.7809h`, `-6.39h`) và Fold 2 (`113.9959 -> 109.8433h`, `-4.15h`) nhờ mạng Variable Selection Network tự lọc biến gió ngược/gió ngang. `ST-GNN` (`109.5798h`, `-0.7992h`) và `LightGBM` (`108.8862h`, `-0.3925h`, `LE_168h = 23.9544h`) cũng cải thiện đều.
+
+---
+
+### M5: Chọn lọc Đặc trưng & Biến đổi Mục tiêu (`DS317_Thuc_Nghiem_M5_Chon_Loc_Dac_Trung_3Seeds.ipynb`)
+
+- **Thành viên phụ trách:** Nguyễn Hữu Bảo Lộc *(Export: `CPU21`–`CPU26`, `GPU09`, `GPU10`)*
+- **Cấu hình (`6` biến thể × `7` mô hình × `3` Seeds × `3` Folds = `378` lượt):** `S1_mi16_raw` (16 feats), `S2_mi12_raw` (12 feats), `T1_all20_log1p` (20 feats + `log1p`), `ST1_mi16_log1p` (16 feats + `log1p`), `ST2_mi12_log1p` (12 feats + `log1p`), và biến thể đối chứng Duan smearing `T1_all20_log1p_smear` (hiệu chỉnh $\mathbb{E}[\exp(\hat{z})]$ bằng hệ số smearing 50/50 từ `Val_Cal`).
+
+#### Bảng 2.5: Kết quả trung bình 3 Seed × 3 Fold M5 (42 cấu hình × mô hình)
+
+| Biến thể (Feats) | Mô hình | MAE `All` (h) | RMSE `All` (h) | $R^2$ `All` | Within 3h (%) | AsymCost (w=2.5) | `LE_168h` MAE (h) | $\Delta\text{LE}_{168}$ vs B0 | `LE_168h` RMSE (h) | `LE_168h` $R^2$ | `GT_168h` MAE (h) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `S1_mi16_raw` (16) | XGBoost | 109.2602 ± 3.2773 | 266.6609 | 0.0229 | 16.0643 | 176,876.8755 | 24.2391 ± 0.3267 | +0.0104 (+0.04%) | 40.2316 | 0.0405 | 430.0520 |
+| `S1_mi16_raw` (16) | CatBoost | 109.3305 ± 3.6039 | 266.2801 | 0.0258 | 14.3034 | 176,493.8389 | 24.4690 ± 0.3721 | +0.0329 (+0.13%) | 39.8219 | 0.0601 | 429.4608 |
+| `S1_mi16_raw` (16) | LightGBM | 109.3086 ± 3.5824 | 267.0209 | 0.0204 | 15.8325 | 177,353.2026 | 24.3554 ± 0.3502 | +0.0455 (+0.19%) | 40.7887 | 0.0131 | 429.8589 |
+| `S1_mi16_raw` (16) | Bi-LSTM | 109.3538 ± 3.4867 | 267.4737 | 0.0166 | 17.6863 | 177,938.7523 | 23.9831 ± 0.6259 | -0.2843 (-1.17%) | 41.4456 | -0.0194 | 431.5228 |
+| `S1_mi16_raw` (16) | ST-GNN | 109.9412 ± 3.1707 | 267.4579 | 0.0165 | 14.8703 | 177,875.5092 | 24.7723 ± 0.3615 | -0.0549 (-0.22%) | 41.3797 | -0.0160 | 431.3665 |
+| `S1_mi16_raw` (16) | PatchTST | 110.5095 ± 3.7409 | 269.1222 | 0.0044 | 18.3277 | 180,306.1830 | 24.3720 ± 0.7555 | -0.2164 (-0.88%) | 42.0135 | -0.0483 | 435.6247 |
+| `S1_mi16_raw` (16) | TFT | 110.1842 ± 3.6008 | 268.4163 | 0.0098 | 15.1734 | 179,441.2468 | 24.3103 ± 0.5974 | -0.1003 (-0.41%) | 40.9334 | 0.0064 | 434.2367 |
+| `S2_mi12_raw` (12) | XGBoost | 109.3944 ± 3.2849 | 266.9376 | 0.0209 | 15.8872 | 177,268.1609 | 24.3255 ± 0.1692 | +0.0968 (+0.40%) | 40.3447 | 0.0353 | 430.3692 |
+| `S2_mi12_raw` (12) | CatBoost | 109.7526 ± 3.6213 | 266.6986 | 0.0226 | 13.8913 | 177,000.9519 | 24.6840 ± 0.1581 | +0.2478 (+1.01%) | 39.8361 | 0.0599 | 430.7085 |
+| `S2_mi12_raw` (12) | LightGBM | 109.2241 ± 3.3581 | 266.8224 | 0.0218 | 15.6935 | 177,077.1553 | 24.3819 ± 0.1806 | +0.0720 (+0.30%) | 40.7099 | 0.0171 | 429.3440 |
+| `S2_mi12_raw` (12) | Bi-LSTM | 109.6091 ± 3.9224 | 268.0065 | 0.0131 | 17.0574 | 178,865.2453 | 23.9255 ± 0.8398 | -0.3419 (-1.41%) | 40.5790 | 0.0233 | 432.8816 |
+| `S2_mi12_raw` (12) | ST-GNN | 109.5148 ± 3.2882 | 266.4769 | 0.0240 | 15.7748 | 176,424.4894 | 24.6707 ± 0.7792 | -0.1565 (-0.63%) | 41.6558 | -0.0280 | 429.6396 |
+| `S2_mi12_raw` (12) | PatchTST | 110.2243 ± 3.6488 | 268.8783 | 0.0062 | 16.0738 | 180,156.8111 | 24.1870 ± 0.0957 | -0.4014 (-1.63%) | 40.8915 | 0.0089 | 434.8003 |
+| `S2_mi12_raw` (12) | TFT | 109.9292 ± 3.1163 | 268.2346 | 0.0110 | 14.5104 | 179,185.0469 | 24.2180 ± 0.5618 | -0.1926 (-0.79%) | 40.5659 | 0.0246 | 433.3601 |
+| `ST1_mi16_log1p` (16) | XGBoost | 109.2713 ± 3.5345 | 270.2023 | -0.0031 | 22.2928 | 182,119.6311 | 21.8131 ± 0.3160 | -2.4156 (-9.97%) | 37.6381 | 0.1612 | 439.2011 |
+| `ST1_mi16_log1p` (16) | CatBoost | 108.9618 ± 3.7311 | 269.7990 | -0.0002 | 21.6439 | 181,626.7512 | 21.6887 ± 0.2709 | -2.7474 (-11.24%) | 37.2685 | 0.1777 | 438.1987 |
+| `ST1_mi16_log1p` (16) | LightGBM | 109.2527 ± 3.4290 | 270.5001 | -0.0054 | 22.1129 | 182,581.1210 | 21.8014 ± 0.2457 | -2.5085 (-10.32%) | 37.5931 | 0.1630 | 439.1950 |
+| `ST1_mi16_log1p` (16) | Bi-LSTM | 109.2514 ± 3.9368 | 268.7302 | 0.0076 | 22.6335 | 179,806.3715 | 22.6665 ± 0.8231 | -1.6009 (-6.60%) | 39.6680 | 0.0659 | 435.9265 |
+| `ST1_mi16_log1p` (16) | ST-GNN | 108.9661 ± 3.5105 | 267.8613 | 0.0136 | 22.2201 | 178,525.2133 | 22.4154 ± 1.0364 | -2.4118 (-9.71%) | 38.6434 | 0.1141 | 435.5952 |
+| `ST1_mi16_log1p` (16) | PatchTST | 108.8871 ± 3.2071 | 268.3480 | 0.0100 | 22.0320 | 179,392.0707 | 22.2236 ± 0.9578 | -2.3648 (-9.62%) | 38.1822 | 0.1358 | 436.0239 |
+| `ST1_mi16_log1p` (16) | TFT | 111.1328 ± 3.0629 | 272.2974 | -0.0196 | 21.7430 | 184,847.4328 | 22.5326 ± 0.5787 | -1.8780 (-7.69%) | 38.4917 | 0.1221 | 445.6432 |
+| `ST2_mi12_log1p` (12) | XGBoost | 109.2909 ± 3.6611 | 270.0940 | -0.0022 | 22.1690 | 181,931.8682 | 21.8904 ± 0.2622 | -2.3383 (-9.65%) | 37.7522 | 0.1563 | 438.9931 |
+| `ST2_mi12_log1p` (12) | CatBoost | 109.1611 ± 3.6600 | 270.0588 | -0.0021 | 21.4851 | 182,000.7045 | 21.8212 ± 0.2726 | -2.6150 (-10.70%) | 37.3406 | 0.1746 | 438.6936 |
+| `ST2_mi12_log1p` (12) | LightGBM | 109.3347 ± 3.8115 | 270.5101 | -0.0053 | 22.0231 | 182,616.0909 | 21.8987 ± 0.3235 | -2.4112 (-9.92%) | 37.6067 | 0.1626 | 439.1644 |
+| `ST2_mi12_log1p` (12) | Bi-LSTM | 108.8512 ± 3.5301 | 268.5140 | 0.0089 | 23.3331 | 179,601.4950 | 22.2589 ± 0.5045 | -2.0085 (-8.28%) | 38.8122 | 0.1071 | 435.6500 |
+| `ST2_mi12_log1p` (12) | ST-GNN | 109.0844 ± 2.7597 | 268.4859 | 0.0091 | 21.6799 | 179,437.5700 | 22.0607 ± 0.3562 | -2.7666 (-11.14%) | 37.8247 | 0.1527 | 437.4863 |
+| `ST2_mi12_log1p` (12) | PatchTST | 108.8741 ± 3.1483 | 266.5487 | 0.0232 | 21.9378 | 176,384.2721 | 22.9686 ± 0.8350 | -1.6199 (-6.59%) | 39.6480 | 0.0679 | 433.0154 |
+| `ST2_mi12_log1p` (12) | TFT | 111.1733 ± 3.3132 | 273.2241 | -0.0260 | 21.7394 | 186,347.7839 | 22.3359 ± 0.3539 | -2.0747 (-8.50%) | 38.1336 | 0.1383 | 446.4365 |
+| `T1_all20_log1p` (20) | XGBoost | 109.2546 ± 3.5583 | 270.3471 | -0.0041 | 22.2088 | 182,337.9735 | 21.7481 ± 0.3731 | -2.4806 (-10.24%) | 37.4842 | 0.1680 | 439.3906 |
+| `T1_all20_log1p` (20) | CatBoost | 109.0134 ± 3.6427 | 269.8952 | -0.0010 | 21.6469 | 181,746.9593 | 21.7168 ± 0.2997 | -2.7193 (-11.13%) | 37.3199 | 0.1755 | 438.3650 |
+| `T1_all20_log1p` (20) | LightGBM | 108.9863 ± 3.7760 | 270.0225 | -0.0017 | 22.4021 | 181,913.2365 | 21.7724 ± 0.3907 | -2.5375 (-10.44%) | 37.5445 | 0.1652 | 437.9820 |
+| `T1_all20_log1p` (20) | Bi-LSTM | 109.7474 ± 3.0684 | 269.4556 | 0.0023 | 22.5129 | 180,842.9397 | 22.5332 ± 0.7294 | -1.7342 (-7.15%) | 39.4435 | 0.0754 | 438.8848 |
+| `T1_all20_log1p` (20) | ST-GNN | 109.6043 ± 3.1750 | 268.9763 | 0.0057 | 21.8418 | 180,087.5595 | 22.8089 ± 0.6521 | -2.0183 (-8.13%) | 39.3709 | 0.0816 | 437.0787 |
+| `T1_all20_log1p` (20) | PatchTST | 109.4456 ± 3.0905 | 268.2778 | 0.0104 | 22.2592 | 178,867.0457 | 23.0152 ± 1.5145 | -1.5732 (-6.40%) | 39.8028 | 0.0575 | 435.7557 |
+| `T1_all20_log1p` (20) | TFT | 111.3160 ± 4.6227 | 272.7228 | -0.0219 | 22.4147 | 185,572.3672 | 22.6050 ± 0.7007 | -1.8057 (-7.40%) | 39.1544 | 0.0920 | 445.9469 |
+| `T1_all20_log1p_smear` (20) | XGBoost | 124.5851 ± 2.9668 | 261.3345 | 0.0616 | 6.7138 | 158,929.7046 | 46.7242 ± 0.4531 | +22.4955 (+92.85%) | 72.6296 | -2.1383 | 418.3147 |
+| `T1_all20_log1p_smear` (20) | CatBoost | 123.8805 ± 2.9134 | 259.9015 | 0.0717 | 6.6962 | 157,693.9509 | 46.7013 ± 0.3368 | +22.2651 (+91.12%) | 72.2383 | -2.0999 | 415.0751 |
+| `T1_all20_log1p_smear` (20) | LightGBM | 124.7177 ± 2.8268 | 261.1273 | 0.0630 | 6.6485 | 158,548.9164 | 46.9453 ± 0.2256 | +22.6354 (+93.11%) | 73.1357 | -2.1810 | 418.0763 |
+| `T1_all20_log1p_smear` (20) | Bi-LSTM | 123.8300 ± 4.5748 | 261.7074 | 0.0589 | 6.9769 | 157,830.2581 | 46.1192 ± 2.4142 | +21.8518 (+90.05%) | 74.7512 | -2.3782 | 416.8250 |
+| `T1_all20_log1p_smear` (20) | ST-GNN | 125.3543 ± 3.4376 | 263.3335 | 0.0468 | 6.5793 | 158,151.0231 | 47.5672 ± 1.2862 | +22.7400 (+91.59%) | 76.3824 | -2.4900 | 418.8254 |
+| `T1_all20_log1p_smear` (20) | PatchTST | 126.5612 ± 6.6817 | 264.5003 | 0.0385 | 6.6170 | 157,961.9871 | 48.4238 ± 4.2118 | +23.8353 (+96.94%) | 78.7166 | -2.7363 | 420.9589 |
+| `T1_all20_log1p_smear` (20) | TFT | 124.1095 ± 3.6880 | 262.6826 | 0.0516 | 7.7098 | 161,803.6572 | 46.0242 ± 0.9945 | +21.6136 (+88.54%) | 74.2082 | -2.2785 | 418.7046 |
+
+- **Nhận định M5 (3 Seeds):**
+  - **Bước nhảy quyết định trên `LE_168h` nhờ `log1p(Target_Hours)`:** `ST1_mi16_log1p` trên **`CatBoost`** hạ `LE_168h MAE` xuống **`21.6887 ± 0.2709h`** (`-2.7474 (-11.24%)`, **`LE_168h R2 = 0.1777`**); `T1_all20_log1p CatBoost` (`21.7168h`, `LE_168h R2 = 0.1755`) và `T1_all20_log1p XGBoost` (`21.7481h`, `LE_168h R2 = 0.1680`) bám sát. Đồng thời `Within_3h` tăng từ `13.52% - 17.21%` ở Baseline lên **`23.33%`** (`ST2_mi12_log1p Bi-LSTM`).
+  - **Bài học thực nghiệm từ đối chứng `T1_all20_log1p_smear` (Duan Smearing):** Việc nhân hệ số smearing toàn cục giúp hiệu chỉnh bất đẳng thức Jensen trên đuôi dài `GT_168h` (`GT_168h MAE` giảm từ `435.76h - 445.95h` ở `T1` xuống `415.08h - 420.96h`, **`RMSE_All` của `CatBoost` giảm về `259.90h`**, **`R2_All` vọt lên `0.0717`**, `AsymCost = 157,693.95`), NHƯNG vì áp cùng hệ số nhân lớn lên các dự báo ngắn hạn, nó đẩy dự báo `LE_168h` lên quá cao khiến `LE_168h MAE` tăng lên `46.02h - 48.42h`. Do đó, nếu phục vụ điều độ cầu bến `<= 168h`, phải dùng nhánh `log1p` không smearing (`T1`/`ST1`/`ST2`).
+
+---
+
+### M6: Hàm Mất mát Bất đối xứng (`DS317_Thuc_Nghiem_M6_Mat_Mat_Bat_Doi_Xung_3Seeds.ipynb`)
+
+- **Thành viên phụ trách:** Trần Hồng Lĩnh *(Export: `CPU11`–`CPU16`, `GPU05`, `GPU06`)*
+- **Cấu hình (`6` mức $\alpha \times 7$ mô hình × `3` Seeds × `3` Folds = `378` lượt):** Quét trọng số phạt dự báo sớm $w = 1 + \alpha$ với `V0c_a0.0`, `A0.5_a0.5`, `V1_a1.0`, `V2_a1.5`, `A2.0_a2.0`, `V3_a2.5` (cả LightGBM custom objective với `'metric': 'None'` lẫn CatBoost `Expectile` với `eval_metric = loss_fn`).
+
+#### Bảng 2.6: Kết quả trung bình 3 Seed × 3 Fold M6 (Sweep 6 mức $\alpha$ trên 7 mô hình)
+
+| Biến thể | Mô hình | MAE `All` (h) | RMSE `All` (h) | $R^2$ `All` | MBE (h) | Under_pct (%) | Within 3h (%) | AsymCost (w=2.5) | $\Delta\text{Asym}$ vs `V0c` | $\Delta\text{Under}$ vs `V0c` | `LE_168h` MAE (h) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `V0c_a0.0` | XGBoost | 109.5498 ± 3.5342 | 267.0613 | 0.0200 | -89.5962 | 49.7681 | 13.9905 | 177,510.0807 | 0.00% | 0.00 pp | 24.2881 ± 0.3542 |
+| `V0c_a0.0` | CatBoost | 109.9296 ± 3.6107 | 266.9201 | 0.0209 | -89.3745 | 49.9132 | 12.7658 | 177,348.2086 | 0.00% | 0.00 pp | 24.7283 ± 0.2788 |
+| `V0c_a0.0` | LightGBM | 109.5159 ± 3.4841 | 267.1660 | 0.0192 | -89.5666 | 49.5950 | 14.4910 | 177,595.1018 | 0.00% | 0.00 pp | 24.4246 ± 0.2007 |
+| `V0c_a0.0` | Bi-LSTM | 110.1785 ± 3.6383 | 268.1329 | 0.0119 | -90.6977 | 53.7287 | 15.6606 | 178,613.2394 | 0.00% | 0.00 pp | 24.6020 ± 0.8481 |
+| `V0c_a0.0` | ST-GNN | 110.5745 ± 3.1583 | 267.4718 | 0.0163 | -90.2688 | 53.6499 | 13.4629 | 177,833.7068 | 0.00% | 0.00 pp | 25.2283 ± 0.5612 |
+| `V0c_a0.0` | PatchTST | 111.5324 ± 3.7581 | 269.6921 | 0.0002 | -95.8052 | 69.4281 | 14.0262 | 180,915.9127 | 0.00% | 0.00 pp | 25.5216 ± 0.7551 |
+| `V0c_a0.0` | TFT | 110.7511 ± 3.4822 | 267.2325 | 0.0180 | -89.8919 | 54.0681 | 11.5202 | 177,510.3116 | 0.00% | 0.00 pp | 25.9067 ± 1.0219 |
+| `A0.5_a0.5` | XGBoost | 109.9258 ± 3.4920 | 266.0348 | 0.0275 | -86.4188 | 47.4448 | 12.6001 | 175,894.9247 | -0.91% | -2.32 pp | 25.6061 ± 0.3985 |
+| `A0.5_a0.5` | CatBoost | 110.4870 ± 4.2195 | 265.6066 | 0.0306 | -85.2407 | 46.4160 | 10.8217 | 175,279.2360 | -1.17% | -3.50 pp | 26.5232 ± 0.5294 |
+| `A0.5_a0.5` | LightGBM | 109.8118 ± 3.6386 | 266.0129 | 0.0276 | -86.3237 | 46.9935 | 12.5485 | 175,842.0457 | -0.99% | -2.60 pp | 25.6833 ± 0.0922 |
+| `A0.5_a0.5` | Bi-LSTM | 110.1929 ± 3.5711 | 266.6395 | 0.0230 | -86.8065 | 50.0186 | 12.8155 | 176,432.3029 | -1.22% | -3.71 pp | 25.7194 ± 0.7377 |
+| `A0.5_a0.5` | ST-GNN | 110.5061 ± 2.7965 | 265.4122 | 0.0313 | -85.6596 | 50.7998 | 11.8614 | 174,624.0113 | -1.80% | -2.85 pp | 26.7078 ± 0.5035 |
+| `A0.5_a0.5` | PatchTST | 111.0230 ± 3.6625 | 267.2702 | 0.0181 | -90.8515 | 63.1419 | 14.0259 | 177,347.0608 | -1.97% | -6.29 pp | 26.5951 ± 0.5700 |
+| `A0.5_a0.5` | TFT | 110.6219 ± 3.1064 | 265.9895 | 0.0275 | -86.3410 | 49.9614 | 11.1847 | 175,565.7330 | -1.10% | -4.11 pp | 26.7035 ± 1.2464 |
+| `V1_a1.0` | XGBoost | 110.1358 ± 3.9064 | 264.9158 | 0.0356 | -83.8082 | 45.7321 | 12.0765 | 174,200.8018 | -1.86% | -4.04 pp | 26.7069 ± 0.5255 |
+| `V1_a1.0` | CatBoost | 111.0500 ± 3.6220 | 264.4868 | 0.0387 | -82.0691 | 44.4858 | 9.0768 | 173,512.8654 | -2.16% | -5.43 pp | 28.0683 ± 0.3278 |
+| `V1_a1.0` | LightGBM | 110.2291 ± 3.4804 | 265.0947 | 0.0343 | -83.8426 | 44.7944 | 10.7364 | 174,454.4253 | -1.77% | -4.80 pp | 26.8489 ± 0.1105 |
+| `V1_a1.0` | Bi-LSTM | 110.1898 ± 2.9673 | 265.7150 | 0.0297 | -84.6058 | 48.0172 | 12.2337 | 174,954.3994 | -2.05% | -5.71 pp | 26.3594 ± 0.3832 |
+| `V1_a1.0` | ST-GNN | 111.2409 ± 2.7906 | 264.4828 | 0.0383 | -82.0302 | 47.6457 | 9.9691 | 173,067.5523 | -2.68% | -6.00 pp | 28.3940 ± 0.4233 |
+| `V1_a1.0` | PatchTST | 110.5478 ± 3.6830 | 266.5846 | 0.0231 | -89.0377 | 59.9779 | 14.0720 | 176,353.8976 | -2.52% | -9.45 pp | 26.3527 ± 0.8502 |
+| `V1_a1.0` | TFT | 110.9819 ± 3.5480 | 264.5684 | 0.0380 | -82.5003 | 45.8706 | 8.9497 | 173,457.9695 | -2.28% | -8.20 pp | 28.2329 ± 1.2773 |
+| `V2_a1.5` | XGBoost | 110.4087 ± 3.8383 | 264.2223 | 0.0406 | -81.9990 | 44.8057 | 11.3207 | 173,146.2088 | -2.46% | -4.96 pp | 27.5915 ± 0.6160 |
+| `V2_a1.5` | CatBoost | 111.4900 ± 4.4487 | 263.5530 | 0.0455 | -79.3811 | 42.9446 | 8.0340 | 172,053.7769 | -2.99% | -6.97 pp | 29.3588 ± 0.8921 |
+| `V2_a1.5` | LightGBM | 110.6429 ± 3.8253 | 264.5462 | 0.0384 | -81.8455 | 43.3620 | 9.7798 | 173,595.1054 | -2.25% | -6.23 pp | 27.8815 ± 0.4042 |
+| `V2_a1.5` | Bi-LSTM | 110.5233 ± 3.5296 | 264.3598 | 0.0394 | -80.9049 | 44.6479 | 9.9576 | 172,840.9351 | -3.23% | -9.08 pp | 27.8528 ± 1.0445 |
+| `V2_a1.5` | ST-GNN | 111.4314 ± 2.8104 | 263.1183 | 0.0480 | -79.2067 | 46.5958 | 9.8827 | 170,964.4416 | -3.86% | -7.05 pp | 29.4896 ± 0.5340 |
+| `V2_a1.5` | PatchTST | 111.4159 ± 4.5482 | 266.2066 | 0.0260 | -86.8819 | 59.0098 | 12.2211 | 175,544.2304 | -2.97% | -10.42 pp | 28.0421 ± 1.2463 |
+| `V2_a1.5` | TFT | 111.7407 ± 2.6686 | 264.3967 | 0.0389 | -81.9617 | 49.3284 | 9.9699 | 172,895.9610 | -2.60% | -4.74 pp | 29.3468 ± 0.4844 |
+| `A2.0_a2.0` | XGBoost | 110.8348 ± 3.8547 | 263.8994 | 0.0430 | -80.5441 | 43.8956 | 10.4224 | 172,599.9831 | -2.77% | -5.87 pp | 28.4385 ± 0.7032 |
+| `A2.0_a2.0` | CatBoost | 111.9703 ± 3.9836 | 262.7049 | 0.0517 | -77.0639 | 41.9183 | 7.5304 | 170,702.0780 | -3.75% | -7.99 pp | 30.5879 ± 0.6208 |
+| `A2.0_a2.0` | LightGBM | 111.0152 ± 3.5196 | 263.8583 | 0.0434 | -80.0172 | 42.5084 | 8.7638 | 172,524.8732 | -2.85% | -7.09 pp | 28.8238 ± 0.7084 |
+| `A2.0_a2.0` | Bi-LSTM | 110.8490 ± 3.8784 | 263.8452 | 0.0430 | -79.8505 | 45.8482 | 11.2618 | 172,059.3212 | -3.67% | -7.88 pp | 28.6484 ± 1.4842 |
+| `A2.0_a2.0` | ST-GNN | 111.8639 ± 2.7180 | 262.5467 | 0.0522 | -77.0006 | 44.9492 | 9.0198 | 169,921.6453 | -4.45% | -8.70 pp | 30.5143 ± 0.7392 |
+| `A2.0_a2.0` | PatchTST | 111.2700 ± 3.5779 | 265.8473 | 0.0286 | -85.8543 | 57.8114 | 13.4967 | 175,058.3775 | -3.24% | -11.62 pp | 27.9683 ± 1.0752 |
+| `A2.0_a2.0` | TFT | 111.8743 ± 3.0493 | 263.2379 | 0.0474 | -77.7564 | 44.1636 | 8.4058 | 170,913.5492 | -3.72% | -9.90 pp | 30.3402 ± 1.1456 |
+| `V3_a2.5` | XGBoost | 111.2395 ± 3.7487 | 263.3469 | 0.0470 | -78.6893 | 42.6139 | 10.2240 | 171,663.2682 | -3.29% | -7.15 pp | 29.4090 ± 0.5988 |
+| `V3_a2.5` | CatBoost | 112.6077 ± 4.3473 | 262.1459 | 0.0557 | -74.9238 | 40.7306 | 6.7012 | 169,712.7404 | -4.31% | -9.18 pp | 31.8392 ± 1.0076 |
+| `V3_a2.5` | LightGBM | 111.3494 ± 3.9166 | 263.5206 | 0.0458 | -78.6461 | 41.7069 | 8.0528 | 171,952.3172 | -3.18% | -7.89 pp | 29.5698 ± 0.9590 |
+| `V3_a2.5` | Bi-LSTM | 111.0870 ± 3.5190 | 263.2368 | 0.0476 | -78.5135 | 43.9116 | 9.5356 | 171,166.8528 | -4.17% | -9.82 pp | 29.2714 ± 1.1723 |
+| `V3_a2.5` | ST-GNN | 112.3245 ± 2.5749 | 261.8532 | 0.0571 | -74.0223 | 42.7778 | 7.8423 | 168,766.8408 | -5.10% | -10.87 pp | 31.6735 ± 0.2209 |
+| `V3_a2.5` | PatchTST | 111.2612 ± 3.6901 | 265.1009 | 0.0340 | -83.7611 | 56.0459 | 14.2549 | 173,748.8137 | -3.96% | -13.38 pp | 28.3804 ± 0.6899 |
+| `V3_a2.5` | TFT | 112.4589 ± 2.7787 | 262.4166 | 0.0532 | -75.9430 | 43.2325 | 7.0944 | 169,873.5638 | -4.30% | -10.84 pp | 31.7174 ± 0.8920 |
+
+- **Nhận định M6 (3 Seeds):**
+  - Khi vá triệt để `eval_metric` cho `CatBoost Expectile` và `'metric': 'None'` cho `LightGBM` custom loss, cả `7/7` mô hình giảm đều đặn `AsymCost` và `Underprediction_pct` khi tăng $\alpha$ từ `0.0 -> 2.5`.
+  - Tại **`V3_a2.5`**, **`ST-GNN`** đạt `AsymCost` thấp nhất **`168,766.84`** (`-5.10%` vs `V0c`, **`R2_All = 0.0571`**), theo sát bởi **`CatBoost`** (`169,712.74`, **`Under_pct = 40.73%`** ở `CatBoost`, giảm `-9.18 pp`) và **`TFT`** (`169,873.56`). Ở mức cân bằng `V1_a1.0`, `LE_168h MAE` nằm trong khoảng `26.35h - 28.39h`.
+
+---
+
+### M7: Gom cụm Hành trình & Khoảng Sai số Thích ứng (`DS317_Thuc_Nghiem_M7_Gom_Cum_Khoang_Sai_So_3Seeds.ipynb`)
+
+- **Thành viên phụ trách:** Lê Sỹ Liêm *(Export: `CPU10`, `GPU03`)*
+- **Cấu hình:** So sánh hiệu chuẩn Conformal toàn cục (`M7_Global`) và hiệu chuẩn thích ứng theo `8` cụm (`4` chặng cự ly `Stage_0..3` × `2` nhóm `Is_Tanker = 0/1`) trên tập `Val_Cal` tách rời (10% chuyến mới nhất), giữ nguyên dự báo điểm của Baseline.
+
+#### Bảng 2.7a: So sánh `M7_Adaptive` vs `M7_Global` trên toàn bộ 7 mô hình (Trung bình 3 Seed × 3 Fold)
+
+| Mô hình | Global PICP `All` (%) | Adaptive PICP `All` (%) | $\Delta\text{PICP}$ | Global MPIW (h) | Adaptive MPIW (h) | $\Delta\text{MPIW}$ | Global `LE_168` PICP (%) | Adaptive `LE_168` PICP (%) | Adaptive `LE_168` MPIW (h) | Global `GT_168` PICP (%) | Adaptive `GT_168` PICP (%) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **CatBoost** | 92.5766 | 91.3480 | -1.23 pp | 1,028.8377 | 948.3660 | -80.47 (-7.82%) | 94.5817 | 93.4920 | 925.0116 | 84.9791 | 83.2871 |
+| **XGBoost** | 92.4572 | 91.4182 | -1.04 pp | 1,029.9297 | 950.2568 | -79.67 (-7.74%) | 94.4955 | 93.5890 | 926.4552 | 84.7259 | 83.2536 |
+| **Bi-LSTM** | 92.4000 | 90.9011 | -1.50 pp | 1,037.8891 | 951.0994 | -86.79 (-8.36%) | 94.3568 | 92.9731 | 927.4108 | 84.9904 | 83.1116 |
+| **ST-GNN** | 92.2485 | 91.1549 | -1.09 pp | 1,039.3893 | 952.3568 | -87.03 (-8.37%) | 94.2047 | 93.3321 | 928.8131 | 84.8553 | 82.9898 |
+| **LightGBM** | 92.5496 | 91.5706 | -0.98 pp | 1,030.7813 | 953.1777 | -77.60 (-7.53%) | 94.5549 | 93.6651 | 928.9844 | 84.9380 | 83.6928 |
+| **PatchTST** | 92.3794 | 91.5234 | -0.86 pp | 1,038.3948 | 954.3317 | -84.06 (-8.10%) | 94.2699 | 93.5101 | 929.9995 | 85.2147 | 84.0690 |
+| **TFT** | 92.4075 | 91.3939 | -1.01 pp | 1,041.5795 | 956.2569 | -85.32 (-8.19%) | 94.1387 | 93.3719 | 932.0229 | 85.8336 | 83.9549 |
+
+#### Bảng 2.7b: Phân rã `M7_Adaptive` theo 4 chặng cự ly (`m7_v2_clusters_mean_std.csv`, khoảng Min–Max qua 7 mô hình)
+
+| Chặng cự ly | `N` TB/Fold | `All` PICP (%) | `All` MPIW (h) | `LE_168h` PICP (%) | `LE_168h` MPIW (h) | `GT_168h` PICP (%) | `GT_168h` MPIW (h) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `Stage_0_LE_25NM` | 474,853.9 | 91.03 - 91.68 | 772.03 - 774.73 | 93.24 - 93.98 | 772.62 - 775.35 | 72.36 - 72.51 | 767.60 - 770.06 |
+| `Stage_1_25_75NM` | 691,600.0 | 90.52 - 91.27 | 732.97 - 736.40 | 93.09 - 93.98 | 732.52 - 735.96 | 75.02 - 75.23 | 736.80 - 740.25 |
+| `Stage_2_75_250NM` | 1,086,747.8 | 91.04 - 91.48 | 851.51 - 855.98 | 92.88 - 93.43 | 850.07 - 854.65 | 80.82 - 80.98 | 859.65 - 863.74 |
+| `Stage_3_GT_250NM` | 1,241,297.3 | 90.58 - 92.12 | 1220.07 - 1241.88 | 92.28 - 94.05 | 1226.23 - 1248.79 | 86.87 - 88.87 | 1207.21 - 1227.73 |
+
+- **Nhận định M7 (3 Seeds):**
+  - **`M7_Adaptive` đạt chuẩn bao phủ > 90% đồng thời thu hẹp mạnh dải tin cậy:** Trên cả 7 mô hình, `PICP_90` toàn cục đạt **`90.90% - 91.57%`** (`LE_168h` đạt **`92.97% - 93.67%`**), trong khi **`MPIW` giảm `77.60h` đến `87.03h`** (`7.53% - 8.37%`, từ `1,028.8h - 1,041.6h` xuống **`948.37h - 956.26h`**).
+  - **Khác biệt Tàu dầu (`Is_Tanker=1`) vs Tàu hàng (`Is_Tanker=0`):** Gần bờ (`Stage_0 <= 25 NM`: `815.31h` vs `752.34h`; `Stage_1 25-75 NM`: `970.44h` vs `636.13h`), tàu dầu cần biên rộng hơn; ngược lại ngoài khơi (`Stage_3 > 250 NM`), tàu hàng rộng hơn (`1297.59h` vs `1118.10h`).
+
+---
+
+### M8: Làm giàu Cụm K-means/GMM/iForest & Chuỗi Quá khứ (`DS317_Thuc_Nghiem_M8_..._3Seeds.ipynb` & `ds317-chung-minh-lam-giau-3seeds.ipynb`)
+
+- **Phân hệ & Export:** Thực nghiệm `M8` tách lẻ 3-seed (`m8_v2_master_summary_mean_std.csv`) và đối chứng `Lam_Giau_3Seeds` kèm kiểm định Wilcoxon ghép cặp theo chuyến (`enrichment_vs_baseline_3seed_delta.csv`); Export `CPU06`–`CPU09`, `GPU04`, `GPU07`.
+- **4 biến thể làm giàu (so với `EXP0_BASELINE` 20 feats):** `EXP1_TH2a_C8` (36 feats: K-means k=4 + GMM căn chỉnh Hungarian + iForest + lệch nội cụm), `EXP2_TH2b_C10` (25 feats: +5 biến chuỗi quá khứ `trip_id`), `EXP3_TH2_Full` (50 feats: `C8 + C10 + Soft Ridge MoE OOF`), `EXP4_CleanTrain` (50 feats + lọc `(sog > 25.0) | (draft <= 0.5)` chỉ trên `df_fit`).
+
+#### Bảng 2.8: Kết quả 3-Seed Ablation Study M8 & Kiểm định Wilcoxon (`All` & `LE_168h`)
+
+| Biến thể (Feats) | Mô hình | MAE `All` (h) | $\Delta\text{MAE}$ (Common/Paired) | RMSE `All` (h) | $R^2$ `All` | AsymCost (w=2.5) | `LE_168h` MAE (h) | $\Delta\text{LE}_{168}$ MAE | Wins (Seed / 9 Fold×Seed) | Median $p_{\text{Holm}}$ (`All`) | Sig $p<0.05$ (`All`) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `EXP1_TH2a_C8` (36) | XGBoost | 109.4218 ± 3.2821 | 0.2814 ± 0.1721 | 267.1160 | 0.0195 | 177,549.3493 | 24.1937 ± 0.2277 | -0.0350 ± 0.1383 | 0/3 (2/9) | 0.0007 | 6/9 |
+| `EXP1_TH2a_C8` (36) | CatBoost | 109.3359 ± 3.7747 | 0.1565 ± 0.3302 | 266.5680 | 0.0235 | 176,846.0152 | 24.3975 ± 0.2541 | -0.0348 ± 0.0912 | 1/3 (4/9) | 0.0003 | 6/9 |
+| `EXP1_TH2a_C8` (36) | LightGBM | 109.3367 ± 3.6345 | 0.0588 ± 0.2120 | 267.2048 | 0.0190 | 177,644.3268 | 24.2302 ± 0.2224 | -0.0790 ± 0.0494 | 2/3 (4/9) | 0.0002 | 5/9 |
+| `EXP1_TH2a_C8` (36) | Bi-LSTM | 109.8096 ± 3.6733 | -0.4360 ± 0.4888 | 268.5140 | 0.0094 | 179,514.7027 | 23.8319 ± 0.4532 | -0.4355 ± 0.1493 | 2/3 (5/9) | 0.2446 | 4/9 |
+| `EXP1_TH2a_C8` (36) | ST-GNN | 110.7268 ± 2.9888 | 0.3479 ± 0.0700 | 268.1485 | 0.0114 | 178,645.7157 | 25.0108 ± 0.2988 | 0.1836 ± 0.5807 | 0/3 (3/9) | 0.0009 | 5/9 |
+| `EXP1_TH2a_C8` (36) | PatchTST | 110.6453 ± 3.4204 | -0.1703 ± 0.8900 | 269.3990 | 0.0023 | 180,801.8784 | 24.2151 ± 0.9451 | -0.3734 ± 0.4742 | 2/3 (7/9) | 1.14e-06 | 7/9 |
+| `EXP1_TH2a_C8` (36) | TFT | 111.1638 ± 3.0860 | 0.3308 ± 1.2834 | 270.0859 | -0.0030 | 181,720.6227 | 24.1233 ± 0.9089 | -0.2874 ± 0.5790 | 2/3 (3/9) | 0.0132 | 5/9 |
+| `EXP2_TH2b_C10` (25) | XGBoost | 107.2673 ± 3.4929 | -1.8731 ± 0.4148 | 263.6072 | 0.0450 | 172,862.9316 | 23.3905 ± 0.3098 | -0.8382 ± 0.0628 | 3/3 (9/9) | 3.12e-38 | 9/9 |
+| `EXP2_TH2b_C10` (25) | CatBoost | 107.2588 ± 3.7419 | -1.9143 ± 0.1919 | 263.1112 | 0.0485 | 172,242.7435 | 23.6274 ± 0.2299 | -0.8163 ± 0.2454 | 3/3 (9/9) | 1.15e-49 | 9/9 |
+| `EXP2_TH2b_C10` (25) | LightGBM | 107.5699 ± 3.6169 | -1.7087 ± 0.3102 | 264.1399 | 0.0412 | 173,559.1538 | 23.5468 ± 0.3726 | -0.7625 ± 0.1220 | 3/3 (9/9) | 5.28e-56 | 9/9 |
+| `EXP2_TH2b_C10` (25) | Bi-LSTM | 108.1576 ± 3.6389 | -2.0880 ± 0.9780 | 265.1406 | 0.0335 | 174,889.5720 | 23.7228 ± 0.6036 | -0.5446 ± 0.3426 | 3/3 (9/9) | 1.55e-25 | 7/9 |
+| `EXP2_TH2b_C10` (25) | ST-GNN | 108.7160 ± 2.9755 | -1.6630 ± 0.2425 | 264.3801 | 0.0392 | 173,566.4749 | 24.6085 ± 0.2241 | -0.2187 ± 0.6390 | 3/3 (9/9) | 5.05e-15 | 9/9 |
+| `EXP2_TH2b_C10` (25) | PatchTST | 109.8574 ± 3.6855 | -0.9583 ± 0.4265 | 267.9074 | 0.0136 | 178,824.6220 | 23.9869 ± 0.8542 | -0.6015 ± 0.4558 | 3/3 (8/9) | 2.74e-12 | 9/9 |
+| `EXP2_TH2b_C10` (25) | TFT | 109.5712 ± 3.0647 | -1.2619 ± 0.8420 | 267.6761 | 0.0150 | 178,472.7030 | 23.8012 ± 1.2751 | -0.6094 ± 0.7163 | 3/3 (9/9) | 1.13e-19 | 8/9 |
+| `EXP3_TH2_Full` (50) | XGBoost | 107.4000 ± 3.4052 | -1.7405 ± 0.3323 | 263.9888 | 0.0422 | 173,389.6178 | 23.4502 ± 0.2979 | -0.7785 ± 0.1190 | 3/3 (9/9) | 5.50e-37 | 9/9 |
+| `EXP3_TH2_Full` (50) | CatBoost | 107.5443 ± 3.6677 | -1.6351 ± 0.6948 | 263.5014 | 0.0457 | 172,783.7596 | 23.7245 ± 0.3871 | -0.7078 ± 0.1565 | 3/3 (8/9) | 6.56e-42 | 9/9 |
+| `EXP3_TH2_Full` (50) | LightGBM | 107.5790 ± 3.4093 | -1.6997 ± 0.4417 | 264.2056 | 0.0407 | 173,644.0938 | 23.5785 ± 0.3439 | -0.7308 ± 0.0890 | 3/3 (9/9) | 1.51e-39 | 9/9 |
+| `EXP3_TH2_Full` (50) | Bi-LSTM | 108.1918 ± 3.4523 | -2.0538 ± 0.7698 | 265.3282 | 0.0321 | 175,133.6124 | 23.5435 ± 0.3591 | -0.7239 ± 0.0794 | 3/3 (9/9) | 2.36e-12 | 8/9 |
+| `EXP3_TH2_Full` (50) | ST-GNN | 108.6196 ± 3.2863 | -1.7593 ± 0.2314 | 264.6505 | 0.0372 | 174,119.7854 | 24.3553 ± 0.7021 | -0.4719 ± 0.6640 | 3/3 (9/9) | 7.03e-07 | 8/9 |
+| `EXP3_TH2_Full` (50) | PatchTST | 109.1666 ± 3.1003 | -1.6490 ± 0.9648 | 267.4353 | 0.0168 | 178,196.0740 | 23.4451 ± 0.6373 | -1.1433 ± 0.2186 | 3/3 (9/9) | 1.63e-20 | 8/9 |
+| `EXP3_TH2_Full` (50) | TFT | 109.6357 ± 3.5109 | -1.1973 ± 0.6082 | 267.4933 | 0.0166 | 178,231.9507 | 23.8543 ± 0.5700 | -0.5564 ± 0.0532 | 3/3 (8/9) | 2.98e-24 | 9/9 |
+| `EXP4_CleanTrain` (50) | XGBoost | 107.4294 ± 3.5082 | -1.7110 ± 0.4386 | 263.9468 | 0.0425 | 173,328.8620 | 23.4691 ± 0.3236 | -0.7596 ± 0.0937 | 3/3 (9/9) | 5.53e-39 | 9/9 |
+| `EXP4_CleanTrain` (50) | CatBoost | 107.3922 ± 3.6402 | -1.7872 ± 0.4101 | 263.4424 | 0.0462 | 172,749.9375 | 23.6135 ± 0.3773 | -0.8188 ± 0.1568 | 3/3 (9/9) | 7.62e-37 | 9/9 |
+| `EXP4_CleanTrain` (50) | LightGBM | 107.6859 ± 3.5249 | -1.5927 ± 0.2412 | 264.4191 | 0.0391 | 173,915.9590 | 23.6555 ± 0.3144 | -0.6539 ± 0.0616 | 3/3 (9/9) | 5.92e-42 | 9/9 |
+| `EXP4_CleanTrain` (50) | Bi-LSTM | 108.5967 ± 3.4108 | -1.6489 ± 0.5103 | 265.8538 | 0.0288 | 175,825.7867 | 23.7978 ± 0.3561 | -0.4696 ± 0.2083 | 3/3 (9/9) | 4.54e-18 | 8/9 |
+| `EXP4_CleanTrain` (50) | ST-GNN | 109.3300 ± 3.4978 | -1.0490 ± 0.5008 | 265.1082 | 0.0341 | 174,847.0231 | 25.1955 ± 0.3074 | 0.3682 ± 0.5383 | 3/3 (7/9) | 0.0030 | 6/9 |
+| `EXP4_CleanTrain` (50) | PatchTST | 109.4297 ± 3.8149 | -1.3859 ± 0.2232 | 267.3896 | 0.0173 | 178,135.1974 | 24.0167 ± 0.4520 | -0.5717 ± 0.0750 | 3/3 (8/9) | 2.38e-05 | 6/9 |
+| `EXP4_CleanTrain` (50) | TFT | 109.1969 ± 3.6924 | -1.6361 ± 0.4314 | 266.6156 | 0.0228 | 176,916.7544 | 23.8550 ± 0.5318 | -0.5556 ± 0.1839 | 3/3 (9/9) | 1.08e-29 | 9/9 |
+
+- **Nhận định M8 (3 Seeds):**
+  - **Chuỗi quá khứ `C10` (`EXP2_TH2b_C10`, 25 feats) tạo cải thiện mạnh nhất và nhất quán nhất:** Thắng **`3/3` seeds trên cả 7/7 mô hình** (`9/9` lượt Fold×Seed ở 6/7 mô hình, trừ `PatchTST` `8/9`), `Median p_Holm` đạt tới `5.28e-56` (`LightGBM`) và `1.15e-49` (`CatBoost`). Cụ thể **`CatBoost`** đạt **`107.2588 ± 3.7419h`** (`-1.9143h` vs `EXP0`, `AsymCost = 172,242.74`), **`XGBoost`** đạt `107.2673h` và **`LE_168h MAE` tốt nhất M8 = `23.3905 ± 0.3098h`** (`-0.8382h`, thắng `9/9`), `LightGBM` `107.5699h`, `Bi-LSTM` `108.1576h` (`-2.0880h`), `ST-GNN` `108.7160h` (`-1.6630h`).
+  - **Cụm tĩnh `C8` đứng riêng (`EXP1_TH2a_C8`, 36 feats) ít hữu ích trên GBDT:** Chỉ giảm nhẹ ở `Bi-LSTM` (`-0.4360h`) và `PatchTST` (`-0.1703h`), tăng sai số nhẹ ở `CatBoost` (`+0.1565h`), `XGBoost` (`+0.2814h`), `ST-GNN` (`+0.3479h`), khẳng định phán quyết *Conditionally Useful* (chỉ giữ nhánh gọn `C10` cho mô hình chuỗi).
+  - **`EXP3_TH2_Full` & `EXP4_CleanTrain` (50 feats):** Giúp `TFT` (`109.6357h`, `9/9` Sig) và `PatchTST` (`109.1666h`) cải thiện thêm so với `EXP1`; đồng thời `EXP4_CleanTrain` giúp `CatBoost` thu hẹp `MPIW` về **`1,010.28h`** (`-18.26h` vs `EXP0`).
+
+---
+
+### 2.9. Thực nghiệm Kết hợp Tích lũy Đa Module (`C0` → `C3`, `ds317-ket-hop-cac-module-3seeds.ipynb`)
+
+- **Thành viên phụ trách & Export:** Võ Đình Kiên (`CPU03`–`CPU05`, `GPU02`), Đỗ Văn Lộc (`GPU03`)
+- **Lộ trình tích lũy (`4` cấu hình × `7` mô hình × `3` Seeds × `3` Folds = `252` lượt):** `C0_Baseline` (20 feats) → `C1_M1_M2_M3_M7` (40 feats: `M1_a + M2_V4 + M3_G1_G3_G4_G5 + M7_Adaptive`) → `C2_Plus_M4_M8` (57 feats: `+ M4_RTMA + M8_C10 + M8_MoE`) → `C3_Full_Log1p` (57 feats + mục tiêu `log1p(Target_Hours)`).
+
+#### Bảng 2.9a: Kết quả Kết hợp Tích lũy 3-Seed (`combined_3seed_mean_std.csv`) & Kiểm định Wilcoxon `Common_Rows`
+
+| Cấu hình (Feats) | Mô hình | MAE `All` (h) | $\Delta\text{MAE}$ Common | RMSE `All` (h) | $R^2$ `All` | AsymCost (w=2.5) | PICP `All` (%) | MPIW `All` (h) | `LE_168h` MAE (h) | $\Delta\text{LE}_{168}$ Common | `LE_168h` $R^2$ | Sig `LE168` (`p<0.05`) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| Fold 1 (Q2) | LightGBM | 112.1439 | 112.4247 | +0.2808 (+0.25%) | 273.2702 | +0.4268 | 185,751.39 | +0.39% | 75.5682 | 25.8551 | **92.3902** | 12.17 |
-| Fold 1 (Q2) | **XGBoost** | 110.8749 | **110.8444** | -0.0305 (-0.03%) | 271.8386 | +0.0079 | 183,558.38 | +0.01% | **75.7388** | 24.9591 | 92.3886 | 9.41 |
-| Fold 1 (Q2) | CatBoost | 112.9242 | 112.6010 | -0.3232 (-0.29%) | 272.7404 | -0.2760 | 184,948.19 | -0.22% | 75.1161 | 26.0418 | 92.1506 | **4.63** |
-| Fold 1 (Q2) | Bi-LSTM | 112.2437 | 112.8482 | +0.6045 (+0.54%) | 270.8648 | -2.7866 | 181,915.33 | -2.14% | 72.6495 | 27.0470 | 89.1217 | 78.07 |
-| Fold 1 (Q2) | PatchTST | 115.9296 | 114.7101 | -1.2194 (-1.05%) | 277.6500 | -3.8017 | 192,215.33 | -2.70% | 73.1147 | 24.4621 | 89.8127 | 39.57 |
-| Fold 1 (Q2) | TFT | 113.2143 | 110.8556 | **-2.3587 (-2.08%)** | 271.4162 | -3.8153 | 183,314.78 | -2.74% | 75.1425 | **24.0019** | 92.2934 | 44.16 |
-| Fold 1 (Q2) | ST-GNN | 112.7603 | 111.1205 | -1.6398 (-1.45%) | **268.6337** | **-4.2749** | **178,814.66** | **-3.46%** | 73.9814 | 26.0140 | 90.9696 | 57.46 |
-| **Fold 2 (Q3)** | LightGBM | 125.5176 | 124.6661 | -0.8515 (-0.68%) | 290.2930 | -0.5072 | 209,517.33 | -0.18% | 90.8163 | 24.4554 | 92.3607 | 70.95 |
-| **Fold 2 (Q3)** | XGBoost | 125.2989 | 124.8073 | -0.4916 (-0.39%) | 290.1866 | -0.1564 | 209,200.88 | -0.01% | 91.3588 | 24.7825 | 92.9283 | 24.33 |
-| **Fold 2 (Q3)** | CatBoost | 123.5935 | 125.0068 | +1.4132 (+1.14%) | 288.9891 | +2.1568 | 207,616.96 | +1.67% | 91.2584 | 24.6207 | 92.9871 | **11.31** |
-| **Fold 2 (Q3)** | Bi-LSTM | 123.6254 | 126.0186 | +2.3932 (+1.94%) | 292.7823 | +4.4442 | 212,765.43 | +3.22% | 90.2549 | 24.6915 | 91.9590 | 85.09 |
-| **Fold 2 (Q3)** | PatchTST | 124.3552 | 125.6773 | +1.3221 (+1.06%) | 293.7748 | +4.3772 | 214,859.84 | +3.19% | 91.0423 | **23.2982** | 92.5363 | 73.18 |
-| **Fold 2 (Q3)** | **TFT** | 126.3907 | **115.5071** | **-10.8837 (-8.61%)** | **273.0039** | **-20.0307** | **183,459.19** | **-14.17%** | **91.5954** | 25.5410 | **94.3832** | 90.81 |
-| **Fold 2 (Q3)** | ST-GNN | 123.7537 | 123.3713 | -0.3824 (-0.31%) | 287.4711 | -1.1514 | 205,282.52 | -0.89% | 90.6336 | 24.3149 | 92.1271 | 40.53 |
-| Fold 3 (Q4) | LightGBM | 104.1662 | 104.3500 | +0.1838 (+0.18%) | 258.1719 | +0.4382 | 165,959.44 | +0.32% | 92.7108 | 23.3221 | 94.6784 | 114.17 |
-| Fold 3 (Q4) | XGBoost | 103.5537 | 104.8111 | +1.2574 (+1.21%) | 259.3590 | +2.1076 | 167,538.88 | +1.63% | 93.2150 | **23.2539** | 95.1540 | **29.37** |
-| Fold 3 (Q4) | **CatBoost** | 104.7367 | **103.6572** | **-1.0795 (-1.03%)** | **256.7611** | **-1.6479** | **164,151.53** | **-1.28%** | 93.4322 | 23.2603 | 95.5888 | 34.43 |
-| Fold 3 (Q4) | Bi-LSTM | 103.4767 | 105.4969 | +2.0201 (+1.95%) | 259.5464 | +2.5926 | 167,344.42 | +1.91% | 92.1410 | 23.6189 | 93.5931 | 118.99 |
-| Fold 3 (Q4) | PatchTST | 104.2756 | 106.0678 | +1.7923 (+1.72%) | 259.6775 | +1.8098 | 167,781.80 | +1.33% | 91.8676 | 24.2948 | 93.4552 | 111.14 |
-| Fold 3 (Q4) | TFT | 103.8165 | 106.1774 | +2.3608 (+2.27%) | 260.7423 | +5.2054 | 169,131.51 | +4.14% | **95.0124** | 23.9145 | **97.1863** | 122.96 |
-| Fold 3 (Q4) | ST-GNN | 104.2034 | 105.2941 | +1.0906 (+1.05%) | 258.2828 | +3.3342 | 165,804.77 | +2.60% | 93.6495 | 24.2695 | 95.7255 | 102.31 |
+| `C0_Baseline` (20) | XGBoost | 109.1404 ± 3.1548 | 0.0000 | 266.5306 | 0.0239 | 176,706.7003 | 92.4572 | 1,029.9297 | 24.2287 ± 0.3602 | 0.0000 | 0.0324 | - |
+| `C0_Baseline` (20) | CatBoost | 109.2108 ± 3.7896 | 0.0000 | 266.0463 | 0.0275 | 176,153.8986 | 92.5432 | 1,028.8282 | 24.4361 ± 0.2830 | 0.0000 | 0.0576 | - |
+| `C0_Baseline` (20) | LightGBM | 109.2787 ± 3.4220 | 0.0000 | 266.9728 | 0.0207 | 177,316.0832 | 92.5492 | 1,030.7819 | 24.3099 ± 0.2588 | 0.0000 | 0.0209 | - |
+| `C0_Baseline` (20) | Bi-LSTM | 110.2456 ± 3.6418 | 0.0000 | 268.9209 | 0.0062 | 179,909.6866 | 92.4000 | 1,037.8891 | 24.2674 ± 0.3701 | 0.0000 | -0.0294 | - |
+| `C0_Baseline` (20) | ST-GNN | 110.3789 ± 3.0587 | 0.0000 | 267.5510 | 0.0159 | 177,957.5353 | 92.2485 | 1,039.3893 | 24.8272 ± 0.7269 | 0.0000 | -0.0133 | - |
+| `C0_Baseline` (20) | PatchTST | 110.8157 ± 3.7863 | 0.0000 | 269.7528 | -0.0002 | 181,190.5197 | 92.3794 | 1,038.3948 | 24.5884 ± 0.5270 | 0.0000 | -0.0506 | - |
+| `C0_Baseline` (20) | TFT | 110.8330 ± 3.7653 | 0.0000 | 269.3919 | 0.0025 | 180,762.7409 | 92.4075 | 1,041.5795 | 24.4106 ± 0.5648 | 0.0000 | 0.0043 | - |
+| `C1_M1_M2_M3_M7` (40) | XGBoost | 106.5830 ± 3.4818 | -2.5444 ± 0.3536 | 262.3247 | 0.0538 | 171,181.4376 | 91.2758 | 937.3953 | 23.2249 ± 0.1799 | -0.9983 ± 0.1962 | 0.1144 | 8/9 (3.36e-21) |
+| `C1_M1_M2_M3_M7` (40) | CatBoost | 106.5145 ± 3.2510 | -2.6838 ± 0.5972 | 261.5543 | 0.0595 | 170,225.2636 | 91.4216 | 936.1874 | 23.5362 ± 0.2319 | -0.8962 ± 0.2700 | 0.1273 | 9/9 (5.49e-18) |
+| `C1_M1_M2_M3_M7` (40) | LightGBM | 106.6585 ± 3.7929 | -2.6077 ± 0.4288 | 262.2939 | 0.0542 | 171,080.2144 | 91.4832 | 935.3589 | 23.4717 ± 0.1171 | -0.8328 ± 0.1960 | 0.0853 | 9/9 (1.35e-21) |
+| `C1_M1_M2_M3_M7` (40) | Bi-LSTM | 107.9106 ± 3.2327 | -2.3254 ± 1.1170 | 264.9844 | 0.0345 | 174,567.0564 | 91.0493 | 944.9716 | 23.6653 ± 0.6179 | -0.6034 ± 0.2818 | -0.0193 | 8/9 (3.69e-16) |
+| `C1_M1_M2_M3_M7` (40) | ST-GNN | 108.0604 ± 4.1062 | -2.3098 ± 1.0202 | 263.8045 | 0.0432 | 173,010.2342 | 91.2347 | 945.8540 | 24.3533 ± 0.5600 | -0.4778 ± 0.9822 | 0.0132 | 8/9 (9.72e-05) |
+| `C1_M1_M2_M3_M7` (40) | PatchTST | 109.7902 ± 3.9547 | -1.0173 ± 0.1827 | 267.5835 | 0.0159 | 178,396.8648 | 90.8959 | 946.6969 | 24.2424 ± 0.8004 | -0.3506 ± 0.8353 | -0.0044 | 9/9 (1.36e-20) |
+| `C1_M1_M2_M3_M7` (40) | TFT | 109.2745 ± 3.8266 | -1.5480 ± 0.1899 | 267.2946 | 0.0180 | 177,922.6598 | 91.3278 | 946.7274 | 23.7411 ± 0.5781 | -0.6727 ± 0.1772 | 0.0195 | 9/9 (5.29e-18) |
+| `C2_Plus_M4_M8` (57) | XGBoost | 106.4498 ± 3.6860 | -2.6776 ± 0.6969 | 262.3808 | 0.0536 | 171,357.3273 | 90.9662 | 937.4167 | 22.9222 ± 0.4065 | -1.3010 ± 0.1816 | 0.1413 | 8/9 (4.71e-25) |
+| `C2_Plus_M4_M8` (57) | CatBoost | 106.1229 ± 4.2787 | -3.0754 ± 0.8662 | 261.2125 | 0.0619 | 169,832.4029 | 91.1652 | 930.9110 | 23.2108 ± 0.6174 | -1.2216 ± 0.3439 | 0.1473 | 8/9 (8.34e-12) |
+| `C2_Plus_M4_M8` (57) | LightGBM | 106.4535 ± 3.8922 | -2.8127 ± 0.6024 | 262.1837 | 0.0549 | 171,022.6641 | 91.1383 | 933.4530 | 23.1952 ± 0.2954 | -1.1093 ± 0.1525 | 0.1054 | 8/9 (7.85e-17) |
+| `C2_Plus_M4_M8` (57) | Bi-LSTM | 107.5807 ± 4.6010 | -2.6553 ± 1.4492 | 263.4383 | 0.0462 | 172,802.7157 | 90.8109 | 932.9840 | 23.4652 ± 0.8251 | -0.8036 ± 0.8102 | 0.0477 | 8/9 (5.01e-09) |
+| `C2_Plus_M4_M8` (57) | ST-GNN | 106.6970 ± 4.5292 | -3.6731 ± 1.4382 | 261.1267 | 0.0619 | 169,633.2588 | 90.9720 | 927.5757 | 23.9216 ± 0.3543 | -0.9095 ± 1.0404 | 0.0677 | 7/9 (4.44e-15) |
+| `C2_Plus_M4_M8` (57) | PatchTST | 108.6894 ± 3.8019 | -2.1180 ± 1.7089 | 265.4618 | 0.0312 | 175,608.3403 | 90.3024 | 941.5208 | 23.4597 ± 0.9661 | -1.1334 ± 0.4364 | 0.0515 | 8/9 (3.54e-16) |
+| `C2_Plus_M4_M8` (57) | TFT | 109.1448 ± 2.9415 | -1.6776 ± 0.8815 | 265.0529 | 0.0341 | 174,746.9509 | 90.5317 | 946.5493 | 24.5822 ± 0.5127 | 0.1683 ± 0.0572 | -0.0655 | 7/9 (3.10e-14) |
+| `C3_Full_Log1p` (57) | XGBoost | 106.8563 ± 3.8754 | -2.2711 ± 0.8074 | 266.2339 | 0.0255 | 176,863.3372 | 91.0952 | 940.2326 | 20.8892 ± 0.3608 | -3.3340 ± 0.1341 | 0.2237 | 9/9 (2.63e-93) |
+| `C3_Full_Log1p` (57) | CatBoost | 106.5016 ± 3.8615 | -2.6967 ± 0.3607 | 265.4862 | 0.0309 | 175,896.4041 | 90.7417 | 936.8298 | 20.9493 ± 0.3003 | -3.4831 ± 0.0570 | 0.2286 | 9/9 (1.00e-102) |
+| `C3_Full_Log1p` (57) | LightGBM | 106.7820 ± 3.8579 | -2.4842 ± 0.5148 | 266.0517 | 0.0270 | 176,617.2951 | 90.9786 | 941.8620 | 21.0606 ± 0.2414 | -3.2439 ± 0.0382 | 0.2069 | 9/9 (6.74e-102) |
+| `C3_Full_Log1p` (57) | Bi-LSTM | 107.2689 ± 4.0556 | -2.9671 ± 0.9064 | 263.9576 | 0.0425 | 173,764.9390 | 90.9427 | 929.1221 | 22.0416 ± 0.2963 | -2.2271 ± 0.2287 | 0.1320 | 9/9 (2.81e-31) |
+| `C3_Full_Log1p` (57) | ST-GNN | 106.6199 ± 3.1035 | -3.7502 ± 0.0205 | 263.0045 | 0.0488 | 172,271.4584 | 90.7842 | 924.9730 | 22.0902 ± 0.2361 | -2.7409 ± 0.9197 | 0.1406 | 9/9 (1.55e-75) |
+| `C3_Full_Log1p` (57) | PatchTST | 106.5742 ± 3.7859 | -4.2333 ± 0.3303 | 263.0017 | 0.0487 | 172,253.9885 | 90.7923 | 933.4781 | 22.1973 ± 0.8669 | -2.3958 ± 1.0032 | 0.1404 | 9/9 (2.08e-63) |
+| `C3_Full_Log1p` (57) | TFT | 107.7241 ± 4.2193 | -3.0984 ± 0.9332 | 265.7254 | 0.0292 | 176,197.4029 | 90.9042 | 934.0719 | 21.5188 ± 0.8593 | -2.8951 ± 0.3484 | 0.1697 | 9/9 (2.78e-90) |
 
-- **Khác biệt & Luận giải nguyên nhân:**
-  - **Đột phá toàn diện trên `TFT`:** `TFT + M4` đạt MAE toàn cục **`110.8467h`** (`-3.6271h` / `-3.17%` so với Baseline TFT `114.4738h`), RMSE **`268.3875h`** (`-6.2135h`), `R2 = 0.0482`, `AsymCost = 178,635.1576` (`-5.09%`), cải thiện độ chệch âm `+9.32h` (`-97.23h -> -87.91h`), `PICP_90` toàn cục đạt **`87.2501%`** (`+1.20 pp`) và **`LE_168h PICP` đạt kỷ lục `94.6210%`** (`+1.69 pp`, riêng Fold 3 Q4 đạt `97.1863%`).
-  - **Hóa giải mùa bão `Q3` (Fold 2):** Nhờ cơ chế Variable Selection Network (VSN) + Multi-head Attention tập trung vào `rtma_headwind_knots`, `rtma_crosswind_knots` và `rtma_GUST_knots`, `TFT` giảm **`-10.8837h` MAE (`-8.61%`)**, **`-20.0307h` RMSE** và **`-14.17%` AsymCost** trong quý Q3 khắc nghiệt nhất.
-  - **`CatBoost`** đứng đầu tập kiểm tra mù `Q4` với MAE **`103.6572h`** (`-1.0795h` / `-1.03%` so với `B0`), còn trung bình 3 Fold gần như đi ngang với Baseline (`113.7550h`, `+0.0035h`, `LE_168h` giảm `-0.2525h` còn `24.6409h`). Trái lại, `Bi-LSTM` (`+1.6726h`) và `PatchTST` (`+0.6316h`) không có cổng chọn lọc biến nên bị nhiễu nhẹ bởi tỷ lệ `weather_missing_flag = 1` lệch pha giữa `Fit` (`1.4% - 1.7%`) và `Eval Q2/Q3` (`27.5% - 29.4%`).
-
----
-
-### M5: Chọn lọc Đặc trưng & Biến đổi Mục tiêu (`DS317_Thuc_Nghiem_M5_Chon_Loc_Dac_Trung.ipynb`)
-
-- **Thành viên phụ trách:** Nguyễn Hữu Bảo Lộc
-- **Cấu hình thử nghiệm (`5` biến thể × `7` mô hình × `3` Folds = `105` runs):**
-  - `S1_mi16_raw` (16 biến chọn theo Mutual Information, giữ trọn cặp sin/cos, `Target_Hours` gốc).
-  - `S2_mi12_raw` (12 biến chọn theo Mutual Information, `Target_Hours` gốc).
-  - `T1_all20_log1p` (20 biến gốc, biến đổi mục tiêu `log1p(Target_Hours)`, nghịch đảo `expm1` khi dự báo).
-  - `ST1_mi16_log1p` (16 biến MI + `log1p(Target_Hours)`).
-  - `ST2_mi12_log1p` (12 biến MI + `log1p(Target_Hours)`).
-
-#### Bảng 2.5: Kết quả trung bình 3 Fold M5 (35 lượt cấu hình × mô hình)
-
-| Biến thể (Feats) | Mô hình | MAE `All` (h) | RMSE `All` (h) | $R^2$ `All` | Within 3h (%) | AsymCost (w=2.5) | `LE_168h` MAE (h) | $\Delta\text{LE}_{168}$ MAE | `LE_168h` RMSE (h) | `LE_168h` $R^2$ | `GT_168h` MAE (h) |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `S1_mi16_raw` (16) | Bi-LSTM | 113.1525 | 273.1027 | 0.0187 | **18.7308** | 185,538.4378 | 24.0674 | +0.1716 (+0.72%) | 42.8547 | -0.1013 | 439.9341 |
-| `S1_mi16_raw` (16) | CatBoost | 113.5980 | 272.5946 | 0.0221 | 11.5212 | 185,181.2774 | 24.7759 | -0.1175 (-0.47%) | **39.6732** | **0.0574** | 439.5110 |
-| `S1_mi16_raw` (16) | LightGBM | 114.0064 | 273.8333 | 0.0134 | 11.9418 | 186,816.0338 | 24.7805 | +0.0816 (+0.33%) | 40.2511 | 0.0303 | 441.3516 |
-| `S1_mi16_raw` (16) | PatchTST | 114.9018 | 276.0283 | -0.0032 | 17.9782 | 190,065.1451 | **23.9477** | +0.1675 (+0.70%) | 40.6020 | 0.0153 | 448.8753 |
-| `S1_mi16_raw` (16) | **ST-GNN** | **112.6950** | **271.8842** | **0.0279** | 13.6154 | **184,311.5117** | 23.9555 | **-0.9888 (-3.96%)** | 40.3635 | 0.0270 | **437.9772** |
-| `S1_mi16_raw` (16) | TFT | 116.2958 | 277.9968 | -0.0175 | 13.6659 | 192,890.6774 | 24.3263 | +0.0805 (+0.33%) | 40.6565 | 0.0077 | 454.0678 |
-| `S1_mi16_raw` (16) | XGBoost | 113.1660 | 272.9841 | 0.0197 | 15.1299 | 185,639.6491 | 24.3252 | -0.0276 (-0.11%) | 40.4108 | 0.0205 | 439.0250 |
-| `S2_mi12_raw` (12) | Bi-LSTM | 113.3300 | 273.7153 | 0.0142 | **18.7439** | 186,565.5825 | 24.0978 | +0.2020 (+0.85%) | 41.5326 | -0.0309 | 440.7433 |
-| `S2_mi12_raw` (12) | CatBoost | 113.7783 | 272.7931 | 0.0208 | 12.2220 | 185,415.2519 | 24.8495 | -0.0439 (-0.18%) | 40.0918 | 0.0376 | 440.0385 |
-| `S2_mi12_raw` (12) | LightGBM | 113.9016 | 273.6220 | 0.0149 | 11.8789 | 186,529.2336 | 24.7570 | +0.0581 (+0.24%) | 40.1319 | 0.0362 | 440.9638 |
-| `S2_mi12_raw` (12) | PatchTST | 113.9706 | 276.0286 | -0.0030 | 15.2213 | 190,183.6953 | **23.3749** | -0.4053 (-1.70%) | 39.5584 | 0.0661 | 446.5217 |
-| `S2_mi12_raw` (12) | ST-GNN | 113.5071 | 272.9347 | 0.0201 | 10.1761 | 185,647.8409 | 24.5869 | -0.3574 (-1.43%) | **39.1838** | **0.0793** | 439.5628 |
-| `S2_mi12_raw` (12) | TFT | 115.8085 | 278.0103 | -0.0168 | 15.7904 | 193,073.8936 | 23.6519 | **-0.5939 (-2.45%)** | 39.7652 | 0.0528 | 453.8484 |
-| `S2_mi12_raw` (12) | **XGBoost** | **112.9995** | **272.6580** | **0.0219** | 15.7415 | **185,147.3335** | 24.3295 | -0.0233 (-0.10%) | 40.6189 | 0.0107 | **438.2984** |
-| `ST1_mi16_log1p` (16) | Bi-LSTM | 113.2447 | 275.4737 | 0.0016 | 22.1447 | 189,370.5487 | 22.4286 | -1.4672 (-6.14%) | 39.3018 | 0.0778 | 446.3613 |
-| `ST1_mi16_log1p` (16) | CatBoost | 113.3764 | 276.8677 | -0.0086 | 21.0324 | 191,519.7620 | **21.7707** | **-3.1227 (-12.54%)** | 37.4105 | 0.1640 | 449.3844 |
-| `ST1_mi16_log1p` (16) | LightGBM | 113.7299 | 277.6969 | -0.0146 | 21.0127 | 192,749.2577 | 21.8641 | -2.8348 (-11.48%) | **37.3195** | **0.1681** | 450.7472 |
-| `ST1_mi16_log1p` (16) | PatchTST | 114.0044 | **275.1864** | **0.0024** | 20.4703 | **188,598.7607** | 23.7317 | -0.0485 (-0.20%) | 39.9155 | 0.0486 | **445.4971** |
-| `ST1_mi16_log1p` (16) | ST-GNN | 114.4824 | 277.7881 | -0.0161 | 21.3683 | 192,635.7800 | 22.2787 | -2.6656 (-10.69%) | 38.3511 | 0.1226 | 452.9323 |
-| `ST1_mi16_log1p` (16) | TFT | 118.0222 | 283.8802 | -0.0587 | **23.0112** | 201,916.6809 | 22.2307 | -2.0151 (-8.31%) | 38.0852 | 0.1341 | 468.5803 |
-| `ST1_mi16_log1p` (16) | **XGBoost** | **113.0840** | 276.5761 | -0.0065 | 22.0703 | 191,019.5209 | 21.7791 | -2.5737 (-10.57%) | 37.4648 | 0.1612 | 448.0585 |
-| `ST2_mi12_log1p` (12) | Bi-LSTM | 113.4746 | 274.7676 | 0.0072 | **22.2865** | 188,299.2004 | 23.0288 | -0.8670 (-3.63%) | 40.2895 | 0.0266 | 445.0630 |
-| `ST2_mi12_log1p` (12) | CatBoost | 113.3732 | 276.9694 | -0.0091 | 20.8702 | 191,710.4849 | 21.8079 | **-3.0855 (-12.39%)** | 37.3156 | 0.1684 | 449.1900 |
-| `ST2_mi12_log1p` (12) | LightGBM | 113.6245 | 277.6283 | -0.0140 | 21.0734 | 192,687.9638 | **21.7363** | -2.9626 (-11.99%) | **37.1702** | **0.1747** | 450.6459 |
-| `ST2_mi12_log1p` (12) | **PatchTST** | **112.7830** | **270.8329** | **0.0334** | 20.8844 | **181,347.5951** | 24.3186 | +0.5384 (+2.26%) | 42.1459 | -0.0608 | **437.7168** |
-| `ST2_mi12_log1p` (12) | ST-GNN | 113.8866 | 275.7695 | -0.0025 | 21.1220 | 189,332.0358 | 22.8362 | -2.1081 (-8.45%) | 39.3669 | 0.0750 | 448.4168 |
-| `ST2_mi12_log1p` (12) | TFT | 116.1996 | 281.2277 | -0.0414 | 22.2587 | 197,554.4428 | 22.6967 | -1.5491 (-6.39%) | 38.8883 | 0.0975 | 459.4201 |
-| `ST2_mi12_log1p` (12) | XGBoost | 112.9991 | 276.3886 | -0.0050 | 22.0360 | 190,771.3951 | 21.8283 | -2.5245 (-10.37%) | 37.6016 | 0.1550 | 447.4039 |
-| `T1_all20_log1p` (20) | Bi-LSTM | 114.2944 | 275.7661 | -0.0013 | 21.4473 | 189,280.6329 | 23.3027 | -0.5931 (-2.48%) | 40.7937 | 0.0062 | 448.3194 |
-| `T1_all20_log1p` (20) | CatBoost | 113.4404 | 276.9929 | -0.0096 | 20.9062 | 191,688.3035 | 21.7041 | **-3.1893 (-12.81%)** | 37.2420 | 0.1712 | 449.9969 |
-| `T1_all20_log1p` (20) | LightGBM | 113.8030 | 277.6845 | -0.0146 | 21.0220 | 192,697.9833 | 21.8304 | -2.8685 (-11.61%) | 37.3643 | 0.1660 | 451.2307 |
-| `T1_all20_log1p` (20) | PatchTST | 113.7559 | **272.9152** | **0.0191** | 20.5195 | **185,163.2330** | 24.5898 | +0.8096 (+3.40%) | 42.0018 | -0.0536 | **441.0580** |
-| `T1_all20_log1p` (20) | **ST-GNN** | **112.4201** | 273.6691 | 0.0146 | **22.3795** | 186,873.9323 | 22.0054 | -2.9389 (-11.78%) | 38.4878 | 0.1141 | 444.1220 |
-| `T1_all20_log1p` (20) | TFT | 115.5498 | 279.6918 | -0.0289 | 22.0762 | 195,559.4437 | 22.4517 | -1.7941 (-7.40%) | 38.8147 | 0.1001 | 456.9703 |
-| `T1_all20_log1p` (20) | XGBoost | 113.0314 | 276.6776 | -0.0071 | 22.0006 | 191,313.8020 | **21.6383** | -2.7145 (-11.15%) | **37.1509** | **0.1754** | 448.2503 |
-
-- **Khác biệt & Luận giải nguyên nhân:**
-  - **Bước đột phá lịch sử trên cự ly mục tiêu `LE_168h`:** Việc biến đổi mục tiêu `log1p(Target_Hours)` (`T1`, `ST1`, `ST2`) đã nén phần đuôi dài và tập trung toàn bộ lực học vào quỹ đạo hàng hải thực chất $\le 168\text{ h}$:
-    - **`T1_all20_log1p XGBoost`** hạ `LE_168h MAE` xuống **`21.6383h`** (`-2.7145h` / `-11.15%`, **`LE_168h R2 = 0.1754`** cao nhất toàn bộ dự án, `LE_168h RMSE = 37.1509h`).
-    - **`T1_all20_log1p` `CatBoost`** đạt **`21.7041h`** (`-3.1893h` / `-12.81%`, `LE_168h R2 = 0.1712`); trong khi **`ST2_mi12_log1p`** (12 đặc trưng tinh gọn) giúp **`LightGBM` đạt `21.7363h`** (`-2.9626h` / `-11.99%`, **`LE_168h R2 = 0.1747`**) và `CatBoost` đạt `21.8079h` (`-3.0855h` / `-12.39%`, `LE_168h R2 = 0.1684`); **`ST1_mi16_log1p`** đạt `21.7707h` (`CatBoost`), `21.7791h` (`XGBoost`), `21.8641h` (`LightGBM`).
-    - **`Within_3h_pct` (tỷ lệ dự báo chính xác trong biên $\pm 3\text{ h}$) tăng vọt từ `11.5% - 18.8%` (Baseline) lên `20.5% - 23.0%`** trên cả 7 mô hình (đỉnh cao **`TFT ST1 = 23.0112%`**, `ST-GNN T1 = 22.3795%`, `Bi-LSTM ST2 = 22.2865%`, `XGBoost ST1 = 22.0703%`).
-  - **Trade-off trên nhóm đuôi dài `GT_168h` (Bất đẳng thức Jensen):** Vì $\mathbb{E}[\exp(\hat{z})] - 1 < \exp(\mathbb{E}[\hat{z}]) - 1$ bị lệch xuống khi tối ưu MSE trên không gian `log1p` rồi nghịch đảo `expm1`, sai số trên `GT_168h` (`445h - 468h` vs Baseline `438h - 449h`) và `RMSE_All` tăng (`+1.51h` đến `+9.28h`), khiến `R2_All` tụt về xấp xỉ `0` trên các biến thể `log1p` (ngoại trừ **`PatchTST ST2_mi12_log1p`** giảm mạnh cả `MAE_All` xuống **`112.7830h`** / `-2.0705h` lẫn `RMSE_All` xuống **`270.8329h`** / `-5.4061h`, `R2 = 0.0334`).
+- **Nhận định Kết hợp Đa Module (`C0` → `C3`):**
+  - **`C2_Plus_M4_M8` đạt kỷ lục dự báo Toàn cục `All`:** **`CatBoost`** đạt `MAE_All` **`106.1229 ± 4.2787h`** (`R2_All = 0.0619`, `AsymCost = 169,832.40`, `PICP_90 = 91.17%`, `MPIW = 930.91h`); `XGBoost` đạt `106.4498h` (`LE_168h = 22.9222h`), `LightGBM` `106.4535h`, `ST-GNN` `106.6970h` (`-3.68h` so với Baseline `110.38h`).
+  - **`C3_Full_Log1p` lập kỷ lục tuyệt đối trên tầng nghiệp vụ điều phối `LE_168h`:** **`XGBoost`** hạ **`LE_168h MAE` xuống chỉ còn `20.8892 ± 0.3608h`** (`-3.3340h` trên Common Rows, thắng `9/9` Fold×Seed với `Median p_Holm = 2.63e-93`, **`LE_168h R2 = 0.2237`**!), theo ngay sau bởi **`CatBoost`** (`20.9493 ± 0.3003h`, **`-3.4831h`**, `Median p_Holm = 1.00e-102`, `9/9`!) và **`LightGBM`** (`21.0606 ± 0.2414h`, **`-3.2439h`**, `9/9`!). Không những vậy, nhờ tổ hợp đặc trưng `M3 + M4 + M8` làm nền, `C3_Full_Log1p` không bị tụt `R2_All` về âm như khi chạy `M5 log1p` đơn lẻ (`CatBoost R2_All = 0.0309`, `PatchTST R2_All = 0.0487`, `ST-GNN R2_All = 0.0488`), đồng thời thu hẹp `MPIW` nhờ `M7_Adaptive` xuống **`925.0h - 941.9h`** (`LE_168h PICP = 92.73% - 93.14%`).
 
 ---
 
-### M6: Hàm Mất mát Bất đối xứng (`DS317_Thuc_Nghiem_M6_Mat_Mat_Bat_Doi_Xung.ipynb`)
+## PHẦN 3: BẢNG TỔNG HỢP SO SÁNH TOÀN DIỆN (`ALL` VS `LE_168H` - 3 SEEDS)
 
-- **Thành viên phụ trách:** Trần Hồng Lĩnh
-- **Cấu hình thử nghiệm (`6` mức $\alpha$ × `7` mô hình × `3` Folds = `126` runs):**
-  - Quét hệ số phạt dự báo sớm ($e = \hat{y} - y < 0$, tàu đến muộn hơn dự báo) với trọng số $w = 1 + \alpha$: **`V0c`** ($\alpha=0.0$), **`A0.5`** ($\alpha=0.5, w=1.5$), **`V1`** ($\alpha=1.0, w=2.0$), **`V2`** ($\alpha=1.5, w=2.5$), **`A2.0`** ($\alpha=2.0, w=3.0$), **`V3`** ($\alpha=2.5, w=3.5$). *(Riêng `CatBoost` dùng `Expectile:alpha=tau` với `tau = (1+alpha)/(2+alpha)` và `eval_metric = loss_fn` đồng bộ trên CPU đa luồng.)*
-
-#### Bảng 2.6: Kết quả trung bình 3 Fold M6 (Sweep 6 mức $\alpha$ trên cả 7 mô hình)
-
-| Biến thể ($\alpha$) | Mô hình | MAE `All` (h) | RMSE `All` (h) | $R^2$ `All` | MBE `All` (h) | Under_pct (%) | Within 3h (%) | AsymCost (w=2.5) | $\Delta\text{Asym}$ vs V0c | $\Delta\text{Under}$ vs V0c | `LE_168h` MAE (h) |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `V0c` (0.0) | Bi-LSTM | **112.9670** | 272.8349 | 0.0205 | -94.0388 | 53.5294 | **15.4738** | 185,291.5110 | 0.00% | 0.00 pp | **23.9761** |
-| `V0c` (0.0) | CatBoost | 113.5707 | 272.8591 | 0.0203 | -93.5506 | 50.6000 | 12.1396 | 185,560.6681 | 0.00% | 0.00 pp | 24.4894 |
-| `V0c` (0.0) | LightGBM | 113.9216 | 273.7706 | 0.0139 | -93.5019 | **48.8894** | 12.0771 | 186,748.3167 | 0.00% | 0.00 pp | 24.6876 |
-| `V0c` (0.0) | PatchTST | 116.1447 | 275.3313 | 0.0021 | -99.8409 | 71.1611 | 11.6227 | 188,693.4813 | 0.00% | 0.00 pp | 26.6785 |
-| `V0c` (0.0) | ST-GNN | 113.5126 | 271.7622 | 0.0286 | **-91.5910** | 49.3646 | 11.6048 | 184,049.1103 | 0.00% | 0.00 pp | 25.1989 |
-| `V0c` (0.0) | TFT | 113.8759 | **271.2011** | **0.0321** | -93.2189 | 56.5637 | 14.3058 | **182,932.4851** | 0.00% | 0.00 pp | 25.8393 |
-| `V0c` (0.0) | XGBoost | 113.9090 | 273.7623 | 0.0140 | -93.2861 | 48.9487 | 11.9244 | 186,817.5710 | 0.00% | 0.00 pp | 24.5853 |
-| `A0.5` (0.5) | Bi-LSTM | 113.9310 | 272.5781 | 0.0224 | -90.7256 | 51.4656 | **15.9985** | 184,380.8674 | -0.49% | -2.06 pp | **25.5352** |
-| `A0.5` (0.5) | CatBoost | 114.5522 | 271.8689 | 0.0270 | -89.4387 | 46.8164 | 9.9377 | 183,822.1852 | -0.94% | -3.78 pp | 26.4863 |
-| `A0.5` (0.5) | LightGBM | 114.4339 | 272.6624 | 0.0218 | -90.0522 | 45.4974 | 9.6859 | 185,023.8635 | -0.92% | -3.39 pp | 26.2352 |
-| `A0.5` (0.5) | PatchTST | 114.8988 | 273.0534 | 0.0185 | -95.0648 | 64.9448 | 12.8847 | 185,346.7457 | -1.77% | -6.22 pp | 26.8511 |
-| `A0.5` (0.5) | ST-GNN | **113.7109** | 269.9654 | 0.0413 | -86.9115 | 47.1944 | 10.7067 | 181,080.1375 | -1.61% | -2.17 pp | 26.8815 |
-| `A0.5` (0.5) | TFT | 114.4854 | **269.0258** | **0.0474** | **-84.3594** | **44.3188** | 7.1804 | **179,466.6190** | **-1.89%** | **-12.24 pp** | 28.5035 |
-| `A0.5` (0.5) | XGBoost | 113.8840 | 272.2588 | 0.0248 | -89.9912 | 47.2201 | 10.7560 | 184,469.7055 | -1.26% | -1.73 pp | 25.7696 |
-| `V1` (1.0) | Bi-LSTM | **113.5765** | 270.6321 | 0.0367 | -87.3078 | 50.5547 | **14.6814** | 181,473.1379 | -2.06% | -2.97 pp | **26.4752** |
-| `V1` (1.0) | CatBoost | 114.1040 | 269.7325 | 0.0425 | -85.7831 | 45.4103 | 9.4622 | 180,722.6112 | -2.61% | -5.19 pp | 27.4927 |
-| `V1` (1.0) | LightGBM | 114.3184 | 271.1024 | 0.0330 | -87.4675 | **44.6259** | 9.3170 | 182,813.2801 | -2.11% | -4.26 pp | 27.2010 |
-| `V1` (1.0) | PatchTST | 114.8645 | 270.9981 | 0.0328 | -93.1943 | 66.6249 | 11.0418 | 182,105.3641 | **-3.49%** | -4.54 pp | 27.9025 |
-| `V1` (1.0) | ST-GNN | 114.1533 | **268.3381** | **0.0528** | **-82.5660** | 46.8086 | 10.0855 | **177,877.0005** | -3.35% | -2.56 pp | 28.9925 |
-| `V1` (1.0) | TFT | 114.3379 | 269.7361 | 0.0419 | -86.7537 | 49.2384 | 10.4929 | 180,364.3186 | -1.40% | **-7.33 pp** | 28.0606 |
-| `V1` (1.0) | XGBoost | 114.1019 | 271.1500 | 0.0326 | -87.3625 | 45.6292 | 10.0864 | 182,743.7448 | -2.18% | -3.32 pp | 26.8660 |
-| `V2` (1.5) | Bi-LSTM | **113.3550** | 268.9797 | 0.0483 | -84.8651 | 46.7638 | **12.4712** | 179,322.4981 | -3.22% | -6.77 pp | **27.2278** |
-| `V2` (1.5) | CatBoost | 114.6583 | 268.9807 | 0.0479 | -83.4888 | 44.2595 | 8.4770 | 179,488.3604 | -3.27% | -6.34 pp | 28.7746 |
-| `V2` (1.5) | LightGBM | 115.0102 | 270.2175 | 0.0393 | -84.9280 | **42.6104** | 7.6543 | 181,390.4044 | -2.87% | -6.28 pp | 28.6191 |
-| `V2` (1.5) | PatchTST | 115.5283 | 272.1845 | 0.0248 | -91.5450 | 61.2566 | 11.7049 | 183,632.0895 | -2.68% | -9.90 pp | 28.0789 |
-| `V2` (1.5) | ST-GNN | 114.5329 | **267.0366** | **0.0618** | **-79.0984** | 43.5677 | 8.1046 | **176,059.1512** | **-4.34%** | -5.80 pp | 29.9212 |
-| `V2` (1.5) | TFT | 115.3335 | 267.8776 | 0.0553 | -80.2013 | 44.1144 | 7.6216 | 177,169.3885 | -3.15% | **-12.45 pp** | 30.7472 |
-| `V2` (1.5) | XGBoost | 114.6527 | 270.5139 | 0.0373 | -85.1742 | 43.9831 | 10.6662 | 181,667.9166 | -2.76% | -4.97 pp | 28.1509 |
-| `A2.0` (2.0) | Bi-LSTM | **113.7114** | 269.7640 | 0.0425 | -84.8447 | 46.3911 | **11.8086** | 180,242.0675 | -2.73% | -7.14 pp | **27.1971** |
-| `A2.0` (2.0) | CatBoost | 115.8772 | 268.4920 | 0.0514 | -80.5270 | 41.9134 | 7.1770 | 178,524.2626 | -3.79% | -8.69 pp | 30.6884 |
-| `A2.0` (2.0) | LightGBM | 115.4289 | 269.5086 | 0.0443 | -82.9522 | 41.6455 | 6.3648 | 180,288.3197 | -3.46% | -7.24 pp | 29.7178 |
-| `A2.0` (2.0) | PatchTST | 115.4854 | 270.5189 | 0.0363 | -88.1293 | 58.1140 | 11.5106 | 181,049.9270 | -4.05% | -13.05 pp | 29.1856 |
-| `A2.0` (2.0) | ST-GNN | 115.4048 | 266.9273 | 0.0629 | -77.3841 | 42.2014 | 7.3760 | 175,939.2459 | -4.41% | -7.16 pp | 31.1530 |
-| `A2.0` (2.0) | TFT | 114.9740 | **266.2757** | **0.0664** | **-76.7739** | **40.7410** | 5.1510 | **174,791.5867** | **-4.45%** | **-15.82 pp** | 31.4474 |
-| `A2.0` (2.0) | XGBoost | 115.1267 | 269.9083 | 0.0415 | -83.1364 | 42.7601 | 9.8719 | 180,636.9661 | -3.31% | -6.19 pp | 29.2635 |
-| `V3` (2.5) | Bi-LSTM | **114.0481** | 268.7388 | 0.0495 | -82.0320 | 45.2262 | 10.1620 | 178,485.4967 | -3.67% | -8.30 pp | **28.5461** |
-| `V3` (2.5) | CatBoost | 116.6386 | 268.0793 | 0.0542 | -78.3374 | 40.7779 | 6.6740 | 177,685.0280 | -4.24% | -9.82 pp | 32.0303 |
-| `V3` (2.5) | LightGBM | 115.4614 | 268.8643 | 0.0488 | -81.6048 | 41.1749 | 6.6422 | 179,314.3663 | -3.98% | -7.71 pp | 30.2857 |
-| `V3` (2.5) | PatchTST | 115.7755 | 271.3975 | 0.0308 | -89.9811 | 62.2674 | **11.1325** | 182,452.5714 | -3.31% | -8.89 pp | 29.1288 |
-| `V3` (2.5) | ST-GNN | 115.7253 | **265.3522** | **0.0738** | **-73.1679** | **39.5513** | 5.5955 | 173,274.5304 | **-5.85%** | -9.81 pp | 32.6970 |
-| `V3` (2.5) | TFT | 115.4720 | 265.4795 | 0.0715 | -76.0381 | 44.5237 | 9.0328 | **173,123.3981** | -5.36% | **-12.04 pp** | 32.6730 |
-| `V3` (2.5) | XGBoost | 115.3153 | 269.6307 | 0.0434 | -82.0052 | 42.5507 | 9.4814 | 180,106.5025 | -3.59% | -6.40 pp | 29.7473 |
-
-- **Khác biệt & Luận giải nguyên nhân:**
-  - **Cắt giảm mạnh tỷ lệ tàu đến trễ bất ngờ & AsymCost đồng thuận trên cả 7/7 mô hình:** Khi đặt `eval_metric = loss_fn` đồng bộ cho `CatBoost Expectile` và tăng $\alpha$ từ `0.0 -> 2.5`, cả `7` mô hình đều dịch phân phối dự báo sang phải để giảm độ chệch âm MBE thêm `+11.3h` đến `+18.4h` (`ST-GNN V3`: `-91.59h -> -73.17h`; `TFT V3`: `-93.22h -> -76.04h`; `CatBoost V3`: `-93.55h -> -78.34h`), kéo **`Underprediction_pct` tầng `All` giảm từ `48.9% - 56.6%` xuống `39.55% - 45.23%`** (`ST-GNN V3 = 39.5513%`, `TFT A2.0 = 40.7410%`, `CatBoost V3 = 40.7779%`, `LightGBM V3 = 41.1749%`, `XGBoost V3 = 42.5507%`; riêng `LE_168h` của `CatBoost` giảm từ `39.0978%` (`V0c`) xuống `27.5231%` (`V3`)).
-  - **Kỷ lục chi phí bất đối xứng & $R^2$ toàn cục:** Tại **`V3` ($\alpha=2.5$)**, **`TFT` đạt `AsymCost = 173,123.40`** (`-5.36%` vs `V0c`, `-8.02%` vs `B0`) và **`ST-GNN` đạt `173,274.53`** (`-5.85%` vs `V0c`, `-6.16%` vs `B0`), nâng **`R2_All` lên `0.0738`** (`ST-GNN`), `0.0715` (`TFT`) và **`0.0542` (`CatBoost`, tăng từ `0.0203` ở `V0c`)**; `CatBoost AsymCost` giảm liên tục `185,560.67 -> 177,685.03` (`-4.24%` vs `V0c`).
-  - **Trade-off trên `LE_168h`:** Do phạt lệch âm trên toàn cục đẩy điểm dự báo lên trên, `LE_168h MAE` tăng dần khi tăng $\alpha$ (`~23.98h - 25.84h` ở `V0c` lên `~28.55h - 32.70h` ở `V3`; `CatBoost`: `24.49h -> 32.03h`); ngưỡng cân bằng tốt nhất cho điều độ ngắn hạn nằm ở `V1/V2` ($\alpha \in [1.0, 1.5]$).
----
-
-### M7: Gom cụm Hành trình & Khoảng Sai số Thích ứng (`DS317_Thuc_Nghiem_M7_Gom_Cum_Khoang_Sai_So.ipynb`)
-
-- **Thành viên phụ trách:** Lê Sỹ Liêm
-- **Cấu hình thử nghiệm (`M7_Adaptive` vs `B0` Global Conformal):**
-  - Giữ nguyên bộ dự báo điểm của Baseline (`MAE/RMSE/AsymCost` không đổi) và hiệu chuẩn khoảng tin cậy Conformal trên **`8` cụm điều kiện** (`4` chặng cự ly `Dist_To_Berth_NM`: `Stage_0 <= 25 NM`, `Stage_1 25-75 NM`, `Stage_2 75-250 NM`, `Stage_3 > 250 NM` × `2` nhóm tàu `Is_Tanker = 0/1`) sử dụng `df_val_cal` thô (`Dual InnerVal`).
-
-#### Bảng 2.7a: So sánh `M7_Adaptive` vs `B0` trên toàn bộ 7 mô hình (Trung bình 3 Fold)
-
-| Mô hình | B0 PICP `All` (%) | M7 PICP `All` (%) | $\Delta\text{PICP}$ | B0 MPIW `All` (h) | M7 MPIW `All` (h) | $\Delta\text{MPIW}$ | B0 `LE_168` PICP (%) | M7 `LE_168` PICP (%) | M7 `LE_168` MPIW (h) | B0 `GT_168` PICP (%) | M7 `GT_168` PICP (%) | $\Delta\text{GT}_{168}$ PICP |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Bi-LSTM** | 86.0379 | 83.9920 | -2.05 pp | 738.3210 | **688.9287** | **-49.39h (-6.69%)** | 92.9725 | 88.9709 | **665.9238** | 59.9770 | 65.4331 | +5.46 pp |
-| **XGBoost** | **87.0417** | 84.3753 | -2.67 pp | **730.7092** | 689.5264 | -41.18h (-5.64%) | **93.8661** | **89.1531** | 667.1406 | **61.4475** | 66.5270 | +5.08 pp |
-| **LightGBM** | 86.8549 | 84.1845 | -2.67 pp | 733.2461 | 689.3893 | -43.86h (-5.98%) | 93.7208 | 89.0315 | 667.4850 | 61.0822 | 66.0668 | +4.98 pp |
-| **CatBoost** | 86.7834 | 84.1071 | -2.68 pp | 731.6757 | 690.5186 | -41.16h (-5.63%) | 93.7526 | 88.8408 | 668.4776 | 60.6436 | 66.4296 | +5.79 pp |
-| **ST-GNN** | 85.7554 | 83.9761 | -1.78 pp | 731.3261 | 692.3882 | -38.94h (-5.32%) | 92.7132 | 88.6443 | 670.4467 | 59.7304 | 66.6791 | +6.95 pp |
-| **PatchTST** | 86.2018 | 84.0992 | -2.10 pp | 737.7322 | 696.1006 | -41.63h (-5.64%) | 93.1823 | 88.7777 | 673.6546 | 60.0598 | 66.6788 | +6.62 pp |
-| **TFT** | 86.0459 | **84.4798** | **-1.57 pp** | 736.1401 | 697.6075 | -38.53h (-5.23%) | 92.9350 | 89.0654 | 675.2365 | 60.1111 | **67.3430** | **+7.23 pp** |
-
-#### Bảng 2.7b: Phân rã M7 theo 4 chặng cự ly (`m7_intervals_m7_adaptive_m7_clusters.csv`, `Level = Stage`, trung bình 3 Fold)
-
-*(Quy mô trung bình mỗi chặng trên tập Eval: `Stage_0 <=25NM = 475,966.3` dòng; `Stage_1 25-75NM = 680,271.7`; `Stage_2 75-250NM = 1,111,530.7`; `Stage_3 >250NM = 1,285,127.0`)*
-
-| Chặng cự ly        | Mô hình                           | `All` PICP (%) | `All` MPIW (h)  | `LE_168h` PICP (%) | `LE_168h` MPIW (h) | `GT_168h` PICP (%) | `GT_168h` MPIW (h) |
-| :----------------- | :-------------------------------- | :------------: | :-------------: | :----------------: | :----------------: | :----------------: | :----------------: |
-| `Stage_0_LE_25NM`  | Bi-LSTM / CatBoost / LightGBM     | 79.67 - 80.54  | 446.35 - 447.46 |   82.96 - 83.94    |  447.53 - 448.64   |   47.55 - 47.74    |  437.68 - 438.67   |
-| `Stage_0_LE_25NM`  | PatchTST / ST-GNN / TFT / XGBoost | 80.22 - 81.35  | 445.60 - 448.49 |   83.57 - 84.85    |  446.66 - 449.64   |   47.40 - 47.73    |  437.72 - 440.04   |
-| `Stage_1_25_75NM`  | 7 mô hình (Min-Max)               | 80.30 - 81.46  | 496.47 - 500.82 |   84.15 - 85.49    |  496.71 - 501.12   |   53.23 - 53.49    |  495.86 - 499.95   |
-| `Stage_2_75_250NM` | 7 mô hình (Min-Max)               | 82.89 - 83.99  | 654.74 - 660.21 |   87.85 - 89.17    |  655.71 - 661.34   |   55.74 - 55.90    |  650.41 - 655.20   |
-| `Stage_3_GT_250NM` | Bi-LSTM / CatBoost / LightGBM | 87.25 - 88.10 | 905.58 - 912.43 | 94.76 - 95.17 | 904.23 - 913.57 | 72.99 - 74.59 | 906.02 - 914.18 |
-| `Stage_3_GT_250NM` | PatchTST / ST-GNN / TFT / XGBoost | 86.97 - 88.05  | 908.52 - 925.69 |   93.34 - 95.02    |  907.75 - 928.12   |   74.75 - 75.90    |  909.26 - 921.51   |
-
-- **Khác biệt & Luận giải nguyên nhân:**
-  - **Thu hẹp mạnh độ rộng khoảng dự báo mà vẫn tái phân bổ hợp lý theo rủi ro:** Nhờ `Dual InnerVal`, `M7_Adaptive` khắc phục hoàn toàn hiện tượng sụt PICP ở bản v1 (`66.2% -> 84.0% - 84.5%`). So với Baseline B0 (hệ số toàn cục rộng `730.71h - 738.32h`), **`M7_Adaptive` cắt giảm `38.53h - 49.39h` MPIW (`-5.23%` đến `-6.69%`, xuống `688.93h - 697.61h`)**, giữ độ phủ tầng mục tiêu `LE_168h` ở mức **`88.56% - 89.15%`** (riêng chặng viễn dương `Stage_3` đạt **`93.34% - 95.17%`**), đồng thời **tăng độ phủ cho tầng đuôi dài `GT_168h` thêm `+4.98 pp` đến `+7.23 pp`** (`59.73% - 61.45%` lên **`65.43% - 67.34%`**).
-  - **Bản chất phân hóa giữa tàu dầu (`Is_Tanker = 1`) và tàu hàng (`Is_Tanker = 0`):** Ở hai chặng gần bờ (`Stage_0 <= 25 NM`, `Stage_1 25-75 NM`), tàu dầu (`Is_Tanker = 1`) đòi hỏi biên an toàn rộng hơn (`606.89h - 668.04h`) so với tàu hàng (`372.35h - 435.47h`) do quy trình làm hàng/kiểm tra an toàn bến cảng chặt chẽ hơn; ngược lại ở ngoài khơi (`Stage_2`, `Stage_3`), tàu hàng (`Is_Tanker = 0`) có phương sai lớn hơn (`669.16h - 973.66h` so với `613.43h - 855.73h`).
+| Module / Hệ thống | Biến thể & Mô hình Tiêu biểu | MAE `All` (B0 → Var) | $\Delta\text{MAE}$ `All` | $\Delta\text{AsymCost}$ `All` | `LE_168h` MAE (B0 → Var) | $\Delta\text{LE}_{168}$ MAE | `LE_168h` $R^2$ | Tác động PICP / MPIW |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **M1** | `m1_b` (`Bi-LSTM`) / `m1_a` (`XGBoost`) | `110.2456 -> 109.6040` | **-0.6416 (-0.58%)** | -1,510.30 (-0.84%) | `24.2674 -> 24.2575` | **-0.0100 (-0.04%)** | `-0.0546` | Row Cov 99.63%, Trip Cov 100.00%; `m1_a XGB`: `109.02h` / `LE 24.11h` |
+| **M2** | `V4_Full_Combined` (`Bi-LSTM`) / `V3` (`CatBoost`) | `110.2456 -> 109.8007` | **-0.4449 (-0.40%)** | -1,347.89 (-0.75%) | `24.2674 -> 24.4761` | **+0.2087 (+0.86%)** | `-0.0483` | `cascade_3level` khôi phục `length/width/draft` (7.40m/1.04m/1.06m) |
+| **M3** | `EXP1_G1_Berth` (`CatBoost`) / `EXP6_ALL` (`XGB`) | `109.2108 -> 106.2916` | **-2.9192 (-2.67%)** | -6,418.63 (-3.64%) | `24.4361 -> 23.4310` | **-1.0051 (-4.11%)** | `0.1303` | `XGB EXP6`: `LE_168h 23.2350h` (`R2 0.1115`); `Cat G1`: `LE_168h R2 0.1303` |
+| **M4** | `RTMA_32` (`TFT`) / (`LightGBM`) | `110.8330 -> 107.6600` | **-3.1730 (-2.86%)** | -9,433.39 (-5.22%) | `24.4106 -> 25.0622` | **+0.6515 (+2.67%)** | `-0.0617` | `TFT` Std giảm `3.77h -> 0.73h`; `LGB`: `108.8862h`, `LE_168h 23.9544h` |
+| **M5** | `ST1_mi16_log1p` / `T1_all20_log1p` (`CatBoost`) | `109.2108 -> 108.9618` | **-0.2490 (-0.23%)** | +5,472.85 (+3.11%) | `24.4361 -> 21.6887` | **-2.7474 (-11.24%)** | `0.1777` | `Within_3h` 21.49%–23.33%; `T1_smear` hạ `GT_168h` về `415.08h` nhưng tăng `LE_168h` |
+| **M6** | `V3_a2.5` (`ST-GNN` / `CatBoost` vs `V0c`) | `110.5745 -> 112.3245` | **+1.7500 (+1.58%)** | -9,066.87 (-5.10%) | `25.2283 -> 31.6735` | **+6.4452 (+25.55%)** | `-0.4182` | `Cat V3`: `Under_pct 40.73%` (`-9.18 pp` vs `V0c`), `R2_All 0.0557` |
+| **M7** | `M7_Adaptive` (so với `M7_Global` trên `CatBoost`) | `109.1919 -> 109.1919` | **0.0000 (0.00%)** | 0.00 (0.00%) | `24.4439 -> 24.4439` | **0.0000 (0.00%)** | `0.0565` | **MPIW giảm `-80.47h` (`1028.84 -> 948.37h`)**, giữ `PICP All 91.35%`, `LE_168h 93.49%` |
+| **M8** | `EXP2_TH2b_C10` (`CatBoost` / `XGBoost`) | `109.1794 -> 107.2588` | **-1.9206 (-1.76%)** | -3,838.80 (-2.18%) | `24.4323 -> 23.6274` | **-0.8049 (-3.29%)** | `0.1120` | Thắng `9/9` Fold×Seed (`p=1.15e-49`); `XGB C10`: `LE_168h 23.3905h` (`9/9`) |
+| **C2** | `C2_Plus_M4_M8` (`CatBoost` — Toàn cục tốt nhất) | `109.2108 -> 106.1229` | **-3.0879 (-2.83%)** | -6,321.50 (-3.59%) | `24.4361 -> 23.2108` | **-1.2254 (-5.01%)** | `0.1473` | `R2_All 0.0619`, `PICP 91.17%`, `MPIW 930.91h` |
+| **C3** | `C3_Full_Log1p` (`XGBoost` — `LE_168h` tốt nhất) | `109.1404 -> 106.8563` | **-2.2841 (-2.09%)** | +156.64 (+0.09%) | `24.2287 -> 20.8892` | **-3.3395 (-13.78%)** | `0.2237` | **`LE_168h MAE 20.8892 ± 0.3608h`**, `LE_168h R2 0.2237`, `9/9` Sig (`p=2.63e-93`) |
 
 ---
 
-### M8: Làm giàu Cụm K-means/GMM/iForest & Chuỗi Quá khứ BT5 (`DS317_Thuc_Nghiem_M8_Lam_Giau_Cum_Chuoi_Thoi_Gian.ipynb`)
+## PHẦN 4: ĐỀ XUẤT KIẾN TRÚC PIPELINE TỐI ƯU CHO ĐỒ ÁN DS317 (CHUẨN 3 SEEDS)
 
-- **Phân hệ thực nghiệm:** Notebook tách lẻ `M8` trên Engine v2 (`03_ban_tien_xu_ly_27_thuoc_tinh`, `5` biến thể × `7` mô hình × `3` Fold = `105` runs; `Fit_Rows = 4,053,789` ở `EXP0-EXP3` và `4,053,109` ở `EXP4` sau khi lọc `680` dòng lỗi cảm biến vật lý chỉ trên `df_fit`; `Eval_Rows = 3,552,895.67` trung bình mỗi Fold, `Coverage = 100%`).
-- **Cấu hình thử nghiệm (`5` biến thể, chỉ `.fit()` trên `df_fit`):**
-  - `EXP0_BASELINE` (20 feats): `BASELINE_20_FEATURES` đối chứng chuẩn Engine v2.
-  - `EXP1_TH2a_C8` (36 feats): +16 đặc trưng Chương 8 (`cluster_id`, `gmm_prob_0..3`, `gmm_entropy`, `dist_centroid_0..3`, `min_centroid_dist`, `sog_rel_cluster`, `dist_rel_cluster`, `draft_rel_cluster`, `iforest_score`, `flag_contextual_risk`).
-  - `EXP2_TH2b_C10` (25 feats): +5 đặc trưng chuỗi quá khứ Chương 10 trong `trip_id` (`eta_kinematic_prior`, `sog_lag_1`, `sog_roll_mean_5`, `sog_roll_std_5`, `closing_speed_past`).
-  - `EXP3_TH2_Full` (50 feats): `Raw + C8 + C10 + eta_cluster_moe_oof` (5-fold `GroupKFold` theo `trip_id`) + 8 biến tương tác chéo cụm × `Dist_To_Berth_NM` / `eta_kinematic_prior`.
-  - `EXP4_CleanTrain` (50 feats): `EXP3_TH2_Full` kèm lọc cảm biến (`sog > 25.0` hoặc `draft <= 0.5`) duy nhất trên `df_fit`, giữ nguyên `100%` tập `Eval`.
+Dựa trên bằng chứng định lượng 3 hạt giống (`SEEDS = [42, 100, 999]`) và kết quả tích hợp `C0`–`C3`, hệ thống dự báo ETA hàng hải tối ưu của Nhóm 03 được cấu trúc theo **5 tầng**:
 
-#### Bảng 2.8a: Kết quả Master Ablation Study M8 (Trung bình 3 Fold - `35` cấu hình × mô hình)
-
-| Biến thể (Feats) | Mô hình | MAE `All` (h) | $\Delta\text{MAE}$ vs B0 | RMSE `All` (h) | $R^2$ `All` | AsymCost (w=2.5) | PICP `All` (%) | `LE_168h` MAE (h) | $\Delta\text{LE}_{168}$ MAE | `LE_168h` $R^2$ | Train (s) |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `EXP0_BASELINE` (20) | LightGBM | 113.9426 | 0.0000 (0.00%) | 273.7924 | 0.0138 | 186,787.0552 | 86.8549 | 24.6989 | 0.0000 (0.00%) | 0.0375 | 37.95 |
-| `EXP0_BASELINE` (20) | XGBoost | 113.2425 | 0.0000 (0.00%) | 273.1417 | 0.0185 | 185,874.4906 | 87.0417 | 24.3528 | 0.0000 (0.00%) | 0.0239 | 13.87 |
-| `EXP0_BASELINE` (20) | CatBoost | 113.7515 | 0.0000 (0.00%) | 272.7526 | 0.0205 | 185,281.8157 | 86.7834 | 24.8934 | 0.0000 (0.00%) | 0.0480 | 11.75 |
-| `EXP0_BASELINE` (20) | **Bi-LSTM** | 113.1153 | 0.0000 (0.00%) | 272.9811 | 0.0193 | 185,410.6797 | 86.0379 | 23.8958 | 0.0000 (0.00%) | -0.0679 | 94.81 |
-| `EXP0_BASELINE` (20) | PatchTST | 114.8535 | 0.0000 (0.00%) | 276.2390 | -0.0045 | 190,446.9687 | 86.2018 | 23.7802 | 0.0000 (0.00%) | 0.0169 | 70.94 |
-| `EXP0_BASELINE` (20) | TFT | 114.4738 | 0.0000 (0.00%) | 274.6010 | 0.0086 | 188,214.1392 | 86.0459 | 24.2458 | 0.0000 (0.00%) | 0.0070 | 88.92 |
-| `EXP0_BASELINE` (20) | ST-GNN | 113.5725 | 0.0000 (0.00%) | 272.1598 | 0.0256 | 184,647.5114 | 85.7554 | 24.9443 | 0.0000 (0.00%) | 0.0406 | 46.15 |
-| `EXP1_TH2a_C8` (36) | LightGBM | 113.8211 | -0.1215 (-0.11%) | 273.7254 | 0.0142 | 186,719.3899 | 86.7255 | 24.6251 | -0.0738 (-0.30%) | 0.0410 | 63.06 |
-| `EXP1_TH2a_C8` (36) | XGBoost | 113.3718 | +0.1293 (+0.11%) | 273.0660 | 0.0189 | 185,740.2931 | 86.6538 | 24.4595 | +0.1067 (+0.44%) | 0.0101 | 22.75 |
-| `EXP1_TH2a_C8` (36) | CatBoost | 113.3045 | -0.4470 (-0.39%) | 272.4129 | 0.0231 | 184,870.3026 | 87.0555 | 24.5753 | -0.3181 (-1.28%) | 0.0588 | 14.86 |
-| `EXP1_TH2a_C8` (36) | **Bi-LSTM** | 112.7998 | -0.3155 (-0.28%) | 273.1366 | 0.0191 | 185,985.4968 | 86.3064 | 23.5769 | -0.3189 (-1.33%) | 0.0228 | 77.77 |
-| `EXP1_TH2a_C8` (36) | PatchTST | 114.6725 | -0.1810 (-0.16%) | 275.5317 | 0.0011 | 189,442.5644 | 86.1695 | 24.1166 | +0.3364 (+1.41%) | 0.0092 | 74.97 |
-| `EXP1_TH2a_C8` (36) | TFT | 115.9037 | +1.4299 (+1.25%) | 277.3372 | -0.0117 | 192,070.8038 | 86.0152 | 24.2674 | +0.0216 (+0.09%) | 0.0343 | 88.44 |
-| `EXP1_TH2a_C8` (36) | ST-GNN | 113.6532 | +0.0807 (+0.07%) | 272.6260 | 0.0222 | 185,258.5062 | 86.1282 | 24.7529 | -0.1914 (-0.77%) | 0.0063 | 63.13 |
-| `EXP2_TH2b_C10` (25) | LightGBM | 112.0373 | -1.9053 (-1.67%) | 270.6176 | 0.0362 | 182,546.5000 | 86.7774 | 23.8331 | -0.8658 (-3.51%) | 0.1033 | 39.71 |
-| `EXP2_TH2b_C10` (25) | XGBoost | 111.2116 | -2.0309 (-1.79%) | 269.5691 | 0.0435 | 180,953.9661 | 87.0011 | 23.5477 | -0.8051 (-3.31%) | 0.0680 | 14.89 |
-| `EXP2_TH2b_C10` (25) | CatBoost | 111.5576 | -2.1939 (-1.93%) | 269.5053 | 0.0439 | 180,979.8077 | 87.0599 | 23.6840 | -1.2094 (-4.86%) | 0.1227 | 10.66 |
-| `EXP2_TH2b_C10` (25) | Bi-LSTM | 111.6754 | -1.4399 (-1.27%) | 270.4575 | 0.0371 | 182,140.2863 | 86.4565 | 23.3720 | -0.5238 (-2.19%) | 0.0275 | 66.14 |
-| `EXP2_TH2b_C10` (25) | PatchTST | 113.2928 | -1.5607 (-1.36%) | 274.2560 | 0.0103 | 187,781.3155 | 86.3216 | 23.0899 | -0.6903 (-2.90%) | 0.0840 | 72.55 |
-| `EXP2_TH2b_C10` (25) | TFT | 114.6156 | +0.1418 (+0.12%) | 274.9571 | 0.0046 | 188,544.1984 | 85.6420 | 24.0043 | -0.2415 (-1.00%) | 0.0208 | 85.45 |
-| `EXP2_TH2b_C10` (25) | **ST-GNN** | 111.0524 | -2.5201 (-2.22%) | 267.7618 | 0.0560 | 178,338.3500 | 86.0220 | 23.8639 | -1.0804 (-4.33%) | 0.0214 | 57.68 |
-| `EXP3_TH2_Full` (50) | LightGBM | 112.2447 | -1.6979 (-1.49%) | 270.6544 | 0.0360 | 182,691.9384 | 87.0049 | 23.7965 | -0.9024 (-3.65%) | 0.1394 | 73.03 |
-| `EXP3_TH2_Full` (50) | **XGBoost** | 111.1127 | -2.1298 (-1.88%) | 269.2867 | 0.0458 | 180,710.1612 | 86.6505 | 23.4554 | -0.8974 (-3.68%) | 0.0862 | 34.63 |
-| `EXP3_TH2_Full` (50) | CatBoost | 111.3475 | -2.4040 (-2.11%) | 269.2276 | 0.0459 | 180,578.6529 | 87.0829 | 23.5521 | -1.3413 (-5.39%) | 0.1262 | 15.14 |
-| `EXP3_TH2_Full` (50) | Bi-LSTM | 111.9221 | -1.1932 (-1.05%) | 270.5533 | 0.0368 | 182,216.8782 | 86.4237 | 23.6148 | -0.2810 (-1.18%) | -0.0039 | 89.04 |
-| `EXP3_TH2_Full` (50) | PatchTST | 114.4753 | -0.3782 (-0.33%) | 274.9008 | 0.0053 | 188,526.7514 | 86.0688 | 23.9840 | +0.2038 (+0.86%) | 0.0223 | 84.75 |
-| `EXP3_TH2_Full` (50) | TFT | 114.4945 | +0.0207 (+0.02%) | 275.6743 | 0.0006 | 189,832.1161 | 86.4912 | 23.4514 | -0.7944 (-3.28%) | 0.0516 | 93.20 |
-| `EXP3_TH2_Full` (50) | ST-GNN | 112.5133 | -1.0592 (-0.93%) | 270.3263 | 0.0381 | 181,632.6199 | 85.9307 | 24.4725 | -0.4718 (-1.89%) | -0.0724 | 62.94 |
-| `EXP4_CleanTrain` (50) | LightGBM | 112.3975 | -1.5451 (-1.36%) | 271.1544 | 0.0326 | 183,384.6305 | 86.8884 | 23.8221 | -0.8768 (-3.55%) | 0.1286 | 75.54 |
-| `EXP4_CleanTrain` (50) | **XGBoost** | 111.3216 | -1.9209 (-1.70%) | 269.6080 | 0.0435 | 181,164.5955 | 86.6672 | 23.4991 | -0.8537 (-3.51%) | 0.0865 | 30.51 |
-| `EXP4_CleanTrain` (50) | CatBoost | 111.4895 | -2.2620 (-1.99%) | 269.1848 | 0.0464 | 180,555.8415 | 86.6235 | 23.6997 | -1.1937 (-4.80%) | 0.1182 | 17.38 |
-| `EXP4_CleanTrain` (50) | Bi-LSTM | 111.6884 | -1.4269 (-1.26%) | 270.0032 | 0.0400 | 181,258.0235 | 86.1938 | 23.4400 | -0.4558 (-1.91%) | -0.0146 | 93.63 |
-| `EXP4_CleanTrain` (50) | PatchTST | 113.5889 | -1.2646 (-1.10%) | 272.7076 | 0.0206 | 185,390.1339 | 85.6355 | 24.1759 | +0.3957 (+1.66%) | -0.0061 | 89.64 |
-| `EXP4_CleanTrain` (50) | TFT | 114.1397 | -0.3341 (-0.29%) | 274.0738 | 0.0115 | 187,434.8514 | 85.8373 | 23.6644 | -0.5814 (-2.40%) | 0.0421 | 97.73 |
-| `EXP4_CleanTrain` (50) | ST-GNN | 112.2763 | -1.2962 (-1.14%) | 269.8957 | 0.0416 | 181,046.5912 | 85.7383 | 24.3907 | -0.5536 (-2.22%) | -0.0470 | 73.63 |
-
-#### Bảng 2.8b: Đối sánh `EXP2_TH2b_C10` và `EXP3_TH2_Full` theo từng Fold (so với `EXP0_BASELINE`)
-
-| Mô hình | `EXP2` F1 Q2 $\Delta$MAE | `EXP2` F2 Q3 $\Delta$MAE | `EXP2` F3 Q4 $\Delta$MAE | `EXP3` F1 Q2 $\Delta$MAE | `EXP3` F2 Q3 $\Delta$MAE | `EXP3` F3 Q4 $\Delta$MAE | `EXP3` Q4 MAE `All` / `LE_168` | `EXP2/3/4` Tốt nhất (`All` / `LE_168h`) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **LightGBM** | -1.6626h | -2.4239h | -1.6294h | -0.8063h | -2.3141h | -1.9732h | 102.1930h / 22.4094h | `EXP2_TH2b_C10_Series` (112.0373h) / `EXP3_TH2_Full` (23.7965h) |
-| **XGBoost** | -2.3996h | -2.6430h | -1.0500h | -2.1805h | -2.5963h | -1.6125h | 101.9412h / 22.3911h | `EXP3_TH2_Full` (111.1127h) / `EXP3_TH2_Full` (23.4554h) |
-| **CatBoost** | -3.0820h | -1.1882h | -2.3115h | -3.5088h | -1.3193h | -2.3838h | 102.3529h / 22.5121h | `EXP3_TH2_Full` (111.3475h) / `EXP3_TH2_Full` (23.5521h) |
-| **Bi-LSTM** | -1.7300h | -1.8416h | -0.7481h | -1.7989h | -0.8426h | -0.9381h | 102.5386h / 22.2176h | `EXP2_TH2b_C10_Series` (111.6754h) / `EXP2_TH2b_C10_Series` (23.3720h) |
-| **PatchTST** | -3.4798h | -0.2415h | -0.9608h | -2.4805h | -0.1096h | +1.4556h | 105.7312h / 24.5597h | `EXP2_TH2b_C10_Series` (113.2928h) / `EXP2_TH2b_C10_Series` (23.0899h) |
-| **TFT** | +1.9861h | -2.6172h | +1.0563h | +0.0418h | -0.8154h | +0.8355h | 104.6520h / 23.9645h | `EXP4_TH2_CleanTrain` (114.1397h) / `EXP3_TH2_Full` (23.4514h) |
-| **ST-GNN** | -2.6584h | -3.1526h | -1.7492h | -1.4658h | -0.9865h | -0.7251h | 103.4783h / 23.7291h | `EXP2_TH2b_C10_Series` (111.0524h) / `EXP2_TH2b_C10_Series` (23.8639h) |
-
-- **Khác biệt & Luận giải nguyên nhân (`M8` - Phán quyết Rule 2 *Conditionally Useful*):**
-  - **Nhóm chuỗi quá khứ `C10` (`EXP2_TH2b_C10`, 25 biến) là động lực cải thiện chính:** Bổ sung `eta_kinematic_prior`, `closing_speed_past` và bộ cửa sổ trượt tốc độ làm MAE `All` giảm đồng loạt trên `6/7` mô hình: **`ST-GNN` giảm `-2.5201h` (`113.5725 -> 111.0524h`, `R2` tăng `0.0256 -> 0.0560`, `AsymCost` `-6,309.16`)**, **`CatBoost` `-2.1939h`**, **`XGBoost` `-2.0309h`**, **`LightGBM` `-1.9053h`**, **`PatchTST` `-1.5607h`** (đồng thời giữ **`LE_168h MAE = 23.0899h`**, thấp nhất toàn bảng M8), **`Bi-LSTM` `-1.4399h`**.
-  - **Nhóm cụm `C8` đứng riêng (`EXP1_TH2a_C8`, 36 biến) cho lợi ích biên rất thấp hoặc gây nhiễu:** GBDT tự chia lại ranh giới cụm từ dữ liệu gốc nên `CatBoost` chỉ giảm `-0.4470h`, `LightGBM` `-0.1215h`, trong khi `XGBoost` (`+0.1293h`), `ST-GNN` (`+0.0807h`) và `TFT` (`+1.4299h`) tăng sai số nhẹ.
-  - **Tác động phân hóa ở `EXP3_TH2_Full` (50 biến) & `EXP4_CleanTrain`:** Gộp đủ `C8 + C10 + eta_cluster_moe_oof` giúp `XGBoost` (`111.1127h`, `-2.1298h`, `LE_168h 23.4554h`) và `CatBoost` (`111.3475h`, `-2.4040h`, `LE_168h 23.5521h`, `R2_All 0.0459`) tiếp tục nhỉnh hơn `EXP2`, nhưng lại làm `Bi-LSTM`, `PatchTST` và `ST-GNN` kém hơn bản gọn 25 biến `EXP2` do dư thừa chiều. Lọc `680` dòng lỗi cảm biến trên `df_fit` (`EXP4_CleanTrain`) giúp phục hồi nhẹ 4 mô hình DL (`PatchTST -0.89h` so với `EXP3`, `Bi-LSTM` đạt `Within_3h = 20.2125%`) và thu hẹp `MPIW` về `711.47h - 725.66h`.
+1. **Tầng Tiền xử lý & Làm sạch (`M1` + `M2`):** Dùng `M1_a`/`M1_b` (giữ `100.00%` số chuyến, độ phủ `99.63%–99.64%` bản tin, không rò rỉ Eval) kết hợp `M2_V4_Full_Combined` + `cascade_3level` (`length/width/draft` MAE `7.40m / 1.04m / 1.06m`) và nội suy nhân quả `ffill(limit=6)`.
+2. **Tầng Đặc trưng, Thời tiết & Chuỗi (`M3` + `M4` + `M8`):** Kết hợp bộ động học hướng cảng `M3` (`EXP1_G1` / `G1+G3+G4+G5`), `12` biến thời tiết `M4-RTMA` (giảm sâu phương sai mùa vụ trên `TFT` từ `Std = 3.77h` xuống `0.73h`) và chuỗi quá khứ `M8-C10` (+5 biến `eta_kinematic_prior`, `closing_speed_past`, rolling speed — thắng `3/3` seeds trên cả 7 mô hình).
+3. **Tầng Mô hình Lõi & Biến đổi Mục tiêu (`C2_Plus_M4_M8` vs `C3_Full_Log1p`):**
+   - **Nhánh điều phối cầu bến ngắn-trung hạn (`LE_168h`, 79.05% lưu lượng):** Kích hoạt **`C3_Full_Log1p`** (`log1p(Target_Hours)` không smearing), đưa **`XGBoost`** xuống **`20.8892 ± 0.3608h`** (`LE_168h R2 = 0.2237`), **`CatBoost`** xuống **`20.9493 ± 0.3003h`** (`R2 = 0.2286`) và **`LightGBM`** xuống **`21.0606 ± 0.2414h`**.
+   - **Nhánh dự báo toàn dải hành trình (`All`):** Giữ nhãn gốc với **`C2_Plus_M4_M8`**, dẫn đầu bởi **`CatBoost`** (`MAE_All = 106.1229 ± 4.2787h`, `R2_All = 0.0619`, `AsymCost = 169,832.40`) và **`XGBoost`** (`106.4498 ± 3.6860h`).
+4. **Tầng Mất mát Bất đối xứng (`M6`):** Dùng `Asymmetric Squared Loss` / `CatBoost Expectile` đồng bộ `eval_metric` (`V1_a1.0`–`V2_a1.5` khi cân bằng chi phí chờ bến & độ chính xác ngắn hạn; `V3_a2.5` trên `ST-GNN`/`CatBoost`/`TFT` khi ưu tiên tối đa chống trễ cầu bến, cắt `Underprediction_pct` xuống `40.73%–56.05%`).
+5. **Tầng Khoảng Tin cậy Thích ứng (`M7_Adaptive` + `Val_Cal` 10%):** Áp dụng chuẩn 8 cụm (`4` chặng cự ly × `2` nhóm `Is_Tanker`) giúp thu hẹp `MPIW` **`77.6h - 87.0h`** (`1,028.8h–1,041.6h` xuống còn `948.4h–956.3h`) mà vẫn giữ `PICP_90` toàn cục **`>= 90.90%`** (`LE_168h` **`92.97%–93.67%`**).
 ---
 
-## PHẦN 3: BẢNG TỔNG HỢP SO SÁNH SAI KHÁC TOÀN DIỆN (`ALL` VS `LE_168H`)
+## PHẦN 5: KIỂM ĐỊNH WILCOXON TOÀN DIỆN (35 CẶP × 9 LƯỢT), SHAP (~3.48M DÒNG) & PHÂN TÍCH ROI (3 SEEDS)
 
-*(Đối chiếu Best Variant của từng Module so với Baseline `B0` trên cùng mô hình)*
+### 5.1. Kiểm định Ý nghĩa Thống kê Toàn diện 35 Biến thể × 7 Mô hình × 9 Lượt (`wilcoxon_summary_9runs_35variants.csv`)
 
-| Module | Biến thể & Mô hình Tiêu biểu                                                     |                       MAE `All` (B0 $\rightarrow$ Var)                        |                          $\Delta\text{MAE}$ `All`                           |                  $\Delta\text{RMSE}$ `All`                  |                       $\Delta\text{AsymCost}$ `All`                       |                `LE_168h` MAE (B0 $\rightarrow$ Var)                |                      $\Delta\text{LE}_{168}$ MAE                      |                        `LE_168h` $R^2$                        | Tác động PICP / MPIW                                                                                                                |
-| :----- | :------------------------------------------------------------------------------- | :---------------------------------------------------------------------------: | :-------------------------------------------------------------------------: | :---------------------------------------------------------: | :-----------------------------------------------------------------------: | :----------------------------------------------------------------: | :-------------------------------------------------------------------: | :-----------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------------- |
-| **M1** | `m1_b` (`ST-GNN`) / `m1_a` (`CatBoost`)                                          |                       `113.5725 -> 112.4901` (`ST-GNN`)                       |                  **-1.0824h (-0.95%)** *(Common -1.0776h)*                  |                        **-1.6780h**                         |                          **-2,514.88 (-1.36%)**                           |                  `24.9443 -> 24.6927` (`ST-GNN`)                   |                         **-0.2516h (-1.01%)**                         |                -0.0254 (`m1_a Cat`: `0.0374`)                 | Row Cov `99.57%`, Trip Cov `100%`; `m1_a PatchTST` `LE_168` `23.3951h`                                                              |
-| **M2** | `V2_Solo_NoiSuy` (`ST-GNN`) / `V4` (`XGBoost`)                                   |                     `113.5725 -> 113.1118` (`ST-GNN V2`)                      |                            **-0.4607h (-0.41%)**                            |                        **-0.2311h**                         |                           **-509.07 (-0.28%)**                            |                  `24.2458 -> 23.8723` (`TFT V4`)                   |                         **-0.3735h (-1.54%)**                         |                      `0.0564` (`Cat V4`)                      | `V4` giữ vững PICP `~86.9%` và khôi phục `length/width/draft` (MAE `7.07m/0.98m/1.11m`)                                             |
-| **M3** | `EXP1_G1` (`XGBoost`/`CatBoost`/`TFT`) & `EXP6_ALL` (`CatBoost`)                 |    `113.2425 -> 110.1231` (`XGB G1`); `113.7515 -> 110.1599` (`Cat EXP6`)     |    **-3.1194h (-2.75%)** (`XGB G1`); **-3.5916h (-3.16%)** (`Cat EXP6`)     |     **-6.0291h** (`XGB G1`); **-5.8049h** (`Cat EXP6`)      |                     **-8,209.04 (-4.42%)** (`XGB G1`)                     | `24.2458 -> 22.9302` (`TFT G1`); `24.3528 -> 23.2125` (`XGB EXP6`) | **-1.3156h (-5.43%)** (`TFT G1`); **-1.1403h (-4.68%)** (`XGB EXP6`)  |       **`0.1314`** (`TFT G1`); **`0.1221`** (`Cat G1`)        | `LE_168h PICP` `94.02%` (`Cat EXP6`), MPIW giảm `-14.6h` đến `-20.8h`                                                               |
-| **M4** | `RTMA_32` (`TFT`)                                                                |                            `114.4738 -> 110.8467`                             |         **-3.6271h (-3.17%)** *(Fold 2 Q3 **-10.8837h / -8.61%**)*          |                **-6.2135h** *(Q3 `-20.03h`)*                |                  **-9,578.98 (-5.09%)** *(Q3 `-14.17%`)*                  |         `24.2458 -> 24.4858` (`Cat`: `24.6409`, `-0.25h`)          |                           +0.2400h (+0.99%)                           |                   -0.0995 (`LGB`: `0.0648`)                   | PICP `All` **`87.2501%`** (`+1.20 pp`), `LE_168` PICP **`94.6210%`** (`+1.69 pp`), MPIW `-18.98h`                                   |
-| **M5** | `T1_all20_log1p` (`XGBoost`/`CatBoost`) & `ST2_mi12_log1p` (`LightGBM`/`PatchTST`) | `114.8535 -> 112.7830` (`PatchTST ST2`); `113.5725 -> 112.4201` (`ST-GNN T1`) | **-2.0705h (-1.80%)** (`PatchTST ST2`); **-1.1524h (-1.01%)** (`ST-GNN T1`) | **-5.4061h** (`PatchTST ST2`); `+3.36h..+4.24h` (`Cat/XGB`) | **-9,099.37 (-4.78%)** (`PatchTST ST2`) | `24.3528 -> 21.6383` (`XGB T1`); `24.8934 -> 21.7041` (`Cat T1`) | **-2.7145h (-11.15%)** (`XGB T1`); **-3.1893h (-12.81%)** (`Cat T1`) | **`0.1754`** (`XGB T1`); **`0.1747`** (`LGB ST2`) | `Within_3h` tăng vọt lên **`22.0% - 23.0%`**; `GT_168` tăng do Jensen |
-| **M6** | `V3` ($\alpha=2.5$: `TFT` / `ST-GNN`) & `V1/V2` (`Bi-LSTM` / `LGBM`)             |    `114.4738 -> 115.4720` (`TFT V3`); `113.5725 -> 115.7253` (`ST-GNN V3`)    |           `+0.9982h (+0.87%)` (`TFT V3`); `+1.90%` (`ST-GNN V3`)            |     **-9.1215h** (`TFT V3`); **-6.8076h** (`ST-GNN V3`)     | **-15,090.74 (-8.02%)** (`TFT V3`); **-11,372.98 (-6.16%)** (`ST-GNN V3`) |     `24.2458 -> 32.6730` (`TFT V3`); `26.4752` (`Bi-LSTM V1`)      |               `+8.43h` (`V3`); `+2.58h` (`Bi-LSTM V1`)                | `R2_All`: **`0.0738`** (`ST-GNN V3`), **`0.0715`** (`TFT V3`) | `Under_pct` giảm **`-10.35 pp` đến `-12.16 pp`** (`39.55% - 44.52%`)                                                                |
-| **M7** | `M7_Adaptive` (4 Stages × 2 Is_Tanker)                                           |                       Không đổi (`113.1153 - 114.8535`)                       |                              `0.0000h (0.00%)`                              |                          `0.0000h`                          |                              `0.00 (0.00%)`                               |                             Không đổi                              |                               `0.0000h`                               |                           Không đổi                           | **MPIW giảm `-38.53h` đến `-49.39h` (`-5.2%..-6.7%`)**; `LE_168 PICP` **`88.6% - 89.2%`**, **`GT_168 PICP` tăng `+4.98..+7.23 pp`** |
-| **M8** | `EXP2_C10` (`ST-GNN`) / `EXP3_Full` (`XGBoost`/`CatBoost`) | `113.5725 -> 111.0524` (`ST-GNN C10`); `113.2425 -> 111.1127` (`XGB Full`) | **-2.5201h (-2.22%)** (`ST-GNN`); **-2.4040h (-2.11%)** (`Cat Full`) | **-4.3980h** (`ST-GNN`); **-3.8550h** (`XGB`) | **-6,309.16 (-3.42%)** (`ST-GNN C10`) | `23.7802 -> 23.0899` (`PatchTST C10`); `24.8934 -> 23.5521` (`Cat Full`) | **-1.3413h (-5.39%)** (`Cat Full`); **-1.2094h (-4.86%)** (`Cat C10`) | **`0.1394`** (`LGB Full`); `0.1262` (`Cat Full`) | `LE_168h PICP 94.24%` (`Cat Full`), `MPIW` giảm về `711.47h - 725.66h` ở `EXP4` |
+- **Phạm vi thực chứng:** Toàn bộ **35 biến thể đối chứng** (cả 35/35 cặp Engine v2.1 từ `M1`..`M8`, `EXP1..EXP4` và `C1..C3`) × **7 mô hình** × **9 lượt chạy (3 Folds × 3 Seeds)** × **6 tầng phân rã (`All`, `LE_168h`, `H1_LE_24h`, `H2_24_72h`, `H3_72_168h`, `H4_GT_168h`)**, tổng cộng **`21,924` dòng chi tiết** trong [`wilcoxon_full_35variants_9runs_6horizons.csv`](../05_Output_Cac_Notebook/11_Phan_Tich_Bo_Sung_3Seeds/wilcoxon_full_35variants_9runs_6horizons.csv) và **`2,436` nhóm tổng hợp (`100% N_Runs = 9`)** trong [`wilcoxon_summary_9runs_35variants.csv`](../05_Output_Cac_Notebook/11_Phan_Tich_Bo_Sung_3Seeds/wilcoxon_summary_9runs_35variants.csv).
+- **Phương pháp:** Kiểm định ghép cặp Wilcoxon signed-rank **theo chuyến (`Trip_p_holm`)** để loại trừ phụ thuộc tự tương quan chuỗi thời gian trong cùng hành trình, song song đối chiếu cấp dòng (`Row_p_holm`), hiệu chỉnh đa giả thuyết **Holm-Bonferroni** qua 9 lượt.
+
+| Biến thể đối chứng | Độ đo | Tầng | Mô hình | $\Delta$ TB (9 lượt) | Win Rate (Trip) | Median $p_{\text{Holm}}$ (Trip) | Sig (Trip) | Median $p_{\text{Holm}}$ (Row) | Sig (Row) |
+| :--- | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `M3_Features/EXP1_G1_Berth` | `abs_err` | `LE_168h` | TFT | -1.0018 | 56.49% | 2.06e-11 | 6/9 | 0.00e+00 | 8/9 |
+| `M3_Features/EXP1_G1_Berth` | `abs_err` | `LE_168h` | PatchTST | -0.9527 | 54.36% | 4.80e-10 | 8/9 | 0.00e+00 | 9/9 |
+| `M3_Features/EXP6_ALL_Combined` | `abs_err` | `LE_168h` | XGBoost | -1.0246 | 59.04% | 2.77e-23 | 8/9 | 0.00e+00 | 9/9 |
+| `M3_Features/EXP6_ALL_Combined` | `abs_err` | `LE_168h` | Bi-LSTM | -0.8392 | 57.02% | 4.65e-11 | 8/9 | 0.00e+00 | 9/9 |
+| `M4_RTMA/RTMA_32` | `abs_err` | `All` | TFT | -3.1730 | 47.60% | 1.00e+00 | 3/9 | 0.00e+00 | 9/9 |
+| `M4_RTMA/RTMA_32` | `abs_err` | `All` | ST-GNN | -0.7992 | 46.65% | 5.87e-10 | 7/9 | 0.00e+00 | 9/9 |
+| `M5_Selection/ST1_mi16_log1p` | `abs_err` | `LE_168h` | CatBoost | -2.6578 | 66.66% | 5.94e-81 | 9/9 | 0.00e+00 | 9/9 |
+| `M5_Selection/ST1_mi16_log1p` | `abs_err` | `LE_168h` | XGBoost | -2.5451 | 66.42% | 1.09e-71 | 9/9 | 0.00e+00 | 9/9 |
+| `M5_Selection/T1_all20_log1p` | `abs_err` | `LE_168h` | CatBoost | -2.6646 | 66.40% | 6.56e-76 | 9/9 | 0.00e+00 | 9/9 |
+| `M5_Selection/T1_all20_log1p` | `abs_err` | `LE_168h` | LightGBM | -2.5133 | 66.38% | 6.46e-78 | 9/9 | 0.00e+00 | 9/9 |
+| `M6_AsymLoss/V3_a2.5` | `asym_cost_w2_5` | `All` | TFT | -10.7385 | 50.52% | 9.48e-09 | 6/9 | 0.00e+00 | 9/9 |
+| `M6_AsymLoss/V3_a2.5` | `asym_cost_w2_5` | `All` | PatchTST | -9.5077 | 64.68% | 2.94e-35 | 9/9 | 0.00e+00 | 9/9 |
+| `M7_Intervals/M7_Adaptive` | `mpiw_hours` | `LE_168h` | ST-GNN | -108.7839 | 78.77% | 1.12e-208 | 9/9 | 0.00e+00 | 9/9 |
+| `M8_Enrichment/EXP2_TH2b_C10` | `abs_err` | `All` | Bi-LSTM | -2.0880 | 57.61% | 1.55e-24 | 7/9 | 0.00e+00 | 9/9 |
+| `M8_Enrichment/EXP2_TH2b_C10` | `abs_err` | `All` | CatBoost | -2.0878 | 62.28% | 8.07e-53 | 9/9 | 0.00e+00 | 9/9 |
+| `Combined_Modules/C2_Plus_M4_M8` | `abs_err` | `All` | ST-GNN | -3.6731 | 57.04% | 4.46e-43 | 7/9 | 0.00e+00 | 9/9 |
+| `Combined_Modules/C2_Plus_M4_M8` | `abs_err` | `All` | CatBoost | -3.1367 | 62.32% | 7.90e-51 | 9/9 | 0.00e+00 | 9/9 |
+| `Combined_Modules/C3_Full_Log1p` | `abs_err` | `LE_168h` | XGBoost | -3.3831 | 70.14% | 5.97e-99 | 9/9 | 0.00e+00 | 9/9 |
+| `Combined_Modules/C3_Full_Log1p` | `abs_err` | `LE_168h` | CatBoost | -3.3751 | 70.63% | 1.00e-107 | 9/9 | 0.00e+00 | 9/9 |
+| `Combined_Modules/C3_Full_Log1p` | `abs_err` | `H1_LE_24h` | ST-GNN | -2.8418 | 81.20% | 2.73e-218 | 9/9 | 0.00e+00 | 9/9 |
+| `Combined_Modules/C3_Full_Log1p` | `abs_err` | `H1_LE_24h` | CatBoost | -2.5503 | 86.16% | 4.74e-270 | 9/9 | 0.00e+00 | 9/9 |
+
+- *Ghi chú Ground Truth (`ata_time`):* Nhãn mục tiêu `Target_Hours = ata_time - base_date_time` được xác định **tất định theo vật lý** từ dấu thời gian tàu đi vào vùng neo/cập bến thực tế trong AIS, không gán nhãn chủ quan bởi con người, nên hệ số đồng thuận liên chú thích (Cohen's $\kappa$) là Không áp dụng (N/A).
+
+### 5.2. Giải thích Mô hình SHAP Toàn tập Eval Fold 3 (~3.48M dòng, `shap_3m/`)
+
+- **Phạm vi thực chứng:** Khắc phục giới hạn lấy mẫu nhỏ, nhóm đã chạy **TreeSHAP toàn bộ ~3.48 triệu dòng Eval Fold 3 (Q4, Seed 42)** cho **12 cấu hình chủ chốt × 2 mô hình (`CatBoost` CPU + `XGBoost` CUDA GPU) = `24/24` lượt hoàn tất** trong [`shap_3m/`](../05_Output_Cac_Notebook/11_Phan_Tich_Bo_Sung_3Seeds/shap_3m/shap_additivity_check_all12_2models.csv).
+- **Kiểm định tính cộng tính (`additivity_check`):**
+  - `CatBoost` đạt sai số cộng tính tuyệt đối từ `1.33e-14` đến `3.30e-12` trên **`12/12` cấu hình** (`PASS 100%`).
+  - `XGBoost` nhánh `log1p` (`M5_T1`, `M5_ST2`, `C3`) đạt `PASS 3/3` (`max_err = 8.41e-6..1.79e-5`); nhánh `raw` trên GPU `float32` có sai số trung bình rất nhỏ (`mean_err = 3.33e-5..7.62e-5`), `max_err = 9.22e-4..2.45e-3` ở các mẫu đuôi cực đại $>1,500$h do độ chính xác đơn `float32`.
+
+#### Top-5 Đặc trưng Quan trọng Nhất (`Mean |SHAP|`) ở Các Cấu hình Chủ chốt
+| Cấu hình | Mô hình | Đơn vị SHAP | Top-5 Đặc trưng dẫn đầu (`Mean |SHAP|`) |
+| :--- | :--- | :---: | :--- |
+| `B0` | CatBoost | `hours` | `Dist_To_Berth_NM` (53.964), `berth_lon` (8.678), `draft` (5.849), `longitude` (5.746), `latitude` (4.912) |
+| `B0` | XGBoost | `hours` | `Dist_To_Berth_NM` (54.316), `sog` (5.451), `draft` (4.606), `berth_lon` (3.915), `berth_lat` (3.520) |
+| `M3_EXP6_ALL` | CatBoost | `hours` | `Dist_To_Berth_NM` (23.039), `log_dist_to_berth` (15.404), `eta_kinematic_hours` (7.912), `v_closing` (6.496), `eta_closing_hours` (5.954) |
+| `M3_EXP6_ALL` | XGBoost | `hours` | `log_dist_to_berth` (23.523), `Dist_To_Berth_NM` (18.960), `eta_closing_hours` (6.432), `eta_kinematic_hours` (5.776), `block_draft_ratio` (4.554) |
+| `C2` | CatBoost | `hours` | `Dist_To_Berth_NM` (22.016), `log_dist_to_berth` (14.247), `eta_kinematic_prior` (8.396), `eta_closing_hours` (6.040), `v_closing` (5.374) |
+| `C2` | XGBoost | `hours` | `Dist_To_Berth_NM` (23.634), `log_dist_to_berth` (16.662), `eta_kinematic_prior` (6.930), `eta_closing_hours` (5.962), `block_draft_ratio` (4.041) |
+| `C3` | CatBoost | `log1p_hours` | `log_dist_to_berth` (0.355), `Dist_To_Berth_NM` (0.292), `eta_kinematic_prior` (0.205), `eta_closing_hours` (0.200), `v_closing` (0.049) |
+| `C3` | XGBoost | `log1p_hours` | `Dist_To_Berth_NM` (0.386), `eta_kinematic_prior` (0.285), `log_dist_to_berth` (0.280), `eta_closing_hours` (0.118), `berth_lat` (0.041) |
+
+#### Bảng Tổng hợp Kiểm định Cộng tính Toàn bộ 24 Lượt SHAP (~3.48M dòng)
+| Cấu hình | Mô hình | Số biến | Đơn vị | Số dòng Eval | MAE Tái lập | Max Err | Mean Err | Trạng thái |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| `B0` | CatBoost | 20 | `hours` | 3,482,238 | 103.6154h | 1.85e-12 | 6.86e-14 | PASS |
+| `B0` | XGBoost | 20 | `hours` | 3,482,238 | 104.5600h | 1.82e-03 | 5.91e-05 | FLOAT32_TAIL (<2.5e-3) |
+| `C1` | CatBoost | 40 | `hours` | 3,477,993 | 101.2110h | 3.30e-12 | 5.18e-14 | PASS |
+| `C1` | XGBoost | 40 | `hours` | 3,477,993 | 101.2538h | 1.33e-03 | 4.58e-05 | FLOAT32_TAIL (<2.5e-3) |
+| `C2` | CatBoost | 57 | `hours` | 3,477,993 | 101.6442h | 2.16e-12 | 4.20e-14 | PASS |
+| `C2` | XGBoost | 57 | `hours` | 3,477,993 | 101.6108h | 9.22e-04 | 3.33e-05 | FLOAT32_TAIL (<2.5e-3) |
+| `C3` | CatBoost | 57 | `log1p_hours` | 3,477,993 | 102.7755h | 1.33e-14 | 9.88e-16 | PASS |
+| `C3` | XGBoost | 57 | `log1p_hours` | 3,477,993 | 102.5615h | 8.41e-06 | 6.37e-07 | PASS |
+| `M3_EXP6_ALL` | CatBoost | 40 | `hours` | 3,482,238 | 101.1278h | 2.27e-12 | 5.54e-14 | PASS |
+| `M3_EXP6_ALL` | XGBoost | 40 | `hours` | 3,482,238 | 101.2647h | 2.45e-03 | 3.42e-05 | FLOAT32_TAIL (<2.5e-3) |
+| `M4_RTMA_32` | CatBoost | 32 | `hours` | 3,482,238 | 104.1814h | 2.05e-12 | 7.75e-14 | PASS |
+| `M4_RTMA_32` | XGBoost | 32 | `hours` | 3,482,238 | 104.9361h | 2.41e-03 | 6.26e-05 | FLOAT32_TAIL (<2.5e-3) |
+| `M5_ST2` | CatBoost | 12 | `log1p_hours` | 3,482,238 | 104.3563h | 1.51e-14 | 1.27e-15 | PASS |
+| `M5_ST2` | XGBoost | 12 | `log1p_hours` | 3,482,238 | 104.1054h | 1.79e-05 | 1.50e-06 | PASS |
+| `M5_T1` | CatBoost | 20 | `log1p_hours` | 3,482,238 | 104.4692h | 1.55e-14 | 1.55e-15 | PASS |
+| `M5_T1` | XGBoost | 20 | `log1p_hours` | 3,482,238 | 103.9261h | 1.66e-05 | 1.56e-06 | PASS |
+| `M6_V2` | CatBoost | 20 | `hours` | 3,482,238 | 108.4624h | 1.48e-12 | 3.62e-14 | PASS |
+| `M6_V2` | XGBoost | 20 | `hours` | 3,482,238 | 105.2238h | 1.96e-03 | 7.23e-05 | FLOAT32_TAIL (<2.5e-3) |
+| `M6_V3` | CatBoost | 20 | `hours` | 3,482,238 | 109.1755h | 1.48e-12 | 4.87e-14 | PASS |
+| `M6_V3` | XGBoost | 20 | `hours` | 3,482,238 | 106.8662h | 1.12e-03 | 4.54e-05 | FLOAT32_TAIL (<2.5e-3) |
+| `M8_EXP2_C10` | CatBoost | 25 | `hours` | 3,482,238 | 102.5821h | 1.82e-12 | 5.74e-14 | PASS |
+| `M8_EXP2_C10` | XGBoost | 25 | `hours` | 3,482,238 | 102.6321h | 1.09e-03 | 3.69e-05 | FLOAT32_TAIL (<2.5e-3) |
+| `M8_EXP4_Clean` | CatBoost | 50 | `hours` | 3,482,238 | 102.3602h | 2.16e-12 | 6.16e-14 | PASS |
+| `M8_EXP4_Clean` | XGBoost | 50 | `hours` | 3,482,238 | 102.1415h | 1.83e-03 | 7.62e-05 | FLOAT32_TAIL (<2.5e-3) |
+
+### 5.3. Quy đổi Giá trị Kinh tế & Phân tích ROI (3 Seeds — `Maritime_Logistics_ROI_Model_3Seeds.xlsx`)
+
+Nguồn thực chứng từ [`Maritime_Logistics_ROI_Model_3Seeds.xlsx`](../05_Output_Cac_Notebook/11_Phan_Tich_Bo_Sung_3Seeds/Maritime_Logistics_ROI_Model_3Seeds.xlsx) (kịch bản chuẩn `Base`: `2,400` lượt tàu/năm, tỷ trọng tàu dầu `32.41%`, đơn giá lưu tàu bình quân gia quyền `\$33,032.56/ngày`, nhân công cảng ILWU `\$56.85/giờ-công`):
+
+| Đòn bẩy Giá trị (Value Lever) | Cơ cấu áp dụng | Chênh lệch kỹ thuật | Lượt hưởng lợi/năm | Đơn giá quy đổi | Giá trị gộp (USD/năm) |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| 1a. C3 XGBoost: Giảm chờ nhân công ILWU (<24h) | Cận cảng H1 (<=24h) | 1.9986 | 813.6 | \$170.55 | **\$277,313.47** |
+| 1b. C3 XGBoost: Giảm chờ hoa tiêu/tàu lai (<24h) | Cận cảng H1 (<=24h) | 1.9986 | 813.6 | \$97.50 | **\$158,534.53** |
+| 1c. C3 XGBoost: Tối ưu ca trực STS (24-72h) | Duyên hải H2 (24-72h) | 2.6151 | 661.0 | \$170.55 | **\$294,819.18** |
+| 1d. C3 XGBoost: Slow-steaming giảm demurrage (72-168h) | Ngoài khơi H3 (72-168h) | 3.1263 | 451.9 | \$137.64 | **\$194,444.87** |
+| 2. M6 V3_a2.5 CatBoost: Giảm rủi ro trễ cầu (Net Underpred) | Giảm % Underpred vs V0c | 0.0918 | 2,400.0 | \$900.00 | **\$198,344.88** |
+| 3. M7_Adaptive CatBoost: Thu hẹp đệm tin cậy PI90 (MPIW) | Thu hẹp MPIW trên LE_168h | 80.4717 | 1,926.5 | \$6.00 | **\$930,155.39** |
+
+- **Tổng giá trị kinh tế gộp / năm (Gross Benefit):** **`\$2,053,612.32` USD**
+- **Chi phí triển khai & vận hành MLOps / năm:** **`\$150,000.00` USD**
+- **Lợi ích ròng hàng năm (Net Benefit):** **`\$1,903,612.32` USD**
+- **Tỷ suất hoàn vốn (ROI):** **`1,269.07%`** (thời gian hoàn vốn: **`0.88` tháng**)
 
 ---
 
-## PHẦN 4: ĐỀ XUẤT TỔ HỢP PIPELINE TỐI ƯU CHO ĐỒ ÁN DS317
+### 5.4. Kết quả M7+ Safe Conformal Prediction trên Đủ 7 Mô hình (`m7_plus_7models_summary_mean_std.csv`, 3 Seeds)
 
-Dựa trên bằng chứng định lượng đầy đủ từ 546 lượt chạy Engine v2 trên Kaggle GPU T4 x2, tổ hợp kiến trúc End-to-End tối ưu cho hệ thống dự báo ETA hàng hải của Nhóm 03 gồm **5 tầng**:
+Nguồn thực chứng từ [`m7_plus_7models_summary_mean_std.csv`](../05_Output_Cac_Notebook/09_Notebook_Tach_Le_Tung_Module/M7_Plus_Conformal_3Seeds/results/m7_plus_7models_summary_mean_std.csv) và [`m7_plus_7models_wilcoxon_summary.csv`](../05_Output_Cac_Notebook/09_Notebook_Tach_Le_Tung_Module/M7_Plus_Conformal_3Seeds/results/m7_plus_7models_wilcoxon_summary.csv) (đối chiếu 7 biến thể Conformal trên 3 GBDT + 4 DL Multi-Quantile, `DEFAULT_GANG_SIZE = 12`):
 
-1. **Tầng Tiền xử lý & Làm sạch Dữ liệu (`Data Pipeline`: `M1-A/B` + `M2-V4`):**
+| Phương pháp M7+ | Tầng đánh giá | Mô hình tiêu biểu | PICP (%) | MPIW (giờ) | Winkler Score | Chi phí kỳ vọng / chuyến (USD) |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: |
+| `E0_M7_Global` | `All` | CatBoost | 92.52% | 1,028.79 | 1,198.12 | \$148,755.89 |
+| `E0_M7_Adaptive` (Baseline M7) | `All` | CatBoost | 91.34% | 948.12 | 1,166.76 | \$140,311.35 |
+| `E4_Asym_Norm_0.030_0.070` | `All` | CatBoost | 88.70% | 494.32 | **983.18** | **\$92,115.91** |
+| `E3_CQR_Mondrian_TripWt` | `All` | LightGBM | 88.91% | **460.88** | 1,041.60 | \$92,217.64 |
+| `E4_Asym_Norm_0.030_0.070` | `All` | ST-GNN | 88.29% | 490.88 | 991.41 | \$92,209.90 |
+| `E0_M7_Adaptive` | `LE_168h` | CatBoost | 93.49% | 924.81 | 944.91 | \$127,123.61 |
+| `E3_CQR_Mondrian_TripWt` | `LE_168h` | PatchTST | **95.05%** | **303.04** | 336.42 | **\$43,030.94** |
+| `E4_Asym_Norm_0.030_0.070` | `LE_168h` | CatBoost | 93.87% | 307.42 | **332.21** | \$43,169.02 |
+| `E3_CQR_Mondrian_TripWt` | `H1_LT_24h` | ST-GNN | **99.72%** | **129.66** | **129.91** | **\$17,702.92** |
+| `E4_Asym_Norm_0.030_0.070` | `H1_LT_24h` | CatBoost | 95.18% | 134.17 | 138.53 | \$18,510.62 |
+| `E3_CQR_Mondrian_TripWt` | `Regime_Active_LE168` | XGBoost | 93.89% | **99.47** | **141.80** | **\$15,709.34** |
+| `E3_CQR_Mondrian_TripWt` | `Regime_Active_LE168` | CatBoost | 94.06% | 104.87 | 146.46 | \$16,408.62 |
 
-   - Áp dụng **`m1_a`** (`SpeedCap > 45 kn`) cho nhánh GBDT (giúp `CatBoost` giảm `-0.7948h` trên Common Rows với độ phủ `99.5814%`) hoặc **`m1_b`** (`SpeedConsistency`) nếu chạy nhánh đồ thị `ST-GNN` (giảm `-1.0776h` trên Common Rows, độ phủ `99.5727%`), luôn giữ nguyên tập kiểm thử không cắt tốc độ ngầm định để đảm bảo Zero Target Leakage.
-   - Kích hoạt **`M2_V4_Full_Combined` + `cascade_3level`** (`mmsi -> vessel_type -> group`) học hoàn toàn trên `df_fit` để khôi phục `length`, `width`, `draft` (MAE chỉ `7.07m / 0.98m / 1.11m`) và bảo toàn nhất quán chuỗi trước khi tính các biến dẫn xuất.
-2. **Tầng Kỹ thuật Đặc trưng & Thời tiết (`Feature Pipeline`: `M3-G1 (+G3+G4)` + `M4-RTMA` + `M5-ST1/ST2` theo nhánh):**
+- **Kiểm định Wilcoxon + Holm-Bonferroni (`210` tổ hợp đối chứng `E0_M7_Adaptive`):** Có **`197 / 210` tổ hợp** đạt ý nghĩa thống kê trọn vẹn **`9/9` lượt Seed x Fold (`Holm p < 0.05`)** về thu hẹp độ rộng khoảng (`MPIW`), giảm `Winkler Score` và giảm chi phí bến kỳ vọng.
+- **Tích hợp Web Demo:** Đã xuất `m7_plus_demo_calibrator_seed42_fold3.joblib` thay thế hoàn toàn công thức ước lượng heuristic cũ trong ứng dụng Demo Streamlit (kích hoạt chế độ chuẩn `M7+ E4_Asym_Norm` khi vận hành thực tế hoặc `E0_M7_Adaptive` khi đối chiếu mốc nền).
 
-   - Bổ sung nhóm động học hướng cảng **`M3 EXP1_G1`** (`+7` biến `bearing_to_berth`, `v_closing`, `v_cross`, ...) - hoặc tổ hợp tinh gọn `G1 + G3 + G4` / `EXP6_ALL` tùy ngân sách huấn luyện - giúp hạ MAE toàn cục xuống mốc `110.12h - 110.21h` (`CatBoost`/`XGBoost`) và `LE_168h` xuống `22.93h` (`TFT`).
-   - Tích hợp **12 biến khí tượng `M4-RTMA`** cho bài toán vận hành thực tế quanh năm nhằm hóa giải biến động mùa bão (giúp `TFT` giảm `-10.88h` / `-8.61%` MAE và `-14.17%` AsymCost trong Q3).
-   - **Phân nhánh chiến lược `M5 log1p` (`ST1_mi16_log1p` / `ST2_mi12_log1p` / `T1`):**
-     - **Nếu mục tiêu là điều phối cầu bến ngắn-trung hạn (`LE_168h`, chiếm 78.61% lưu lượng):** Bắt buộc kích hoạt `log1p(Target_Hours)` (`ST2_mi12_log1p` hoặc `T1_all20_log1p`), giúp **`XGBoost / CatBoost / LightGBM` hạ `LE_168h MAE` xuống kỷ lục `21.64h - 21.74h` (`LE_168h R2 = 0.175`)** và nâng độ chính xác $\pm 3\text{ h}$ (`Within_3h`) lên `21% - 23%`.
-     - **Nếu mục tiêu là tối ưu dự báo toàn cục kể cả hành trình viễn dương đuôi dài (`GT_168h`):** Giữ nhãn gốc `raw Target_Hours` trên GBDT & TFT (hoặc dùng `PatchTST ST2_mi12_log1p` vì mô hình này giảm đồng thời cả `MAE_All` `-2.07h` lẫn `RMSE_All` `-5.41h`).
-   - **Làm giàu chuỗi quá khứ `M8-C10` (25 biến, tỉa nhánh `C8`):** Thực nghiệm tách lẻ `M8` xác nhận 5 biến chuỗi quá khứ (`eta_kinematic_prior`, `closing_speed_past`, `sog_roll_mean_5`) mang lại cải thiện chính cho cả `ST-GNN` (`-2.5201h`), GBDT (`-1.91h` đến `-2.40h`) và `PatchTST` (`LE_168h = 23.09h`), trong khi nhóm cụm tĩnh `C8` đơn lẻ ít hữu ích hơn (`Conditionally Useful`); nên ưu tiên nhánh gọn `C10` cho Deep Learning và chỉ ghép `MoE/C8` trên nhánh GBDT khi cần tối ưu `MAE`/`LE_168h`.
-3. **Tầng Mô hình Lõi (`Model Core`):**
+---
 
-   - **Nhánh Deep Learning Đa biến Chuỗi thời gian (Ứng viên số 1 cho dữ liệu thời tiết):** **`TFT`** kết hợp `M4-RTMA` (MAE toàn cục `110.85h`, `LE_168h PICP 94.62%`, dẫn đầu mùa bão Q3).
-   - **Nhánh Dữ liệu bảng Tốc độ cao & Chính xác Phân tầng:** **`CatBoost`** (`EXP1_G1` / `EXP6_ALL`: MAE toàn cục `110.16h - 110.21h`, `Train_Sec ~ 12s - 14s/fold`, dẫn đầu Q4; kết hợp `T1_all20_log1p` cho `LE_168h = 21.70h`, `M6 V3` đạt `R2 = 0.0542`) và **`XGBoost`** (`EXP1_G1`: `110.12h`; `T1_log1p`: `LE_168h = 21.64h`).
-   - **Nhánh Đồ thị không-thời gian:** **`ST-GNN`** đã hồi phục hoàn toàn ở v2 (dẫn đầu `R2` ở Baseline và `M6 V3` đạt `0.0738`).
-4. **Tầng Hàm Mất mát Bất đối xứng (`Training Loss`: `M6`, $\alpha \in [1.0, 2.5]$):**
+### 5.5. Chẩn đoán AccTEMPO 4 Lớp, Trôi Phân Phối PSI/JSD Toàn Tập (`97.00M` Dòng) & Chuẩn Hóa WAPE / MASE
 
-   - Dùng **Asymmetric Squared Loss** (`V1/V2` $\alpha=1.0 - 1.5$ để cân bằng tốt với `LE_168h`, hoặc `V3` $\alpha=2.5$ khi ưu tiên tuyệt đối tránh tàu đến muộn bất ngờ gây ùn tắc cầu bến) trên cả `7` mô hình (`TFT`, `ST-GNN`, `CatBoost`, `LightGBM`, `XGBoost`, `Bi-LSTM`, `PatchTST` - giảm `AsymCost` xuống `~173.1k - 179.3k`, cắt `Underprediction_pct` xuống `39.6% - 45.2%`).
-   - **Cấu hình bắt buộc cho `CatBoost Expectile`:** Khi chạy `CatBoost` với `loss_function = Expectile:alpha=tau`, **bắt buộc đặt `eval_metric = loss_fn`** (đồng bộ hàm dừng sớm với Expectile, đã vá và xác thực trên `Runner 2`); tuyệt đối không dùng `eval_metric = 'MAE'` đối xứng vì sẽ gây dừng sớm sai lệch và dịch ngược chiều `Underprediction_pct`.
-5. **Tầng Lượng hóa Độ bất định (`Uncertainty Calibration`: `M7_Adaptive` + `Dual InnerVal`):**
+1. **Chẩn đoán Chất lượng Dữ liệu Định hướng Tác vụ AccTEMPO (`acctempo_m1_summary.csv`, 3 Seeds × 4 Pha `25%–90%`, 4 Lớp `<24h, 24-72h, 72-168h, >168h`):**
+   - `V0_Raw18`: `M1 = 0.7948`, `S_perf = 0.9304`, `S_san = 0.6459` (`S_san_P4 = 0.6091`).
+   - `V1_Prep27_Clean`: Đạt **`M1 = 0.8144`** và nâng `S_san` lên **`0.7702`** (`S_san_P4 = 0.7280`).
+   - `V2_Enriched_M3_M4`: `M1 = 0.7694`, `S_perf = 0.8238`, `S_san = 0.7074` (`S_san_P4 = 0.6379`).
+   - `V3_Leak_Control` (đối chứng triệt tiêu rò rỉ): `M1` giảm xuống **`0.6320`** và `S_san` xuống **`0.3923`** (`S_san_P4 = 0.3872`), xác nhận cơ chế kiểm soát nhân quả không phụ thuộc thuộc tính rò rỉ tương lai.
+2. **Giám sát Trôi Phân Phối Toàn Tập `PREP_27` (`drift_monitoring_psi_jsd_3seeds.csv`, Q1 `18.49M` → Q4 `24.19M` dòng):**
+   - So sánh `Q1_Q3_TrainFull` (`72.81M` dòng) với `Q4_TestFull` (`24.19M` dòng): Toàn bộ 7 thuộc tính giám sát (`sog PSI = 0.0049`, `Dist_To_Berth_NM PSI = 0.0115`, `Target_Hours PSI = 0.0040`, `length = 0.0073`, `width = 0.0054`, `draft = 0.0050`, `Is_Tanker = 0.0001`) đều nằm ở vùng **`Stable (< 0.10)`**.
+   - So sánh từng cặp quý `Q1_Full` vs `Q2_Full` / `Q3_Full` / `Q4_Full`: `Target_Hours` đạt `PSI = 0.1496` / `0.1380` / `0.1188` (`Watch 0.10-0.25`), phản ánh biến động mùa vụ neo chờ đầu–cuối năm thay vì lệch mẫu.
+3. **Chuẩn hóa Tương đối WAPE & MASE (`wape_mase_summary_3seeds.csv`, 303 cấu hình):**
+   - Mẫu số `Eval_Mean_Y`: `148.13h` (`All`), `44.10h` (`LE_168h`), `540.39h` (`GT_168h`); `Naive_Median_MAE` (`StratumRef`): `130.16h` (`All`), `31.51h` (`LE_168h`), `288.25h` (`GT_168h`).
+   - Nhánh **`C3_Full_Log1p XGBoost`** (`LE_168h MAE = 20.89h`): Đạt **`LE168_WAPE = 47.37%`** và **`LE168_MASE = 0.6630`** (giảm từ `54.94%` / `0.7690` ở `00_Baseline B0 XGBoost`).
+   - Nhánh **`C2_Plus_M4_M8 CatBoost`** (`All MAE = 106.12h`): Đạt **`All_WAPE = 71.64%`** và **`All_MASE = 0.8153`** (giảm từ `73.73%` / `0.8391` ở `B0 CatBoost`).
 
-   - Triển khai **`M7_Adaptive` (4 chặng cự ly × 2 nhóm Tanker/Non-Tanker) kết hợp `Dual InnerVal` (`df_val_cal` thô)** ở tầng hậu xử lý nhằm thu hẹp độ rộng dải tin cậy trung bình `~40h - 49h` (`MPIW 733h -> 689h`), bảo toàn `LE_168h PICP ~ 89%` (`Stage_3 ~ 94% - 95%`), đồng thời nâng độ bao phủ của nhóm đuôi dài `GT_168h` thêm `+5.0 pp` đến `+7.2 pp` phục vụ lập lịch bến cảng an toàn.
+---
+
+### 5.6. So sánh Benchmark Toàn Diện Theo 5 Khoảng Thời Gian (`0-24h`, `24-48h`, `48-72h`, `72-168h`, `>168h`) & 2 Kaggle Datasets (Engine v2.1 3 Seeds)
+
+Để đánh giá chi tiết hơn ngưỡng gộp `LE_168h` truyền thống, toàn bộ **`36` cấu hình cơ sở (`B0`..`C3_Full_Log1p`)** được phân tích trực tiếp từ dữ liệu dự đoán gốc qua 5 CPU Shards (`Horizon5_01..05`) kết hợp cùng **7 biến thể M7+ Conformal (`GBDT` + `DL`)**, tạo thành bảng tổng hợp chuẩn hóa **`21,672` dòng run** (`all_runs`), **`2,408` dòng Mean +/- Std**, **`59,535` phép kiểm định Wilcoxon** và **`6,615` dòng tóm tắt Holm-Bonferroni** qua `8` tầng (`All`, `LE_168h`, `GT_168h` và **5 khoảng rời**).
+
+#### Bảng 5.6a - Phân bố 5+2 khoảng thời gian trên tập đánh giá (trung bình mỗi Fold, 3 Seeds x 3 Folds)
+
+| Ký hiệu tầng | Khoảng ETA thực tế | `N_mean` / Fold | Tỷ trọng (`Share_pct_mean`) | Mean `Y_true` (`h`) | Naive Median `MAE` (`h`) |
+|---|---|---:|---:|---:|---:|
+| `H1_LE_24h` | `[0, 24]h` | `1,171,505` | `33.56%` | `9.96` | `5.90` |
+| `H2a_24_48h` | `(24, 48]h` | `607,054` | `17.36%` | `35.02` | `5.93` |
+| `H2b_48_72h` | `(48, 72]h` | `371,820` | `10.64%` | `58.96` | `5.96` |
+| `H3_72_168h` | `(72, 168]h` | `611,308` | `17.49%` | `109.56` | `22.94` |
+| `H4_GT_168h` | `> 168h` | `732,814` | `20.95%` | `540.39` | `284.84` |
+| `LE_168h` / `GT_168h` / `All` | `<=168h` / `>168h` / Toàn bộ | `2,761,685` / `732,814` / `3,494,499` | `79.05%` / `20.95%` / `100%` | `44.10` / `540.39` / `148.13` | `31.49` / `284.84` / `130.14` |
+
+#### Bảng 5.6b - So sánh Dự đoán Điểm (`MAE` / `WAPE` / `MASE` / `Underprediction`) trên 5 khoảng rời
+
+| Cấu hình & Mô hình | `H1_LE_24h` (`[0,24]h`) MAE / WAPE | `H2a_24_48h` (`(24,48]h`) MAE / WAPE | `H2b_48_72h` (`(48,72]h`) MAE / WAPE | `H3_72_168h` (`(72,168]h`) MAE / WAPE | `H4_GT_168h` (`>168h`) MAE / WAPE |
+|---|---:|---:|---:|---:|---:|
+| **`B0` XGBoost** | `6.644h` / `66.61%` | `17.281h` / `49.34%` | `29.707h` / `50.39%` | `61.965h` / `56.56%` | `430.120h` / `79.61%` |
+| **`C1_M1_M2_M3_M7` XGBoost** | `6.185h` / `62.05%` | `16.757h` / `47.85%` | `28.496h` / `48.33%` | `59.108h` / `53.95%` | `420.797h` / `77.90%` |
+| **`C2_Plus_M4_M8` XGBoost** | `6.255h` / `62.75%` | `16.539h` / `47.22%` | `28.114h` / `47.68%` | `58.175h` / `53.10%` | `420.519h` / `77.85%` |
+| **`C3_Full_Log1p` XGBoost** | `4.294h` / `43.06%` | **`14.214h` / `40.59%`** | **`25.869h` / `43.88%`** | `56.520h` / `51.59%` | `431.216h` / `79.83%` |
+| **`C3_Full_Log1p` CatBoost** | `4.389h` / `44.02%` | `14.251h` / `40.69%` | `26.106h` / `44.28%` | **`56.508h` / `51.58%`** | `430.180h` / `79.64%` |
+| **Top-1 từng khoảng (trong 36 cấu hình)** | **`C3_Full_Log1p TFT`** (`4.060h` / `40.70%` / `MASE=0.687`) | **`C3_Full_Log1p XGBoost`** (`14.214h` / `40.59%`) | **`C3_Full_Log1p XGBoost`** (`25.869h` / `43.88%`) | **`C3_Full_Log1p CatBoost`** (`56.508h` / `51.58%`) | **`T1_all20_log1p_smear CatBoost`** (`415.835h` / `76.96%` / `MASE=1.461`) |
+
+- **Nhận định phân tầng dự báo điểm:**
+  - **`C3_Full_Log1p` thống trị toàn bộ 4 khoảng `<= 168h` (`79.05%` dữ liệu):** So với `B0`, `C3` giảm `MAE_abs_err` có ý nghĩa thống kê Holm `9/9` lượt ở **`7/7` mô hình** tại `H1_LE_24h` (`Delta = -2.263h`, `Trip_Win_Rate = 81.65%`) và **`5/7` mô hình** tại `H2a_24_48h` (`Delta = -2.725h`, `Trip_Win_Rate = 57.55%`), nhưng đánh đổi tỷ lệ dự đoán thiếu (`Underprediction`) tăng lên (`28.13%` -> `59.29%` -> `70.30%` -> `93.76%` ở `H4` với XGBoost).
+  - **Đảo chiều ở đuôi dài `H4_GT_168h` (`>168h`, `20.95%` dữ liệu):** Do lọc ngoại lai M1 + nén `log1p` làm giảm độ nhạy với tàu kẹt cảng kéo dài nhiều tuần, nhánh M5 Duan Smearing (`T1_all20_log1p_smear CatBoost`: `415.835h`, `V3_a2.5 ST-GNN`: `416.610h`) và **`C2_Plus_M4_M8`** (`419.14h-420.96h`, `4/7` mô hình `9/9` Holm sig so với `B0`, `Delta = -9.576h`, `Trip_Win_Rate = 67.95%`) cho `MAE` thấp hơn rõ rệt so với `C3_Full_Log1p` (`425.84h-431.22h`).
+
+#### Bảng 5.6c - So sánh M7+ Conformal Prediction trên 5 khoảng rời (Trung bình qua 7 mô hình × 3 Seeds × 3 Folds)
+
+| Khoảng thời gian | Biến thể | `PICP_90` (%) | `MPIW` (giờ) | `Winkler` | `Exp_Berth_Cost` (USD/chuyến) | Nhận xét đánh đổi |
+|---|---|---:|---:|---:|---:|---|
+| **`H1_LE_24h`** (`[0,24]h`) | `E0_M7_Adaptive` / `E4_Asym_Norm` | `91.23` / **`95.62`** | `785.55` / **`134.52`** | `795.38` / **`139.49`** | `107,642` / **`18,587`** | Hẹp `MPIW` **`82.9%`**, giảm chi phí **`82.7%`**, phủ vượt `95%` |
+| **`H2a_24_48h`** (`(24,48]h`) | `E0_M7_Adaptive` / `E4_Asym_Norm` | `95.64` / **`96.28`** | `995.56` / **`270.22`** | `1,006.55` / **`279.20`** | `136,349` / **`37,296`** | Hẹp `MPIW` **`72.9%`**, giảm chi phí **`72.6%`**, phủ `96.3%` |
+| **`H2b_48_72h`** (`(48,72]h`) | `E0_M7_Adaptive` / `E4_Asym_Norm` | `96.45` / **`94.76`** | `1,058.39` / **`394.95`** | `1,081.27` / **`418.09`** | `145,479` / **`55,005`** | Hẹp `MPIW` **`62.7%`**, giảm chi phí **`62.2%`**, phủ `94.8%` |
+| **`H3_72_168h`** (`(72,168]h`) | `E0_M7_Adaptive` / `E4_Asym_Norm` | `93.56` / `87.05` (`E1`: `90.16`) | `1,054.04` / **`629.98`** | `1,130.18` / **`730.84`** | `147,383` / **`90,944`** | `E4` vẫn tối ưu `Winkler`/chi phí (`-38.3%`), phủ chạm `87.05%` (`E1` đạt `90.16%`) |
+| **`H4_GT_168h`** (`>168h`) | `E0_M7_Global` / `E0_M7_Adaptive` / `E4_Asym_Norm` | `85.08` / `83.48` / `68.89` | `1,042.35` / `1,041.12` / `1,194.16` | **`1,702.75`** / `1,999.26` / `3,445.58` | **`175,311`** / `190,290` / `276,640` | **Giới hạn biên dài hạn:** Mọi phương pháp đều thiếu phủ `<90%`; `E0` giữ `Winkler`/chi phí tốt hơn khi đuôi `>168h` phân tán mạnh |
+
+- **Kiểm định Wilcoxon + Holm-Bonferroni cho M7+ Full (`12` strata × `7` mô hình × `5` biến thể × `3` chỉ số = `735` cặp):** **`663/735` cặp đạt `9/9` lượt Holm `p < 0.05`** (`E1_Norm_Mondrian`, `E3_CQR_Mondrian_TripWt`, `E4_Asym_Norm_0.030_0.070` cùng đạt **`49/49` (`100%`)** trên cả `Winkler_Score` và `Exp_Berth_Cost_USD`).
+- **2 Kaggle Datasets chính thức lưu trữ toàn bộ số liệu & artifact tái lập:**
+  1. **Dataset 1 (`kienvo134/ds317-5horizons-benchmark-3seeds`, v2):** `https://www.kaggle.com/datasets/kienvo134/ds317-5horizons-benchmark-3seeds` — Chứa toàn bộ `benchmark_5horizons_*` (36+7 cấu hình × 7 mô hình × 8 tầng) và `m7_plus_*_12strata.{csv,parquet}`.
+  2. **Dataset 2 (`kienvo134/ds317-m7-plus-3seeds-artifacts`):** `https://www.kaggle.com/datasets/kienvo134/ds317-m7-plus-3seeds-artifacts` — Chứa trọn bộ **`412` file (`11,282.50 MB`)** từ 2 GPU Full Exporter hợp nhất (`tuankietquach/ds317-m7-plus-gbdt-3seeds` `196/196` + `liem2006/ds317-m7-plus-dl-3seeds` `248/248` đã xác thực SHA-256 `100%`), gồm `results/` (`5,292` run rows, `588` summary rows, `735` Holm rows), `saved_models/`, `parameters/`, `detailed_predictions/` (wide float32 ZSTD) và `export_manifest.json`.

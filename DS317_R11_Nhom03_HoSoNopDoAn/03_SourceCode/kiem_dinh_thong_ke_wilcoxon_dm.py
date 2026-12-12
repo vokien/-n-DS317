@@ -559,8 +559,10 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     default_pred_dir = (
         repo_root
         / "05_Output_Cac_Notebook"
-        / "07_Runner_Song_Song_1_Baseline_M1_M2_M3"
+        / "09_Notebook_Tach_Le_Tung_Module"
+        / "00_Baseline"
         / "detailed_predictions"
+        / "seed_42"
     )
 
     parser = argparse.ArgumentParser(

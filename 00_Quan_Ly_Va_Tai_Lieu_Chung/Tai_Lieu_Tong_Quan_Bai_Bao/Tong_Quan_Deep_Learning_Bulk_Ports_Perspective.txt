@@ -1,0 +1,75 @@
+1. Introduction: 
+- Khẳng định ETA là yếu tố quan trọng trong quản lý cảng
+- ETA có thể điền thủ công vào đầu chuyến đi, nhưng cập nhật không có hệ thống và có thể bị sai lệch
+- Muốn biết ETA thì thông qua thủ tục phiền phức 
+- Dự đoán ETA cải thiện độ hiệu quả trong lên kế hoạch và vận hành cảng bằng cách kết hợp AI và dữ liệu hàng hải
+- Chưa có baseline model trình bày mối quan hệ giữa thời gian đến của tàu và yếu tố gây ra sự biến đổi của nó
+- Mục tiêu: cung cấp cập nhật thường xuyên về ETA của tàu; xử lý được các tàu đến từ nhiều địa điểm và không bị giới hạn ở 1 tuyến đường cụ thể; tính đến việc ghé cảng trung gian của tàu; đảm bảo dự đoán khoảng thời gian dự đoán trước có tính thực tiễn đủ cao (đủ thời gian để cảng sắp xếp, sát quá thì cảng chuẩn bị không kịp, quá xa thì không có ý nghĩa); dùng các nguồn thông tin sẵn có và dễ dàng tiếp cận 
+- Thử nghiệm với MLP, RNN, CNN với dữ liệu từ AIS, thông số kĩ thuật của tàu, điều kiện thời tiết và đặc trưng tự thiết kế (so sánh đóng góp của từng nhóm thuộc tính vào hiệu năng)
+- Đóng góp: xử lý trường hợp cảng hàng rời với quỹ đạo tàu bất quy tắc (chạy theo hợp đồng chuyến nên lộ trình khó đoán); đề xuất mô hình hóa chuỗi thời gian dựa trên DL để giải quyết vấn đề dự đoán ETA
+
+2. Review of machine leaning methods for ETA prediction
+
+- Có 2 kiểu dự đoán: dự đoán 1 lần duy nhất và dự đoán cập nhật liên tục trong hành trình của tàu
+
+3.  Neural networks for sequence modeling
+
+- Lý thuyết về các dạng NN
+
+4.  ETA prediction methodology
+
+4.1.  Problem description and proposed approach
+
+Thu thập dữ liệu bao gồm AIS, thời tiết, thông số tàu, dữ liệu của cảng => Kết hợp dữ liệu từ nhiều nguồn thành một dataset duy nhất => Tiền xử lý dữ liệu để tăng chất lượng và chuyển đổi thành định dạng phù hợp => Phát triển mô hình dự đoán
+
+4.2  Data for ETA prediction
+
+4.2.1  Data sources
+
+AIS cung cấp thông tin gồm 3 loại: tĩnh (ít hoặc không thay đổi như số IMO), động (thay đổi liên tục như vị trí, hướng di chuyển) và dữ liệu hành trình (gắn liền với từng chuyến đi cụ thể như cảng đích, ETA)
+
+Thời tiết (gió, sóng và dòng hải lưu) gây ảnh hưởng tới tốc độ đi của tàu, dùng dữ liệu hải lưu từ từ "Global Ocean Analysis and Forecast", dữ liệu gió, sóng và nhiệt độ mặt biển từ "ERA5"
+
+Thông số tàu cung cấp thông tin chi tiết như mã IMO, mã MMSI, chiều dài tàu, ...
+
+4.2.2  Data preprocessing operations
+
+Dữ liệu AIS từ "FleetMon" 
+
+- Làm sạch: điền giá tri hướng đi, tốc độ và mớn nước trống bằng giá trị trung bình, hướng mũi tàu trống sẽ xấp xỉ bằng hướng di chuyển, trạng thái hàng hải được điền với giá trị phổ biến nhất (đang chạy bằng máy), thay thế giá trị tốc độ và mớn nước bất thường bằng giá trị trung bình, tọa độ bị lỗi (lọc dựa trên mối quan hệ giữa thời gian và khoảng cách còn lại)
+
+- Biến đổi: dùng One-hot Encoding cho Loại tàu và trạng thái hàng hải, các thuộc tính có tính chu kỳ (góc sẽ được mã hóa thành 2 biến lượng giác liên tục sử dụng hàm sin, cos), chuyển năm sản xuất thành tuổi tàu (giảm độ lớn giá trị)
+
+- Tạo đặc trưng: đặc trưng giữa 2 lần lấy mẫu (khoảng thời gian di chuyển giữa 2 lần lấy mẫu, khoảng cách giữa 2 lần lấy mẫu, vận tốc trung bình trong 2 lần lấy mẫu), đặc trưng tích lũy (khoảng cách tính từ điểm xuất phát, thời gian tính từ đầu hành trình), đặc trưng toàn cục và cột mốc (khoảng cách còn lại tới cảng đích, tọa độ điểm xuất phát), tất cả đặc trưng trên được nối vào một vector
+
+5. Thiết kế thực nghiệm
+
+- So sánh MLP, LSTM, 1D-CNN, WaveNet 
+
+- Dữ liệu gồm dữ liệu chuỗi và dữ liệu phi tuần tự (thông số tàu): với LSTM dữ liệu phi tuần tự qua 1 lớp Dense để tạo vector dùng để khởi tạo trạng thái ẩn ban đầu của LSTM; với 1D-CNN và WaveNet dữ liệu phi tuần tự đi qua một lớp Dense, sau đó được nối trực tiếp với biểu diễn đặc trưng chuỗi trích xuất từ khối CNN/WaveNet
+
+- Dùng Adam Optimizer, Random Search két hợp phân phối log-uniform cho các tham số liên tục, áp dụng cơ chế chống overfitting ( Early Stopping, L2 Regularization, Dropout)
+
+- Ablation: Set 1 (Full), Set 2 (AIS + thông số tàu), Set 3 (AIS + thông số tàu + Thời tiết) và Set 4 (AIS + Thông số tàu + Crafted features)
+
+6. Kết quả thực nghiệm
+
+Mô hình tuần tự cho ra kết quả tốt hơn, chứng minh rằng khả năng tự tích lũy thông tin lịch sử của kiến trúc chuỗi là cực kỳ quan trọng khi thiếu các biến dẫn xuất
+
+Các đặc trưng tự thiết kế giúp hiệu năng của MLP đạt ngang ngửa với các mô hình tuần tự
+
+Dữ liệu thời tiết đóng góp không cao như kỳ vọng (vận tốc di chuyển SOG là đủ, việc đưa thêm thông tin thời tiết không có quá nhiều tác dụng)
+
+Khi tàu ở cự ly ngắn thì sai số tăng cao (vận tải ngắn với tàu hàng rời có hành vi bất quy tắc, tàu khi gần tới đích thì hay ghé cảng trung gian)
+
+7. Định hướng nghiên cứu tiếp theo
+
+Bổ sung biến giải thích: Đưa danh tính và thông tin đặc trưng của các cảng trung gian đã ghé qua vào mô hình để giảm sai số ở chặng cuối.
+
+Lựa chọn tuần tự biến thời tiết (Sequential Feature Selection): Đánh giá độc lập từng biến khí tượng (thay vì gộp chung) để định lượng chính xác biến nào thực sự đóng góp vào hiệu năng.
+
+Sử dụng dự báo thời tiết dọc hành trình: Thay vì chỉ lấy dữ liệu thời tiết tại vị trí hiện tại của tàu, nên tích hợp dữ liệu dự báo thời tiết trên toàn bộ tuyến đường còn lại hướng về cảng.
+
+Mở rộng phạm vi cảng & Loại tàu: Thử nghiệm mô hình trên cảng đa năng (multi-purpose port) với nhiều chủng loại tàu khác nhau (tàu container, tàu dầu, tàu khách) để kiểm tra tính tổng quát hóa.
+
+So sánh mô hình Tối ưu hóa vs. Machine Learning: Đối chứng hiệu quả giữa các thuật toán tối ưu toán học truyền thống (Operations Research) với các mô hình Machine Learning khi có sẵn dữ liệu AIS quy mô lớn.

@@ -41,14 +41,14 @@ Bài tập về nhà 4 tập trung vào việc thiết kế giải pháp công n
     └──────────────────┬─────────────────────┘
                        │
                        ▼
-[02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/02_Runner_Song_Song_Chinh_Thuc_v2]
-                       │ (Thực thi huấn luyện 7 mô hình x 13 biến thể x 3 fold)
+[02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/03_... & 04_... & 05_... (49 exports) & 06_...]
+                       │ (Thực thi Engine v2.1 3 Seeds [42, 100, 999]: 7 mô hình x 3 folds)
                        ▼
-[05_Output_Cac_Notebook/07_Runner_... & 08_Runner_...] -> [06_Results/]
+[05_Output_Cac_Notebook/09_... & 10_... & 11_...] -> [06_Results/]
 ```
 
 - **Đầu vào:** Bảng dữ liệu tiền xử lý từ `01_Pipeline_Tien_Xu_Ly_Va_BTVN`, các thuộc tính động học và không gian hàng hải.
-- **Đầu ra:** Bản đặc tả kỹ thuật và khung kịch bản làm cơ sở trực tiếp để lập trình 2 Runner song song (`DS317_Runner_Song_Song_1_Baseline_M1_M2_M3.ipynb` và `DS317_Runner_Song_Song_2_M4_M5_M6_M7.ipynb`).
+- **Đầu ra:** Bản đặc tả kỹ thuật và khung kịch bản làm cơ sở trực tiếp để triển khai hệ thống thực nghiệm Engine v2.1 (3 Seeds `42, 100, 999`) gồm 9 notebook tách lẻ, 2 notebook làm giàu/kết hợp, 49 notebook xuất model và 11 notebook SHAP/Wilcoxon.
 
 ---
 

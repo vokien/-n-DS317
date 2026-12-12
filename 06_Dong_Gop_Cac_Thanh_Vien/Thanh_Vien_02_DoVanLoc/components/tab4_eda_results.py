@@ -1,4 +1,4 @@
-"""Tab 2: Thong ke Doi tau, Ban do Cang & Phan bo Luu luong theo 5 Khung gio."""
+"""Tab 2: Thong ke Doi tau, Ban do Cang & Phan bo Luu luong theo 5 Khung gio (+ Bang doi sanh 3-seed)."""
 
 from __future__ import annotations
 
@@ -10,7 +10,15 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
-from components.data_loader import HORIZON_LABELS, load_ablation_summaries, load_dama_tables
+from components.data_loader import (
+    HORIZON_LABELS,
+    load_ablation_summaries,
+    load_acctempo_and_wape_tables,
+    load_dama_tables,
+    load_m7_plus_tables,
+    load_shap_3m_tables,
+    load_wilcoxon_summary,
+)
 
 _FEATURE_LABELS_VI: Dict[str, str] = {
     "Dist_To_Berth_NM": "Cự ly tới bến (hải lý)",
@@ -251,7 +259,7 @@ def render_tab4_eda_results(
     df_pred: Optional[pd.DataFrame] = None,
     tech_mode: bool = False,
 ) -> None:
-    """Hien thi thong ke doi tau, so tau theo 5 khung gio, ban do phong to zoom cang va doi soat."""
+    """Hien thi thong ke doi tau, so tau theo 5 khung gio, ban do phong to zoom cang va doi soat 3-seed."""
     st.subheader("📊 Thống kê Đội tàu & Lưu lượng")
 
     tables = load_dama_tables()
@@ -500,11 +508,11 @@ def render_tab4_eda_results(
 
     if tech_mode:
         st.markdown("---")
-        st.markdown("**[Chế độ Kỹ thuật] Bảng Kết quả Thực nghiệm Chính thức Engine v2 (Trung bình 3 Fold)**")
+        st.markdown("**[Chế độ Kỹ thuật] Nhật ký Thực nghiệm Chính thức Engine v2.1 (Chuẩn 3 Seeds: 42, 100, 999)**")
         ab = load_ablation_summaries()
-        merged = pd.concat([ab["runner1"], ab["runner2"]], ignore_index=True)
+        merged = ab.get("experiment_log", pd.DataFrame())
         if merged.empty:
-            st.info("Không tìm thấy tệp master_summary.csv trong 06_Results/Runner_v2/.")
+            st.info("Không tìm thấy tệp 06_Results/experiment_log.csv.")
             return
 
         f1, f2 = st.columns(2)
@@ -524,12 +532,115 @@ def render_tab4_eda_results(
             "Variant",
             "Model",
             "Num_Features",
-            "MAE_hours",
-            "RMSE_hours",
-            "LE168_MAE_hours",
-            "LE168_R2",
-            "PICP_90_pct",
-            "MPIW_hours",
-            "AsymCost_w2_5",
+            "MAE_All_Mean",
+            "MAE_All_Std",
+            "LE168_MAE_Mean",
+            "LE168_MAE_Std",
+            "LE168_R2_Mean",
+            "PICP_90_All_Mean",
+            "MPIW_All_Mean",
+            "AsymCost_w2_5_Mean",
         ]
-        st.dataframe(sub[[c for c in cols if c in sub.columns]].round(3), width="stretch", hide_index=True)
+        st.dataframe(sub[[c for c in cols if c in sub.columns]].round(4), width="stretch", hide_index=True)
+
+        w_df = load_wilcoxon_summary()
+        if not w_df.empty:
+            st.markdown("---")
+            st.markdown("**[Chế độ Kỹ thuật] Kiểm định Ý nghĩa Thống kê Wilcoxon 35 cặp x 7 mô hình x 9 lượt (Holm-Bonferroni)**")
+            wc1, wc2, wc3 = st.columns(3)
+            w_cands = ["Tất cả"] + sorted(w_df["Cand_Variant"].dropna().unique().tolist())
+            w_mods = ["Tất cả"] + sorted(w_df["Model"].dropna().unique().tolist())
+            w_hors = sorted(w_df["Horizon"].dropna().unique().tolist())
+            sel_wc = wc1.selectbox("Biến thể đối chứng", options=w_cands, key="wil_cand")
+            sel_wm = wc2.selectbox("Mô hình (Wilcoxon)", options=w_mods, key="wil_mod")
+            sel_wh = wc3.selectbox(
+                "Tầng đánh giá",
+                options=w_hors,
+                index=w_hors.index("LE_168h") if "LE_168h" in w_hors else 0,
+                key="wil_hor",
+            )
+            w_sub = w_df[w_df["Horizon"] == sel_wh].copy()
+            if sel_wc != "Tất cả":
+                w_sub = w_sub[w_sub["Cand_Variant"] == sel_wc]
+            if sel_wm != "Tất cả":
+                w_sub = w_sub[w_sub["Model"] == sel_wm]
+            w_cols = [
+                "Ref_Baseline",
+                "Cand_Variant",
+                "Metric_Mode",
+                "Model",
+                "Horizon",
+                "N_Runs",
+                "Delta_Mean",
+                "Trip_Win_Rate_avg",
+                "Median_Trip_p_holm",
+                "Sig_Trip_Folds_of_9",
+                "Median_Row_p_holm",
+            ]
+            st.dataframe(w_sub[[c for c in w_cols if c in w_sub.columns]], width="stretch", hide_index=True)
+
+        shap_tables = load_shap_3m_tables()
+        add_df = shap_tables.get("additivity", pd.DataFrame())
+        rank_df = shap_tables.get("ranking", pd.DataFrame())
+        if not add_df.empty and not rank_df.empty:
+            st.markdown("---")
+            st.markdown("**[Chế độ Kỹ thuật] Giải thích Mô hình SHAP Toàn tập Eval Fold 3 (~3.48M dòng, 12 cấu hình x 2 mô hình)**")
+            sc1, sc2 = st.columns(2)
+            s_cfgs = sorted(add_df["config"].dropna().unique().tolist())
+            s_mods = sorted(add_df["model"].dropna().unique().tolist())
+            sel_sc = sc1.selectbox("Cấu hình SHAP", options=s_cfgs, index=s_cfgs.index("C2") if "C2" in s_cfgs else 0, key="shap_cfg")
+            sel_sm = sc2.selectbox("Mô hình SHAP", options=s_mods, key="shap_mod")
+
+            add_row = add_df[(add_df["config"] == sel_sc) & (add_df["model"] == sel_sm)]
+            if not add_row.empty:
+                r0 = add_row.iloc[0]
+                m1_col, m2_col, m3_col = st.columns(3)
+                m1_col.metric("Số dòng Fold 3", f"{int(r0['fold3_n']):,}")
+                m2_col.metric("Độ lệch cộng tính TB", f"{float(r0['mean_additivity_err']):.2e}")
+                m3_col.metric("Sai số tối đa (max)", f"{float(r0['max_additivity_err']):.2e}")
+
+            tag = f"{sel_sc}_{sel_sm.lower()}"
+            r_sub = rank_df[rank_df["tag"] == tag].sort_values("rank").head(15).copy()
+            if not r_sub.empty:
+                fig_sh = px.bar(
+                    r_sub.sort_values("mean_abs_shap", ascending=True),
+                    x="mean_abs_shap",
+                    y="feature",
+                    orientation="h",
+                    color="mean_shap",
+                    color_continuous_scale="RdBu",
+                    labels={
+                        "mean_abs_shap": f"Mean |SHAP| ({r_sub['unit'].iloc[0]})",
+                        "feature": "Đặc trưng",
+                        "mean_shap": "Mean SHAP",
+                    },
+                )
+                fig_sh.update_layout(height=420, margin=dict(l=10, r=10, t=15, b=20))
+                st.plotly_chart(fig_sh, width="stretch")
+
+        m7p_tables = load_m7_plus_tables()
+        m7p_sum = m7p_tables.get("summary", pd.DataFrame())
+        if not m7p_sum.empty:
+            st.markdown("---")
+            st.markdown("**[Chế độ Kỹ thuật] Đối chuẩn M7+ Conformal 3-Seed (7 Mô hình × 7 Biến thể)**")
+            m7p_strat = sorted(m7p_sum["Stratum"].dropna().unique().tolist())
+            sel_m7_st = st.selectbox(
+                "Tầng đánh giá M7+",
+                options=m7p_strat,
+                index=m7p_strat.index("LE_168h") if "LE_168h" in m7p_strat else 0,
+                key="m7p_stratum",
+            )
+            m7_sub = m7p_sum[m7p_sum["Stratum"] == sel_m7_st].copy()
+            st.dataframe(m7_sub.round(3), width="stretch", hide_index=True)
+
+        sup_tabs = load_acctempo_and_wape_tables()
+        acc_df = sup_tabs.get("acctempo", pd.DataFrame())
+        wape_df = sup_tabs.get("wape_mase", pd.DataFrame())
+        if not acc_df.empty:
+            st.markdown("---")
+            st.markdown("**[Chế độ Kỹ thuật] Chẩn đoán AccTEMPO (4 lớp <24h, 24-72h, 72-168h, >168h)**")
+            st.dataframe(acc_df.round(4), width="stretch", hide_index=True)
+        if not wape_df.empty:
+            st.markdown("---")
+            st.markdown("**[Chế độ Kỹ thuật] Chuẩn hóa WAPE & MASE (303 cấu hình Engine v2.1 3-Seed)**")
+            st.dataframe(wape_df.head(50).round(4), width="stretch", hide_index=True)

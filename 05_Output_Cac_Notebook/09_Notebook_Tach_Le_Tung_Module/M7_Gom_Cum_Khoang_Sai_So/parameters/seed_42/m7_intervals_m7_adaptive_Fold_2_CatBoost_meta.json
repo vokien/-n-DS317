@@ -1,0 +1,169 @@
+{
+  "engine_version": "v2.1_3seeds_export",
+  "seed": 42,
+  "experiment": "M7_Intervals",
+  "variant": "M7_Adaptive",
+  "slug": "m7_intervals_m7_adaptive",
+  "fold": "Fold_2",
+  "train_quarters": [
+    "Q1",
+    "Q2"
+  ],
+  "eval_quarter": "Q3",
+  "model": "CatBoost",
+  "format": "catboost_cbm",
+  "device_used": "cpu",
+  "weight_relpath": "saved_models/seed_42/m7_intervals_m7_multi_Fold_2_CatBoost.cbm",
+  "preprocessor_relpath": "parameters/seed_42/m7_intervals_m7_multi_Fold_2_preprocessors.joblib",
+  "eval_meta_relpath": "detailed_predictions/seed_42/eval_meta_m7_intervals_m7_multi_Fold_2.parquet",
+  "prediction_relpath": "detailed_predictions/seed_42/m7_intervals_m7_adaptive_Fold_2_CatBoost.parquet",
+  "num_features": 20,
+  "feature_cols": [
+    "longitude",
+    "latitude",
+    "sog",
+    "cog_sin",
+    "cog_cos",
+    "heading_sin",
+    "heading_cos",
+    "length",
+    "width",
+    "draft",
+    "cargo",
+    "Area_Proxy",
+    "Volume_Proxy",
+    "status",
+    "vessel_type",
+    "Is_Tanker",
+    "berth_lon",
+    "berth_lat",
+    "Dist_To_Berth_NM",
+    "imputation_flag"
+  ],
+  "target_mode": "raw",
+  "smearing_factor": 1.0,
+  "init_score_base": 0.0,
+  "base_score": null,
+  "best_iteration": 286,
+  "loss_type": "quad",
+  "asym_alpha": 0.0,
+  "is_custom_objective": false,
+  "conformal_q90": {
+    "m7_class": "Module7AdaptiveClusteringIntervals",
+    "alpha_interval": 0.1,
+    "q_low": -36.676987648010254,
+    "q_high": 1020.9414875030517,
+    "cluster_q_low": [
+      -5.735709355026484,
+      -8.37916579246521,
+      -7.745541000366211,
+      -10.884177088737488,
+      -18.84362678527832,
+      -19.844165420532224,
+      -63.45815238952636,
+      -79.3656723022461
+    ],
+    "cluster_q_high": [
+      342.98766040801996,
+      1059.9597677230825,
+      441.6063823699951,
+      1245.6264743804932,
+      812.6691505432128,
+      993.383348083496,
+      1313.5155685424802,
+      1108.4009704589844
+    ],
+    "stage_low": [
+      -6.832367968559265,
+      -8.947836875915527,
+      -19.00834560394287,
+      -66.33467254638671
+    ],
+    "stage_high": [
+      442.38113842010495,
+      821.6979775428772,
+      878.709729003906,
+      1284.531069946289
+    ],
+    "cluster_counts": [
+      66868,
+      34889,
+      98549,
+      38992,
+      172617,
+      65525,
+      181762,
+      87645
+    ]
+  },
+  "hyperparameters": {
+    "iterations": 1000,
+    "learning_rate": 0.05,
+    "depth": 6,
+    "loss_function": "RMSE",
+    "eval_metric": "MAE",
+    "random_seed": 42,
+    "verbose": 0,
+    "task_type": "CPU"
+  },
+  "preprocessor_summary": {
+    "m2_class": "Module2Imputer",
+    "m2_flags": {
+      "use_cross_angle": false,
+      "use_traj_interp": false,
+      "use_hull_geometry": false
+    },
+    "m5_class": "Module5FeatureTargetSelector",
+    "m5_k_features": null,
+    "m5_target_transform": "raw",
+    "m8_class": "Module8ClusterEnrichment",
+    "m8_output_features": [],
+    "feature_cols": [
+      "longitude",
+      "latitude",
+      "sog",
+      "cog_sin",
+      "cog_cos",
+      "heading_sin",
+      "heading_cos",
+      "length",
+      "width",
+      "draft",
+      "cargo",
+      "Area_Proxy",
+      "Volume_Proxy",
+      "status",
+      "vessel_type",
+      "Is_Tanker",
+      "berth_lon",
+      "berth_lat",
+      "Dist_To_Berth_NM",
+      "imputation_flag"
+    ],
+    "m2_global_medians": {
+      "length": 200.0,
+      "width": 32.0,
+      "draft": 9.0
+    }
+  },
+  "split_rows": {
+    "fit": 3790168,
+    "val_clean": 550823,
+    "val_cal": 746847,
+    "eval_ref": 3632498,
+    "eval_ref_trips": 2500,
+    "eval": 3632498,
+    "eval_trips": 2500
+  },
+  "train_sec": 108.46,
+  "sanity_metrics": {
+    "All_MAE_hours": 125.188,
+    "All_RMSE_hours": 289.1737,
+    "LE168_MAE_hours": 24.909,
+    "LE168_R2": -0.0255,
+    "LE168_PICP_90_pct": 92.0737,
+    "LE168_MPIW_hours": 925.2043,
+    "LE168_Underprediction_pct": 38.3207,
+    "GT168_MAE_hours": 452.9944
+  }
+}
