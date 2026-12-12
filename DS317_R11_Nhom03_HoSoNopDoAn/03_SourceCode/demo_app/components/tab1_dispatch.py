@@ -19,12 +19,16 @@ def _cached_fleet_predict(
     model_key: str,
     mode: str,
     operational_mode: bool,
+    interval_method: str = "e0",
 ) -> pd.DataFrame:
     """Cache ket qua suy luan toan doi tau de thao tac dieu do muot duoi 2.0s."""
     from components.model_inference import load_model_bundle
 
     bundle = load_model_bundle(model_key)
-    return predict_eta_hours(df_active, bundle, operational_mode=operational_mode)
+    return predict_eta_hours(
+        df_active, bundle, operational_mode=operational_mode,
+        interval_method=interval_method,
+    )
 
 
 def _risk_level(delay_h: float, warn_h: float, crit_h: float) -> str:
@@ -139,6 +143,7 @@ def render_tab1_dispatch(
     berth_profile_name: str,
     operational_mode: bool,
     tech_mode: bool = False,
+    interval_method: str = "e0",
 ) -> pd.DataFrame:
     """Hien thi thong tin cap ben that cua tau dang chon, bieu do Gantt va bang dieu do JIT."""
     st.subheader("Điều độ Cầu Bến & Dự báo Giờ Cập Bến")
@@ -152,7 +157,10 @@ def render_tab1_dispatch(
         st.info("ℹ️ Đang dùng chế độ ước lượng hành trình tiêu chuẩn cho tàu này.")
 
     # Chay suy luan tren du lieu that (khong lan simulation o Tab 1)
-    fleet_df = _cached_fleet_predict(df_active, str(bundle["key"]), str(bundle["mode"]), operational_mode)
+    fleet_df = _cached_fleet_predict(
+        df_active, str(bundle["key"]), str(bundle["mode"]),
+        operational_mode, interval_method,
+    )
     pred_one = fleet_df.iloc[selected_idx]
 
     v_id = str(pred_one["Vessel_Hash_ID"])
@@ -160,7 +168,11 @@ def render_tab1_dispatch(
     dist_val = safe_col_scalar(fleet_df.iloc[[selected_idx]], "Dist_To_Berth_NM", 0.0)
     sog_val = safe_col_scalar(fleet_df.iloc[[selected_idx]], "sog", 0.0)
     pred_h = float(pred_one["Pred_Hours"])
-    half_w = float(pred_one["Conformal_HalfWidth_h"])
+    conf_mode = str(pred_one["Conformal_Mode"])
+    interval_label = (
+        "Biên tác nghiệp" if conf_mode == "operational_heuristic"
+        else "Khoảng dự báo"
+    )
     low_h = float(pred_one["Conformal_Lower_h"])
     high_h = float(pred_one["Conformal_Upper_h"])
 
@@ -207,7 +219,9 @@ def render_tab1_dispatch(
 
         k1, k2, k3, k4 = st.columns(4)
         k1.metric("🕒 Dự kiến cập bến", ata_str, f"còn {pred_h:.1f} giờ")
-        k2.metric("🛡️ Khung giờ an toàn (90%)", f"+/- {half_w:.1f} giờ", conf_range_str)
+        k2.metric(f"🛡️ {interval_label}", conf_range_str)
+        if tech_mode:
+            st.caption(f"Phương pháp tính biên: {conf_mode}")
         k3.metric("📋 Lịch tàu đã đăng ký", sched_str, berth_name)
         k4.metric("🚦 Trạng thái lịch", risk_badge, f"Lệch {sched_offset:+.1f} giờ")
 
@@ -236,7 +250,7 @@ def render_tab1_dispatch(
                 "3 - 7 ngày (Ngoài khơi)",
             ],
         )
-        c_hint.caption("💡 **Cách đọc biểu đồ:** Thanh màu là khung giờ an toàn 90%; vạch đứng đen là giờ dự kiến; hình thoi trắng là giờ tàu tự báo; nhãn **⚠️** là tàu bị trùng giờ bến.")
+        c_hint.caption(f"💡 **Cách đọc biểu đồ:** Thanh màu là {interval_label.lower()}; vạch đứng đen là giờ dự kiến; hình thoi trắng là giờ tàu tự báo; nhãn **⚠️** là tàu bị trùng giờ bến.")
 
         with st.expander("⚙️ Tham số tính phí lưu tàu & bốc xếp (Bấm để chỉnh)", expanded=False):
             c_p1, c_p2, c_p3 = st.columns(3)
@@ -306,7 +320,7 @@ def render_tab1_dispatch(
                     line=dict(color=cmap.get(r_lvl, "#64748b"), width=14),
                     opacity=0.7,
                     showlegend=show_leg,
-                    hovertemplate=f"{lbl}<br>Khung an toàn 90%: [{r['Conformal_Lower_h']:.1f}h - {r['Conformal_Upper_h']:.1f}h]<extra></extra>",
+                    hovertemplate=f"{lbl}<br>{interval_label}: [{r['Conformal_Lower_h']:.1f}h - {r['Conformal_Upper_h']:.1f}h]<extra></extra>",
                 )
             )
         fig_g.add_trace(
@@ -389,7 +403,7 @@ def render_tab1_dispatch(
             "Vessel_Group": "Loại tàu",
             "Berth_Assigned": "Bến phân bổ",
             "Pred_Hours": "Còn lại (giờ)",
-            "Conformal_HalfWidth_h": "Biên an toàn (+/-h)",
+            "Conformal_HalfWidth_h": "Nửa độ rộng biên (h)",
             "Self_Reported_Offset_h": "Lệch lịch (h)",
             "Risk_Badge": "Cảnh báo",
             "Est_Idle_Cost_USD": "Chi phí rủi ro (USD)",

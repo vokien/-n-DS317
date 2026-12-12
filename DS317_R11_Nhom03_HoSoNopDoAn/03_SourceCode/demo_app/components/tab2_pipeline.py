@@ -63,7 +63,7 @@ def render_tab2_simulation_and_tracking(
 
         m1, m2, m3, m4 = st.columns(4)
         m1.metric("🕒 Thời gian còn lại (Mới)", f"{sim_h:.1f} giờ", f"{delta_h:+.1f} giờ so với hiện tại")
-        m2.metric("🛡️ Khung an toàn (90%)", f"+/- {half_w:.1f} giờ", f"[{pred_sim['Conformal_Lower_h']:.1f}h - {pred_sim['Conformal_Upper_h']:.1f}h]")
+        m2.metric("🛡️ Biên tác nghiệp" if operational_mode else "🛡️ Khoảng dự báo", f"+/- {half_w:.1f} giờ", f"[{pred_sim['Conformal_Lower_h']:.1f}h - {pred_sim['Conformal_Upper_h']:.1f}h]")
         m3.metric("🧭 Nhóm tiếp cận", short_horizon)
         warn_h = float(cfg["business"]["delay_warn_hours"])
         crit_h = float(cfg["business"]["delay_critical_hours"])
