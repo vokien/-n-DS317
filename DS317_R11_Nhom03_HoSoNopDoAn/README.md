@@ -41,3 +41,20 @@ python 05_Output_Cac_Notebook/dong_bo_ho_so_nop.py
 
 - **Giới hạn kích thước tệp:** Các tệp nhị phân có dung lượng $> 100 \text{ MB}$ (bộ dữ liệu gốc `.parquet`, tệp dự đoán chi tiết hàng chục triệu dòng) được quản lý tự động bởi [`.gitignore`](../.gitignore) và được lưu trữ trên nền tảng đám mây **Kaggle Datasets** và **Google Drive Nhóm 03**.
 - **Tính khả thi và tái lập:** Mọi thành viên và giảng viên có thể tái lập toàn bộ kết quả thực nghiệm thông qua các tệp tham số JSON (`*_meta.json`) và bộ dữ liệu mẫu offline (`04_Data/demo_sample_3000.*`) chạy trong dưới 2.0 giây.
+
+
+## Kho Kaggle dữ liệu đầy đủ - TV03-D1-06
+
+Do giới hạn dung lượng tệp và lưu trữ của GitHub (`100 MB`/tệp), toàn bộ dữ liệu đầy đủ dung lượng lớn của nhóm được lưu trữ chính thức trên **Kaggle Datasets**:
+
+- **Bộ dữ liệu AIS đầy đủ (`RAW_18` & `PREP_27`):** [kienvo134/noaa-ais-2025-full-year-tin-x-l-nn-tng](https://www.kaggle.com/datasets/kienvo134/noaa-ais-2025-full-year-tin-x-l-nn-tng)
+- **Bộ dữ liệu thời tiết RTMA 2025 (`weather_rtma_2025_sidecar`):** [kienvo134/dataset-noaa-rtma-2025](https://www.kaggle.com/datasets/kienvo134/dataset-noaa-rtma-2025)
+- **Phạm vi dữ liệu:** `RAW_18` (`208,622,888` dòng), `PREP_27` (`96,998,859` dòng), và `weather_rtma_2025_sidecar` (`train.parquet` `68,489,376` dòng, `test.parquet` `24,192,474` dòng). Đây là dữ liệu đầy đủ giữ định danh nguồn, khác với bộ mẫu offline đã bút danh hóa tại `04_Data/`.
+
+Có thể gắn trực tiếp 2 dataset trên vào Kaggle Kernel (`/kaggle/input/...`) hoặc tải về máy qua Kaggle CLI:
+
+```bash
+kaggle datasets download -d kienvo134/noaa-ais-2025-full-year-tin-x-l-nn-tng --unzip
+kaggle datasets download -d kienvo134/dataset-noaa-rtma-2025 --unzip
+```
+

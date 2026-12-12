@@ -132,3 +132,20 @@ git push -u origin main
 ```
 
 Trước khi `git push`, khuyến nghị kiểm tra lại bằng `git status` để chắc chắn không có tệp `.parquet` lớn, `.zst`, hay tệp tạm `catboost_info/` lọt vào staging.
+
+
+## Kho Kaggle dữ liệu đầy đủ - TV03-D1-06
+
+Do giới hạn dung lượng tệp và lưu trữ của GitHub (`100 MB`/tệp), toàn bộ dữ liệu đầy đủ dung lượng lớn của nhóm được lưu trữ chính thức trên **Kaggle Datasets**:
+
+- **Bộ dữ liệu AIS đầy đủ (`RAW_18` & `PREP_27`):** [kienvo134/noaa-ais-2025-full-year-tin-x-l-nn-tng](https://www.kaggle.com/datasets/kienvo134/noaa-ais-2025-full-year-tin-x-l-nn-tng)
+- **Bộ dữ liệu thời tiết RTMA 2025 (`weather_rtma_2025_sidecar`):** [kienvo134/dataset-noaa-rtma-2025](https://www.kaggle.com/datasets/kienvo134/dataset-noaa-rtma-2025)
+- **Phạm vi dữ liệu:** `RAW_18` (`208,622,888` dòng), `PREP_27` (`96,998,859` dòng), và `weather_rtma_2025_sidecar` (`train.parquet` `68,489,376` dòng, `test.parquet` `24,192,474` dòng). Đây là dữ liệu đầy đủ giữ định danh nguồn, khác với bộ mẫu offline đã bút danh hóa tại `DS317_R11_Nhom03_HoSoNopDoAn/04_Data/`.
+
+Có thể gắn trực tiếp 2 dataset trên vào Kaggle Kernel (`/kaggle/input/...`) hoặc tải về máy qua Kaggle CLI:
+
+```bash
+kaggle datasets download -d kienvo134/noaa-ais-2025-full-year-tin-x-l-nn-tng --unzip
+kaggle datasets download -d kienvo134/dataset-noaa-rtma-2025 --unzip
+```
+

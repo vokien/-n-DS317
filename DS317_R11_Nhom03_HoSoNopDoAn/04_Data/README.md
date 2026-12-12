@@ -8,11 +8,11 @@ Thư mục này lưu trữ bộ dữ liệu mẫu chạy Demo/kiểm thử offli
 
 | Thuộc tính tệp | `demo_sample_3000.csv` | `demo_sample_3000.parquet` |
 | :--- | :--- | :--- |
-| **Nguồn trích xuất** | Lát cắt kiểm thử sạch **Quý 4/2025** (`2025-10-02` đến `2025-12-31`, chuỗi hành trình liên tiếp ẩn danh) | Cùng nguồn trích xuất (nén `zstd`) |
-| **Quy mô & Ẩn danh** | `3,000` dòng x `39` cột (`189` `Vessel_Hash_ID`, `200` `trip_id`, median/min `15` dòng/chuyến, **0 cột `mmsi` thô**) | `3,000` dòng x `39` cột (`has_raw_mmsi = false`, khớp 100% CSV) |
-| **Phân tầng thực tế** | `29.50%` Tanker (`Is_Tanker=1`), chia đều `<24h` (`33.50%`), `24-72h` (`33.50%`), `72-168h` (`33.00%`), median `24.78h`, `98.87%` khớp RTMA | Khớp 100% CSV |
-| **Dung lượng & SHA-256** | `1,031,337` bytes (`SHA-256: 9a673dc...c193`) | `251,376` bytes (`SHA-256: 037e5ca...064ad`) |
-| **Điều kiện chống rò rỉ** | Hoàn toàn thuộc tập `Eval` Quý 4 (không lẫn dữ liệu `Fit` Quý 1–3) | Khớp 100% CSV |
+| **Nguồn trích xuất** | Lát cắt kiểm thử sạch **Quý 4/2025** (`2025-10-01` đến `2025-12-31`, lấy mẫu phân tầng từ Q4 + RTMA `test.parquet`, seed `42`) | Cùng nguồn trích xuất (nén `zstd`) |
+| **Quy mô & Bút danh hóa** | `3,000` dòng x `39` cột (`1,691` `Vessel_Hash_ID`, `2,476` `Trip_Hash_ID`, `has_raw_mmsi = false`, `has_raw_trip_id = false`, SHA-256 96-bit) | `3,000` dòng x `39` cột (khớp 100% CSV) |
+| **Phân tầng thực tế** | `33.27%` Tanker (`Is_Tanker=1`), chia đều 5 khoảng rời (`600` dòng / `20.00%` mỗi nhóm: `H1_LE_24h`, `H2a_24_48h`, `H2b_48_72h`, `H3_72_168h`, `H4_GT_168h`), median `58.36h`, `100.00%` khớp RTMA | Khớp 100% CSV |
+| **Dung lượng & SHA-256** | `1,095,352` bytes (`SHA-256: f6129764...877372890`, chi tiết tại `demo_sample_3000_audit.json`) | `395,816` bytes (`SHA-256: dd00a654...c8f0277062`) |
+| **Điều kiện chống rò rỉ** | Hoàn toàn thuộc tập `Eval` Quý 4 (không lẫn dữ liệu `Fit` Quý 1-3) | Khớp 100% CSV |
 
 ---
 
@@ -103,3 +103,20 @@ Do giới hạn dung lượng tệp của GitHub (`100 MB`), toàn bộ dữ li�
     `https://www.kaggle.com/datasets/kienvo134/ds317-5horizons-benchmark-3seeds`
   - **Dataset 2 - Trọn bộ M7+ Safe Conformal 3-Seed Full Artifacts (`412` files, `11,282.50 MB`, xác thực SHA-256):**
     `https://www.kaggle.com/datasets/kienvo134/ds317-m7-plus-3seeds-artifacts`
+
+
+## Kho Kaggle dữ liệu đầy đủ - TV03-D1-06
+
+Do giới hạn dung lượng tệp và lưu trữ của GitHub (`100 MB`/tệp), toàn bộ dữ liệu đầy đủ dung lượng lớn của nhóm được lưu trữ chính thức trên **Kaggle Datasets**:
+
+- **Bộ dữ liệu AIS đầy đủ (`RAW_18` & `PREP_27`):** [kienvo134/noaa-ais-2025-full-year-tin-x-l-nn-tng](https://www.kaggle.com/datasets/kienvo134/noaa-ais-2025-full-year-tin-x-l-nn-tng)
+- **Bộ dữ liệu thời tiết RTMA 2025 (`weather_rtma_2025_sidecar`):** [kienvo134/dataset-noaa-rtma-2025](https://www.kaggle.com/datasets/kienvo134/dataset-noaa-rtma-2025)
+- **Phạm vi dữ liệu:** `RAW_18` (`208,622,888` dòng), `PREP_27` (`96,998,859` dòng), và `weather_rtma_2025_sidecar` (`train.parquet` `68,489,376` dòng, `test.parquet` `24,192,474` dòng). Đây là dữ liệu đầy đủ giữ định danh nguồn, khác với bộ mẫu offline đã bút danh hóa tại `04_Data/`.
+
+Có thể gắn trực tiếp 2 dataset trên vào Kaggle Kernel (`/kaggle/input/...`) hoặc tải về máy qua Kaggle CLI:
+
+```bash
+kaggle datasets download -d kienvo134/noaa-ais-2025-full-year-tin-x-l-nn-tng --unzip
+kaggle datasets download -d kienvo134/dataset-noaa-rtma-2025 --unzip
+```
+
