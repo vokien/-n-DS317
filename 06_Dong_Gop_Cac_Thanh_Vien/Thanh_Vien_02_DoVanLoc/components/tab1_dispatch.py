@@ -9,7 +9,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from components.data_loader import safe_col_scalar
+from components.data_loader import HORIZON_LABELS, safe_col_scalar
 from components.model_inference import predict_eta_hours
 
 
@@ -47,7 +47,7 @@ def _assign_berths_and_conflicts(
     horizon_filter: str = "Tất cả (trong 7 ngày)",
     max_vessels: int = 12,
 ) -> pd.DataFrame:
-    """Lap hang doi cap ben JIT theo 3 khung thoi gian va phat hien trung lich tren cung ben."""
+    """Lap hang doi cap ben JIT theo 4 khung thoi gian trong 7 ngay va phat hien trung lich tren cung ben."""
     if "base_date_time" in df_pred.columns:
         latest = (
             df_pred.sort_values(["Vessel_Hash_ID", "base_date_time"])
@@ -58,18 +58,27 @@ def _assign_berths_and_conflicts(
         latest = df_pred.drop_duplicates(subset=["Vessel_Hash_ID"]).copy()
 
     if horizon_filter == "Tất cả (trong 7 ngày)":
+        within_7d_groups = HORIZON_LABELS[:4]
+        per_group = max(2, max_vessels // len(within_7d_groups))
         buckets: List[pd.DataFrame] = []
-        per_group = max(3, max_vessels // 3)
-        for h_grp in (
-            "Dưới 24 giờ (Sắp cập bến)",
-            "24 - 72 giờ (Vùng duyên hải)",
-            "3 - 7 ngày (Ngoài khơi)",
-        ):
+        chosen_ids: set[str] = set()
+        for h_grp in within_7d_groups:
             sub_g = latest[latest["Pred_Horizon_Group"] == h_grp].sort_values("Pred_Hours").head(per_group)
             if not sub_g.empty:
                 buckets.append(sub_g)
-        work = pd.concat(buckets, ignore_index=True) if buckets else latest.sort_values("Pred_Hours").head(max_vessels).copy()
-        work = work.sort_values("Pred_Hours").head(max_vessels).copy()
+                chosen_ids.update(sub_g["Vessel_Hash_ID"].astype(str).tolist())
+        work = pd.concat(buckets, ignore_index=True) if buckets else pd.DataFrame()
+        if len(work) < max_vessels:
+            rem_7d = latest[
+                latest["Pred_Horizon_Group"].isin(within_7d_groups)
+                & (~latest["Vessel_Hash_ID"].astype(str).isin(chosen_ids))
+            ].sort_values("Pred_Hours")
+            if not rem_7d.empty:
+                work = pd.concat([work, rem_7d.head(max_vessels - len(work))], ignore_index=True)
+        if work.empty:
+            work = latest.sort_values("Pred_Hours").head(max_vessels).copy()
+        else:
+            work = work.sort_values("Pred_Hours").head(max_vessels).copy()
     else:
         work = latest[latest["Pred_Horizon_Group"] == horizon_filter].sort_values("Pred_Hours").head(max_vessels).copy()
 
@@ -155,6 +164,12 @@ def render_tab1_dispatch(
             st.info(f"[Chế độ Kỹ thuật] Đang dùng dự phòng động học + `conformal_q90` cho `{bundle['key']}`.")
     elif bundle["mode"] != "real_weights":
         st.info("ℹ️ Đang dùng chế độ ước lượng hành trình tiêu chuẩn cho tàu này.")
+
+    st.info(
+        "ℹ️ **Minh bạch nguồn số liệu:** Giờ dự kiến cập bến (`Pred_Hours`) và khung an toàn 90% được tính từ **mô hình AI thật** trên dữ liệu AIS; "
+        "riêng *Lịch tàu đã đăng ký* và độ lệch giờ tự khai báo (`Self_Reported_Offset_h`, `rng(42)`) là **tham số mô phỏng minh họa** "
+        "(do dữ liệu AIS công khai không kèm cột ETA tự khai báo thô)."
+    )
 
     # Chay suy luan tren du lieu that (khong lan simulation o Tab 1)
     fleet_df = _cached_fleet_predict(
@@ -243,13 +258,9 @@ def render_tab1_dispatch(
         c_filt, c_hint = st.columns([1.2, 2.0], vertical_alignment="bottom")
         h_filter = c_filt.selectbox(
             "Lọc theo khung thời gian đến",
-            options=[
-                "Tất cả (trong 7 ngày)",
-                "Dưới 24 giờ (Sắp cập bến)",
-                "24 - 72 giờ (Vùng duyên hải)",
-                "3 - 7 ngày (Ngoài khơi)",
-            ],
+            options=["Tất cả (trong 7 ngày)", *HORIZON_LABELS],
         )
+        c_hint.caption("💡 **Cách đọc biểu đồ:** Thanh màu là khung giờ an toàn 90% (mô hình thật); vạch đứng đen là giờ dự kiến (mô hình thật); hình thoi trắng là giờ tàu tự báo (mô phỏng `Self_Reported_Offset_h`); nhãn **⚠️** là tàu bị trùng giờ bến.")
         c_hint.caption(f"💡 **Cách đọc biểu đồ:** Thanh màu là {interval_label.lower()}; vạch đứng đen là giờ dự kiến; hình thoi trắng là giờ tàu tự báo; nhãn **⚠️** là tàu bị trùng giờ bến.")
 
         with st.expander("⚙️ Tham số tính phí lưu tàu & bốc xếp (Bấm để chỉnh)", expanded=False):
@@ -343,6 +354,7 @@ def render_tab1_dispatch(
         )
         fig_g.add_vline(x=0.0, line_dash="solid", line_color="#0f172a", line_width=1.5, annotation_text="Hiện tại")
         fig_g.add_vline(x=24.0, line_dash="dot", line_color="#64748b", annotation_text="24 giờ")
+        fig_g.add_vline(x=48.0, line_dash="dot", line_color="#64748b", annotation_text="48 giờ")
         fig_g.add_vline(x=72.0, line_dash="dot", line_color="#64748b", annotation_text="72 giờ")
         fig_g.update_layout(
             xaxis_title="Thời gian còn lại cho đến khi cập bến (giờ)",
@@ -383,7 +395,7 @@ def render_tab1_dispatch(
             b1, b2, b3 = st.columns(3)
             b1.metric("🚢 Tàu sắp cập bến", f"{len(view_df)} tàu", f"{int((view_df['Risk_Level'] == 'ĐỎ').sum())} trễ nhiều | {n_conf} trùng bến")
             b2.metric("💸 Chi phí rủi ro", f"${view_df['Est_Idle_Cost_USD'].sum():,.0f}", "Nếu dùng giờ tàu tự báo")
-            b3.metric("💰 Tiết kiệm dự kiến", f"${view_df['Est_Idle_Cost_USD'].sum() * 0.42:,.0f}", "Nhờ điều phối sớm 24-72h")
+            b3.metric("💰 Tiết kiệm dự kiến", f"${view_df['Est_Idle_Cost_USD'].sum() * 0.42:,.0f}", "Nhờ điều phối sớm 24-48-72h")
 
         view_disp = view_df.copy()
         view_disp["Risk_Badge"] = view_disp["Risk_Level"].map({"XANH": "🟢 ĐÚNG", "VÀNG": "🟡 LƯU Ý", "ĐỎ": "🔴 TRỄ"})

@@ -11,6 +11,34 @@ import pandas as pd
 import streamlit as st
 import yaml
 
+HORIZON_LABELS: Tuple[str, ...] = (
+    "Dưới 24 giờ (< 24h)",
+    "24 - 48 giờ",
+    "48 - 72 giờ",
+    "3 - 7 ngày (72h - 168h)",
+    "Trên 7 ngày (> 168h)",
+)
+
+
+def classify_horizon_hours(hours: pd.Series) -> np.ndarray:
+    """Phan loai thoi gian con lai den ben theo 5 khung gio chi tiet (gom moc 24h va 48h)."""
+    h = pd.to_numeric(hours, errors="coerce")
+    return np.select(
+        [
+            h < 24.0,
+            (h >= 24.0) & (h < 48.0),
+            (h >= 48.0) & (h < 72.0),
+            (h >= 72.0) & (h <= 168.0),
+        ],
+        [
+            HORIZON_LABELS[0],
+            HORIZON_LABELS[1],
+            HORIZON_LABELS[2],
+            HORIZON_LABELS[3],
+        ],
+        default=HORIZON_LABELS[4],
+    )
+
 
 def find_repo_root() -> Path:
     """Xac dinh thu muc goc repo hoac thu muc DS317_R11_Nhom03_HoSoNopDoAn."""
@@ -83,12 +111,7 @@ def prepare_ais_dataframe(df: pd.DataFrame) -> pd.DataFrame:
         out["Vessel_Group"] = "Tàu hàng (70-79)"
 
     if "Target_Hours" in out.columns:
-        th = pd.to_numeric(out["Target_Hours"], errors="coerce")
-        out["Horizon_Group"] = np.select(
-            [th < 24.0, (th >= 24.0) & (th < 72.0), (th >= 72.0) & (th <= 168.0)],
-            ["Dưới 24 giờ (Sắp cập bến)", "24 - 72 giờ (Vùng duyên hải)", "3 - 7 ngày (Ngoài khơi)"],
-            default="Trên 7 ngày (Hành trình dài)",
-        )
+        out["Horizon_Group"] = classify_horizon_hours(out["Target_Hours"])
     return out
 
 
