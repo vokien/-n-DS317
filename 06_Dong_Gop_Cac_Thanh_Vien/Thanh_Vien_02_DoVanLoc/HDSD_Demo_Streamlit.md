@@ -1,43 +1,62 @@
-# Hướng Dẫn Cài Đặt và Sử dụng Web Demo Streamlit (`app.py`)
+# Hướng Dẫn Cài Đặt và Sử Dụng Web Demo Streamlit (`app.py`)
 
 - **Học phần:** DS317 - Khai phá dữ liệu trong doanh nghiệp (Nhóm 03 - DS317.R11)
-- **Tác giả:** Đỗ Văn Lộc (MSSV: 24520977)
-- **Vị trí mã nguồn:** `06_Dong_Gop_Cac_Thanh_Vien/Thanh_Vien_02_DoVanLoc/app.py` (được đóng gói đồng bộ sang `DS317_R11_Nhom03_HoSoNopDoAn/03_SourceCode/demo_app/app.py`)
+- **Tác giả:** Đỗ Văn Lộc (MSSV: `24520977` - TV02)
+- **Vị trí mã nguồn:** `06_Dong_Gop_Cac_Thanh_Vien/Thanh_Vien_02_DoVanLoc/app.py` (phiên bản 2 tab tinh gọn mới nhất, hỗ trợ `demo_sample_3000` dùng `Trip_Hash_ID` và `5` khung thời gian rời)
 
 ---
 
 ## 1. Yêu Cầu Môi Trường
 
-Cài đặt thư viện chuẩn của nhóm (hỗ trợ Python 3.10 - 3.14):
+Cài đặt thư viện chuẩn của nhóm (hỗ trợ Python `3.10 - 3.14`) từ thư mục gốc kho lưu trữ `-n-DS317`:
 
 ```bash
 pip install -r DS317_R11_Nhom03_HoSoNopDoAn/03_SourceCode/requirements.txt
 ```
 
+Hoặc dùng nhanh tệp `06_Dong_Gop_Cac_Thanh_Vien/Thanh_Vien_02_DoVanLoc/requirements.txt`.
+
 ---
 
-## 2. Trọng Số Mô Hình Thật (Chuẩn 3 Seeds - Engine v2.1)
+## 2. Dữ Liệu Mẫu & Trọng Số Mô Hình Thật (Chuẩn 3 Seeds - Engine v2.1)
 
-- Toàn bộ `8` cấu hình mô hình trong `config.yaml` đều đã có sẵn trọng số thật tại chỗ (nằm dưới ngưỡng 100 MB của GitHub, không cần tải thêm file ZIP):
-  - **7 mô hình 3-Seed (`Seed 42, Fold 3`)** trong `DS317_R11_Nhom03_HoSoNopDoAn/05_Model/Engine_v2_1_3Seeds/09_Modules/` (và bản sao dự phòng trong `saved_models/`): `M5 T1_all20_log1p` (CatBoost), `M5 ST2_mi12_log1p` (CatBoost), `M4 RTMA_32` (CatBoost), `M7_Adaptive Conformal` (CatBoost), `M6 V3_a2.5` (CatBoost & LightGBM), `00_Baseline B0` (XGBoost).
-  - **Baseline Ridge tối thiểu:** `DS317_R11_Nhom03_HoSoNopDoAn/05_Model/04_Baseline_Ridge/saved_models/ridge_raw_cc_model.joblib`.
+1. **Dữ liệu mẫu mặc định (`data/demo_sample_3000.parquet` & `.csv`):**
+   - Quy mô `3,000` dòng x `39` cột (`1,691` tàu `Vessel_Hash_ID`, `2,476` chuyến `Trip_Hash_ID`, không chứa `mmsi` hay `trip_id` thô).
+   - Phân bổ cân bằng `600` dòng cho mỗi khung trong **5 khoảng thời gian rời**: `< 24 giờ`, `24 - 48 giờ`, `48 - 72 giờ`, `3 - 7 ngày (72h - 168h)`, `> 7 ngày (> 168h)`.
+2. **Mô hình suy luận cố định (không để điều phối viên chọn thủ công):**
+   - Ứng dụng tự động dùng tổ hợp tối ưu cho điều độ cầu bến `<= 7 ngày` là **`C3_Full_Log1p - XGBoost`** (`3-Seed LE_168h MAE = 20.89h / 20.92h`, `R2 = 0.2237`) kết hợp bộ tiền xử lý `M8` (`combined_modules_c3_full_log1p_Fold_3_preprocessors.joblib`) và bộ hiệu chuẩn khoảng an toàn 90% **`M7+ Safe Conformal`** (`m7_plus_demo_calibrator_seed42_fold3.joblib`).
+   - Toàn bộ trọng số Fold 3 Seed 42 được nạp tự động từ `DS317_R11_Nhom03_HoSoNopDoAn/05_Model/Engine_v2_1_3Seeds/` (hoặc bản dự phòng trong `saved_models/`).
 
 ---
 
 ## 3. Khởi Chạy Ứng Dụng
 
-Từ thư mục gốc `DS317_DoAn_Nhom03_TongHop`, chạy một trong hai lệnh sau:
+Từ thư mục gốc `-n-DS317`, chạy lệnh:
 
 ```bash
 python -m streamlit run 06_Dong_Gop_Cac_Thanh_Vien/Thanh_Vien_02_DoVanLoc/app.py
-# Hoặc chạy từ bản đóng gói hồ sơ nộp:
-python -m streamlit run DS317_R11_Nhom03_HoSoNopDoAn/03_SourceCode/demo_app/app.py
 ```
 
-Ứng dụng mở tại `http://localhost:8501` (hoặc bấm đúp `Mo_Web_Demo.bat`) với 4 tab phục vụ Trung tâm Điều độ Cầu bến:
-1. **Điều độ Cầu Bến (Chính):** Giao diện tác nghiệp chính hiển thị giờ cập bến dự kiến, khung giờ an toàn 90%, cảnh báo lệch lịch (`XANH`/`VÀNG`/`ĐỎ`), biểu đồ Gantt phát hiện trùng giờ bến, lọc theo khung thời gian đến (`Dưới 24 giờ`, `24 - 72 giờ`, `3 - 7 ngày`), tính phí lưu tàu/bốc xếp và xuất file `.csv`.
-2. **Mô phỏng Kịch bản & Hành trình:** Thử nghiệm thay đổi vận tốc, cự ly, mớn nước, gió biển (What-if Simulation), bản đồ tuyến tàu -> bến đích và bảng độ chính xác thực tế.
-3. **Giám sát Dữ liệu & Cảnh báo:** Cảnh báo sức khỏe dữ liệu đo trực tiếp trên luồng AIS, Radar 6 chiều DAMA, **giám sát trôi phân phối `PSI` (> 0.25) / `JSD`**, 4 chế độ lỗi (`F1–F4`) và chiến lược tái huấn luyện Champion–Challenger.
-4. **Thống kê Đội tàu & Lưu lượng:** Yếu tố ảnh hưởng ETA, phân bổ thời gian cập bến, bản đồ tàu hàng/tàu dầu.
+Hoặc bấm đúp tệp `06_Dong_Gop_Cac_Thanh_Vien/Thanh_Vien_02_DoVanLoc/Mo_Web_Demo.bat`. Ứng dụng mở tại `http://localhost:8501`.
 
-> **Chế độ Kỹ thuật / Đối soát Báo cáo:** Công tắc ở cuối sidebar (mặc định TẮT) cho phép mở khóa các bảng đối soát kỹ thuật (chuỗi biến đổi đặc trưng `X`, đường dẫn trọng số 3-seed, bảng 6 chiều DAMA chi tiết và nhật ký thực nghiệm 3-seed `06_Results/experiment_log.csv`).
+---
+
+## 4. Cấu Trúc Giao Diện 2 Tab Mới Nhất
+
+### Thanh bên (`Sidebar` - Bộ lọc & Cấu hình chung)
+- **Nguồn dữ liệu AIS:** Dùng sẵn `demo_sample_3000.parquet` hoặc tải lên tệp `.csv`/`.parquet` mới của cảng.
+- **Chọn tàu đang theo dõi (`Vessel_Hash_ID`)** & **Chọn cấu hình khu bến** (`Cảng 2 Bến` hoặc `Tổ hợp 4 Bến chuyên dụng`).
+- **Chế độ Kỹ thuật (`tech_mode`, mặc định TẮT):** Công tắc ở cuối thanh bên dành cho bộ phận kỹ thuật/giám sát để xem đường dẫn trọng số, công thức quy đổi và các bảng kết quả thực nghiệm chính thức `3-Seed`.
+
+### Tab 1: `1. Điều độ Cầu Bến` (Quy trình 4 bước)
+1. **Bước 1 - Kiểm tra tàu đang chọn:** Hiển thị 4 thẻ KPI (*Dự kiến cập bến*, *Khung giờ an toàn 90%*, *Lịch tàu đã đăng ký*, *Trạng thái lịch `XANH`/`VÀNG`/`ĐỎ`*) và khuyến nghị hành động tức thời. Giao diện hiển thị rõ thông báo minh bạch: `Pred_Hours` và khung 90% lấy từ **mô hình AI thật**, riêng `Lịch tàu đã đăng ký` / `Self_Reported_Offset_h` (`rng(42)`) là **tham số mô phỏng minh họa**.
+2. **Bước 2 - Xem lịch cầu bến & phát hiện trùng giờ:** Biểu đồ Gantt kèm đường mốc `0h`, `24h`, `48h`, `72h`, nhãn cảnh báo `⚠️` khi hai tàu cùng bến cách nhau `< 4.0` giờ, bộ lọc theo **5 khung thời gian rời** và hộp chỉnh đơn giá lưu tàu / nhân công bốc xếp ILWU (`56.85 USD/giờ/người`).
+3. **Bước 3 - Tổng hợp thiệt hại & Danh sách hành động:** Biểu đồ tỷ lệ rủi ro `XANH`/`VÀNG`/`ĐỎ`, tổng ước lượng thiệt hại USD (`Est_Idle_Cost_USD`) và nút tải danh sách khuyến nghị `.csv`.
+4. **Bước 4 - Đánh giá hiệu quả điều độ thực tế:** Khi dữ liệu có cột `Target_Hours`, hiển thị 4 chỉ số vận hành cảng (*Cảng chờ tàu*, *Cập bến đúng lịch %*, *Đúng giờ đón hoa tiêu %*, *Tàu neo chờ bến*).
+
+### Tab 2: `2. Thống kê Đội tàu` (Quy trình 3 bước)
+1. **Bước 1 - Tổng quan đội tàu & Số tàu theo 5 khung giờ:** Đếm theo từng tàu duy nhất (`Vessel_Hash_ID`, bản tin mới nhất) để tránh đếm trùng. Có 2 nút chuyển đổi nổi bật giữa **`Đội tàu hiện tại (Dự báo ETA)`** và **`Đội tàu hiện tại (Thực tế AIS)`**, hiển thị 5 thẻ và biểu đồ cột cho đủ 5 khung (`< 24 giờ`, `24 - 48 giờ`, `48 - 72 giờ`, `3 - 7 ngày`, `> 7 ngày`).
+2. **Bước 2 - Bản đồ phân bố đội tàu & Cụm cảng đích:** Bản đồ toàn chiều ngang (`height = 560px`) **tự động đặt tâm và tự động zoom vào cụm cảng đích**, phân biệt Tàu hàng (`70-79`) và Tàu dầu (`80-89`), kèm tùy chọn mở rộng sang `Toàn tuyến ngoài khơi` hoặc xem `Toàn bộ tín hiệu`.
+3. **Bước 3 - Yếu tố ảnh hưởng mạnh nhất đến giờ cập bến:** Xếp hạng các thông số ảnh hưởng đến ETA và biểu đồ tương quan Cự ly - Thời gian còn lại (với mốc `24h`, `48h`, `168h`). Khi bật `Chế độ Kỹ thuật`, hiển thị thêm các bảng đối chứng `3-Seed` (`benchmark_5horizons`, `wilcoxon_summary`, `shap_3m`, `m7_plus_bang_chung_cai_thien`).
+
+> **Ghi chú tuân thủ nguồn dữ liệu:** Dữ liệu AIS/RTMA từ NOAA (Hoa Kỳ) đã được nhóm xử lý và bút danh hóa; sản phẩm chỉ phục vụ nghiên cứu học thuật và mô phỏng lập kế hoạch, **không sử dụng cho mục đích dẫn đường hàng hải**.
