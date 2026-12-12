@@ -230,8 +230,16 @@ def _fill_m2_hull_and_angles(out: pd.DataFrame, m2_state: Optional[Dict[str, Any
             out["heading_cos"] = np.where(valid_hdg, np.cos(hdg_rad), np.nan).astype(np.float32)
 
 
+def _resolve_trip_col(out: pd.DataFrame) -> Optional[str]:
+    """Chon cot dinh danh chuyen di (ho tro ca trip_id cu va Trip_Hash_ID moi)."""
+    for cand in ("trip_id", "Trip_Hash_ID"):
+        if cand in out.columns:
+            return cand
+    return None
+
+
 def _compute_m3_features(out: pd.DataFrame) -> None:
-    """Tinh 20 dac trung Module M3 (Nhom 1..5 nhan qua theo trip_id)."""
+    """Tinh 20 dac trung Module M3 (Nhom 1..5 nhan qua theo trip_id hoac Trip_Hash_ID)."""
     n_rows = len(out)
     lat_s = np.radians(_num_array(out, "latitude", 0.0))
     lon_s = np.radians(_num_array(out, "longitude", 0.0))
@@ -278,12 +286,13 @@ def _compute_m3_features(out: pd.DataFrame) -> None:
     out["eta_closing_hours"] = np.clip(dist / np.maximum(sog * app_cos, 0.5), 0.0, 1000.0).astype(np.float32)
     out["log_dist_to_berth"] = np.log1p(dist).astype(np.float32)
 
-    # Nhom 4 & 5: Vi phan & Rolling 3 buoc nhan qua theo trip_id
-    if n_rows > 1 and {"trip_id", "base_date_time"}.issubset(out.columns):
+    # Nhom 4 & 5: Vi phan & Rolling 3 buoc nhan qua theo ma chuyen di
+    trip_col = _resolve_trip_col(out)
+    if n_rows > 1 and trip_col is not None and "base_date_time" in out.columns:
         orig_order = np.arange(n_rows)
         bdt_s = pd.to_datetime(out["base_date_time"], errors="coerce")
         sort_df = pd.DataFrame({
-            "trip_id": out["trip_id"].astype(str).values,
+            "trip_id": out[trip_col].astype(str).values,
             "base_date_time": bdt_s.values,
             "orig_order": orig_order,
         }).sort_values(["trip_id", "base_date_time"], kind="mergesort")
@@ -351,9 +360,10 @@ def _compute_m8_c10_features(out: pd.DataFrame, m8_state: Optional[Dict[str, Any
     sog = np.maximum(0.0, _num_array(out, "sog", 10.0))
     dist = np.maximum(0.0, _num_array(out, "Dist_To_Berth_NM", 120.0))
 
-    if n_rows > 1 and {"trip_id", "base_date_time"}.issubset(out.columns):
+    trip_col = _resolve_trip_col(out)
+    if n_rows > 1 and trip_col is not None and "base_date_time" in out.columns:
         tmp = pd.DataFrame({
-            "trip_id": out["trip_id"].astype(str).to_numpy(),
+            "trip_id": out[trip_col].astype(str).to_numpy(),
             "bdt": pd.to_datetime(out["base_date_time"], errors="coerce").to_numpy(),
             "sog": sog,
             "dist": dist,

@@ -160,6 +160,12 @@ def render_tab1_dispatch(
     elif bundle["mode"] != "real_weights":
         st.info("ℹ️ Đang dùng chế độ ước lượng hành trình tiêu chuẩn cho tàu này.")
 
+    st.info(
+        "ℹ️ **Minh bạch nguồn số liệu:** Giờ dự kiến cập bến (`Pred_Hours`) và khung an toàn 90% được tính từ **mô hình AI thật** trên dữ liệu AIS; "
+        "riêng *Lịch tàu đã đăng ký* và độ lệch giờ tự khai báo (`Self_Reported_Offset_h`, `rng(42)`) là **tham số mô phỏng minh họa** "
+        "(do dữ liệu AIS công khai không kèm cột ETA tự khai báo thô)."
+    )
+
     # Chay suy luan tren du lieu that (khong lan simulation o Tab 1)
     fleet_df = _cached_fleet_predict(df_active, str(bundle["key"]), str(bundle["mode"]), operational_mode)
     pred_one = fleet_df.iloc[selected_idx]
@@ -240,7 +246,7 @@ def render_tab1_dispatch(
             "Lọc theo khung thời gian đến",
             options=["Tất cả (trong 7 ngày)", *HORIZON_LABELS],
         )
-        c_hint.caption("💡 **Cách đọc biểu đồ:** Thanh màu là khung giờ an toàn 90%; vạch đứng đen là giờ dự kiến; hình thoi trắng là giờ tàu tự báo; nhãn **⚠️** là tàu bị trùng giờ bến.")
+        c_hint.caption("💡 **Cách đọc biểu đồ:** Thanh màu là khung giờ an toàn 90% (mô hình thật); vạch đứng đen là giờ dự kiến (mô hình thật); hình thoi trắng là giờ tàu tự báo (mô phỏng `Self_Reported_Offset_h`); nhãn **⚠️** là tàu bị trùng giờ bến.")
 
         with st.expander("⚙️ Tham số tính phí lưu tàu & bốc xếp (Bấm để chỉnh)", expanded=False):
             c_p1, c_p2, c_p3 = st.columns(3)
