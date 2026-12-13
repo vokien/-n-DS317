@@ -54,3 +54,55 @@
 | `T1_all20_log1p_smear` (20) | LightGBM | 124.7177 ± 2.8268 | 0.0630 | 46.9453 ± 0.2256 | -2.1810 | 6.65% | 418.0763 |
 | `T1_all20_log1p_smear` (20) | ST-GNN | 125.3543 ± 3.4376 | 0.0468 | 47.5672 ± 1.2862 | -2.4900 | 6.58% | 418.8254 |
 | `T1_all20_log1p_smear` (20) | PatchTST | 126.5612 ± 6.6817 | 0.0385 | 48.4238 ± 4.2118 | -2.7363 | 6.62% | 420.9589 |
+
+## 5.5.3. Phân rã M5 theo 5 khoảng rời (`T1_all20_log1p` & `ST1_mi16_log1p`)
+
+> **Nguồn số liệu:** [`benchmark_5horizons_mean_std.csv`](../../05_Output_Cac_Notebook/11_Phan_Tich_Bo_Sung_3Seeds/benchmark_5horizons/benchmark_5horizons_mean_std.csv) và [`benchmark_5horizons_wilcoxon_holm.csv`](../../05_Output_Cac_Notebook/11_Phan_Tich_Bo_Sung_3Seeds/benchmark_5horizons/benchmark_5horizons_wilcoxon_holm.csv), trung bình ± độ lệch chuẩn trên 9 lượt (3 Seeds `[42, 100, 999]` × 3 Folds). Bảng này tính lại trên tệp `detailed_predictions`, nên có thể chênh ở chữ số thập phân thứ 2-3 so với Bảng 5.5.2 (`m5_v2_master_summary_mean_std.csv`); hai bảng không trộn lẫn khi đối chiếu.
+
+**Bảng 5.5.3a. MAE (giờ) theo 5 khoảng rời của 2 biến thể log1p không smearing**
+
+| Biến thể | Mô hình | H1 [0,24]h | H2a (24,48]h | H2b (48,72]h | H3 (72,168]h | H4 >168h |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| T1_all20_log1p | LightGBM | 4.56 ± 0.08 | 14.90 ± 0.38 | 26.87 ± 0.56 | 58.54 ± 0.85 | 438.59 ± 10.05 |
+| T1_all20_log1p | XGBoost | 4.54 ± 0.08 | 14.86 ± 0.31 | 26.93 ± 0.22 | 58.91 ± 0.67 | 438.81 ± 9.89 |
+| T1_all20_log1p | CatBoost | 4.56 ± 0.04 | 14.72 ± 0.24 | 26.67 ± 0.40 | 58.61 ± 0.88 | 438.63 ± 10.70 |
+| T1_all20_log1p | Bi-LSTM | 4.69 ± 0.25 | 15.48 ± 0.48 | 28.03 ± 0.68 | 60.46 ± 1.55 | 438.88 ± 7.22 |
+| T1_all20_log1p | PatchTST | 4.83 ± 0.47 | 16.08 ± 1.47 | 28.93 ± 2.47 | 61.20 ± 2.30 | 435.76 ± 9.09 |
+| T1_all20_log1p | TFT | 4.45 ± 0.08 | 14.68 ± 0.42 | 27.84 ± 0.70 | 62.12 ± 1.67 | 445.95 ± 13.68 |
+| T1_all20_log1p | ST-GNN | 4.73 ± 0.14 | 15.66 ± 0.74 | 28.70 ± 1.00 | 61.06 ± 1.73 | 437.08 ± 6.61 |
+| ST1_mi16_log1p | LightGBM | 4.52 ± 0.01 | 14.82 ± 0.18 | 26.96 ± 0.45 | 58.81 ± 0.91 | 439.21 ± 8.92 |
+| ST1_mi16_log1p | XGBoost | 4.52 ± 0.06 | 14.80 ± 0.33 | 26.79 ± 0.23 | 58.76 ± 0.91 | 439.07 ± 9.80 |
+| ST1_mi16_log1p | CatBoost | 4.55 ± 0.03 | 14.70 ± 0.21 | 26.74 ± 0.44 | 58.64 ± 0.75 | 438.29 ± 10.39 |
+| ST1_mi16_log1p | Bi-LSTM | 4.66 ± 0.20 | 15.60 ± 0.37 | 28.57 ± 1.17 | 60.61 ± 1.32 | 435.93 ± 10.45 |
+| ST1_mi16_log1p | PatchTST | 4.70 ± 0.40 | 15.18 ± 0.61 | 27.63 ± 1.09 | 59.50 ± 2.69 | 436.02 ± 8.20 |
+| ST1_mi16_log1p | TFT | 4.76 ± 0.52 | 15.23 ± 0.91 | 27.75 ± 0.25 | 60.78 ± 0.65 | 445.64 ± 6.42 |
+| ST1_mi16_log1p | ST-GNN | 4.62 ± 0.14 | 15.44 ± 1.07 | 28.16 ± 1.58 | 59.98 ± 1.41 | 435.60 ± 6.44 |
+| B0 (tham chiếu) | Tốt nhất | 5.97 (PatchTST) | 16.90 (TFT) | 29.61 (Bi-LSTM) | 61.48 (CatBoost) | 429.66 (LightGBM) |
+
+**Bảng 5.5.3b. Mô hình tốt nhất mỗi khoảng rời so với Baseline `B0`**
+
+| Khoảng rời | Tỷ trọng Eval | B0 tốt nhất (MAE h) | T1 tốt nhất (MAE h / WAPE) | ST1 tốt nhất (MAE h / WAPE) | Chênh lệch T1 vs B0 |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| H1 [0,24]h | 33.56% | PatchTST: 5.97 | TFT: 4.45 / 44.64% | LightGBM: 4.52 / 45.31% | -1.52h (-25.39%) |
+| H2a (24,48]h | 17.36% | TFT: 16.90 | TFT: 14.68 / 41.91% | CatBoost: 14.70 / 41.96% | -2.23h (-13.17%) |
+| H2b (48,72]h | 10.64% | Bi-LSTM: 29.61 | CatBoost: 26.67 / 45.24% | CatBoost: 26.74 / 45.36% | -2.94h (-9.92%) |
+| H3 (72,168]h | 17.49% | CatBoost: 61.48 | LightGBM: 58.54 / 53.43% | CatBoost: 58.64 / 53.52% | -2.94h (-4.79%) |
+| H4 >168h | 20.95% | LightGBM: 429.66 | PatchTST: 435.76 / 80.67% | ST-GNN: 435.60 / 80.64% | +6.10h (+1.42%) |
+
+**Bảng 5.5.3c. Kiểm định Wilcoxon-Holm cùng mô hình so với `B0` (ΔMAE trung bình; số lượt có ý nghĩa thống kê Holm p < 0.05 trên 9 lượt)**
+
+| Biến thể | Mô hình | H1 [0,24]h | H2a (24,48]h | H2b (48,72]h | H3 (72,168]h | H4 >168h |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| T1_all20_log1p | LightGBM | -2.26h (9/9) | -2.24h (9/9) | -2.75h (7/9) | -3.15h (3/9) | +8.93h (9/9) |
+| T1_all20_log1p | XGBoost | -2.10h (9/9) | -2.42h (9/9) | -2.78h (9/9) | -3.06h (4/9) | +8.69h (9/9) |
+| T1_all20_log1p | CatBoost | -2.40h (9/9) | -2.54h (9/9) | -3.39h (8/9) | -2.87h (3/9) | +8.55h (9/9) |
+| ST1_mi16_log1p | LightGBM | -2.30h (9/9) | -2.32h (9/9) | -2.66h (7/9) | -2.88h (4/9) | +9.55h (9/9) |
+| ST1_mi16_log1p | XGBoost | -2.12h (9/9) | -2.48h (9/9) | -2.91h (9/9) | -3.20h (3/9) | +8.95h (9/9) |
+| ST1_mi16_log1p | CatBoost | -2.41h (9/9) | -2.56h (9/9) | -3.32h (8/9) | -2.84h (3/9) | +8.21h (9/9) |
+
+**Nhận định theo 5 khoảng rời:**
+- **`H1` [0,24]h (tỷ trọng 33.56%):** log1p giảm mạnh nhất, mô hình tốt nhất của `T1` (TFT: 4.45h) thấp hơn `B0` tốt nhất (PatchTST: 5.97h) là -1.52h (-25.4%); cả 3 GBDT đều có ý nghĩa thống kê ở 9/9 lượt.
+- **`H2a` (24,48]h và `H2b` (48,72]h:** mức giảm tuyệt đối lần lượt -2.23h và -2.94h; GBDT giữ ý nghĩa thống kê ở 7-9/9 lượt.
+- **`H3` (72,168]h:** vẫn giảm -2.94h nhưng chỉ có ý nghĩa ở 3-4/9 lượt với GBDT, cho thấy lợi ích của log1p yếu dần khi tầm dự báo tăng.
+- **`H4` >168h (đuôi dài, 20.95%):** log1p làm xấu đi; mô hình tốt nhất của `T1` (PatchTST: 435.76h) và `ST1` (ST-GNN: 435.60h) đều cao hơn `B0` tốt nhất (LightGBM: 429.66h); với GBDT, MAE tăng khoảng 8.2-9.6h và có ý nghĩa ở 9/9 lượt. Đây là hệ quả của việc khôi phục `expm1` từ trung bình trên thang log (thiên về trung vị), làm dự báo thấp cho các chuyến rất dài.
+- **Kết luận cho thiết kế:** dùng log1p không smearing cho nhánh điều độ cầu bến `<= 168h` (`H1-H3`), còn đuôi `H4` cần cơ chế riêng (ví dụ khoảng tin cậy `M7+` hoặc mô hình riêng cho chuyến dài) thay vì nhân hệ số smearing toàn cục.
