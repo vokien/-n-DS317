@@ -119,7 +119,7 @@ def build_roi_workbook() -> None:
     # Rows 8..25
     params = [
         ("Đơn giá nhân công cảng ILWU", "USD/giờ-công", 45.0, 56.85, 68.0, "ILWU-PMA West Coast benchmark", "$#,##0.00"),
-        ("Quy mô tổ đội cẩu bờ STS", "Người/lượt", 8, 12, 16, "Định mức tổ đội bốc dỡ (12 người = 682.20 USD/h)", "#,##0"),
+        ("Quy mô tổ đội cẩu bờ STS", "Người/lượt", 8, 12, 16, "Định mức tổ đội bốc dỡ (12 người = 682.20 USD/h; ca tối thiểu 4h = 2,728.80 USD/tổ/ca)", "#,##0"),
         ("Tỷ lệ thu hồi thời gian chờ nhân công", "%", 0.15, 0.25, 0.35, "Hệ số chuyển hóa giờ MAE -> giờ công tiết kiệm", "0.0%"),
         ("Chi phí lưu tàu Cargo & Container", "USD/ngày", 15800.0, 22500.0, 35000.0, "Khung quy chuẩn nhóm DS317 (15,800 - 35,000 USD/ngày)", "$#,##0"),
         ("Chi phí lưu tàu Tanker / VLCC", "USD/ngày", 35000.0, 55000.0, 90500.0, "Khung quy chuẩn nhóm DS317 (tới 90,500 USD/ngày)", "$#,##0"),
@@ -131,8 +131,8 @@ def build_roi_workbook() -> None:
         ("Tỷ trọng H3_72_168h (72,168]h trong All", "%", h3_sh, h3_sh, h3_sh, "Ngoài khơi 3-7 ngày (benchmark_5horizons_mean_std.csv)", "0.00%"),
         ("Tỷ trọng H4_GT_168h >168h trong All", "%", h4_sh, h4_sh, h4_sh, "Viễn dương / neo dài ngày (benchmark_5horizons_mean_std.csv)", "0.00%"),
         ("Chi phí hoa tiêu & tàu lai chờ (H1 <=24h)", "USD/giờ", 450.0, 650.0, 900.0, "Chi phí chờ đội hoa tiêu + 2 tàu lai", "$#,##0"),
-        ("Chi phí sự cố dự báo sớm (Underpred)", "USD/sự cố", 900.0, 1450.0, 2200.0, "Điều động khẩn ILWU khi tàu đến sớm", "$#,##0"),
-        ("Chi phí đệm chờ khi dự báo trễ (Overpred)", "USD/sự cố", 350.0, 550.0, 800.0, "Chi phí cơ hội cầu bến do M6 đẩy dự báo", "$#,##0"),
+        ("Chi phí sự cố dự báo sớm (Underpred)", "USD/sự cố", 900.0, 1450.0, 2200.0, "Chi phí chờ việc ILWU (682.20 USD/h) & cầu bến khi dự báo sớm (y_hat < y, tàu đến muộn hơn dự báo)", "$#,##0"),
+        ("Chi phí đệm chờ khi dự báo trễ (Overpred)", "USD/sự cố", 350.0, 550.0, 800.0, "Chi phí neo chờ tàu / cơ hội cầu bến khi dự báo muộn (y_hat > y, tàu đến sớm hơn dự báo)", "$#,##0"),
         ("Giá trị thu hẹp 1 giờ biên tin cậy M7 (MPIW)", "USD/giờ", 3.5, 6.0, 9.5, "Tiết kiệm đệm lập lịch cầu bến khi M7 thu hẹp PI90", "$#,##0.00"),
         ("Tỷ lệ chuyển hóa giảm MAE H3 -> demurrage", "%", 0.06, 0.10, 0.15, "Tiết kiệm nhiên liệu / slow-steaming ở H3 (72,168]h", "0.0%"),
         ("Chi phí triển khai & vận hành MLOps / năm", "USD/năm", 180000.0, 150000.0, 120000.0, "Hạ tầng Kaggle/Cloud, RTMA & tái huấn luyện", "$#,##0"),
