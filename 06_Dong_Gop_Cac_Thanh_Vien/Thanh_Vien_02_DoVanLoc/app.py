@@ -43,7 +43,7 @@ def main() -> None:
                     df_active = load_uploaded_ais(up)
                     st.success(f"Đã nạp `{len(df_active):,}` dòng từ `{up.name}`.")
                 else:
-                    st.info("Chưa chọn tệp — đang dùng dữ liệu mẫu.")
+                    st.info("Chưa chọn tệp - đang dùng dữ liệu mẫu.")
             else:
                 st.caption(f"Đang theo dõi `{len(df_demo):,}` tín hiệu tàu")
 
