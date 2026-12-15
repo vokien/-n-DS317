@@ -12,7 +12,7 @@ import streamlit as st
 import yaml
 
 HORIZON_LABELS: Tuple[str, ...] = (
-    "Dưới 24 giờ (< 24h)",
+    "Trong 24 giờ (<= 24h)",
     "24 - 48 giờ",
     "48 - 72 giờ",
     "3 - 7 ngày (72h - 168h)",
@@ -21,14 +21,14 @@ HORIZON_LABELS: Tuple[str, ...] = (
 
 
 def classify_horizon_hours(hours: pd.Series) -> np.ndarray:
-    """Phan loai thoi gian con lai den ben theo 5 khung gio chi tiet (gom moc 24h va 48h)."""
+    """Phan loai thoi gian con lai den ben theo 5 khoang roi dong ben phai: [0,24], (24,48], (48,72], (72,168], >168."""
     h = pd.to_numeric(hours, errors="coerce")
     return np.select(
         [
-            h < 24.0,
-            (h >= 24.0) & (h < 48.0),
-            (h >= 48.0) & (h < 72.0),
-            (h >= 72.0) & (h <= 168.0),
+            h <= 24.0,
+            (h > 24.0) & (h <= 48.0),
+            (h > 48.0) & (h <= 72.0),
+            (h > 72.0) & (h <= 168.0),
         ],
         [
             HORIZON_LABELS[0],

@@ -14,14 +14,9 @@ import streamlit as st
 
 from components.data_loader import classify_horizon_hours, load_config, resolve_repo_path
 
-RIDGE_FEATURES: List[str] = [
-    "Dist_To_Berth_NM",
-    "sog",
-    "length",
-    "width",
-    "draft",
-    "vessel_type",
-]
+ACTIVE_MODEL_KEY: str = "c3_full_xgboost"
+ACTIVE_MODEL_NAME: str = "XGBoost"
+ACTIVE_PIPELINE_NAME: str = "C3_Full_Log1p (M1-M8 Log1p) + XGBoost + M7+ Conformal"
 
 M8_CLUSTER_INPUT_COLS: List[str] = [
     "sog",
@@ -34,30 +29,17 @@ M8_CLUSTER_INPUT_COLS: List[str] = [
     "sog_roll_mean_5",
 ]
 
-FORMAT_TO_CAL_MODEL: Dict[str, str] = {
-    "catboost_cbm": "CatBoost",
-    "xgboost_json": "XGBoost",
-    "lightgbm_txt": "LightGBM",
-    "sklearn_joblib": "CatBoost",
-}
-
 
 def _resolve_meta_path(cfg: Dict[str, Any], candidate: Dict[str, Any]) -> Optional[Path]:
-    """Tim tep metadata JSON trong 05_Model/Engine_v2_1_3Seeds/ hoac 04_Baseline_Ridge/."""
-    base_key = "ridge_dir" if candidate["format"] == "sklearn_joblib" else "model_dir"
-    base_rel = cfg["paths"][base_key]
+    """Tim tep metadata JSON trong 05_Model/Engine_v2_1_3Seeds/."""
+    base_rel = cfg["paths"]["model_dir"]
     p = resolve_repo_path(f"{base_rel}/{candidate['meta_rel']}")
     return p if p.is_file() else None
 
 
 def _resolve_weight_path(cfg: Dict[str, Any], candidate: Dict[str, Any]) -> Optional[Path]:
-    """Tim tep trong so 3-seed trong 05_Model/Engine_v2_1_3Seeds/ hoac saved_models/ cuc bo."""
+    """Tim tep trong so XGBoost 3-seed trong 05_Model/Engine_v2_1_3Seeds/ hoac saved_models/ cuc bo."""
     wname = candidate["weight_name"]
-    if candidate["format"] == "sklearn_joblib":
-        ridge_base = cfg["paths"]["ridge_dir"]
-        p = resolve_repo_path(f"{ridge_base}/{candidate['weight_rel']}")
-        return p if p.is_file() else None
-
     model_base = cfg["paths"]["model_dir"]
     p1 = resolve_repo_path(f"{model_base}/{candidate['weight_rel']}")
     if p1.is_file():
@@ -111,10 +93,11 @@ def load_m7_plus_calibrator() -> Optional[Dict[str, Any]]:
 
 
 @st.cache_resource(show_spinner=False)
-def load_model_bundle(model_key: str) -> Dict[str, Any]:
-    """Nap metadata JSON, preprocessor state va trong so mo hinh 3-seed."""
+def load_model_bundle(model_key: str = ACTIVE_MODEL_KEY) -> Dict[str, Any]:
+    """Nap duy nhat to hop khoa cung: Pipeline C3_Full_Log1p (M1-M8) + XGBoost 3-seed."""
     cfg = load_config()
-    candidate = cfg["models"]["candidates"][model_key]
+    locked_key = str(cfg["models"]["default_key"])
+    candidate = cfg["models"]["candidates"][locked_key]
     meta_path = _resolve_meta_path(cfg, candidate)
     meta: Dict[str, Any] = {}
     if meta_path is not None:
@@ -133,51 +116,28 @@ def load_model_bundle(model_key: str) -> Dict[str, Any]:
 
     wpath = _resolve_weight_path(cfg, candidate)
     model_obj: Any = None
-    scaler_obj: Any = None
     load_error: Optional[str] = None
     mode = "fallback_kinematic"
 
     if wpath is not None and wpath.is_file():
-        fmt = candidate["format"]
         try:
-            if fmt == "catboost_cbm":
-                import catboost as cb
+            import xgboost as xgb
 
-                m = cb.CatBoostRegressor()
-                m.load_model(str(wpath))
-                model_obj = m
-                mode = "real_weights"
-            elif fmt == "lightgbm_txt":
-                import lightgbm as lgb
-
-                model_str = Path(wpath).read_text(encoding="utf-8")
-                model_obj = lgb.Booster(model_str=model_str)
-                mode = "real_weights"
-            elif fmt == "xgboost_json":
-                import xgboost as xgb
-
-                b = xgb.Booster()
-                b.load_model(str(wpath))
-                model_obj = b
-                mode = "real_weights"
-            elif fmt == "sklearn_joblib":
-                with warnings.catch_warnings():
-                    warnings.simplefilter("ignore")
-                    model_obj = joblib.load(wpath)
-                    sp = wpath.parent / candidate["scaler_name"]
-                    if sp.is_file():
-                        scaler_obj = joblib.load(sp)
-                mode = "real_weights"
+            b = xgb.Booster()
+            b.load_model(str(wpath))
+            model_obj = b
+            mode = "real_weights"
         except Exception as exc:
             load_error = str(exc)
 
     return {
-        "key": model_key,
+        "key": locked_key,
         "label": candidate["label"],
-        "format": candidate["format"],
+        "pipeline": candidate.get("pipeline_summary", ACTIVE_PIPELINE_NAME),
+        "format": "xgboost_json",
         "meta": meta,
         "model": model_obj,
-        "scaler": scaler_obj,
+        "scaler": None,
         "preproc_state": preproc_state,
         "weight_path": str(wpath) if wpath else None,
         "mode": mode,
@@ -186,8 +146,8 @@ def load_model_bundle(model_key: str) -> Dict[str, Any]:
 
 
 def list_available_model_keys() -> List[str]:
-    """Tra ve danh sach key mo hinh trong config."""
-    return list(load_config()["models"]["candidates"].keys())
+    """Tra ve duy nhat key to hop mo hinh khoa cung theo Nguyen tac so 5."""
+    return [str(load_config()["models"]["default_key"])]
 
 
 def _num_array(df: pd.DataFrame, col: str, default: float = np.nan) -> np.ndarray:
@@ -463,11 +423,11 @@ def compute_conformal_bounds(
     df: pd.DataFrame,
     y_pred: np.ndarray,
     meta: Dict[str, Any],
-    model_format: str = "catboost_cbm",
+    model_format: str = "xgboost_json",
     operational_mode: bool = True,
     interval_method: str = "e0",
 ) -> Tuple[np.ndarray, np.ndarray, np.ndarray, str]:
-    """Return operational bounds or the selected conformal interval."""
+    """Return operational bounds or the selected conformal interval for locked XGBoost pipeline."""
     yp = np.maximum(0.0, np.asarray(y_pred, dtype=np.float64))
     if operational_mode:
         distance = _num_array(df, "Dist_To_Berth_NM", 100.0)
@@ -480,7 +440,7 @@ def compute_conformal_bounds(
     stages = np.clip(np.digitize(dist, bins=[25.0, 75.0, 250.0]), 0, 3).astype(np.int64)
 
     if cal is not None:
-        cal_model_name = FORMAT_TO_CAL_MODEL.get(model_format, "CatBoost")
+        cal_model_name = ACTIVE_MODEL_NAME
         states = (cal.get("conformal_states") or {}).get(cal_model_name)
         aux = cal.get("aux_bundle")
         fcols = cal.get("feature_cols") or []
@@ -556,23 +516,15 @@ def predict_eta_hours(
     fmt = bundle["format"]
 
     if mode == "real_weights" and bundle["model"] is not None:
-        if fmt == "sklearn_joblib":
-            x_arr = np.column_stack([_num_array(enriched, c, 0.0) for c in RIDGE_FEATURES])
-            x_scaled = bundle["scaler"].transform(x_arr) if bundle["scaler"] is not None else x_arr
-            y_pred = np.asarray(bundle["model"].predict(x_scaled), dtype=np.float64)
-        else:
-            fcols = meta.get("feature_cols") or (
-                (bundle.get("preproc_state") or {}).get("feature_cols") or []
-            )
-            x_df = pd.DataFrame(index=enriched.index)
-            for col in fcols:
-                x_df[col] = pd.to_numeric(enriched[col], errors="coerce") if col in enriched.columns else np.nan
-            if fmt == "xgboost_json":
-                import xgboost as xgb
+        import xgboost as xgb
 
-                y_pred = np.asarray(bundle["model"].predict(xgb.DMatrix(x_df)), dtype=np.float64)
-            else:
-                y_pred = np.asarray(bundle["model"].predict(x_df), dtype=np.float64)
+        fcols = meta.get("feature_cols") or (
+            (bundle.get("preproc_state") or {}).get("feature_cols") or []
+        )
+        x_df = pd.DataFrame(index=enriched.index)
+        for col in fcols:
+            x_df[col] = pd.to_numeric(enriched[col], errors="coerce") if col in enriched.columns else np.nan
+        y_pred = np.asarray(bundle["model"].predict(xgb.DMatrix(x_df)), dtype=np.float64)
 
         if meta.get("is_custom_objective"):
             y_pred = y_pred + float(meta.get("init_score_base") or 0.0)

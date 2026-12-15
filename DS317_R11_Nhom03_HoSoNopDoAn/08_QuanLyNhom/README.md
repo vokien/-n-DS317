@@ -48,7 +48,7 @@ Nhóm 03 hoạt động theo cơ chế phối hợp đa tác tử, phân quyền
   - **Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15:** Toàn bộ định danh định vị tàu biển thật (`MMSI`) đều được ẩn danh hóa một chiều thành mã định danh giả lập ngẫu nhiên (`Vessel_Hash_ID`) trước khi công bố và tích hợp lên Web Demo.
   - **Luật Dữ liệu 60/2024/QH15:** Dữ liệu NOAA AIS và NOAA RTMA được khai thác hợp pháp theo chính sách truy cập mở (Public Domain) của Chính phủ Hoa Kỳ phục vụ mục đích nghiên cứu học thuật phi thương mại.
 - **Liêm chính học thuật & Khai báo sử dụng AI:**
-  - Nhóm công khai việc sử dụng các trợ lý AI mã nguồn mở trong việc tối ưu hóa cú pháp mã nguồn và kiểm tra lỗi chính tả.
+  - Nhóm công khai minh bạch việc sử dụng các công cụ AI tạo sinh và trợ lý lập trình (Google Antigravity / Gemini, ChatGPT / Codex, Claude Code) ở mức hỗ trợ soạn thảo tài liệu, tái cấu trúc mã nguồn, vẽ biểu đồ và viết script kiểm chứng; toàn bộ chi tiết công cụ, phạm vi, mức độ và cách kiểm chứng của 7/7 thành viên được kê khai đầy đủ tại `Ban_Khai_Bao_Su_Dung_AI.docx`. Mọi số liệu thực nghiệm đều chạy trực tiếp trên Kaggle từ dữ liệu thật.
   - Toàn bộ kết quả thực nghiệm, số liệu đo lường và nhận định khoa học đều được chạy thực chứng 100% trên dữ liệu thật, không có hiện tượng bịa đặt số liệu hay gian lận học thuật.
 
 ---

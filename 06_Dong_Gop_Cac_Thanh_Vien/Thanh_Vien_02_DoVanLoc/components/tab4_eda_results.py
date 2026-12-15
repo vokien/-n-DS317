@@ -43,7 +43,7 @@ _FEATURE_LABELS_VI: Dict[str, str] = {
 }
 
 _HORIZON_SHORT_LABELS: Dict[str, str] = {
-    HORIZON_LABELS[0]: "< 24 giờ",
+    HORIZON_LABELS[0]: "<= 24 giờ",
     HORIZON_LABELS[1]: "24 - 48 giờ",
     HORIZON_LABELS[2]: "48 - 72 giờ",
     HORIZON_LABELS[3]: "3 - 7 ngày",
@@ -277,9 +277,9 @@ def render_tab4_eda_results(
     has_target_h = "Horizon_Group" in latest_v.columns and "Target_Hours" in latest_v.columns
 
     if has_pred_h:
-        lt24_cnt = int((pd.to_numeric(latest_v["Pred_Hours"], errors="coerce") < 24.0).sum())
+        lt24_cnt = int((pd.to_numeric(latest_v["Pred_Hours"], errors="coerce") <= 24.0).sum())
     elif has_target_h:
-        lt24_cnt = int((pd.to_numeric(latest_v["Target_Hours"], errors="coerce") < 24.0).sum())
+        lt24_cnt = int((pd.to_numeric(latest_v["Target_Hours"], errors="coerce") <= 24.0).sum())
     else:
         lt24_cnt = 0
     lt24_pct = (lt24_cnt / max(1, n_vessels)) * 100.0 if n_vessels > 0 else 0.0
@@ -294,7 +294,7 @@ def render_tab4_eda_results(
         k1.metric("Tổng đội tàu theo dõi", f"{n_vessels:,} tàu", f"Từ {n_signals:,} tín hiệu")
         k2.metric("📦 Tàu hàng (70-79)", f"{n_cargo:,} tàu", f"{(n_cargo / max(1, n_vessels) * 100.0):.1f}% đội tàu")
         k3.metric("🛢️ Tàu dầu (80-89)", f"{n_tanker:,} tàu", f"{(n_tanker / max(1, n_vessels) * 100.0):.1f}% đội tàu")
-        k4.metric("⚡ Sắp cập bến (< 24h)", f"{lt24_cnt:,} tàu", f"{lt24_pct:.1f}% đội tàu")
+        k4.metric("⚡ Sắp cập bến (<= 24h)", f"{lt24_cnt:,} tàu", f"{lt24_pct:.1f}% đội tàu")
 
         view_options: List[Tuple[str, str]] = []
         if has_pred_h:
@@ -329,11 +329,11 @@ def render_tab4_eda_results(
 
         if h_view_mode == "ais":
             h_table = _compute_horizon_counts(latest_v, "Horizon_Group")
-            chart_title = f"Số tàu theo 5 khung giờ (Thực tế AIS — {n_vessels:,} tàu duy nhất)"
+            chart_title = f"Số tàu theo 5 khung giờ (Thực tế AIS - {n_vessels:,} tàu duy nhất)"
         else:
             col_use = "Pred_Horizon_Group" if has_pred_h else "Horizon_Group"
             h_table = _compute_horizon_counts(latest_v, col_use)
-            chart_title = f"Số tàu theo 5 khung giờ (Dự báo ETA — {n_vessels:,} tàu duy nhất)"
+            chart_title = f"Số tàu theo 5 khung giờ (Dự báo ETA - {n_vessels:,} tàu duy nhất)"
 
         if not h_table.empty:
             h_cols = st.columns(5)
@@ -638,7 +638,7 @@ def render_tab4_eda_results(
         wape_df = sup_tabs.get("wape_mase", pd.DataFrame())
         if not acc_df.empty:
             st.markdown("---")
-            st.markdown("**[Chế độ Kỹ thuật] Chẩn đoán AccTEMPO (4 lớp <24h, 24-72h, 72-168h, >168h)**")
+            st.markdown("**[Chế độ Kỹ thuật] Chẩn đoán chất lượng dữ liệu chuỗi thời gian AccTEMPO (V0_Raw18 - V3_Leak_Control)**")
             st.dataframe(acc_df.round(4), width="stretch", hide_index=True)
         if not wape_df.empty:
             st.markdown("---")

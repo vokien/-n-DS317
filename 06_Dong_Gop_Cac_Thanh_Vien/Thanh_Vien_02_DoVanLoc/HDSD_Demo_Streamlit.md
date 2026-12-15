@@ -22,10 +22,10 @@ Hoặc dùng nhanh tệp `06_Dong_Gop_Cac_Thanh_Vien/Thanh_Vien_02_DoVanLoc/requ
 
 1. **Dữ liệu mẫu mặc định (`data/demo_sample_3000.parquet` & `.csv`):**
    - Quy mô `3,000` dòng x `39` cột (`1,691` tàu `Vessel_Hash_ID`, `2,476` chuyến `Trip_Hash_ID`, không chứa `mmsi` hay `trip_id` thô).
-   - Phân bổ cân bằng `600` dòng cho mỗi khung trong **5 khoảng thời gian rời**: `< 24 giờ`, `24 - 48 giờ`, `48 - 72 giờ`, `3 - 7 ngày (72h - 168h)`, `> 7 ngày (> 168h)`.
-2. **Mô hình suy luận cố định (không để điều phối viên chọn thủ công):**
-   - Ứng dụng tự động dùng tổ hợp tối ưu cho điều độ cầu bến `<= 7 ngày` là **`C3_Full_Log1p - XGBoost`** (`3-Seed LE_168h MAE = 20.89h / 20.92h`, `R2 = 0.2237`) kết hợp bộ tiền xử lý `M8` (`combined_modules_c3_full_log1p_Fold_3_preprocessors.joblib`) và bộ hiệu chuẩn khoảng an toàn 90% **`M7+ Safe Conformal`** (`m7_plus_demo_calibrator_seed42_fold3.joblib`).
-   - Toàn bộ trọng số Fold 3 Seed 42 được nạp tự động từ `DS317_R11_Nhom03_HoSoNopDoAn/05_Model/Engine_v2_1_3Seeds/` (hoặc bản dự phòng trong `saved_models/`).
+   - Phân bổ cân bằng `600` dòng cho mỗi khung trong **5 khoảng thời gian rời đóng bên phải**: `[0, 24]` giờ (`<= 24h`), `(24, 48]` giờ, `(48, 72]` giờ, `(72, 168]` giờ (`3 - 7 ngày`), và `> 168` giờ (`> 7 ngày`).
+2. **Tổ hợp pipeline + mô hình khóa cứng duy nhất (Nguyên tắc số 5):**
+   - Mã nguồn `config.yaml` và `components/model_inference.py` khóa duy nhất tổ hợp tối ưu cho phân tầng điều độ `<= 168h` là **`C3_Full_Log1p (M1-M8 Log1p, 57 đặc trưng) + XGBoost + M7+ Conformal`** (`3-Seed LE_168h MAE = 20.92h / 20.89h`, `R2 = 0.2237`, `WAPE = 47.45%`, căn cứ `benchmark_5horizons_mean_std.csv`).
+   - Trọng số Fold 3 Seed 42 (`combined_modules_c3_full_log1p_Fold_3_XGBoost.json`), bộ tiền xử lý `M8` (`combined_modules_c3_full_log1p_Fold_3_preprocessors.joblib`) và bộ hiệu chuẩn `M7+` (`m7_plus_demo_calibrator_seed42_fold3.joblib`) được nạp tự động từ `DS317_R11_Nhom03_HoSoNopDoAn/05_Model/Engine_v2_1_3Seeds/` hoặc `saved_models/`.
 
 ---
 
@@ -46,7 +46,8 @@ Hoặc bấm đúp tệp `06_Dong_Gop_Cac_Thanh_Vien/Thanh_Vien_02_DoVanLoc/Mo_W
 ### Thanh bên (`Sidebar` - Bộ lọc & Cấu hình chung)
 - **Nguồn dữ liệu AIS:** Dùng sẵn `demo_sample_3000.parquet` hoặc tải lên tệp `.csv`/`.parquet` mới của cảng.
 - **Chọn tàu đang theo dõi (`Vessel_Hash_ID`)** & **Chọn cấu hình khu bến** (`Cảng 2 Bến` hoặc `Tổ hợp 4 Bến chuyên dụng`).
-- **Chế độ Kỹ thuật (`tech_mode`, mặc định TẮT):** Công tắc ở cuối thanh bên dành cho bộ phận kỹ thuật/giám sát để xem đường dẫn trọng số, công thức quy đổi và các bảng kết quả thực nghiệm chính thức `3-Seed`.
+- **Biên an toàn thực tế (`operational_mode`, mặc định BẬT):** Dùng biên tác nghiệp gọn cho lập lịch 7 ngày; tắt để xem khoảng dự báo Conformal (`E0 M7 Adaptive` hoặc `M7+ E4 Asym Norm` khi bật `Chế độ Kỹ thuật`).
+- **Chế độ Kỹ thuật (`tech_mode`, mặc định TẮT):** Công tắc ở cuối thanh bên dành cho bộ phận kỹ thuật/giám sát để xem tổ hợp khóa cứng, đường dẫn trọng số, phương pháp tính biên và các bảng kết quả thực nghiệm chính thức `3-Seed`.
 
 ### Tab 1: `1. Điều độ Cầu Bến` (Quy trình 4 bước)
 1. **Bước 1 - Kiểm tra tàu đang chọn:** Hiển thị 4 thẻ KPI (*Dự kiến cập bến*, *Khung giờ an toàn 90%*, *Lịch tàu đã đăng ký*, *Trạng thái lịch `XANH`/`VÀNG`/`ĐỎ`*) và khuyến nghị hành động tức thời. Giao diện hiển thị rõ thông báo minh bạch: `Pred_Hours` và khung 90% lấy từ **mô hình AI thật**, riêng `Lịch tàu đã đăng ký` / `Self_Reported_Offset_h` (`rng(42)`) là **tham số mô phỏng minh họa**.

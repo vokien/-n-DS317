@@ -83,7 +83,10 @@ def main() -> None:
                 help="Bật khi cần xem thông số mô hình cố định và bảng đối sánh thực nghiệm.",
             )
             if tech_mode:
-                st.info(f"Mô hình cố định: **{model_cfg['tech_label']}**")
+                st.info(
+                    f"Tổ hợp cố định: **{model_cfg['tech_label']}**\n\n"
+                    f"Căn cứ: `{model_cfg.get('selection_basis', '')}`"
+                )
 
             interval_method = "e0"
             if tech_mode and not operational_mode:

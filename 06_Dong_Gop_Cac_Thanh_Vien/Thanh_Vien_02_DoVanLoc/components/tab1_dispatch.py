@@ -452,7 +452,7 @@ def render_tab1_dispatch(
     # BUOC 4: 4 CHI SO HIEU QUA DIEU DO THUC TE (KHOI NGHIEP VU CANG BIEN)
     with st.container(border=True):
         st.markdown("#### 🎯 Bước 4: Đánh giá hiệu quả điều độ thực tế (4 chỉ số vận hành cảng)")
-        st.caption("So sánh **giờ hệ thống dự báo** với **giờ tàu cập bến thực tế** trong dữ liệu kiểm chứng (khác với Bước 1–3 đang so với giờ tàu tự khai báo).")
+        st.caption("So sánh **giờ hệ thống dự báo** với **giờ tàu cập bến thực tế** trong dữ liệu kiểm chứng (khác với Bước 1-3 đang so với giờ tàu tự khai báo).")
         if {"Target_Hours", "Pred_Hours"}.issubset(fleet_df.columns):
             eval_df = fleet_df.dropna(subset=["Target_Hours", "Pred_Hours"]).copy()
             if eval_df.empty:
@@ -462,9 +462,9 @@ def render_tab1_dispatch(
             c_o0, c_o1, c_o2, c_o3 = st.columns(4)
             scope_4 = c_o0.selectbox(
                 "Nhóm tàu đánh giá (Chỉ số 1, 2, 4)",
-                options=["Tàu sắp vào (< 24 giờ - Lúc gọi ca)", "Tất cả tàu (0 - 7 ngày)"],
+                options=["Tàu sắp vào (<= 24 giờ - Lúc gọi ca)", "Tất cả tàu (0 - 7 ngày)"],
                 index=0,
-                help="Thực tế cảng chỉ gọi tổ bốc xếp khi tàu còn dưới 24 giờ.",
+                help="Thực tế cảng chỉ gọi tổ bốc xếp khi tàu còn trong khung [0, 24] giờ.",
             )
             delta_jit = float(c_o1.selectbox("Sai số cho phép của lịch bến", options=[1.0, 2.0, 3.0], index=1, format_func=lambda v: f"±{v:.0f} giờ"))
             h_sub = float(c_o2.selectbox("Tầm gần bờ gọi hoa tiêu / tàu kéo", options=[6.0, 12.0], index=1, format_func=lambda v: f"Còn ≤ {v:.0f} giờ"))
@@ -475,10 +475,10 @@ def render_tab1_dispatch(
             valid = np.isfinite(yt_all) & np.isfinite(yp_all)
             yt_all, yp_all = yt_all[valid], yp_all[valid]
 
-            if "< 24 giờ" in scope_4 and np.any(yt_all < 24.0):
-                m_sc = yt_all < 24.0
+            if "<= 24 giờ" in scope_4 and np.any(yt_all <= 24.0):
+                m_sc = yt_all <= 24.0
                 yt, yp = yt_all[m_sc], yp_all[m_sc]
-                scope_lbl = "< 24h"
+                scope_lbl = "<= 24h"
             else:
                 yt, yp = yt_all, yp_all
                 scope_lbl = "0-7 ngày"
@@ -508,11 +508,11 @@ def render_tab1_dispatch(
             with m2:
                 with st.container(border=True):
                     st.metric(f"✅ 2. Cập bến đúng lịch (±{delta_jit:.0f}h)", f"{jit_rate:.1f}%")
-                    st.caption(f"Tính trên **{len(yt):,} lượt** ({scope_lbl}) — tàu vào đúng khung giờ hẹn để xoay vòng bến.")
+                    st.caption(f"Tính trên **{len(yt):,} lượt** ({scope_lbl}) - tàu vào đúng khung giờ hẹn để xoay vòng bến.")
             with m3:
                 with st.container(border=True):
                     st.metric(f"🚤 3. Đúng giờ đón hoa tiêu (±{delta_srv:.1f}h)", f"{service_rate:.1f}%")
-                    st.caption(f"Tính trên **{n_sub:,} lượt** gần bờ (≤{h_sub:.0f}h) — không phải hủy hay điều lại tàu kéo.")
+                    st.caption(f"Tính trên **{n_sub:,} lượt** gần bờ (≤{h_sub:.0f}h) - không phải hủy hay điều lại tàu kéo.")
             with m4:
                 with st.container(border=True):
                     st.metric(f"⚓ 4. Tàu neo chờ bến ({scope_lbl})", f"{mean_wait:.2f} giờ")
@@ -543,8 +543,8 @@ def render_tab1_dispatch(
             with ch_r:
                 lo_all = pd.to_numeric(eval_df["Conformal_Lower_h"], errors="coerce").to_numpy(dtype=np.float64)[valid]
                 hi_all = pd.to_numeric(eval_df["Conformal_Upper_h"], errors="coerce").to_numpy(dtype=np.float64)[valid]
-                if "< 24 giờ" in scope_4 and np.any(yt_all < 24.0):
-                    lo_sc, hi_sc = lo_all[yt_all < 24.0], hi_all[yt_all < 24.0]
+                if "<= 24 giờ" in scope_4 and np.any(yt_all <= 24.0):
+                    lo_sc, hi_sc = lo_all[yt_all <= 24.0], hi_all[yt_all <= 24.0]
                 else:
                     lo_sc, hi_sc = lo_all, hi_all
                 cov90 = float(np.mean((yt >= lo_sc) & (yt <= hi_sc)) * 100.0)
