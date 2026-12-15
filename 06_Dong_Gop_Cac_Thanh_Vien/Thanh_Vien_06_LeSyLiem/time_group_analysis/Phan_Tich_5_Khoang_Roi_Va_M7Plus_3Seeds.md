@@ -9,7 +9,7 @@
 - **Tệp bảng CSV đã xuất kèm:**
   - [summary_5horizons_best_by_module.csv](summary_5horizons_best_by_module.csv) (`344` dòng)
   - [summary_5horizons_b0_vs_c3_7models.csv](summary_5horizons_b0_vs_c3_7models.csv) (`168` dòng)
-  - [summary_m7_plus_12strata_7models.csv](summary_m7_plus_12strata_7models.csv) (`84` dòng)
+  - [summary_m7_plus_12strata_7models.csv](summary_m7_plus_12strata_7models.csv) (`77` dòng = `11` tầng xuất từ `12` tầng nguồn sau khi lọc bỏ tầng gộp cũ, giữ nguyên `H2a` và `H2b`, lấy trung bình `7` mô hình)
   - [summary_wape_mase_stability_9runs.csv](summary_wape_mase_stability_9runs.csv) (`303` dòng)
 
 > **Lưu ý minh bạch phạm vi nguồn số liệu:** Khi tính đồng loạt trên tệp dự báo chi tiết (`benchmark_5horizons_mean_std.csv`), kết quả GBDT có chênh lệch nhỏ ở chữ số thập phân thứ 2-3 so với bản tổng hợp `09_.../10_...` do khác biệt GPU/CPU parity (ví dụ `B0 LightGBM MAE All = 109.2057h` trên `benchmark_5horizons` so với `XGBoost 109.1404h` trên `00_Baseline`; `C3 XGBoost LE_168h = 20.9209h` so với `20.8892h`). Toàn bộ phân tích theo 5 khoảng rời dưới đây trích trực tiếp từ `benchmark_5horizons_mean_std.csv` và `m7_plus_summary_12strata.csv` để đảm bảo đối khớp 100%.

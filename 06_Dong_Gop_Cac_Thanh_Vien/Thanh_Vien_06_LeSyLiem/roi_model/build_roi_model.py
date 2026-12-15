@@ -66,6 +66,8 @@ def build_roi_workbook() -> None:
 
     # Trung binh 7 mo hinh M7+ (E0_M7_Adaptive vs E4_Asym_Norm_0.030_0.070)
     m7p_mean = m7p.groupby(["Variant", "Stratum"]).mean(numeric_only=True)
+    # CatBoost M7_Intervals tai LE_168h tu benchmark_5horizons_mean_std.csv (dong nhat pham vi & nguon cho don bay 3)
+    b5_cb_m7_le168 = b5[(b5["Experiment"] == "M7_Intervals") & (b5["Model"] == "CatBoost") & (b5["Horizon"] == "LE_168h")].set_index("Variant")
 
     wb = openpyxl.Workbook()
     f_navy = PatternFill("solid", fgColor="1B365D")
@@ -125,11 +127,11 @@ def build_roi_workbook() -> None:
         ("Chi phí lưu tàu Tanker / VLCC", "USD/ngày", 35000.0, 55000.0, 90500.0, "Khung quy chuẩn nhóm DS317 (tới 90,500 USD/ngày)", "$#,##0"),
         ("Tỷ trọng tàu dầu Is_Tanker=1 (3-seed)", "%", tanker_share, tanker_share, tanker_share, "Tính từ m7_v2_clusters_mean_std.csv", "0.00%"),
         ("Quy mô lượt tàu cập cảng mẫu / năm", "Lượt/năm", 1800, 2400, 3200, "Cảng trung bình (~200 lượt/tháng)", "#,##0"),
-        ("Tỷ trọng H1_LE_24h [0,24]h trong All", "%", h1_sh, h1_sh, h1_sh, "Cận cảng (benchmark_5horizons_mean_std.csv)", "0.00%"),
-        ("Tỷ trọng H2a_24_48h (24,48]h trong All", "%", h2a_sh, h2a_sh, h2a_sh, "Trung hạn gần (benchmark_5horizons_mean_std.csv)", "0.00%"),
-        ("Tỷ trọng H2b_48_72h (48,72]h trong All", "%", h2b_sh, h2b_sh, h2b_sh, "Trung hạn xa (benchmark_5horizons_mean_std.csv)", "0.00%"),
-        ("Tỷ trọng H3_72_168h (72,168]h trong All", "%", h3_sh, h3_sh, h3_sh, "Ngoài khơi 3-7 ngày (benchmark_5horizons_mean_std.csv)", "0.00%"),
-        ("Tỷ trọng H4_GT_168h >168h trong All", "%", h4_sh, h4_sh, h4_sh, "Viễn dương / neo dài ngày (benchmark_5horizons_mean_std.csv)", "0.00%"),
+        ("Tỷ trọng H1_LE_24h [0,24]h trong All", "%", h1_sh, h1_sh, h1_sh, "Cận cảng - Ước tính kịch bản dùng tỷ trọng bản ghi (Share_pct_mean) đại diện tỷ trọng lượt tàu", "0.00%"),
+        ("Tỷ trọng H2a_24_48h (24,48]h trong All", "%", h2a_sh, h2a_sh, h2a_sh, "Trung hạn gần - Ước tính kịch bản dùng tỷ trọng bản ghi (Share_pct_mean) đại diện lượt tàu", "0.00%"),
+        ("Tỷ trọng H2b_48_72h (48,72]h trong All", "%", h2b_sh, h2b_sh, h2b_sh, "Trung hạn xa - Ước tính kịch bản dùng tỷ trọng bản ghi (Share_pct_mean) đại diện lượt tàu", "0.00%"),
+        ("Tỷ trọng H3_72_168h (72,168]h trong All", "%", h3_sh, h3_sh, h3_sh, "Ngoài khơi 3-7 ngày - Ước tính kịch bản dùng tỷ trọng bản ghi (Share_pct_mean) đại diện lượt tàu", "0.00%"),
+        ("Tỷ trọng H4_GT_168h >168h trong All", "%", h4_sh, h4_sh, h4_sh, "Viễn dương - Ước tính kịch bản dùng tỷ trọng bản ghi (Share_pct_mean) đại diện lượt tàu", "0.00%"),
         ("Chi phí hoa tiêu & tàu lai chờ (H1 <=24h)", "USD/giờ", 450.0, 650.0, 900.0, "Chi phí chờ đội hoa tiêu + 2 tàu lai", "$#,##0"),
         ("Chi phí sự cố dự báo sớm (Underpred)", "USD/sự cố", 900.0, 1450.0, 2200.0, "Chi phí chờ việc ILWU (682.20 USD/h) & cầu bến khi dự báo sớm (y_hat < y, tàu đến muộn hơn dự báo)", "$#,##0"),
         ("Chi phí đệm chờ khi dự báo trễ (Overpred)", "USD/sự cố", 350.0, 550.0, 800.0, "Chi phí neo chờ tàu / cơ hội cầu bến khi dự báo muộn (y_hat > y, tàu đến sớm hơn dự báo)", "$#,##0"),
@@ -330,6 +332,36 @@ def build_roi_workbook() -> None:
             ws2.cell(idx, 7).fill = f_warn
             c9.fill = f_warn
 
+    # Table 4 (Rows 37..41): Unified LE_168h M7 CatBoost Global vs Adaptive from benchmark_5horizons_mean_std.csv
+    ws2["A37"] = "4. ĐỐI SÁNH MPIW TẦNG LE_168H CHO ĐÒN BẨY M7 (CATBOOST, TỪ BENCHMARK_5HORIZONS_MEAN_STD.CSV)"
+    ws2["A37"].font = ft_sec
+    h2d = ["Biến thể", "Mô hình", "Phạm vi", "PICP_90 LE_168h (%)", "MPIW LE_168h (h)"]
+    for c, h in enumerate(h2d, 1):
+        ws2.cell(38, c, h)
+    style_hdr(ws2, 38, len(h2d))
+    for r_i, v_name in [(39, "M7_Global"), (40, "M7_Adaptive")]:
+        ws2.cell(r_i, 1, v_name).border = b_cell
+        ws2.cell(r_i, 2, "CatBoost").border = b_cell
+        ws2.cell(r_i, 3, "LE_168h").border = b_cell
+        c_picp = ws2.cell(r_i, 4, float(b5_cb_m7_le168.loc[v_name, "PICP_90_pct_mean"]) / 100.0)
+        c_picp.font = ft_inp
+        c_picp.number_format = "0.00%"
+        c_picp.border = b_cell
+        c_mpiw = ws2.cell(r_i, 5, float(b5_cb_m7_le168.loc[v_name, "MPIW_hours_mean"]))
+        c_mpiw.font = ft_inp
+        c_mpiw.number_format = "#,##0.0000"
+        c_mpiw.border = b_cell
+    ws2.cell(41, 1, "Thu hẹp MPIW LE_168h (Global - Adaptive)").font = ft_frm_b
+    ws2.cell(41, 1).border = b_tot
+    ws2.cell(41, 2, "").border = b_tot
+    ws2.cell(41, 3, "LE_168h").border = b_tot
+    ws2.cell(41, 4, "").border = b_tot
+    c_diff = ws2.cell(41, 5, "=E39-E40")
+    c_diff.font = ft_frm_b
+    c_diff.fill = f_tot
+    c_diff.border = b_tot
+    c_diff.number_format = "#,##0.0000"
+
     # =========================================================================
     # SHEET 3: ROI_Business_Value
     # =========================================================================
@@ -412,11 +444,11 @@ def build_roi_workbook() -> None:
         (
             "3. M7_Adaptive CatBoost: Thu hẹp đệm tin cậy PI90 (MPIW)",
             "Cửa sổ LE_168h",
-            "=Model_Comparison_3Seeds!I12-Model_Comparison_3Seeds!I13",
+            "=Model_Comparison_3Seeds!E41",
             "=Assumptions_Inputs!F14*Assumptions_Inputs!F28",
             "=Assumptions_Inputs!F23",
             "=C12*D12*E12",
-            "#,##0.00",
+            "#,##0.0000",
         ),
     ]
     for ri, (nm, scope, dfrm, nfrm, rfrm, vfrm, cfmt) in enumerate(levers, 5):
@@ -564,6 +596,8 @@ def build_roi_workbook() -> None:
         ("Số lượng notebook & parity", "49/49 notebook xuất model 3-Seed hoàn tất, kiểm toán parity CPU/GPU 2,268 lượt."),
         ("Nguồn số liệu mô hình tổng", "05_Output_Cac_Notebook/09_Notebook_Tach_Le_Tung_Module/ & 10_Ket_Hop_Module_Va_Lam_Giau_3Seeds/."),
         ("Nguồn phân tầng 5 khoảng rời", "05_Output_Cac_Notebook/11_Phan_Tich_Bo_Sung_3Seeds/benchmark_5horizons/benchmark_5horizons_mean_std.csv."),
+        ("Đòn bẩy M7_Adaptive (LE_168h)", "Đồng nhất phạm vi LE_168h từ benchmark_5horizons_mean_std.csv: CatBoost M7_Global (1,027.9834h) -> M7_Adaptive (925.3887h), thu hẹp 102.5947h."),
+        ("Giả định tỷ trọng lượt tàu (Proxy)", "Mô hình ROI là ước tính theo kịch bản, sử dụng tỷ trọng bản ghi (Share_pct_mean theo 5 khoảng rời) làm đại diện ước lượng tỷ trọng số lượt tàu mỗi năm."),
         ("Nguồn kinh tế M7+ Conformal", "05_Output_Cac_Notebook/11_Phan_Tich_Bo_Sung_3Seeds/benchmark_5horizons/m7_plus_summary_12strata.csv (Exp_Berth_Cost_USD)."),
         ("Chuẩn mực đơn giá cảng biển", "ILWU-PMA Wage 56.85 USD/h (tổ 12 người = 682.20 USD/h), Cargo 15,800-35,000 USD/ngày, Tanker 35,000-90,500 USD/ngày."),
     ]

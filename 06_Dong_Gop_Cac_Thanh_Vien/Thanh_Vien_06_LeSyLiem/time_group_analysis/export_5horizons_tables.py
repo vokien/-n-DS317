@@ -112,10 +112,14 @@ def main() -> int:
     merged_ws.to_csv(OUT_TG / "summary_wape_mase_stability_9runs.csv", index=False, float_format="%.4f")
 
     # 5. wilcoxon_5horizons_executive_summary.csv
+    w5["_sig9_better"] = w5["All_9_Runs_Sig_Trip_Holm"].astype(bool) & (w5["Delta_Mean"] < 0)
+    w5["_sig9_worse"] = w5["All_9_Runs_Sig_Trip_Holm"].astype(bool) & (w5["Delta_Mean"] > 0)
     w_grp = w5.groupby(["Ref_Baseline", "Cand_Variant", "Metric_Mode", "Horizon"], as_index=False).agg(
         Total_Models=("Model", "count"),
         Models_Holm_Sig=("Sig_Trip_Holm_005", lambda s: int((s >= 5).sum())),
         Models_All9_Holm_Sig=("All_9_Runs_Sig_Trip_Holm", lambda s: int(s.sum())),
+        Models_All9_Holm_Better=("_sig9_better", "sum"),
+        Models_All9_Holm_Worse=("_sig9_worse", "sum"),
         Mean_Delta=("Delta_Mean", "mean"),
         Mean_Trip_Win_Rate_pct=("Trip_Win_Rate_avg_pct", "mean"),
         Max_Median_Holm_p=("Median_Trip_Holm_p", "max"),
@@ -131,7 +135,10 @@ def main() -> int:
     print("summary_wape_mase_stability_9runs:", len(merged_ws))
     print("wilcoxon_5horizons_executive_summary:", len(w_grp))
     print("\n--- M7+ WILCOXON TOTALS (m7_plus_wilcoxon_holm_12strata.csv) ---")
-    print("Total rows:", len(m7w), "| All 9/9 Holm sig rows:", int((m7w["Sig_Holm_p05_Runs"] == 9).sum()),
+    m7_sig9 = m7w[m7w["Sig_Holm_p05_Runs"] == 9]
+    print("Total rows:", len(m7w), "| All 9/9 Holm sig rows:", int(len(m7_sig9)),
+          "| sig9 better (Mean_Diff_9Runs < 0):", int((m7_sig9["Mean_Diff_9Runs"] < 0).sum()),
+          "| sig9 worse (Mean_Diff_9Runs > 0):", int((m7_sig9["Mean_Diff_9Runs"] > 0).sum()),
           "| >=5/9 Holm sig rows:", int((m7w["Sig_Holm_p05_Runs"] >= 5).sum()))
     print("\n--- BEST MAE PER HORIZON FOR B0 AND C3 (benchmark_5horizons_mean_std.csv) ---")
     for var in ["B0", "C2_Plus_M4_M8", "C3_Full_Log1p"]:

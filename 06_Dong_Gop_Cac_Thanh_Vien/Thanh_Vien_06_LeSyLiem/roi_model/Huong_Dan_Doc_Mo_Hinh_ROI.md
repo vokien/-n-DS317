@@ -4,13 +4,17 @@
 
 Tài liệu này giúp điều độ viên cảng biển và người đọc phi kỹ thuật nắm ngay cấu trúc 5 trang tính (5 sheets) của mô hình quy đổi giá trị kinh tế: *mô hình AI giúp tiết kiệm ở chặng hành trình nào theo đúng 5 khoảng rời (`H1`, `H2a`, `H2b`, `H3`, `H4`) và hiệu quả giảm chi phí kỳ vọng từ `M7+ Safe Conformal` ra sao.*
 
+> **Ghi chú phạm vi & giả định ước tính kịch bản:**
+> 1. Toàn bộ số liệu ROI là **ước tính theo kịch bản giả định** (`Conservative`, `Base`, `Optimistic`), sử dụng **tỷ trọng bản ghi (`Share_pct_mean` theo 5 khoảng rời)** làm đại diện (proxy) để phân bổ số lượt tàu cập cảng hàng năm (`2,400` lượt/năm ở kịch bản `Base`).
+> 2. Đòn bẩy số 3 (`M7_Adaptive CatBoost`) đã được đồng nhất hoàn toàn phạm vi và nguồn về **cửa sổ tác nghiệp `LE_168h`** từ `benchmark_5horizons_mean_std.csv` (CatBoost `M7_Global` giảm từ `1,027.9834h` xuống `M7_Adaptive = 925.3887h`, thu hẹp **`102.5947h`** × `1,897.312` lượt `LE_168h` × `6.00 USD/giờ` = **`1,167,925.19 USD/năm`**).
+
 ---
 
 ## 1. Luồng Đọc 5 Sheets Trong 30 Giây
 
 ```mermaid
 flowchart LR
-    S1["1. Assumptions_Inputs\n(Chọn kịch bản tại ô B4)"] --> S2["2. Model_Comparison_3Seeds\n(5 khoảng rời + M7+ ExpCost)"]
+    S1["1. Assumptions_Inputs\n(Chọn kịch bản tại ô B4)"] --> S2["2. Model_Comparison_3Seeds\n(5 khoảng rời + M7 LE_168h + M7+ ExpCost)"]
     S1 --> S3["3. ROI_Business_Value\n(Quy đổi 8 đòn bẩy + M7+ theo 5 khoảng)"]
     S2 --> S3
     S3 --> S4["4. Sensitivity_Analysis\n(Độ nhạy 1,200 - 4,000 lượt/năm)"]
@@ -29,11 +33,11 @@ flowchart LR
 
 | Tên Sheet | Câu hỏi giải đáp | Kết quả chính (Engine v2.1 - 3 Seeds `[42, 100, 999]`) |
 | :--- | :--- | :--- |
-| **`Assumptions_Inputs`** | Giả định chi phí cảng và tỷ trọng 5 khoảng rời là bao nhiêu? | Công nhân ILWU `56.85 USD/giờ/người` (tổ `12` người = `682.20 USD/giờ`, ca tối thiểu `4` giờ = `227.40 USD/người/lượt` = `2,728.80 USD/tổ/ca`); lưu tàu Cargo `22,500 USD/ngày` (`15,800-35,000`), Tanker `55,000 USD/ngày` (`35,000-90,500`), tỷ trọng Tanker `32.41%`. Tỷ trọng 5 khoảng rời: `H1 = 33.56%`, `H2a = 17.36%`, `H2b = 10.64%`, `H3 = 17.49%` (tổng `LE_168h = 79.05%`), `H4 = 20.95%` (tổng = `100.00%`). |
-| **`Model_Comparison_3Seeds`** | Đối chuẩn kỹ thuật theo 5 khoảng rời và `M7+` đạt mức nào? | 1. `XGBoost C3` giảm MAE ở `H1 (-2.3508h)`, `H2a (-3.0663h)`, `H2b (-3.8374h)`, `H3 (-5.4443h)`; `C2 XGBoost` giảm `H4 (-9.6008h)`.<br>2. **`M7+ E4_Asym_Norm` (TB 7 mô hình)** giảm `Exp_Berth_Cost_USD` từ `127,905.82 USD` xuống **`43,619.82 USD`** trên `LE_168h` (`-65.90%`), cụ thể: `H1 = 18,587.27 USD`, `H2a = 37,296.07 USD`, `H2b = 55,004.99 USD`, `H3 = 90,943.70 USD`. |
-| **`ROI_Business_Value`** | Tổng giá trị kinh tế quy đổi và ROI hàng năm đạt bao nhiêu? | **Tổng giá trị gộp (`Gross`): `2,437,308.91 USD/năm`** (từ 8 đòn bẩy `1a..1f` `1,322,884.88 USD` + `M6` `198,344.88 USD` + `M7_Adaptive` `916,079.15 USD`). Sau chi phí MLOps `150,000 USD`, **Lợi ích ròng (`Net`): `2,287,308.91 USD/năm`**, **`ROI = 1,524.87%`**, hoàn vốn trong **`0.74 tháng`**. |
-| **`Sensitivity_Analysis`** | Nếu quy mô cảng thay đổi (`1,200 - 4,000` lượt/năm) thì sao? | Ở mọi quy mô thử nghiệm (`1,200` đến `4,000` lượt/năm) và kể cả kịch bản giảm `35%` lợi ích gộp (`Net Conservative`), dự án đều dương ròng mạnh mẽ (`642,125 USD` đến `3,912,182 USD/năm`). |
-| **`Data_Provenance_Notes`** | Số liệu lấy từ đâu để bảo đảm đối chứng? | 100% trích từ `09_/10_`, `benchmark_5horizons_mean_std.csv` và `m7_plus_summary_12strata.csv`. |
+| **`Assumptions_Inputs`** | Giả định chi phí cảng và tỷ trọng 5 khoảng rời là bao nhiêu? | Công nhân ILWU `56.85 USD/giờ/người` (tổ `12` người = `682.20 USD/giờ`, ca tối thiểu `4` giờ = `227.40 USD/người/lượt` = `2,728.80 USD/tổ/ca`); lưu tàu Cargo `22,500 USD/ngày` (`15,800-35,000`), Tanker `55,000 USD/ngày` (`35,000-90,500`), tỷ trọng Tanker `32.41%`. Tỷ trọng bản ghi đại diện 5 khoảng rời: `H1 = 33.56%`, `H2a = 17.36%`, `H2b = 10.64%`, `H3 = 17.49%` (tổng `LE_168h = 79.05%`), `H4 = 20.95%` (tổng = `100.00%`). |
+| **`Model_Comparison_3Seeds`** | Đối chuẩn kỹ thuật theo 5 khoảng rời, `M7 LE_168h` và `M7+` đạt mức nào? | 1. `XGBoost C3` giảm MAE ở `H1 (-2.3508h)`, `H2a (-3.0663h)`, `H2b (-3.8374h)`, `H3 (-5.4443h)`; `C2 XGBoost` giảm `H4 (-9.6008h)`.<br>2. **Bảng 4 (`LE_168h` CatBoost):** `M7_Global` `1,027.9834h` (`PICP 94.46%`) -> `M7_Adaptive` `925.3887h` (`PICP 93.21%`), thu hẹp `102.5947h`.<br>3. **`M7+ E4_Asym_Norm` (TB 7 mô hình)** giảm `Exp_Berth_Cost_USD` từ `127,905.82 USD` xuống **`43,619.82 USD`** trên `LE_168h` (`-65.90%`), cụ thể: `H1 = 18,587.27 USD`, `H2a = 37,296.07 USD`, `H2b = 55,004.99 USD`, `H3 = 90,943.70 USD`. |
+| **`ROI_Business_Value`** | Tổng giá trị kinh tế quy đổi và ROI hàng năm đạt bao nhiêu? | **Tổng giá trị gộp (`Gross`): `2,689,154.95 USD/năm`** (từ 6 đòn bẩy `1a..1f` `1,322,884.88 USD` + `M6` `198,344.88 USD` + `M7_Adaptive LE_168h` `1,167,925.19 USD`). Sau chi phí MLOps `150,000 USD`, **Lợi ích ròng (`Net`): `2,539,154.95 USD/năm`**, **`ROI = 1,692.77%`**, hoàn vốn trong **`0.67 tháng`**. |
+| **`Sensitivity_Analysis`** | Nếu quy mô cảng thay đổi (`1,200 - 4,000` lượt/năm) thì sao? | Ở mọi quy mô thử nghiệm (`1,200` đến `4,000` lượt/năm) và kể cả kịch bản giảm `35%` lợi ích gộp (`Net Conservative`), dự án đều dương ròng mạnh mẽ (`723,975 USD` đến `4,331,925 USD/năm`). |
+| **`Data_Provenance_Notes`** | Số liệu lấy từ đâu để bảo đảm đối chứng? | 100% trích từ `09_/10_`, `benchmark_5horizons_mean_std.csv` và `m7_plus_summary_12strata.csv`; ghi rõ giả định tỷ trọng bản ghi và đồng nhất `LE_168h`. |
 
 ---
 
@@ -43,25 +47,25 @@ flowchart LR
 
 | Đòn bẩy giá trị | Phạm vi 5 khoảng rời | Giá trị gộp (`USD/năm`) | Tỷ trọng đóng góp |
 | :--- | :--- | ---: | :---: |
-| `1a.` Giảm chờ nhân công ILWU (`C3 XGBoost`) | `H1_LE_24h [0,24]h` | `322,895.52` | `13.25%` |
-| `1b.` Giảm chờ hoa tiêu / tàu lai (`C3 XGBoost`) | `H1_LE_24h [0,24]h` | `184,592.87` | `7.57%` |
-| `1c.` Tối ưu khóa ca trực STS (`C3 XGBoost`) | `H2a_24_48h (24,48]h` | `217,947.15` | `8.94%` |
-| `1d.` Điều phối cầu bến & bãi (`C3 XGBoost`) | `H2b_48_72h (48,72]h` | `83,547.72` | `3.43%` |
-| `1e.` Slow-steaming giảm demurrage (`C3 XGBoost`) | `H3_72_168h (72,168]h` | `314,624.17` | `12.91%` |
-| `1f.` Lập lịch viễn dương (`C2_Plus_M4_M8 XGBoost`) | `H4_GT_168h >168h` | `199,277.45` | `8.18%` |
-| `2.` Giảm sự cố trễ cầu (`M6 V3_a2.5 CatBoost`) | Toàn tập (`All`) | `198,344.88` | `8.14%` |
-| `3.` Thu hẹp đệm tin cậy PI90 (`M7_Adaptive CatBoost`) | Cửa sổ `LE_168h` | `916,079.15` | `37.59%` |
-| **Tổng Gross / MLOps Cost / Net Benefit** | **Đủ 5 khoảng + M6/M7** | **`2,437,308.91` / `150,000.00` / `2,287,308.91`** | **`ROI = 1,524.87%`** |
+| `1a.` Giảm chờ nhân công ILWU (`C3 XGBoost`) | `H1_LE_24h [0,24]h` | `322,895.52` | `12.01%` |
+| `1b.` Giảm chờ hoa tiêu / tàu lai (`C3 XGBoost`) | `H1_LE_24h [0,24]h` | `184,592.87` | `6.86%` |
+| `1c.` Tối ưu khóa ca trực STS (`C3 XGBoost`) | `H2a_24_48h (24,48]h` | `217,947.15` | `8.10%` |
+| `1d.` Điều phối cầu bến & bãi (`C3 XGBoost`) | `H2b_48_72h (48,72]h` | `83,547.72` | `3.11%` |
+| `1e.` Slow-steaming giảm demurrage (`C3 XGBoost`) | `H3_72_168h (72,168]h` | `314,624.17` | `11.70%` |
+| `1f.` Lập lịch viễn dương (`C2_Plus_M4_M8 XGBoost`) | `H4_GT_168h >168h` | `199,277.45` | `7.41%` |
+| `2.` Giảm sự cố trễ cầu (`M6 V3_a2.5 CatBoost`) | Toàn tập (`All`) | `198,344.88` | `7.38%` |
+| `3.` Thu hẹp đệm tin cậy PI90 (`M7_Adaptive CatBoost`, `-102.5947h`) | Cửa sổ `LE_168h` | `1,167,925.19` | `43.43%` |
+| **Tổng Gross / MLOps Cost / Net Benefit** | **Đủ 5 khoảng + M6/M7** | **`2,689,154.95` / `150,000.00` / `2,539,154.95`** | **`ROI = 1,692.77%`** |
 
 ### 3.2. Độ nhạy theo quy mô cảng (`Sensitivity_Analysis`)
 
 | Quy mô lượt tàu / năm | Gross Benefit (`Base`, USD) | Net Benefit (`Base`, USD) | `ROI Base (%)` | Hoàn vốn (Tháng) | Net Thận trọng (`-35%`, USD) | Net Lạc quan (`+35%`, USD) |
 | ---: | ---: | ---: | ---: | :---: | ---: | ---: |
-| `1,200` | `1,218,654` | `1,068,654` | `712.44%` | `1.48` | `642,125` | `1,495,184` |
-| `1,800` | `1,827,982` | `1,677,982` | `1,118.65%` | `0.98` | `1,038,188` | `2,317,775` |
-| **`2,400` (`Base`)** | **`2,437,309`** | **`2,287,309`** | **`1,524.87%`** | **`0.74`** | **`1,434,251`** | **`3,140,367`** |
-| `3,200` | `3,249,745` | `3,099,745` | `2,066.50%` | `0.55` | `1,962,334` | `4,237,156` |
-| `4,000` | `4,062,182` | `3,912,182` | `2,608.12%` | `0.44` | `2,490,418` | `5,333,945` |
+| `1,200` | `1,344,577` | `1,194,577` | `796.38%` | `1.34` | `723,975` | `1,665,180` |
+| `1,800` | `2,016,866` | `1,866,866` | `1,244.58%` | `0.89` | `1,160,963` | `2,572,769` |
+| **`2,400` (`Base`)** | **`2,689,155`** | **`2,539,155`** | **`1,692.77%`** | **`0.67`** | **`1,597,951`** | **`3,480,359`** |
+| `3,200` | `3,585,540` | `3,435,540` | `2,290.36%` | `0.50` | `2,180,601` | `4,690,479` |
+| `4,000` | `4,481,925` | `4,331,925` | `2,887.95%` | `0.40` | `2,763,251` | `5,900,599` |
 
 ### 3.3. Quy tắc vận hành an toàn `M7+ Exp_Berth_Cost_USD`
 
