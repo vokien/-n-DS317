@@ -1,0 +1,65 @@
+﻿"""Fold 1 validation search and fixed-parameter cross-fold evaluation."""
+from pathlib import Path
+
+BASELINE = dict(learning_rate=0.05, max_depth=6, min_child_weight=1,
+                subsample=1.0, colsample_bytree=1.0, reg_alpha=0.0, reg_lambda=1.0)
+
+
+def run_optuna_fold(x_fit, y_fit, x_valid, y_log_valid, y_valid, x_eval, y_eval, seed, fold):
+    work = Path("/kaggle/working")
+    fit = xgb.DMatrix(x_fit, label=y_fit)
+    valid = xgb.DMatrix(x_valid, label=y_log_valid)
+    masks = ((y_valid >= 0)&(y_valid <= 24), (y_valid > 24)&(y_valid <= 48),
+             (y_valid > 48)&(y_valid <= 72), (y_valid > 72)&(y_valid <= 168))
+    if not all(mask.any() for mask in masks):
+        raise ValueError("Val_ES is missing an ETA band")
+
+    def to_hours(raw):
+        return np.maximum(0, np.expm1(np.clip(raw, -20, 10)))
+
+    def validation_score(raw, _):
+        err = np.abs(to_hours(raw)-y_valid)
+        return "macro_mae_hours", float(np.mean([err[m].mean() for m in masks]))
+
+    def train(params):
+        model = xgb.train(
+            dict(params, objective="reg:squarederror", tree_method="hist",
+                 device="cpu", seed=seed, nthread=-1, disable_default_eval_metric=1),
+            fit, num_boost_round=1000, evals=[(valid,"Val_ES")],
+            custom_metric=validation_score, maximize=False,
+            early_stopping_rounds=50, verbose_eval=False,
+        )
+        return model
+
+    if PHASE == "tune":
+        import optuna
+
+        def objective(trial):
+            params = dict(
+                learning_rate=trial.suggest_float("learning_rate",0.015,0.15,log=True),
+                max_depth=trial.suggest_int("max_depth",3,9),
+                min_child_weight=trial.suggest_float("min_child_weight",1,40,log=True),
+                subsample=trial.suggest_float("subsample",0.65,1.0),
+                colsample_bytree=trial.suggest_float("colsample_bytree",0.65,1.0),
+                reg_alpha=trial.suggest_float("reg_alpha",0.0001,10.0,log=True),
+                reg_lambda=trial.suggest_float("reg_lambda",0.1,30.0,log=True),
+            )
+            model = train(params)
+            trial.set_user_attr("best_iteration", int(model.best_iteration))
+            return float(model.best_score)
+
+        study = optuna.create_study(direction="minimize", sampler=optuna.samplers.RandomSampler(seed=31700+SHARD))
+        study.optimize(objective,n_trials=5)
+        trials = [dict(shard=SHARD, trial=t.number, params=t.params, score=t.value,
+                       best_iteration=t.user_attrs["best_iteration"]) for t in study.trials]
+        (work/"trials.json").write_text(json.dumps(trials,indent=2),encoding="utf8")
+        return
+
+    evaluation = xgb.DMatrix(x_eval)
+    for name, params in (("C3 XGB baseline", BASELINE),("C3 XGB Optuna Fold 1", WINNER)):
+        model = train(params)
+        iteration = int(model.best_iteration)
+        pred = to_hours(model.predict(evaluation,iteration_range=(0,iteration+1)))
+        record("Eval",name,y_eval,pred,seed,fold)
+        SCORE_ROWS[-1].update(best_iteration=iteration, val_es_macro_mae=float(model.best_score))
+    pd.DataFrame(SCORE_ROWS).to_csv(work/"metrics.csv",index=False)

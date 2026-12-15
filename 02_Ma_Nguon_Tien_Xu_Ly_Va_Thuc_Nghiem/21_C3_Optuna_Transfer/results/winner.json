@@ -1,0 +1,15 @@
+{
+  "shard": 5,
+  "trial": 1,
+  "params": {
+    "learning_rate": 0.034513521539557265,
+    "max_depth": 7,
+    "min_child_weight": 2.291016245285837,
+    "subsample": 0.8414798215733243,
+    "colsample_bytree": 0.6507179654238614,
+    "reg_alpha": 0.012435955109491735,
+    "reg_lambda": 0.5137594642024542
+  },
+  "score": 18.156831,
+  "best_iteration": 57
+}

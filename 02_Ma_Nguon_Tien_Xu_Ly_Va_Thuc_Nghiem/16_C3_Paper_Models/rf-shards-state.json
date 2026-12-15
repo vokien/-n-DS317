@@ -1,0 +1,50 @@
+[
+  {
+    "folder": "rf-f3-s999-part1",
+    "slug": "kienvo134/ds317-c3-rf-f3-s999-part-1",
+    "account": "kienvo134",
+    "status": "cancelled",
+    "start": 0,
+    "stop": 117,
+    "predicted_runtime_sec": 14415,
+    "source_evidence": [
+      35939.424355541,
+      33818.921143155
+    ],
+    "pushed_at": 1797162680.1399205,
+    "check_at": 1797163712.0154731,
+    "issue": "Superseded by 15 shards; cancellation verified in Kaggle Active Events"
+  },
+  {
+    "folder": "rf-f3-s999-part2",
+    "slug": "kienvo134/ds317-c3-rf-f3-s999-part-2",
+    "account": "kienvo134",
+    "status": "cancelled",
+    "start": 117,
+    "stop": 234,
+    "predicted_runtime_sec": 14415,
+    "source_evidence": [
+      35939.424355541,
+      33818.921143155
+    ],
+    "pushed_at": 1797162687.7648613,
+    "check_at": 1797163723.6494865,
+    "issue": "Superseded by 15 shards; cancellation verified in Kaggle Active Events"
+  },
+  {
+    "folder": "rf-f3-s999-part3",
+    "slug": "kienvo134/ds317-c3-rf-f3-s999-part-3",
+    "account": "kienvo134",
+    "status": "cancelled",
+    "start": 234,
+    "stop": 350,
+    "predicted_runtime_sec": 14312,
+    "source_evidence": [
+      35939.424355541,
+      33818.921143155
+    ],
+    "pushed_at": 1797162701.2391732,
+    "check_at": 1797163735.1293056,
+    "issue": "Superseded by 15 shards; cancellation verified in Kaggle Active Events"
+  }
+]

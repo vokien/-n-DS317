@@ -1,0 +1,146 @@
+[
+  {
+    "folder": "g1-42",
+    "slug": "kienvo134/ds317-c3-four-g1-42",
+    "account": "kienvo134",
+    "dependency": [],
+    "status": "collected",
+    "predicted_runtime_sec": 4744,
+    "source_evidence": {
+      "log": "10_C3_Parallel/results/c10-42/ds317-c3-next-c10-42.log",
+      "observed_sec": 4236,
+      "multiplier": 1.12
+    },
+    "pushed_at": 1797079250.3833547,
+    "check_at": 1797083994.3833547,
+    "last_api_check": 1797084004.6579363
+  },
+  {
+    "folder": "g1-100",
+    "slug": "kien1344/ds317-c3-four-g1-100",
+    "account": "kien1344",
+    "dependency": [],
+    "status": "collected",
+    "predicted_runtime_sec": 4782,
+    "source_evidence": {
+      "log": "10_C3_Parallel/results/c10-100/ds317-c3-next-c10-100.log",
+      "observed_sec": 4270,
+      "multiplier": 1.12
+    },
+    "pushed_at": 1797079337.5656693,
+    "check_at": 1797084119.5656693,
+    "last_api_check": 1797084138.3954115
+  },
+  {
+    "folder": "g1-999",
+    "slug": "kienvo134/ds317-c3-four-g1-999",
+    "account": "kienvo134",
+    "dependency": [],
+    "status": "collected",
+    "predicted_runtime_sec": 3863,
+    "source_evidence": {
+      "log": "10_C3_Parallel/results/c10-999/ds317-c3-next-c10-999.log",
+      "observed_sec": 3449,
+      "multiplier": 1.12
+    },
+    "pushed_at": 1797079264.5294297,
+    "check_at": 1797083744.3141952,
+    "last_api_check": 1797083755.6357906
+  },
+  {
+    "folder": "gps-42",
+    "slug": "kien1344/ds317-c3-four-gps-42",
+    "account": "kien1344",
+    "dependency": [],
+    "status": "collected",
+    "predicted_runtime_sec": 5294,
+    "source_evidence": {
+      "log": "10_C3_Parallel/results/c10-42/ds317-c3-next-c10-42.log",
+      "observed_sec": 4236,
+      "multiplier": 1.25
+    },
+    "pushed_at": 1797079362.4822755,
+    "check_at": 1797084656.4822755,
+    "last_api_check": null
+  },
+  {
+    "folder": "gps-100",
+    "slug": "kienvo134/ds317-c3-four-gps-100",
+    "account": "kienvo134",
+    "dependency": [],
+    "status": "collected",
+    "predicted_runtime_sec": 5337,
+    "source_evidence": {
+      "log": "10_C3_Parallel/results/c10-100/ds317-c3-next-c10-100.log",
+      "observed_sec": 4270,
+      "multiplier": 1.25
+    },
+    "pushed_at": 1797079284.0048332,
+    "check_at": 1797084621.0048332,
+    "last_api_check": null
+  },
+  {
+    "folder": "gps-999",
+    "slug": "kien1344/ds317-c3-four-gps-999",
+    "account": "kien1344",
+    "dependency": [],
+    "status": "collected",
+    "predicted_runtime_sec": 4311,
+    "source_evidence": {
+      "log": "10_C3_Parallel/results/c10-999/ds317-c3-next-c10-999.log",
+      "observed_sec": 3449,
+      "multiplier": 1.25
+    },
+    "pushed_at": 1797079380.246815,
+    "check_at": 1797083691.246815,
+    "last_api_check": 1797083703.7416248
+  },
+  {
+    "folder": "blend-42",
+    "slug": "kienvo134/ds317-c3-four-blend-42",
+    "account": "kienvo134",
+    "dependency": [],
+    "status": "collected",
+    "predicted_runtime_sec": 4744,
+    "source_evidence": {
+      "log": "10_C3_Parallel/results/c10-42/ds317-c3-next-c10-42.log",
+      "observed_sec": 4236,
+      "multiplier": 1.12
+    },
+    "pushed_at": 1797079307.5879831,
+    "check_at": 1797084051.5879831,
+    "last_api_check": 1797084074.8513713
+  },
+  {
+    "folder": "blend-100",
+    "slug": "kien1344/ds317-c3-four-blend-100",
+    "account": "kien1344",
+    "dependency": [],
+    "status": "collected",
+    "predicted_runtime_sec": 4782,
+    "source_evidence": {
+      "log": "10_C3_Parallel/results/c10-100/ds317-c3-next-c10-100.log",
+      "observed_sec": 4270,
+      "multiplier": 1.12
+    },
+    "pushed_at": 1797079398.0917296,
+    "check_at": 1797084180.0917296,
+    "last_api_check": null
+  },
+  {
+    "folder": "blend-999",
+    "slug": "kienvo134/ds317-c3-four-blend-999",
+    "account": "kienvo134",
+    "dependency": [],
+    "status": "collected",
+    "predicted_runtime_sec": 3863,
+    "source_evidence": {
+      "log": "10_C3_Parallel/results/c10-999/ds317-c3-next-c10-999.log",
+      "observed_sec": 3449,
+      "multiplier": 1.12
+    },
+    "pushed_at": 1797081771.4513054,
+    "check_at": 1797085634.4513054,
+    "last_api_check": null
+  }
+]

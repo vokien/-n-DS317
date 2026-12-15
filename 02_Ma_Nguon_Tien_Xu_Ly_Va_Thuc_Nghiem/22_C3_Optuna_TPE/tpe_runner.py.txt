@@ -1,0 +1,143 @@
+"""One sequential TPE study with an atomic SQLite snapshot after each trial."""
+import os
+import shutil
+import sqlite3
+from contextlib import closing
+from hashlib import sha256
+from pathlib import Path
+
+import optuna
+from optuna.trial import TrialState
+
+
+def write_json(path, data):
+    temporary = path.with_suffix(".tmp")
+    temporary.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf8")
+    temporary.replace(path)
+
+
+def save_study(study, work, live_db):
+    snapshot = work / "optuna_checkpoint.sqlite3"
+    temporary = work / "optuna_checkpoint.tmp"
+    temporary.unlink(missing_ok=True)
+    with closing(sqlite3.connect(live_db)) as source, closing(sqlite3.connect(temporary)) as backup:
+        source.backup(backup)
+    os.replace(temporary, snapshot)
+
+    completed = study.get_trials(deepcopy=False, states=(TrialState.COMPLETE,))
+    rows = [dict(trial=t.number, score=t.value, params=t.params,
+                 best_iteration=t.user_attrs["best_iteration"]) for t in completed]
+    write_json(work / "trials.json", rows)
+    if rows:
+        best = min(rows, key=lambda row: (row["score"], row["trial"]))
+        write_json(work / "best_params.json", {
+            **best, "completed_trials": len(rows), "target_trials": TOTAL_TRIALS,
+        })
+    return len(completed)
+
+
+def run_study(objective, work, contract):
+    work.mkdir(parents=True, exist_ok=True)
+    live_db = work / "_live_optuna.sqlite3"
+    if RESUME_CHECKPOINT and not live_db.exists():
+        checkpoint = Path(RESUME_CHECKPOINT)
+        if not checkpoint.is_file():
+            raise FileNotFoundError(f"Checkpoint not found: {checkpoint}")
+        with closing(sqlite3.connect(checkpoint.resolve().as_uri() + "?mode=ro", uri=True)) as source:
+            if source.execute("PRAGMA integrity_check").fetchone() != ("ok",):
+                raise ValueError("SQLite checkpoint failed integrity check")
+        temporary = live_db.with_suffix(".restore")
+        shutil.copyfile(checkpoint, temporary)
+        temporary.replace(live_db)
+
+    # Seed each new suggestion by trial number so a fresh runtime uses the same
+    # TPE options while continuing to learn from the persisted study.
+    storage = optuna.storages.RDBStorage(f"sqlite:///{live_db.as_posix()}")
+    try:
+        study = optuna.create_study(
+            study_name="c3-xgboost-fold1-tpe", storage=storage,
+            direction="minimize", load_if_exists=True,
+        )
+        previous = study.user_attrs.get("experiment")
+        if previous is None and not study.trials:
+            study.set_user_attr("experiment", contract)
+        elif previous != contract:
+            raise ValueError("Checkpoint experiment differs in data, versions, or search configuration")
+
+        # A stopped kernel can leave an in-flight trial. Keep its record and replace
+        # it with another trial so the target counts completed evaluations.
+        for trial in study.get_trials(deepcopy=False, states=(TrialState.RUNNING,)):
+            study.tell(trial.number, state=TrialState.FAIL)
+        completed = save_study(study, work, live_db)
+        allowance = min(TOTAL_TRIALS - completed, MAX_TRIALS_THIS_RUN)
+        for _ in range(allowance):
+            next_trial = len(study.trials)
+            study.sampler = optuna.samplers.TPESampler(
+                seed=TPE_SEED + next_trial, n_startup_trials=TPE_STARTUP_TRIALS,
+            )
+            try:
+                study.optimize(objective, n_trials=1, n_jobs=1)
+            finally:
+                completed = save_study(study, work, live_db)
+            print(f"CHECKPOINT completed={completed}/{TOTAL_TRIALS} best={study.best_value:.6f} h", flush=True)
+
+        if completed == TOTAL_TRIALS:
+            print("Study complete. See best_params.json.", flush=True)
+        else:
+            print(f"Resume from optuna_checkpoint.sqlite3 to continue ({completed}/{TOTAL_TRIALS}).", flush=True)
+    finally:
+        storage.remove_session()
+        storage.engine.dispose()
+
+
+def tune_with_checkpoint(x_fit, y_fit, x_valid, y_log_valid, y_valid, seed, fold, data_hashes):
+    work = Path("/kaggle/working") if IS_KAGGLE else Path("tpe_results").resolve()
+    if not (TOTAL_TRIALS >= 1 and MAX_TRIALS_THIS_RUN >= 1):
+        raise ValueError("Trial counts must be positive")
+    fit = xgb.DMatrix(x_fit, label=y_fit)
+    valid = xgb.DMatrix(x_valid, label=y_log_valid)
+    masks = ((y_valid >= 0) & (y_valid <= 24), (y_valid > 24) & (y_valid <= 48),
+             (y_valid > 48) & (y_valid <= 72), (y_valid > 72) & (y_valid <= 168))
+    if not all(mask.any() for mask in masks):
+        raise ValueError("Val_ES is missing an ETA band")
+    space = {
+        "learning_rate": (0.015, 0.15, True),
+        "max_depth": (3, 9, False),
+        "min_child_weight": (1.0, 40.0, True),
+        "subsample": (0.65, 1.0, False),
+        "colsample_bytree": (0.65, 1.0, False),
+        "reg_alpha": (0.0001, 10.0, True),
+        "reg_lambda": (0.1, 30.0, True),
+    }
+    max_rounds, patience = 1000, 50
+
+    def validation_score(raw, _):
+        predicted = np.maximum(0, np.expm1(np.clip(raw, -20, 10)))
+        err = np.abs(predicted - y_valid)
+        return "macro_mae_hours", float(np.mean([err[m].mean() for m in masks]))
+
+    def objective(trial):
+        params = {}
+        for name, (lo, hi, log) in space.items():
+            if name == "max_depth":
+                params[name] = trial.suggest_int(name, lo, hi)
+            else:
+                params[name] = trial.suggest_float(name, lo, hi, log=log)
+        model = xgb.train(
+            dict(params, objective="reg:squarederror", tree_method="hist", device="cpu",
+                 seed=seed, nthread=-1, disable_default_eval_metric=1),
+            fit, num_boost_round=max_rounds, evals=[(valid, "Val_ES")],
+            custom_metric=validation_score, maximize=False, early_stopping_rounds=patience,
+            verbose_eval=False,
+        )
+        trial.set_user_attr("best_iteration", int(model.best_iteration))
+        return float(model.best_score)
+
+    contract = dict(fold=fold, seed=seed, split="Val_ES", data_hashes=list(data_hashes),
+                    feature_hash=sha256(json.dumps(list(x_fit.columns)).encode()).hexdigest(),
+                    optuna=optuna.__version__, xgboost=xgb.__version__, search_space={
+                        key: list(bounds) for key, bounds in space.items()
+                    }, metric="macro_mae_hours_4_bands", sampler="TPE", tpe_seed=TPE_SEED,
+                    startup_trials=TPE_STARTUP_TRIALS, max_rounds=max_rounds, patience=patience)
+    run_study(objective, work, contract)
+

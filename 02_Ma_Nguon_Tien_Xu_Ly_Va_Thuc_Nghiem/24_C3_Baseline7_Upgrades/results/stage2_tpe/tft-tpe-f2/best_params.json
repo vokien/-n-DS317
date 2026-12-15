@@ -1,0 +1,15 @@
+{
+  "trial": 25,
+  "score": 17.617795248248243,
+  "params": {
+    "dropout": 0.3284086318699454,
+    "lr": 0.00022593871549481643,
+    "weight_decay": 1.596235580063316e-06,
+    "batch_size": 1024,
+    "hidden_dim": 96,
+    "nhead": 2
+  },
+  "best_iteration": 5,
+  "completed_trials": 30,
+  "target_trials": 30
+}
