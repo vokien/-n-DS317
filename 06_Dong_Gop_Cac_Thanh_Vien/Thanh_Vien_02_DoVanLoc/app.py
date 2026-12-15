@@ -85,16 +85,16 @@ def main() -> None:
             if tech_mode:
                 st.info(f"Mô hình cố định: **{model_cfg['tech_label']}**")
 
-                interval_method = "e0"
-                if tech_mode and not operational_mode:
-                    interval_method = st.selectbox(
-                        "Phương pháp khoảng dự báo",
-                        options=["e0", "e4"],
-                        format_func={
-                            "e0": "E0 M7 Adaptive",
-                            "e4": "M7+ E4 Asym Norm",
-                        }.get,
-                    )
+            interval_method = "e0"
+            if tech_mode and not operational_mode:
+                interval_method = st.selectbox(
+                    "Phương pháp khoảng dự báo",
+                    options=["e0", "e4"],
+                    format_func={
+                        "e0": "E0 M7 Adaptive",
+                        "e4": "M7+ E4 Asym Norm",
+                    }.get,
+                )
 
         bundle = load_model_bundle(model_key)
         if tech_mode:

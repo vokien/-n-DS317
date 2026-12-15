@@ -260,8 +260,11 @@ def render_tab1_dispatch(
             "Lọc theo khung thời gian đến",
             options=["Tất cả (trong 7 ngày)", *HORIZON_LABELS],
         )
-        c_hint.caption("💡 **Cách đọc biểu đồ:** Thanh màu là khung giờ an toàn 90% (mô hình thật); vạch đứng đen là giờ dự kiến (mô hình thật); hình thoi trắng là giờ tàu tự báo (mô phỏng `Self_Reported_Offset_h`); nhãn **⚠️** là tàu bị trùng giờ bến.")
-        c_hint.caption(f"💡 **Cách đọc biểu đồ:** Thanh màu là {interval_label.lower()}; vạch đứng đen là giờ dự kiến; hình thoi trắng là giờ tàu tự báo; nhãn **⚠️** là tàu bị trùng giờ bến.")
+        c_hint.caption(
+            f"💡 **Cách đọc biểu đồ:** Thanh màu là {interval_label.lower()} (mô hình thật); "
+            "vạch đứng đen là giờ dự kiến (mô hình thật); hình thoi trắng là giờ tàu tự báo "
+            "(mô phỏng `Self_Reported_Offset_h`); nhãn **⚠️** là tàu bị trùng giờ bến."
+        )
 
         with st.expander("⚙️ Tham số tính phí lưu tàu & bốc xếp (Bấm để chỉnh)", expanded=False):
             c_p1, c_p2, c_p3 = st.columns(3)
