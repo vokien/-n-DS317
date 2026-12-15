@@ -106,7 +106,9 @@ EXP2 giảm MAE toàn tập 1,914 giờ so với EXP0 và tăng tỷ lệ dự b
 | H3 | 61,484 | 59,516 | 1,968 | 9/9 | 9/9 |
 | H4 | 430,081 | 422,780 | 7,301 | 9/9 | 9/9 |
 
-Bảng 5.7 dùng các bản ghi chung của B0 và EXP2. Trên All, MAE giảm 1,91% và cả 9 lượt đều đạt ý nghĩa sau Holm. Tại H2b, cả 9 lượt giảm MAE nhưng chỉ 7 lượt đạt ý nghĩa. Tại H4, dù MAE giảm 7,301 giờ, sai số còn 422,780 giờ. Điều độ viên cần cập nhật dự báo khi tàu tiến gần bến.
+Bảng 5.7 so sánh CatBoost trên các bản ghi chung của B0 và EXP2. Trên All, MAE giảm 1,91%. Tại H2b, MAE giảm cả 9 lượt nhưng chỉ 7 lượt đạt ý nghĩa sau Holm. Tại H4, MAE giảm 7,301 giờ nhưng vẫn còn 422,780 giờ.
+
+Kiểm định Wilcoxon hai phía cho biết hai cấu hình có khác biệt. Để xác định chiều thay đổi, nhóm tính Delta_Mean bằng giá trị trung bình của EXP2 trừ B0. Trên All, 5/7 mô hình có MAE khác biệt có ý nghĩa cả 9 lượt và cả 5 đều giảm trung bình. Với Winkler_90 tại H4, 5/7 mô hình đạt ý nghĩa cả 9 lượt nhưng chỉ 3 trong số đó có điểm trung bình thấp hơn. Để đếm lượt giảm, nhóm xét dấu Delta của từng lượt.
 
 *Nguồn: Bảng 5.6 dùng enrichment_3seed_mean_std.csv của nhánh 10. Bảng 5.7 dùng benchmark_5horizons_wilcoxon_runs.csv và benchmark_5horizons_wilcoxon_holm.csv. Cột Holm đếm số lượt có p hiệu chỉnh dưới 0,05 ở cấp chuyến.*
 

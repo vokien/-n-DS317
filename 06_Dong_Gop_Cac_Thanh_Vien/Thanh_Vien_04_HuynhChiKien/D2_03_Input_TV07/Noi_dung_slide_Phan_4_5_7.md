@@ -30,7 +30,7 @@ Vị trí ghép đề xuất: Kết quả thực nghiệm.
 
 ![M8 giảm sai số ở cả năm khoảng dự báo](PNG/fig3.png)
 
-Với CatBoost, số âm cho biết sai số giảm. M8 bổ sung đặc trưng chuỗi thời gian và giảm MAE ở cả năm khoảng. M6 giảm gần 14 giờ ở nhóm trên một tuần nhưng lại tăng sai số trong bốn khoảng đầu. Vì vậy, cần chọn cấu hình theo thời điểm điều độ.
+Với CatBoost, M8 giảm MAE trung bình ở cả năm khoảng. Tại H2b, MAE giảm cả 9 lượt nhưng chỉ 7 lượt đạt ý nghĩa sau Holm. Xét cả 7 mô hình trên toàn tập, 5 mô hình đạt ý nghĩa cả 9 lượt và cả 5 có MAE trung bình giảm. Kiểm định Wilcoxon hai phía cho biết có khác biệt, còn dấu của chênh lệch cho biết chiều thay đổi. M6 giảm gần 14 giờ ở nhóm trên một tuần nhưng tăng sai số trong bốn khoảng đầu.
 
 Nguồn: benchmark_5horizons_mean_std.csv và fig3_delta.csv. Engine v2.1, 3 fold, seed 42, 100 và 999. H1 [0,24], H2a (24,48], H2b (48,72], H3 (72,168], H4 trên 168 giờ.
 
