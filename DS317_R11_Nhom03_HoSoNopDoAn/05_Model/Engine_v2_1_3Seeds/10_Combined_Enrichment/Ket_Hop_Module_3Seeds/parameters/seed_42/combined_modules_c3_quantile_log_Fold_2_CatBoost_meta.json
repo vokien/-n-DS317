@@ -1,0 +1,794 @@
+{
+  "engine_version": "v2.1_3seeds_export",
+  "seed": 42,
+  "experiment": "Combined_Modules",
+  "variant": "C3_Full_Log1p_Quantile_Log",
+  "slug": "combined_modules_c3_quantile_log",
+  "fold": "Fold_2",
+  "train_quarters": [
+    "Q1",
+    "Q2"
+  ],
+  "eval_quarter": "Q3",
+  "model": "CatBoost",
+  "format": "catboost_cbm",
+  "device_used": "cpu",
+  "weight_relpath": "saved_models/seed_42/combined_modules_c3_quantile_log_Fold_2_CatBoost.cbm",
+  "preprocessor_relpath": "parameters/seed_42/combined_modules_c3_quantile_log_Fold_2_preprocessors.joblib",
+  "num_features": 57,
+  "feature_cols": [
+    "longitude",
+    "latitude",
+    "sog",
+    "cog_sin",
+    "cog_cos",
+    "heading_sin",
+    "heading_cos",
+    "length",
+    "width",
+    "draft",
+    "cargo",
+    "Area_Proxy",
+    "Volume_Proxy",
+    "status",
+    "vessel_type",
+    "Is_Tanker",
+    "berth_lon",
+    "berth_lat",
+    "Dist_To_Berth_NM",
+    "imputation_flag",
+    "bearing_to_berth",
+    "approach_cos",
+    "approach_sin",
+    "v_closing",
+    "v_cross",
+    "delta_lon",
+    "delta_lat",
+    "drift_cos",
+    "drift_sin",
+    "wetted_surface_proxy",
+    "slenderness_ratio",
+    "block_draft_ratio",
+    "eta_kinematic_hours",
+    "eta_closing_hours",
+    "log_dist_to_berth",
+    "acc_sog",
+    "rot_approx",
+    "dist_rate_ratio",
+    "sog_rolling_mean_3",
+    "sog_rolling_std_3",
+    "rtma_domain",
+    "weather_missing_flag",
+    "rtma_TMP_C",
+    "rtma_DPT_C",
+    "rtma_PRES_hpa",
+    "rtma_VIS_nm",
+    "rtma_WIND_knots",
+    "rtma_GUST_knots",
+    "rtma_wdir_sin",
+    "rtma_wdir_cos",
+    "rtma_headwind_knots",
+    "rtma_crosswind_knots",
+    "eta_kinematic_prior",
+    "sog_lag_1",
+    "sog_roll_mean_5",
+    "sog_roll_std_5",
+    "closing_speed_past"
+  ],
+  "target_mode": "log1p",
+  "smearing_factor": 1.0,
+  "init_score_base": 0.0,
+  "base_score": null,
+  "best_iteration": 556,
+  "loss_type": "quantile",
+  "quantile_alpha": 0.5,
+  "asym_alpha": 0.0,
+  "is_custom_objective": false,
+  "conformal_q90": {
+    "m7_class": "Module7AdaptiveClusteringIntervals",
+    "alpha_interval": 0.1,
+    "q_low": -17.021516607182548,
+    "q_high": 1023.6283115944426,
+    "cluster_q_low": [
+      -0.5857056748497174,
+      -0.6177440474848896,
+      -3.344157199112179,
+      -4.189721511077384,
+      -11.3049123730388,
+      -11.619920575356076,
+      -37.1901649439967,
+      -41.7372234641459
+    ],
+    "cluster_q_high": [
+      343.8324103765574,
+      1069.4382823837802,
+      442.8321522703102,
+      1239.380612440646,
+      811.8345122217748,
+      982.4030266651964,
+      1340.3042159141123,
+      1116.1213951829238
+    ],
+    "stage_low": [
+      -0.5962495015055522,
+      -3.5251779140445305,
+      -11.390731347610306,
+      -38.904912558987505
+    ],
+    "stage_high": [
+      442.91728194463184,
+      817.449581595419,
+      873.7252354292514,
+      1327.2090825233074
+    ],
+    "cluster_counts": [
+      66836,
+      34878,
+      98435,
+      38847,
+      171994,
+      64979,
+      180582,
+      86961
+    ]
+  },
+  "m7_plus_e1_norm": {
+    "q_low_global": 1.1224210799549523,
+    "q_high_global": 76.25532080752583,
+    "q_low_stage": [
+      0.38196999550612115,
+      0.9964482182900137,
+      1.3487696991550429,
+      1.357963304125683
+    ],
+    "q_high_stage": [
+      99.76638059146205,
+      106.29629559689931,
+      76.57693616490056,
+      46.732808879292165
+    ],
+    "q_low_group": [
+      0.38196999550612115,
+      0.38196999550612115,
+      0.9964482182900137,
+      0.9964482182900137,
+      1.3487696991550429,
+      1.3487696991550429,
+      1.3430390923035265,
+      1.3884694439367726
+    ],
+    "q_high_group": [
+      99.76638059146205,
+      99.76638059146205,
+      106.29629559689931,
+      106.29629559689931,
+      76.57693616490056,
+      76.57693616490056,
+      59.844717354802704,
+      37.92412408251025
+    ]
+  },
+  "m7_plus_e4_asym": {
+    "q_low_global": 1.3509749007085134,
+    "q_high_global": 52.940053766456806,
+    "q_low_stage": [
+      0.4982935225035367,
+      1.2089774739108072,
+      1.5956738829828578,
+      1.5681320221993003
+    ],
+    "q_high_stage": [
+      69.65908254950362,
+      71.51029166252734,
+      47.381363576736476,
+      38.92059310988455
+    ],
+    "q_low_group": [
+      0.4982935225035367,
+      0.4982935225035367,
+      1.2089774739108072,
+      1.2089774739108072,
+      1.5956738829828578,
+      1.5956738829828578,
+      1.5466189899441352,
+      1.6028503094394677
+    ],
+    "q_high_group": [
+      69.65908254950362,
+      69.65908254950362,
+      71.51029166252734,
+      71.51029166252734,
+      47.381363576736476,
+      47.381363576736476,
+      46.51344892166811,
+      34.30934779288194
+    ]
+  },
+  "m7_plus_e0_adaptive": {
+    "q_low": -17.021516607182548,
+    "q_high": 1023.6283115944426,
+    "stage_low": [
+      -0.5962495015055522,
+      -3.5251779140445305,
+      -11.390731347610306,
+      -38.904912558987505
+    ],
+    "stage_high": [
+      442.91728194463184,
+      817.449581595419,
+      873.7252354292514,
+      1327.2090825233074
+    ],
+    "clus_low": [
+      -0.5857056748497174,
+      -0.6177440474848896,
+      -3.344157199112179,
+      -4.189721511077384,
+      -11.3049123730388,
+      -11.619920575356076,
+      -37.1901649439967,
+      -41.7372234641459
+    ],
+    "clus_high": [
+      343.8324103765574,
+      1069.4382823837802,
+      442.8321522703102,
+      1239.380612440646,
+      811.8345122217748,
+      982.4030266651964,
+      1340.3042159141123,
+      1116.1213951829238
+    ]
+  },
+  "hyperparameters": {
+    "iterations": 1000,
+    "learning_rate": 0.05,
+    "depth": 6,
+    "loss_function": "Quantile:alpha=0.5",
+    "eval_metric": "MAE",
+    "random_seed": 42,
+    "task_type": "CPU",
+    "thread_count": -1,
+    "verbose": 0
+  },
+  "preprocessor_summary": {
+    "m2_class": "Module2_V4_FullCombined",
+    "m2_flags": {
+      "use_cross_angle": true,
+      "use_traj_interp": true,
+      "use_hull_geometry": true
+    },
+    "m5_class": "M5_c3_quantile_log",
+    "m5_k_features": null,
+    "m5_target_transform": "log1p",
+    "m8_class": "Module8_TH2b_C10",
+    "m8_output_features": [
+      "eta_kinematic_prior",
+      "sog_lag_1",
+      "sog_roll_mean_5",
+      "sog_roll_std_5",
+      "closing_speed_past"
+    ],
+    "feature_cols": [
+      "longitude",
+      "latitude",
+      "sog",
+      "cog_sin",
+      "cog_cos",
+      "heading_sin",
+      "heading_cos",
+      "length",
+      "width",
+      "draft",
+      "cargo",
+      "Area_Proxy",
+      "Volume_Proxy",
+      "status",
+      "vessel_type",
+      "Is_Tanker",
+      "berth_lon",
+      "berth_lat",
+      "Dist_To_Berth_NM",
+      "imputation_flag",
+      "bearing_to_berth",
+      "approach_cos",
+      "approach_sin",
+      "v_closing",
+      "v_cross",
+      "delta_lon",
+      "delta_lat",
+      "drift_cos",
+      "drift_sin",
+      "wetted_surface_proxy",
+      "slenderness_ratio",
+      "block_draft_ratio",
+      "eta_kinematic_hours",
+      "eta_closing_hours",
+      "log_dist_to_berth",
+      "acc_sog",
+      "rot_approx",
+      "dist_rate_ratio",
+      "sog_rolling_mean_3",
+      "sog_rolling_std_3",
+      "rtma_domain",
+      "weather_missing_flag",
+      "rtma_TMP_C",
+      "rtma_DPT_C",
+      "rtma_PRES_hpa",
+      "rtma_VIS_nm",
+      "rtma_WIND_knots",
+      "rtma_GUST_knots",
+      "rtma_wdir_sin",
+      "rtma_wdir_cos",
+      "rtma_headwind_knots",
+      "rtma_crosswind_knots",
+      "eta_kinematic_prior",
+      "sog_lag_1",
+      "sog_roll_mean_5",
+      "sog_roll_std_5",
+      "closing_speed_past"
+    ],
+    "m2_global_medians": {
+      "length": 200.0,
+      "width": 32.0,
+      "draft": 8.899999618530273
+    }
+  },
+  "split_rows": {
+    "fit": 3770205,
+    "val_clean": 546528,
+    "val_cal": 743512,
+    "eval": 3620146,
+    "eval_trips": 2500
+  },
+  "eval_sha256": "eea2b9d3153d72efa15e89c3146cd554e2c949067f9c313bcb0a7b29abfd1a84",
+  "train_sec": 415.88,
+  "feature_importances": [
+    {
+      "feature": "log_dist_to_berth",
+      "importance": 23.761515
+    },
+    {
+      "feature": "Dist_To_Berth_NM",
+      "importance": 16.416586
+    },
+    {
+      "feature": "eta_closing_hours",
+      "importance": 8.84611
+    },
+    {
+      "feature": "eta_kinematic_prior",
+      "importance": 7.814538
+    },
+    {
+      "feature": "berth_lat",
+      "importance": 5.052962
+    },
+    {
+      "feature": "berth_lon",
+      "importance": 4.168347
+    },
+    {
+      "feature": "eta_kinematic_hours",
+      "importance": 3.489984
+    },
+    {
+      "feature": "delta_lon",
+      "importance": 3.00417
+    },
+    {
+      "feature": "block_draft_ratio",
+      "importance": 2.932951
+    },
+    {
+      "feature": "v_closing",
+      "importance": 2.366651
+    },
+    {
+      "feature": "delta_lat",
+      "importance": 1.970226
+    },
+    {
+      "feature": "slenderness_ratio",
+      "importance": 1.890007
+    },
+    {
+      "feature": "draft",
+      "importance": 1.736801
+    },
+    {
+      "feature": "Volume_Proxy",
+      "importance": 1.355273
+    },
+    {
+      "feature": "longitude",
+      "importance": 1.263137
+    },
+    {
+      "feature": "latitude",
+      "importance": 1.239703
+    },
+    {
+      "feature": "Area_Proxy",
+      "importance": 1.129306
+    },
+    {
+      "feature": "length",
+      "importance": 1.003374
+    },
+    {
+      "feature": "cargo",
+      "importance": 0.994773
+    },
+    {
+      "feature": "vessel_type",
+      "importance": 0.977183
+    },
+    {
+      "feature": "bearing_to_berth",
+      "importance": 0.862274
+    },
+    {
+      "feature": "wetted_surface_proxy",
+      "importance": 0.761449
+    },
+    {
+      "feature": "sog_roll_mean_5",
+      "importance": 0.689025
+    },
+    {
+      "feature": "closing_speed_past",
+      "importance": 0.654533
+    },
+    {
+      "feature": "width",
+      "importance": 0.64489
+    },
+    {
+      "feature": "dist_rate_ratio",
+      "importance": 0.592995
+    },
+    {
+      "feature": "sog",
+      "importance": 0.528653
+    },
+    {
+      "feature": "sog_rolling_mean_3",
+      "importance": 0.479238
+    },
+    {
+      "feature": "sog_lag_1",
+      "importance": 0.462996
+    },
+    {
+      "feature": "approach_cos",
+      "importance": 0.428773
+    },
+    {
+      "feature": "Is_Tanker",
+      "importance": 0.364161
+    },
+    {
+      "feature": "v_cross",
+      "importance": 0.238528
+    },
+    {
+      "feature": "rtma_PRES_hpa",
+      "importance": 0.220311
+    },
+    {
+      "feature": "heading_sin",
+      "importance": 0.205656
+    },
+    {
+      "feature": "sog_roll_std_5",
+      "importance": 0.205599
+    },
+    {
+      "feature": "approach_sin",
+      "importance": 0.196714
+    },
+    {
+      "feature": "cog_cos",
+      "importance": 0.184298
+    },
+    {
+      "feature": "heading_cos",
+      "importance": 0.176898
+    },
+    {
+      "feature": "rtma_TMP_C",
+      "importance": 0.15879
+    },
+    {
+      "feature": "rtma_headwind_knots",
+      "importance": 0.148532
+    },
+    {
+      "feature": "rtma_DPT_C",
+      "importance": 0.11632
+    },
+    {
+      "feature": "rtma_wdir_sin",
+      "importance": 0.101459
+    },
+    {
+      "feature": "cog_sin",
+      "importance": 0.061725
+    },
+    {
+      "feature": "acc_sog",
+      "importance": 0.040482
+    },
+    {
+      "feature": "rtma_WIND_knots",
+      "importance": 0.029658
+    },
+    {
+      "feature": "rtma_wdir_cos",
+      "importance": 0.014309
+    },
+    {
+      "feature": "rtma_VIS_nm",
+      "importance": 0.007295
+    },
+    {
+      "feature": "drift_cos",
+      "importance": 0.005313
+    },
+    {
+      "feature": "imputation_flag",
+      "importance": 0.003961
+    },
+    {
+      "feature": "rtma_crosswind_knots",
+      "importance": 0.001565
+    },
+    {
+      "feature": "status",
+      "importance": 0.0
+    },
+    {
+      "feature": "drift_sin",
+      "importance": 0.0
+    },
+    {
+      "feature": "rot_approx",
+      "importance": 0.0
+    },
+    {
+      "feature": "sog_rolling_std_3",
+      "importance": 0.0
+    },
+    {
+      "feature": "rtma_domain",
+      "importance": 0.0
+    },
+    {
+      "feature": "weather_missing_flag",
+      "importance": 0.0
+    },
+    {
+      "feature": "rtma_GUST_knots",
+      "importance": 0.0
+    }
+  ],
+  "sanity_metrics_e4_asym": {
+    "All": {
+      "Seed": 42,
+      "Variant": "E4_Asym_Norm_0.030_0.070",
+      "Fold": "Fold_2",
+      "Model": "CatBoost_Quantile_Log",
+      "Stratum": "All",
+      "N": 3620146,
+      "Share_pct": 100.0,
+      "PICP_pct": 89.2798,
+      "MPIW_hours": 720.8497,
+      "Med_Width_hours": 422.2815,
+      "Winkler_Score": 1229.599,
+      "Early_Miss_pct": 3.7959,
+      "Late_Miss_pct": 6.9244,
+      "Exp_Berth_Cost_USD": 124012.779,
+      "MAE_hours": 121.7265,
+      "RMSE_hours": 288.8866,
+      "MedAE_hours": 14.5928,
+      "R2": 0.033811,
+      "MBE_bias_hours": -110.4684,
+      "Underprediction_pct": 60.3102,
+      "Overprediction_pct": 39.6898,
+      "Within_3h_pct": 25.0874,
+      "AsymCost_w2_5": 208001.7864,
+      "WAPE_pct": 72.324,
+      "MASE_vs_NaiveMed": 0.816099
+    },
+    "LE_168h": {
+      "Seed": 42,
+      "Variant": "E4_Asym_Norm_0.030_0.070",
+      "Fold": "Fold_2",
+      "Model": "CatBoost_Quantile_Log",
+      "Stratum": "LE_168h",
+      "N": 2771893,
+      "Share_pct": 76.5685,
+      "PICP_pct": 94.6318,
+      "MPIW_hours": 500.8978,
+      "Med_Width_hours": 364.2627,
+      "Winkler_Score": 515.1894,
+      "Early_Miss_pct": 4.6496,
+      "Late_Miss_pct": 0.7186,
+      "Exp_Berth_Cost_USD": 69027.0264,
+      "MAE_hours": 19.9739,
+      "RMSE_hours": 35.9977,
+      "MedAE_hours": 7.3494,
+      "R2": 0.199201,
+      "MBE_bias_hours": -8.6611,
+      "Underprediction_pct": 50.1696,
+      "Overprediction_pct": 49.8304,
+      "Within_3h_pct": 32.6246,
+      "AsymCost_w2_5": 2825.7951,
+      "WAPE_pct": 45.7548,
+      "MASE_vs_NaiveMed": 0.649363
+    },
+    "GT_168h": {
+      "Seed": 42,
+      "Variant": "E4_Asym_Norm_0.030_0.070",
+      "Fold": "Fold_2",
+      "Model": "CatBoost_Quantile_Log",
+      "Stratum": "GT_168h",
+      "N": 848253,
+      "Share_pct": 23.4315,
+      "PICP_pct": 71.7906,
+      "MPIW_hours": 1439.6012,
+      "Med_Width_hours": 1037.781,
+      "Winkler_Score": 3564.123,
+      "Early_Miss_pct": 1.0061,
+      "Late_Miss_pct": 27.2033,
+      "Exp_Berth_Cost_USD": 303693.3965,
+      "MAE_hours": 454.2304,
+      "RMSE_hours": 593.2403,
+      "MedAE_hours": 321.61,
+      "R2": -1.399896,
+      "MBE_bias_hours": -443.1508,
+      "Underprediction_pct": 93.4472,
+      "Overprediction_pct": 6.5528,
+      "Within_3h_pct": 0.4576,
+      "AsymCost_w2_5": 878469.0809,
+      "WAPE_pct": 78.9082,
+      "MASE_vs_NaiveMed": 1.525841
+    },
+    "H1_LE_24h": {
+      "Seed": 42,
+      "Variant": "E4_Asym_Norm_0.030_0.070",
+      "Fold": "Fold_2",
+      "Model": "CatBoost_Quantile_Log",
+      "Stratum": "H1_LE_24h",
+      "N": 1158853,
+      "Share_pct": 32.0112,
+      "PICP_pct": 95.0256,
+      "MPIW_hours": 231.033,
+      "Med_Width_hours": 189.8649,
+      "Winkler_Score": 234.2954,
+      "Early_Miss_pct": 4.9744,
+      "Late_Miss_pct": 0.0,
+      "Exp_Berth_Cost_USD": 31675.0675,
+      "MAE_hours": 3.5366,
+      "RMSE_hours": 6.865,
+      "MedAE_hours": 1.6904,
+      "R2": 0.001844,
+      "MBE_bias_hours": 1.051,
+      "Underprediction_pct": 36.0239,
+      "Overprediction_pct": 63.9761,
+      "Within_3h_pct": 63.2728,
+      "AsymCost_w2_5": 64.1828,
+      "WAPE_pct": 35.3627,
+      "MASE_vs_NaiveMed": 0.601219
+    },
+    "H2a_24_48h": {
+      "Seed": 42,
+      "Variant": "E4_Asym_Norm_0.030_0.070",
+      "Fold": "Fold_2",
+      "Model": "CatBoost_Quantile_Log",
+      "Stratum": "H2a_24_48h",
+      "N": 634357,
+      "Share_pct": 17.523,
+      "PICP_pct": 95.2481,
+      "MPIW_hours": 504.393,
+      "Med_Width_hours": 444.8091,
+      "Winkler_Score": 513.7683,
+      "Early_Miss_pct": 4.7519,
+      "Late_Miss_pct": 0.0,
+      "Exp_Berth_Cost_USD": 69258.8488,
+      "MAE_hours": 13.3188,
+      "RMSE_hours": 18.2239,
+      "MedAE_hours": 10.0435,
+      "R2": -6.104123,
+      "MBE_bias_hours": -1.8828,
+      "Underprediction_pct": 49.7835,
+      "Overprediction_pct": 50.2165,
+      "Within_3h_pct": 17.044,
+      "AsymCost_w2_5": 598.4304,
+      "WAPE_pct": 37.9591,
+      "MASE_vs_NaiveMed": 2.263547
+    },
+    "H2b_48_72h": {
+      "Seed": 42,
+      "Variant": "E4_Asym_Norm_0.030_0.070",
+      "Fold": "Fold_2",
+      "Model": "CatBoost_Quantile_Log",
+      "Stratum": "H2b_48_72h",
+      "N": 384773,
+      "Share_pct": 10.6287,
+      "PICP_pct": 96.0637,
+      "MPIW_hours": 682.0467,
+      "Med_Width_hours": 569.9318,
+      "Winkler_Score": 688.9538,
+      "Early_Miss_pct": 3.9363,
+      "Late_Miss_pct": 0.0,
+      "Exp_Berth_Cost_USD": 93382.2198,
+      "MAE_hours": 23.8546,
+      "RMSE_hours": 29.9544,
+      "MedAE_hours": 19.8608,
+      "R2": -18.083353,
+      "MBE_bias_hours": -10.1088,
+      "Underprediction_pct": 63.2932,
+      "Overprediction_pct": 36.7068,
+      "Within_3h_pct": 9.7405,
+      "AsymCost_w2_5": 1884.7271,
+      "WAPE_pct": 40.4838,
+      "MASE_vs_NaiveMed": 4.042066
+    },
+    "H3_72_168h": {
+      "Seed": 42,
+      "Variant": "E4_Asym_Norm_0.030_0.070",
+      "Fold": "Fold_2",
+      "Model": "CatBoost_Quantile_Log",
+      "Stratum": "H3_72_168h",
+      "N": 593910,
+      "Share_pct": 16.4057,
+      "PICP_pct": 92.2774,
+      "MPIW_hours": 906.3722,
+      "Med_Width_hours": 767.3651,
+      "Winkler_Score": 952.2195,
+      "Early_Miss_pct": 4.3687,
+      "Late_Miss_pct": 3.3539,
+      "Exp_Berth_Cost_USD": 125882.696,
+      "MAE_hours": 56.6409,
+      "RMSE_hours": 70.8513,
+      "MedAE_hours": 50.1134,
+      "R2": -5.918573,
+      "MBE_bias_hours": -33.9138,
+      "Underprediction_pct": 69.6811,
+      "Overprediction_pct": 30.3189,
+      "Within_3h_pct": 4.2904,
+      "AsymCost_w2_5": 11203.0655,
+      "WAPE_pct": 52.1666,
+      "MASE_vs_NaiveMed": 2.520049
+    },
+    "H4_GT_168h": {
+      "Seed": 42,
+      "Variant": "E4_Asym_Norm_0.030_0.070",
+      "Fold": "Fold_2",
+      "Model": "CatBoost_Quantile_Log",
+      "Stratum": "H4_GT_168h",
+      "N": 848253,
+      "Share_pct": 23.4315,
+      "PICP_pct": 71.7906,
+      "MPIW_hours": 1439.6012,
+      "Med_Width_hours": 1037.781,
+      "Winkler_Score": 3564.123,
+      "Early_Miss_pct": 1.0061,
+      "Late_Miss_pct": 27.2033,
+      "Exp_Berth_Cost_USD": 303693.3965,
+      "MAE_hours": 454.2304,
+      "RMSE_hours": 593.2403,
+      "MedAE_hours": 321.61,
+      "R2": -1.399896,
+      "MBE_bias_hours": -443.1508,
+      "Underprediction_pct": 93.4472,
+      "Overprediction_pct": 6.5528,
+      "Within_3h_pct": 0.4576,
+      "AsymCost_w2_5": 878469.0809,
+      "WAPE_pct": 78.9082,
+      "MASE_vs_NaiveMed": 1.525841
+    }
+  }
+}

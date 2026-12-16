@@ -1,0 +1,74 @@
+[
+  {
+    "folder": "jobs/cat-qlog-demo-s42",
+    "slug": "locdovan/ds317-e27-catboost-quantile-demo-s42",
+    "account": "locdovan",
+    "device": "cpu",
+    "kind": "exp27_demo_export",
+    "group": "CatBoost_Quantile_Demo_Export",
+    "variant": "quantile_log",
+    "seed": 42,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 3,
+    "status": "collected",
+    "predicted_runtime_sec": 1800,
+    "version": 1,
+    "pushed_at": 1797431446.3295658,
+    "check_at": 1797436909.1964936,
+    "issue": null,
+    "last_api_check": 1797436922.4605973,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cat-qlog-demo-s100",
+    "slug": "tuankietquach/ds317-e27-catboost-quantile-demo-s100",
+    "account": "tuankietquach",
+    "device": "cpu",
+    "kind": "exp27_demo_export",
+    "group": "CatBoost_Quantile_Demo_Export",
+    "variant": "quantile_log",
+    "seed": 100,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 3,
+    "status": "collected",
+    "predicted_runtime_sec": 1800,
+    "version": 1,
+    "pushed_at": 1797431446.2075233,
+    "check_at": 1797436913.8701925,
+    "issue": null,
+    "last_api_check": 1797436954.4667807,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cat-qlog-demo-s999",
+    "slug": "lcnguynhubo/ds317-e27-catboost-quantile-demo-s999",
+    "account": "lcnguynhubo",
+    "device": "cpu",
+    "kind": "exp27_demo_export",
+    "group": "CatBoost_Quantile_Demo_Export",
+    "variant": "quantile_log",
+    "seed": 999,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 3,
+    "status": "collected",
+    "predicted_runtime_sec": 1800,
+    "version": 1,
+    "pushed_at": 1797431446.8349807,
+    "check_at": 1797437218.3794587,
+    "issue": null,
+    "last_api_check": 1797437221.634762,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  }
+]
