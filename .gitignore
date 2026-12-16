@@ -79,4 +79,7 @@ Desktop.ini
 02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/*/stage2_tpe/
 02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/*/stage2_eval/
 02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/*/*/experiment.ipynb
+02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/01_Pipeline_Tien_Xu_Ly_Va_BTVN/rtma_sharded_pipeline/jobs/
+02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/27_CatBoost_Quantile_Demo_Export/results/jobs/**/saved_models/
+02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/27_CatBoost_Quantile_Demo_Export/results/jobs/**/parameters/
 

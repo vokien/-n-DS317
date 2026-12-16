@@ -1,0 +1,32 @@
+{
+  "id": "kienvo134/t-i-d-li-u-th-i-ti-t",
+  "title": "Tải dữ liệu thời tiết",
+  "code_file": "experiment.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "false",
+  "enable_internet": "false",
+  "dataset_sources": [
+    "kienvo134/noaa-ais-2025-full-year-tin-x-l-nn-tng"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "kienvo134/ds317-rtma-2025-q1-p00-03",
+    "kienvo134/ds317-rtma-2025-q1-p01-03",
+    "kienvo134/ds317-rtma-2025-q1-p02-03",
+    "kinhunhch/ds317-rtma-2025-q2-p00-04",
+    "trnhnglnh/ds317-rtma-2025-q2-p01-04",
+    "locdovan211/ds317-rtma-2025-q2-p02-04",
+    "trnhnglnh/ds317-rtma-2025-q2-p03-04",
+    "liem2006/ds317-rtma-2025-q3-p00-04",
+    "kinhunhch/ds317-rtma-2025-q3-p01-04",
+    "kienhuynh22/ds317-rtma-2025-q3-p02-04",
+    "locdovan211/ds317-rtma-2025-q3-p03-04",
+    "locdovan/ds317-rtma-2025-q4-p00-04",
+    "tuankietquach/ds317-rtma-2025-q4-p01-04",
+    "lcnguynhubo/ds317-rtma-2025-q4-p02-04",
+    "locdovan211/ds317-rtma-2025-q4-p03-04"
+  ],
+  "model_sources": []
+}
