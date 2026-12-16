@@ -1,0 +1,25 @@
+import hashlib
+from sklearn.ensemble import RandomForestRegressor
+
+def alignment_hash(frame, target):
+    order = np.lexsort((pd.to_datetime(frame["base_date_time"]).to_numpy(dtype="datetime64[ns]"),
+                        frame["trip_id"].astype(str).to_numpy()))
+    keys = pd.util.hash_pandas_object(
+        frame[["trip_id", "base_date_time"]].reset_index(drop=True), index=False).to_numpy()
+    return order, hashlib.sha256(keys[order].tobytes() + np.asarray(target, dtype=np.float64)[order].tobytes()).hexdigest()
+
+(_, _, cal, evaluation), (x_fit, _, x_cal, x_eval), (y_fit, _), _ = prepare_c3()
+median = x_fit.median().fillna(0)
+rng = np.random.RandomState(BENCH_SEED)
+rng.randint(np.iinfo(np.int32).max, size=TREE_START)
+params = dict(BEST_PARAMS["RandomForest"])
+assert params.pop("n_estimators") == 350
+model = RandomForestRegressor(**params, n_estimators=TREE_STOP-TREE_START,
+                              random_state=rng, n_jobs=-1, verbose=2)
+model.fit(x_fit.fillna(median), y_fit)
+del x_fit
+co,ch = alignment_hash(cal, cal["Target_Hours"].to_numpy(dtype=np.float64))
+eo,eh = alignment_hash(evaluation, evaluation["Target_Hours"].to_numpy(dtype=np.float64))
+np.savez_compressed("/kaggle/working/rf_refine.npz",
+    cal=model.predict(x_cal.fillna(median))[co], eval=model.predict(x_eval.fillna(median))[eo],
+    cal_hash=ch, eval_hash=eh, tree_start=TREE_START, tree_stop=TREE_STOP)

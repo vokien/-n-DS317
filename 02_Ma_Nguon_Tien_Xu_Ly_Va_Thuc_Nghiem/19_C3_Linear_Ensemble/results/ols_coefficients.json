@@ -1,0 +1,767 @@
+[
+  {
+    "fold": 1,
+    "seed": 42,
+    "candidate": "OLS day du",
+    "val_rows": 417541,
+    "intercept": 117.44789522869712,
+    "rank": 5,
+    "coefficients": {
+      "C3 XGB MAE log": -0.7547029010586761,
+      "C3 XGB ngan": -3.8901203043953645,
+      "C3 XGB tron ba": 0.973721302129655,
+      "G1 XGB MAE log": 1.1384075900232138,
+      "C3 RF 350": 2.6020494104270844
+    }
+  },
+  {
+    "fold": 1,
+    "seed": 42,
+    "candidate": "OLS bo C3 XGB MAE log",
+    "val_rows": 417541,
+    "intercept": 119.19127742513396,
+    "rank": 4,
+    "coefficients": {
+      "C3 XGB ngan": -3.9014749670517683,
+      "C3 XGB tron ba": 0.832706371568313,
+      "G1 XGB MAE log": 0.7314719648610462,
+      "C3 RF 350": 2.334913041976492
+    }
+  },
+  {
+    "fold": 1,
+    "seed": 42,
+    "candidate": "OLS bo C3 XGB ngan",
+    "val_rows": 417541,
+    "intercept": 92.04097891232078,
+    "rank": 4,
+    "coefficients": {
+      "C3 XGB MAE log": -0.7613588987825164,
+      "C3 XGB tron ba": -1.4073406168923905,
+      "G1 XGB MAE log": 1.094644751734283,
+      "C3 RF 350": 2.4854742034542565
+    }
+  },
+  {
+    "fold": 1,
+    "seed": 42,
+    "candidate": "OLS bo C3 XGB tron ba",
+    "val_rows": 417541,
+    "intercept": 112.02882437442624,
+    "rank": 4,
+    "coefficients": {
+      "C3 XGB MAE log": -0.7103952764117782,
+      "C3 XGB ngan": -2.613842752693376,
+      "G1 XGB MAE log": 1.1453118753262854,
+      "C3 RF 350": 2.5953587103727833
+    }
+  },
+  {
+    "fold": 1,
+    "seed": 42,
+    "candidate": "OLS bo G1 XGB MAE log",
+    "val_rows": 417541,
+    "intercept": 113.8504900711104,
+    "rank": 4,
+    "coefficients": {
+      "C3 XGB MAE log": 0.20981820400088666,
+      "C3 XGB ngan": -3.7131694860888294,
+      "C3 XGB tron ba": 1.0258037493547278,
+      "C3 RF 350": 2.6978089696273786
+    }
+  },
+  {
+    "fold": 1,
+    "seed": 42,
+    "candidate": "OLS bo C3 RF 350",
+    "val_rows": 417541,
+    "intercept": 102.46229918441642,
+    "rank": 4,
+    "coefficients": {
+      "C3 XGB MAE log": 1.0259953164082714,
+      "C3 XGB ngan": -2.5644834404290453,
+      "C3 XGB tron ba": 0.8317778062920301,
+      "G1 XGB MAE log": 1.4077181737690325
+    }
+  },
+  {
+    "fold": 1,
+    "seed": 100,
+    "candidate": "OLS day du",
+    "val_rows": 388504,
+    "intercept": 49.25263950336736,
+    "rank": 5,
+    "coefficients": {
+      "C3 XGB MAE log": 5.456524731205057,
+      "C3 XGB ngan": -0.564085936004918,
+      "C3 XGB tron ba": 2.652400065873711,
+      "G1 XGB MAE log": -2.1359883564006124,
+      "C3 RF 350": -2.392308463570118
+    }
+  },
+  {
+    "fold": 1,
+    "seed": 100,
+    "candidate": "OLS bo C3 XGB MAE log",
+    "val_rows": 388504,
+    "intercept": 53.26322731348378,
+    "rank": 4,
+    "coefficients": {
+      "C3 XGB ngan": -7.522778012436819,
+      "C3 XGB tron ba": 12.341385148167616,
+      "G1 XGB MAE log": -0.8618469258674866,
+      "C3 RF 350": -1.5667101054524775
+    }
+  },
+  {
+    "fold": 1,
+    "seed": 100,
+    "candidate": "OLS bo C3 XGB ngan",
+    "val_rows": 388504,
+    "intercept": 46.656211812645296,
+    "rank": 4,
+    "coefficients": {
+      "C3 XGB MAE log": 5.571328524145779,
+      "C3 XGB tron ba": 2.108515331450596,
+      "G1 XGB MAE log": -2.1312005073430047,
+      "C3 RF 350": -2.395310313094413
+    }
+  },
+  {
+    "fold": 1,
+    "seed": 100,
+    "candidate": "OLS bo C3 XGB tron ba",
+    "val_rows": 388504,
+    "intercept": 41.96153104773481,
+    "rank": 4,
+    "coefficients": {
+      "C3 XGB MAE log": 6.161194548519415,
+      "C3 XGB ngan": 1.8335632249246254,
+      "G1 XGB MAE log": -2.1279079972624566,
+      "C3 RF 350": -2.4025090846433748
+    }
+  },
+  {
+    "fold": 1,
+    "seed": 100,
+    "candidate": "OLS bo G1 XGB MAE log",
+    "val_rows": 388504,
+    "intercept": 44.98291959281437,
+    "rank": 4,
+    "coefficients": {
+      "C3 XGB MAE log": 2.9029790521228818,
+      "C3 XGB ngan": 0.017532047546643614,
+      "C3 XGB tron ba": 2.429736441231821,
+      "C3 RF 350": -2.151444523594749
+    }
+  },
+  {
+    "fold": 1,
+    "seed": 100,
+    "candidate": "OLS bo C3 RF 350",
+    "val_rows": 388504,
+    "intercept": 55.50231428517017,
+    "rank": 4,
+    "coefficients": {
+      "C3 XGB MAE log": 2.5721135434924673,
+      "C3 XGB ngan": -1.1997807253832307,
+      "C3 XGB tron ba": 3.1424130444044573,
+      "G1 XGB MAE log": -1.7160996986345136
+    }
+  },
+  {
+    "fold": 1,
+    "seed": 999,
+    "candidate": "OLS day du",
+    "val_rows": 402188,
+    "intercept": 163.89565712930374,
+    "rank": 5,
+    "coefficients": {
+      "C3 XGB MAE log": 2.673038298464926,
+      "C3 XGB ngan": -3.026325267346002,
+      "C3 XGB tron ba": -0.3996453581482956,
+      "G1 XGB MAE log": 0.9628275314654973,
+      "C3 RF 350": -1.0059179067144024
+    }
+  },
+  {
+    "fold": 1,
+    "seed": 999,
+    "candidate": "OLS bo C3 XGB MAE log",
+    "val_rows": 402188,
+    "intercept": 165.49898038444815,
+    "rank": 4,
+    "coefficients": {
+      "C3 XGB ngan": -6.0823689870551245,
+      "C3 XGB tron ba": 3.701083331462885,
+      "G1 XGB MAE log": 1.9969953111826535,
+      "C3 RF 350": -0.6371814616229625
+    }
+  },
+  {
+    "fold": 1,
+    "seed": 999,
+    "candidate": "OLS bo C3 XGB ngan",
+    "val_rows": 402188,
+    "intercept": 148.83903330273102,
+    "rank": 4,
+    "coefficients": {
+      "C3 XGB MAE log": 3.2512103952769507,
+      "C3 XGB tron ba": -3.1878047931252027,
+      "G1 XGB MAE log": 0.9554474399871133,
+      "C3 RF 350": -1.061102864258468
+    }
+  },
+  {
+    "fold": 1,
+    "seed": 999,
+    "candidate": "OLS bo C3 XGB tron ba",
+    "val_rows": 402188,
+    "intercept": 164.9225331698823,
+    "rank": 4,
+    "coefficients": {
+      "C3 XGB MAE log": 2.572079220064666,
+      "C3 XGB ngan": -3.389156262358458,
+      "G1 XGB MAE log": 0.9658842355696051,
+      "C3 RF 350": -1.00576574210357
+    }
+  },
+  {
+    "fold": 1,
+    "seed": 999,
+    "candidate": "OLS bo G1 XGB MAE log",
+    "val_rows": 402188,
+    "intercept": 163.5387107630748,
+    "rank": 4,
+    "coefficients": {
+      "C3 XGB MAE log": 3.500096688078249,
+      "C3 XGB ngan": -2.99512851766121,
+      "C3 XGB tron ba": -0.49893735111107596,
+      "C3 RF 350": -0.7728192929071942
+    }
+  },
+  {
+    "fold": 1,
+    "seed": 999,
+    "candidate": "OLS bo C3 RF 350",
+    "val_rows": 402188,
+    "intercept": 167.50033017488698,
+    "rank": 4,
+    "coefficients": {
+      "C3 XGB MAE log": 2.221279752591065,
+      "C3 XGB ngan": -3.3836914555033033,
+      "C3 XGB tron ba": -0.3920732007784836,
+      "G1 XGB MAE log": 0.6057316554708967
+    }
+  },
+  {
+    "fold": 2,
+    "seed": 42,
+    "candidate": "OLS day du",
+    "val_rows": 743512,
+    "intercept": 78.72339541918771,
+    "rank": 5,
+    "coefficients": {
+      "C3 XGB MAE log": 1.0028174782508026,
+      "C3 XGB ngan": -6.890742014228274,
+      "C3 XGB tron ba": 10.09754129727396,
+      "G1 XGB MAE log": -0.2091179422220093,
+      "C3 RF 350": -1.390232230625987
+    }
+  },
+  {
+    "fold": 2,
+    "seed": 42,
+    "candidate": "OLS bo C3 XGB MAE log",
+    "val_rows": 743512,
+    "intercept": 82.66008946636919,
+    "rank": 4,
+    "coefficients": {
+      "C3 XGB ngan": -8.549999351350086,
+      "C3 XGB tron ba": 11.720006946153179,
+      "G1 XGB MAE log": 0.3770100330614543,
+      "C3 RF 350": -1.1754559352549672
+    }
+  },
+  {
+    "fold": 2,
+    "seed": 42,
+    "candidate": "OLS bo C3 XGB ngan",
+    "val_rows": 743512,
+    "intercept": 54.07055516175711,
+    "rank": 4,
+    "coefficients": {
+      "C3 XGB MAE log": 2.233122155127485,
+      "C3 XGB tron ba": 3.8965306534674875,
+      "G1 XGB MAE log": -0.5797136093972779,
+      "C3 RF 350": -1.643123751450109
+    }
+  },
+  {
+    "fold": 2,
+    "seed": 42,
+    "candidate": "OLS bo C3 XGB tron ba",
+    "val_rows": 743512,
+    "intercept": 57.43387331035578,
+    "rank": 4,
+    "coefficients": {
+      "C3 XGB MAE log": 2.960373616042369,
+      "C3 XGB ngan": 3.1995158097108614,
+      "G1 XGB MAE log": -0.5833741835586124,
+      "C3 RF 350": -1.5621088026457737
+    }
+  },
+  {
+    "fold": 2,
+    "seed": 42,
+    "candidate": "OLS bo G1 XGB MAE log",
+    "val_rows": 743512,
+    "intercept": 79.8425720716128,
+    "rank": 4,
+    "coefficients": {
+      "C3 XGB MAE log": 0.8264882256548624,
+      "C3 XGB ngan": -7.041102363418712,
+      "C3 XGB tron ba": 10.190858616317314,
+      "C3 RF 350": -1.414967686231007
+    }
+  },
+  {
+    "fold": 2,
+    "seed": 42,
+    "candidate": "OLS bo C3 RF 350",
+    "val_rows": 743512,
+    "intercept": 88.47989158311265,
+    "rank": 4,
+    "coefficients": {
+      "C3 XGB MAE log": 0.2187825717350843,
+      "C3 XGB ngan": -8.135785130703342,
+      "C3 XGB tron ba": 10.617569646962263,
+      "G1 XGB MAE log": -0.5092670448593681
+    }
+  },
+  {
+    "fold": 2,
+    "seed": 100,
+    "candidate": "OLS day du",
+    "val_rows": 779275,
+    "intercept": 125.59810546951078,
+    "rank": 5,
+    "coefficients": {
+      "C3 XGB MAE log": -2.3714807647847698,
+      "C3 XGB ngan": -5.268784894915704,
+      "C3 XGB tron ba": 9.3890518059701,
+      "G1 XGB MAE log": 0.28654758884926945,
+      "C3 RF 350": 0.26333591086586106
+    }
+  },
+  {
+    "fold": 2,
+    "seed": 100,
+    "candidate": "OLS bo C3 XGB MAE log",
+    "val_rows": 779275,
+    "intercept": 121.66340923688381,
+    "rank": 4,
+    "coefficients": {
+      "C3 XGB ngan": -2.5956792314357275,
+      "C3 XGB tron ba": 5.572948550590243,
+      "G1 XGB MAE log": -0.6773906218058641,
+      "C3 RF 350": 0.1310968279491429
+    }
+  },
+  {
+    "fold": 2,
+    "seed": 100,
+    "candidate": "OLS bo C3 XGB ngan",
+    "val_rows": 779275,
+    "intercept": 98.33581151214102,
+    "rank": 4,
+    "coefficients": {
+      "C3 XGB MAE log": -1.0832676722736174,
+      "C3 XGB tron ba": 3.838397337402082,
+      "G1 XGB MAE log": 0.4591910528985239,
+      "C3 RF 350": 0.15518567859150423
+    }
+  },
+  {
+    "fold": 2,
+    "seed": 100,
+    "candidate": "OLS bo C3 XGB tron ba",
+    "val_rows": 779275,
+    "intercept": 98.62274960651587,
+    "rank": 4,
+    "coefficients": {
+      "C3 XGB MAE log": 0.22192755112854912,
+      "C3 XGB ngan": 2.558720800320252,
+      "G1 XGB MAE log": 0.421415140776243,
+      "C3 RF 350": 0.18412369345214485
+    }
+  },
+  {
+    "fold": 2,
+    "seed": 100,
+    "candidate": "OLS bo G1 XGB MAE log",
+    "val_rows": 779275,
+    "intercept": 126.27464997074895,
+    "rank": 4,
+    "coefficients": {
+      "C3 XGB MAE log": -2.1341583395749906,
+      "C3 XGB ngan": -5.356984804601284,
+      "C3 XGB tron ba": 9.437910997246586,
+      "C3 RF 350": 0.32065684811322925
+    }
+  },
+  {
+    "fold": 2,
+    "seed": 100,
+    "candidate": "OLS bo C3 RF 350",
+    "val_rows": 779275,
+    "intercept": 124.20344980441456,
+    "rank": 4,
+    "coefficients": {
+      "C3 XGB MAE log": -2.282430269665429,
+      "C3 XGB ngan": -5.117661262559288,
+      "C3 XGB tron ba": 9.310561160829948,
+      "G1 XGB MAE log": 0.4433310367422587
+    }
+  },
+  {
+    "fold": 2,
+    "seed": 999,
+    "candidate": "OLS day du",
+    "val_rows": 807696,
+    "intercept": 198.4908384673437,
+    "rank": 5,
+    "coefficients": {
+      "C3 XGB MAE log": -4.771947707570724,
+      "C3 XGB ngan": -17.213384476358968,
+      "C3 XGB tron ba": 20.471263024373894,
+      "G1 XGB MAE log": 0.6252946731771898,
+      "C3 RF 350": 0.14192729776298307
+    }
+  },
+  {
+    "fold": 2,
+    "seed": 999,
+    "candidate": "OLS bo C3 XGB MAE log",
+    "val_rows": 807696,
+    "intercept": 192.67486698535828,
+    "rank": 4,
+    "coefficients": {
+      "C3 XGB ngan": -11.005189021699355,
+      "C3 XGB tron ba": 12.117460116995474,
+      "G1 XGB MAE log": -1.3434718355274944,
+      "C3 RF 350": -0.19806565478192262
+    }
+  },
+  {
+    "fold": 2,
+    "seed": 999,
+    "candidate": "OLS bo C3 XGB ngan",
+    "val_rows": 807696,
+    "intercept": 121.18940986458591,
+    "rank": 4,
+    "coefficients": {
+      "C3 XGB MAE log": -0.33736586319055617,
+      "C3 XGB tron ba": 2.5917237076382578,
+      "G1 XGB MAE log": 0.7089633321262907,
+      "C3 RF 350": -0.5289487762178644
+    }
+  },
+  {
+    "fold": 2,
+    "seed": 999,
+    "candidate": "OLS bo C3 XGB tron ba",
+    "val_rows": 807696,
+    "intercept": 153.6013018708008,
+    "rank": 4,
+    "coefficients": {
+      "C3 XGB MAE log": 0.9611129814848571,
+      "C3 XGB ngan": -0.035434015225242615,
+      "G1 XGB MAE log": 0.5279724034794612,
+      "C3 RF 350": -0.17162537886151127
+    }
+  },
+  {
+    "fold": 2,
+    "seed": 999,
+    "candidate": "OLS bo G1 XGB MAE log",
+    "val_rows": 807696,
+    "intercept": 199.14538831460138,
+    "rank": 4,
+    "coefficients": {
+      "C3 XGB MAE log": -4.169357149475523,
+      "C3 XGB ngan": -17.24923567040201,
+      "C3 XGB tron ba": 20.42785819793872,
+      "C3 RF 350": 0.20730047445437716
+    }
+  },
+  {
+    "fold": 2,
+    "seed": 999,
+    "candidate": "OLS bo C3 RF 350",
+    "val_rows": 807696,
+    "intercept": 196.9754542889485,
+    "rank": 4,
+    "coefficients": {
+      "C3 XGB MAE log": -4.702663748378685,
+      "C3 XGB ngan": -17.0219951152565,
+      "C3 XGB tron ba": 20.378158458329125,
+      "G1 XGB MAE log": 0.6688192203898407
+    }
+  },
+  {
+    "fold": 3,
+    "seed": 42,
+    "candidate": "OLS day du",
+    "val_rows": 1155497,
+    "intercept": 153.67750482816874,
+    "rank": 5,
+    "coefficients": {
+      "C3 XGB MAE log": -0.303823459818077,
+      "C3 XGB ngan": -9.291447697812039,
+      "C3 XGB tron ba": 8.686916708021514,
+      "G1 XGB MAE log": 1.8370393261804887,
+      "C3 RF 350": -0.8689113856350046
+    }
+  },
+  {
+    "fold": 3,
+    "seed": 42,
+    "candidate": "OLS bo C3 XGB MAE log",
+    "val_rows": 1155497,
+    "intercept": 153.02777898328839,
+    "rank": 4,
+    "coefficients": {
+      "C3 XGB ngan": -8.897536387484129,
+      "C3 XGB tron ba": 8.27408000758928,
+      "G1 XGB MAE log": 1.661678713433063,
+      "C3 RF 350": -0.9335610415419291
+    }
+  },
+  {
+    "fold": 3,
+    "seed": 42,
+    "candidate": "OLS bo C3 XGB ngan",
+    "val_rows": 1155497,
+    "intercept": 112.72009445619115,
+    "rank": 4,
+    "coefficients": {
+      "C3 XGB MAE log": 0.80481503051923,
+      "C3 XGB tron ba": 0.6348990048378759,
+      "G1 XGB MAE log": 1.666728486451912,
+      "C3 RF 350": -1.0417214176574119
+    }
+  },
+  {
+    "fold": 3,
+    "seed": 42,
+    "candidate": "OLS bo C3 XGB tron ba",
+    "val_rows": 1155497,
+    "intercept": 125.35588337653999,
+    "rank": 4,
+    "coefficients": {
+      "C3 XGB MAE log": 1.0137251213679688,
+      "C3 XGB ngan": -0.1608005761929871,
+      "G1 XGB MAE log": 1.647011131569452,
+      "C3 RF 350": -0.876417497507954
+    }
+  },
+  {
+    "fold": 3,
+    "seed": 42,
+    "candidate": "OLS bo G1 XGB MAE log",
+    "val_rows": 1155497,
+    "intercept": 151.3153701096619,
+    "rank": 4,
+    "coefficients": {
+      "C3 XGB MAE log": 1.3560191546160472,
+      "C3 XGB ngan": -8.718670600081127,
+      "C3 XGB tron ba": 8.123325046471718,
+      "C3 RF 350": -0.5831212713777649
+    }
+  },
+  {
+    "fold": 3,
+    "seed": 42,
+    "candidate": "OLS bo C3 RF 350",
+    "val_rows": 1155497,
+    "intercept": 158.34679790656753,
+    "rank": 4,
+    "coefficients": {
+      "C3 XGB MAE log": -0.7541438188390475,
+      "C3 XGB ngan": -9.719141358429018,
+      "C3 XGB tron ba": 8.703299278983271,
+      "G1 XGB MAE log": 1.626725555332082
+    }
+  },
+  {
+    "fold": 3,
+    "seed": 100,
+    "candidate": "OLS day du",
+    "val_rows": 1126577,
+    "intercept": 147.10146780017126,
+    "rank": 5,
+    "coefficients": {
+      "C3 XGB MAE log": -2.331616572515018,
+      "C3 XGB ngan": -11.871849687111371,
+      "C3 XGB tron ba": 13.229029171949302,
+      "G1 XGB MAE log": 1.0595751976594139,
+      "C3 RF 350": -0.11089303268926365
+    }
+  },
+  {
+    "fold": 3,
+    "seed": 100,
+    "candidate": "OLS bo C3 XGB MAE log",
+    "val_rows": 1126577,
+    "intercept": 144.8795934081753,
+    "rank": 4,
+    "coefficients": {
+      "C3 XGB ngan": -8.907118904263688,
+      "C3 XGB tron ba": 9.193656178431468,
+      "G1 XGB MAE log": 0.2776596260807942,
+      "C3 RF 350": -0.4725999914796031
+    }
+  },
+  {
+    "fold": 3,
+    "seed": 100,
+    "candidate": "OLS bo C3 XGB ngan",
+    "val_rows": 1126577,
+    "intercept": 99.38729253186375,
+    "rank": 4,
+    "coefficients": {
+      "C3 XGB MAE log": 1.112546386514495,
+      "C3 XGB tron ba": 0.3189268499772278,
+      "G1 XGB MAE log": 0.8702988892409071,
+      "C3 RF 350": -0.3568473875191597
+    }
+  },
+  {
+    "fold": 3,
+    "seed": 100,
+    "candidate": "OLS bo C3 XGB tron ba",
+    "val_rows": 1126577,
+    "intercept": 126.0582104012114,
+    "rank": 4,
+    "coefficients": {
+      "C3 XGB MAE log": 1.5274153760868352,
+      "C3 XGB ngan": -1.2444761364377057,
+      "G1 XGB MAE log": 0.9685775420104961,
+      "C3 RF 350": -0.29483716280681205
+    }
+  },
+  {
+    "fold": 3,
+    "seed": 100,
+    "candidate": "OLS bo G1 XGB MAE log",
+    "val_rows": 1126577,
+    "intercept": 145.64603000152144,
+    "rank": 4,
+    "coefficients": {
+      "C3 XGB MAE log": -1.286253532509844,
+      "C3 XGB ngan": -11.654025999034435,
+      "C3 XGB tron ba": 13.101812862662573,
+      "C3 RF 350": -0.11309749924037682
+    }
+  },
+  {
+    "fold": 3,
+    "seed": 100,
+    "candidate": "OLS bo C3 RF 350",
+    "val_rows": 1126577,
+    "intercept": 147.68334223009106,
+    "rank": 4,
+    "coefficients": {
+      "C3 XGB MAE log": -2.453915634188007,
+      "C3 XGB ngan": -11.943434739696801,
+      "C3 XGB tron ba": 13.294065723197402,
+      "G1 XGB MAE log": 1.0601327202832076
+    }
+  },
+  {
+    "fold": 3,
+    "seed": 999,
+    "candidate": "OLS day du",
+    "val_rows": 1025803,
+    "intercept": 134.54081379938606,
+    "rank": 5,
+    "coefficients": {
+      "C3 XGB MAE log": -1.3344289029446983,
+      "C3 XGB ngan": -14.757215472910243,
+      "C3 XGB tron ba": 18.35238377318588,
+      "G1 XGB MAE log": -1.8193529560994675,
+      "C3 RF 350": -0.013575439249168042
+    }
+  },
+  {
+    "fold": 3,
+    "seed": 999,
+    "candidate": "OLS bo C3 XGB MAE log",
+    "val_rows": 1025803,
+    "intercept": 131.19987659370844,
+    "rank": 4,
+    "coefficients": {
+      "C3 XGB ngan": -12.804257740373972,
+      "C3 XGB tron ba": 15.866900961699852,
+      "G1 XGB MAE log": -2.383330186273872,
+      "C3 RF 350": -0.08464929090376572
+    }
+  },
+  {
+    "fold": 3,
+    "seed": 999,
+    "candidate": "OLS bo C3 XGB ngan",
+    "val_rows": 1025803,
+    "intercept": 77.63810336565987,
+    "rank": 4,
+    "coefficients": {
+      "C3 XGB MAE log": 3.0228596026645245,
+      "C3 XGB tron ba": 2.57123868532279,
+      "G1 XGB MAE log": -2.302692372871543,
+      "C3 RF 350": -0.29210679150550967
+    }
+  },
+  {
+    "fold": 3,
+    "seed": 999,
+    "candidate": "OLS bo C3 XGB tron ba",
+    "val_rows": 1025803,
+    "intercept": 99.17809679203964,
+    "rank": 4,
+    "coefficients": {
+      "C3 XGB MAE log": 4.075873801891146,
+      "C3 XGB ngan": 0.6394204576202516,
+      "G1 XGB MAE log": -2.249378178485554,
+      "C3 RF 350": -0.22907847956361305
+    }
+  },
+  {
+    "fold": 3,
+    "seed": 999,
+    "candidate": "OLS bo G1 XGB MAE log",
+    "val_rows": 1025803,
+    "intercept": 139.3069051715099,
+    "rank": 4,
+    "coefficients": {
+      "C3 XGB MAE log": -3.076709920385889,
+      "C3 XGB ngan": -15.426460843798644,
+      "C3 XGB tron ba": 18.962678705042048,
+      "C3 RF 350": -0.19927782896190216
+    }
+  },
+  {
+    "fold": 3,
+    "seed": 999,
+    "candidate": "OLS bo C3 RF 350",
+    "val_rows": 1025803,
+    "intercept": 134.6490733582031,
+    "rank": 4,
+    "coefficients": {
+      "C3 XGB MAE log": -1.3426066724973877,
+      "C3 XGB ngan": -14.771579480694502,
+      "C3 XGB tron ba": 18.363774924420852,
+      "G1 XGB MAE log": -1.8262694480281159
+    }
+  }
+]

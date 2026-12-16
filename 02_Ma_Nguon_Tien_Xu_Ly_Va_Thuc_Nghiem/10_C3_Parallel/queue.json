@@ -1,0 +1,41 @@
+{
+    "workspace":  "ds317",
+    "jobs":  [
+                 {
+                     "folder":  "D:\\Workspace\\DS317 Khai phá dữ liệu trong doanh nghiệp\\DS317_DoAn_Nhom03_TongHop\\02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem\\10_C3_Parallel\\c10-42",
+                     "state":  "active"
+                 },
+                 {
+                     "folder":  "D:\\Workspace\\DS317 Khai phá dữ liệu trong doanh nghiệp\\DS317_DoAn_Nhom03_TongHop\\02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem\\10_C3_Parallel\\c10-100",
+                     "state":  "active"
+                 },
+                 {
+                     "folder":  "D:\\Workspace\\DS317 Khai phá dữ liệu trong doanh nghiệp\\DS317_DoAn_Nhom03_TongHop\\02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem\\10_C3_Parallel\\c10-999",
+                     "state":  "active"
+                 },
+                 {
+                     "folder":  "D:\\Workspace\\DS317 Khai phá dữ liệu trong doanh nghiệp\\DS317_DoAn_Nhom03_TongHop\\02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem\\10_C3_Parallel\\full-42",
+                     "state":  "active"
+                 },
+                 {
+                     "folder":  "D:\\Workspace\\DS317 Khai phá dữ liệu trong doanh nghiệp\\DS317_DoAn_Nhom03_TongHop\\02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem\\10_C3_Parallel\\full-100",
+                     "state":  "active"
+                 },
+                 {
+                     "folder":  "D:\\Workspace\\DS317 Khai phá dữ liệu trong doanh nghiệp\\DS317_DoAn_Nhom03_TongHop\\02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem\\10_C3_Parallel\\full-999",
+                     "state":  "active"
+                 },
+                 {
+                     "folder":  "D:\\Workspace\\DS317 Khai phá dữ liệu trong doanh nghiệp\\DS317_DoAn_Nhom03_TongHop\\02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem\\10_C3_Parallel\\off-42",
+                     "state":  "active"
+                 },
+                 {
+                     "folder":  "D:\\Workspace\\DS317 Khai phá dữ liệu trong doanh nghiệp\\DS317_DoAn_Nhom03_TongHop\\02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem\\10_C3_Parallel\\off-100",
+                     "state":  "active"
+                 },
+                 {
+                     "folder":  "D:\\Workspace\\DS317 Khai phá dữ liệu trong doanh nghiệp\\DS317_DoAn_Nhom03_TongHop\\02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem\\10_C3_Parallel\\off-999",
+                     "state":  "active"
+                 }
+             ]
+}

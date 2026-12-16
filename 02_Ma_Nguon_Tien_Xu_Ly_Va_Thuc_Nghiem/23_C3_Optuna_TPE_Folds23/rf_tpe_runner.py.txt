@@ -1,0 +1,50 @@
+﻿"""Random Forest with the SOTA Q1 search space and the C3 validation protocol."""
+from sklearn import __version__ as sklearn_version
+from sklearn.ensemble import RandomForestRegressor
+
+RF_SPACE = {
+    "n_estimators": [100, 350, 50],
+    "max_depth": [8, 22],
+    "min_samples_leaf": [5, 40],
+    "max_features": [0.5, 1.0],
+}
+
+
+def tune_rf_with_checkpoint(x_fit, y_fit, x_valid, y_valid, seed, fold, data_hashes):
+    work = Path("/kaggle/working") if IS_KAGGLE else Path("tpe_results").resolve()
+    if not (TOTAL_TRIALS >= 1 and MAX_TRIALS_THIS_RUN >= 1):
+        raise ValueError("Trial counts must be positive")
+    columns = tuple(x_fit.columns)
+    medians = x_fit.median().fillna(0)
+    fit = x_fit.fillna(medians).to_numpy(dtype=np.float32, copy=False)
+    valid = x_valid.fillna(medians).to_numpy(dtype=np.float32, copy=False)
+    masks = ((y_valid >= 0) & (y_valid <= 24), (y_valid > 24) & (y_valid <= 48),
+             (y_valid > 48) & (y_valid <= 72), (y_valid > 72) & (y_valid <= 168))
+    if not all(mask.any() for mask in masks):
+        raise ValueError("Val_ES is missing an ETA band")
+
+    def objective(trial):
+        low, high, step = RF_SPACE["n_estimators"]
+        params = dict(
+            n_estimators=trial.suggest_int("n_estimators", low, high, step=step),
+            max_depth=trial.suggest_int("max_depth", *RF_SPACE["max_depth"]),
+            min_samples_leaf=trial.suggest_int("min_samples_leaf", *RF_SPACE["min_samples_leaf"]),
+            max_features=trial.suggest_float("max_features", *RF_SPACE["max_features"]),
+        )
+        model = RandomForestRegressor(**params, random_state=seed, n_jobs=-1, verbose=1)
+        model.fit(fit, y_fit)
+        prediction = np.empty(len(valid), dtype=np.float64)
+        for start in range(0, len(valid), 250_000):
+            end = min(start + 250_000, len(valid))
+            raw = model.predict(valid[start:end])
+            prediction[start:end] = np.maximum(0, np.expm1(np.clip(raw, -20, 10)))
+        error = np.abs(prediction-y_valid)
+        return float(np.mean([error[mask].mean() for mask in masks]))
+
+    contract = dict(model="RandomForest", fold=fold, seed=seed, split="Val_ES",
+                    data_hashes=list(data_hashes), target="log1p",
+                    feature_hash=sha256(json.dumps(columns).encode()).hexdigest(),
+                    optuna=optuna.__version__, sklearn=sklearn_version, search_space=RF_SPACE,
+                    metric="macro_mae_hours_4_bands", sampler="TPE", tpe_seed=TPE_SEED,
+                    startup_trials=TPE_STARTUP_TRIALS)
+    run_study(objective, work, contract)

@@ -1,0 +1,78 @@
+﻿from collections import deque
+
+
+def training_weights(y_log):
+    edges = np.log1p([24, 48, 72, 168])
+    band = np.digitize(y_log, edges, right=True)
+    counts = np.bincount(band, minlength=5)
+    weights = 1.0 / np.sqrt(counts[band])
+    return weights / weights.mean()
+
+
+def add_approach_quality(frame):
+    points = frame[["trip_id", "base_date_time", "Dist_To_Berth_NM"]].copy()
+    points["position"] = np.arange(len(points))
+    points.sort_values(["trip_id", "base_date_time", "position"], inplace=True)
+    timestamp = pd.to_datetime(points["base_date_time"], utc=True)
+    seconds = timestamp.to_numpy(dtype="datetime64[s]").astype(np.int64)
+    distance = points["Dist_To_Berth_NM"].to_numpy(dtype=float)
+    valid = timestamp.notna().to_numpy()
+    result = np.full((len(points), 3), np.nan, dtype=np.float32)
+    for indices in points.groupby("trip_id", sort=False).indices.values():
+        idx = indices[valid[indices]]
+        if len(idx) < 2:
+            continue
+        t, d = seconds[idx], distance[idx]
+        pos = np.arange(len(idx))
+        start = np.searchsorted(t, t - 3600)
+        middle = np.minimum(np.searchsorted(t, t - 1800), pos)
+        elapsed = t - t[start]
+        gaps = np.r_[np.nan, np.diff(t)]
+        usable = np.full(len(t), np.nan)
+        largest = deque()
+        for end in range(1, len(t)):
+            while largest and largest[0] <= start[end]:
+                largest.popleft()
+            if end > start[end]:
+                while largest and gaps[largest[-1]] <= gaps[end]:
+                    largest.pop()
+                largest.append(end)
+                usable[end] = gaps[largest[0]]
+        first = np.divide(d[start] - d[middle], (t[middle] - t[start]) / 3600,
+                          out=np.full(len(t), np.nan), where=t[middle] > t[start])
+        second = np.divide(d[middle] - d, (t - t[middle]) / 3600,
+                           out=np.full(len(t), np.nan), where=t > t[middle])
+        result[idx] = np.column_stack([elapsed / 60, usable / 60, np.abs(first - second)])
+    ordered = np.empty_like(result)
+    ordered[points["position"].to_numpy()] = result
+    frame[["approach_coverage_min", "approach_max_gap_min", "approach_rate_disagreement"]] = ordered
+
+
+def disagreement_blend(y, base, alternate, base_eval, alternate_eval):
+    delta = alternate - base
+    delta_eval = alternate_eval - base_eval
+    scope = (y >= 0) & (y <= 168)
+    weights = row_weights(y)
+    grid = np.linspace(0, 1, 11)
+
+    def choose(mask):
+        errors = [np.dot(weights[mask], np.abs(y[mask] - base[mask] - a * delta[mask]))
+                  for a in grid]
+        return grid[np.argmin(errors)]
+
+    global_weight = choose(scope)
+    mixed = base_eval.copy()
+    bins = np.digitize(base, ETA_EDGES, right=True)
+    eval_bins = np.digitize(base_eval, ETA_EDGES, right=True)
+    for band in range(len(ETA_EDGES) + 1):
+        cal_band = (bins == band) & scope
+        if cal_band.sum() < 200:
+            continue
+        threshold = np.median(np.abs(delta[cal_band]))
+        for high in (False, True):
+            cal_mask = cal_band & ((np.abs(delta) > threshold) == high)
+            eval_mask = (eval_bins == band) & ((np.abs(delta_eval) > threshold) == high)
+            if cal_mask.sum() >= 100:
+                mixed[eval_mask] += choose(cal_mask) * delta_eval[eval_mask]
+    return base_eval + global_weight * delta_eval, mixed
+

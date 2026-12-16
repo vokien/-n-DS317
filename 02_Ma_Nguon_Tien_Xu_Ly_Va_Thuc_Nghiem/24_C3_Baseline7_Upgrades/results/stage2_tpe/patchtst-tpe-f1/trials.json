@@ -1,0 +1,452 @@
+[
+  {
+    "trial": 0,
+    "score": 20.039146229648672,
+    "params": {
+      "dropout": 0.1065226098990678,
+      "lr": 0.0020718431008428903,
+      "weight_decay": 0.007146412246862562,
+      "batch_size": 1024,
+      "d_model": 64,
+      "nhead": 4,
+      "patch_len": 2,
+      "num_layers": 1
+    },
+    "best_iteration": 1
+  },
+  {
+    "trial": 1,
+    "score": 20.244520796164984,
+    "params": {
+      "dropout": 0.2053548677550634,
+      "lr": 0.0005978280850231049,
+      "weight_decay": 1.3631409561903411e-05,
+      "batch_size": 512,
+      "d_model": 64,
+      "nhead": 2,
+      "patch_len": 4,
+      "num_layers": 3
+    },
+    "best_iteration": 1
+  },
+  {
+    "trial": 2,
+    "score": 23.618989210263937,
+    "params": {
+      "dropout": 0.349455576947114,
+      "lr": 0.003810262644378649,
+      "weight_decay": 3.760065414502676e-06,
+      "batch_size": 1024,
+      "d_model": 128,
+      "nhead": 2,
+      "patch_len": 2,
+      "num_layers": 3
+    },
+    "best_iteration": 1
+  },
+  {
+    "trial": 3,
+    "score": 22.76404739052974,
+    "params": {
+      "dropout": 0.2500238948951902,
+      "lr": 0.0004558856827184522,
+      "weight_decay": 0.009402366530460001,
+      "batch_size": 512,
+      "d_model": 128,
+      "nhead": 4,
+      "patch_len": 2,
+      "num_layers": 2
+    },
+    "best_iteration": 1
+  },
+  {
+    "trial": 4,
+    "score": 21.01108937817331,
+    "params": {
+      "dropout": 0.3100817794396261,
+      "lr": 0.0002570080929501516,
+      "weight_decay": 0.008290574556830467,
+      "batch_size": 512,
+      "d_model": 32,
+      "nhead": 2,
+      "patch_len": 6,
+      "num_layers": 2
+    },
+    "best_iteration": 2
+  },
+  {
+    "trial": 5,
+    "score": 19.977101373299497,
+    "params": {
+      "dropout": 0.14440103795277823,
+      "lr": 0.00031557820338783295,
+      "weight_decay": 1.2710990229206563e-05,
+      "batch_size": 1024,
+      "d_model": 32,
+      "nhead": 4,
+      "patch_len": 3,
+      "num_layers": 3
+    },
+    "best_iteration": 5
+  },
+  {
+    "trial": 6,
+    "score": 21.4895385598416,
+    "params": {
+      "dropout": 0.3406859663970176,
+      "lr": 0.0002852910907613551,
+      "weight_decay": 0.004124765587000831,
+      "batch_size": 512,
+      "d_model": 32,
+      "nhead": 2,
+      "patch_len": 4,
+      "num_layers": 3
+    },
+    "best_iteration": 1
+  },
+  {
+    "trial": 7,
+    "score": 19.27136725380786,
+    "params": {
+      "dropout": 0.021110849747892572,
+      "lr": 0.001046031363897415,
+      "weight_decay": 1.7022314745079064e-06,
+      "batch_size": 1024,
+      "d_model": 64,
+      "nhead": 2,
+      "patch_len": 2,
+      "num_layers": 1
+    },
+    "best_iteration": 1
+  },
+  {
+    "trial": 8,
+    "score": 20.209363419265564,
+    "params": {
+      "dropout": 0.3247071136013853,
+      "lr": 0.004704105022351269,
+      "weight_decay": 5.476492976695017e-05,
+      "batch_size": 1024,
+      "d_model": 32,
+      "nhead": 2,
+      "patch_len": 4,
+      "num_layers": 3
+    },
+    "best_iteration": 2
+  },
+  {
+    "trial": 9,
+    "score": 19.697294913670277,
+    "params": {
+      "dropout": 0.18183265380334865,
+      "lr": 0.0031170695750469463,
+      "weight_decay": 0.00010227739193742821,
+      "batch_size": 512,
+      "d_model": 64,
+      "nhead": 2,
+      "patch_len": 6,
+      "num_layers": 2
+    },
+    "best_iteration": 0
+  },
+  {
+    "trial": 10,
+    "score": 20.443644004718998,
+    "params": {
+      "dropout": 0.10415336941609314,
+      "lr": 0.001766092785082203,
+      "weight_decay": 3.3068443982321634e-06,
+      "batch_size": 1024,
+      "d_model": 64,
+      "nhead": 4,
+      "patch_len": 2,
+      "num_layers": 1
+    },
+    "best_iteration": 1
+  },
+  {
+    "trial": 11,
+    "score": 19.989275893150634,
+    "params": {
+      "dropout": 0.2302977103492889,
+      "lr": 0.0008439149559041415,
+      "weight_decay": 7.693877971525157e-05,
+      "batch_size": 1024,
+      "d_model": 64,
+      "nhead": 2,
+      "patch_len": 2,
+      "num_layers": 1
+    },
+    "best_iteration": 1
+  },
+  {
+    "trial": 12,
+    "score": 20.43470456778619,
+    "params": {
+      "dropout": 0.10148901676380498,
+      "lr": 0.0017319733528142903,
+      "weight_decay": 0.00010245785696359805,
+      "batch_size": 1024,
+      "d_model": 64,
+      "nhead": 2,
+      "patch_len": 2,
+      "num_layers": 1
+    },
+    "best_iteration": 1
+  },
+  {
+    "trial": 13,
+    "score": 22.11675409374378,
+    "params": {
+      "dropout": 0.2845575693053199,
+      "lr": 0.0022649550278470393,
+      "weight_decay": 0.0026347784405092527,
+      "batch_size": 512,
+      "d_model": 128,
+      "nhead": 2,
+      "patch_len": 6,
+      "num_layers": 2
+    },
+    "best_iteration": 0
+  },
+  {
+    "trial": 14,
+    "score": 18.941651224060664,
+    "params": {
+      "dropout": 0.0630256239996642,
+      "lr": 0.0037988795748236026,
+      "weight_decay": 0.004606544883040238,
+      "batch_size": 512,
+      "d_model": 64,
+      "nhead": 2,
+      "patch_len": 6,
+      "num_layers": 3
+    },
+    "best_iteration": 1
+  },
+  {
+    "trial": 15,
+    "score": 19.374649491390635,
+    "params": {
+      "dropout": 0.06146099245310947,
+      "lr": 0.0009067743778384634,
+      "weight_decay": 5.850834967932108e-06,
+      "batch_size": 512,
+      "d_model": 64,
+      "nhead": 2,
+      "patch_len": 6,
+      "num_layers": 3
+    },
+    "best_iteration": 1
+  },
+  {
+    "trial": 16,
+    "score": 18.940308490347174,
+    "params": {
+      "dropout": 0.017989233821119888,
+      "lr": 0.0005455589929622178,
+      "weight_decay": 0.000507544284525717,
+      "batch_size": 1024,
+      "d_model": 64,
+      "nhead": 2,
+      "patch_len": 2,
+      "num_layers": 2
+    },
+    "best_iteration": 1
+  },
+  {
+    "trial": 17,
+    "score": 19.706337587416535,
+    "params": {
+      "dropout": 0.05759473300084764,
+      "lr": 0.0007961253361691924,
+      "weight_decay": 0.00047507293929884215,
+      "batch_size": 512,
+      "d_model": 64,
+      "nhead": 2,
+      "patch_len": 6,
+      "num_layers": 3
+    },
+    "best_iteration": 1
+  },
+  {
+    "trial": 18,
+    "score": 20.604106095939613,
+    "params": {
+      "dropout": 0.0014845049210138808,
+      "lr": 0.0023998609691502372,
+      "weight_decay": 0.006356422738475157,
+      "batch_size": 512,
+      "d_model": 64,
+      "nhead": 2,
+      "patch_len": 4,
+      "num_layers": 3
+    },
+    "best_iteration": 1
+  },
+  {
+    "trial": 19,
+    "score": 19.850909199393122,
+    "params": {
+      "dropout": 0.04019412864294003,
+      "lr": 0.0020248370227740685,
+      "weight_decay": 0.00039018608782779576,
+      "batch_size": 512,
+      "d_model": 64,
+      "nhead": 4,
+      "patch_len": 6,
+      "num_layers": 2
+    },
+    "best_iteration": 0
+  },
+  {
+    "trial": 20,
+    "score": 20.87136494910449,
+    "params": {
+      "dropout": 0.08941552692757114,
+      "lr": 0.0007862212875527242,
+      "weight_decay": 0.00819421774202581,
+      "batch_size": 512,
+      "d_model": 64,
+      "nhead": 2,
+      "patch_len": 6,
+      "num_layers": 2
+    },
+    "best_iteration": 1
+  },
+  {
+    "trial": 21,
+    "score": 19.542931901168657,
+    "params": {
+      "dropout": 0.113808446677959,
+      "lr": 0.0007910684645007996,
+      "weight_decay": 4.04702978912287e-06,
+      "batch_size": 1024,
+      "d_model": 64,
+      "nhead": 2,
+      "patch_len": 2,
+      "num_layers": 2
+    },
+    "best_iteration": 1
+  },
+  {
+    "trial": 22,
+    "score": 19.698797733366845,
+    "params": {
+      "dropout": 0.07695415604634821,
+      "lr": 0.004055147591992644,
+      "weight_decay": 0.0006774789058895923,
+      "batch_size": 512,
+      "d_model": 64,
+      "nhead": 2,
+      "patch_len": 6,
+      "num_layers": 3
+    },
+    "best_iteration": 0
+  },
+  {
+    "trial": 23,
+    "score": 19.28528029055456,
+    "params": {
+      "dropout": 0.031994730395517285,
+      "lr": 0.0006403208538686649,
+      "weight_decay": 0.0005910342211267697,
+      "batch_size": 1024,
+      "d_model": 64,
+      "nhead": 2,
+      "patch_len": 2,
+      "num_layers": 1
+    },
+    "best_iteration": 1
+  },
+  {
+    "trial": 24,
+    "score": 19.2360059898801,
+    "params": {
+      "dropout": 0.0011610925232440374,
+      "lr": 0.0003360866738236121,
+      "weight_decay": 1.1035847224941874e-06,
+      "batch_size": 1024,
+      "d_model": 64,
+      "nhead": 2,
+      "patch_len": 2,
+      "num_layers": 2
+    },
+    "best_iteration": 2
+  },
+  {
+    "trial": 25,
+    "score": 19.60668210195339,
+    "params": {
+      "dropout": 0.0869901190875905,
+      "lr": 0.00041079941803831875,
+      "weight_decay": 0.004552800142697472,
+      "batch_size": 1024,
+      "d_model": 64,
+      "nhead": 2,
+      "patch_len": 2,
+      "num_layers": 2
+    },
+    "best_iteration": 1
+  },
+  {
+    "trial": 26,
+    "score": 20.340269489349076,
+    "params": {
+      "dropout": 0.06342212809533151,
+      "lr": 0.00026322149695572213,
+      "weight_decay": 0.00012961068697445497,
+      "batch_size": 1024,
+      "d_model": 64,
+      "nhead": 2,
+      "patch_len": 2,
+      "num_layers": 2
+    },
+    "best_iteration": 2
+  },
+  {
+    "trial": 27,
+    "score": 20.1037043245382,
+    "params": {
+      "dropout": 0.05295196872797146,
+      "lr": 0.00045772558701571606,
+      "weight_decay": 0.0022694557159823625,
+      "batch_size": 1024,
+      "d_model": 64,
+      "nhead": 2,
+      "patch_len": 2,
+      "num_layers": 3
+    },
+    "best_iteration": 2
+  },
+  {
+    "trial": 28,
+    "score": 20.15258785148975,
+    "params": {
+      "dropout": 0.14718026228320844,
+      "lr": 0.00042243886201030344,
+      "weight_decay": 0.0004662993556335742,
+      "batch_size": 1024,
+      "d_model": 64,
+      "nhead": 2,
+      "patch_len": 2,
+      "num_layers": 2
+    },
+    "best_iteration": 1
+  },
+  {
+    "trial": 29,
+    "score": 20.16171801034832,
+    "params": {
+      "dropout": 0.005320029207947044,
+      "lr": 0.0014499506417416418,
+      "weight_decay": 7.999101903087697e-05,
+      "batch_size": 1024,
+      "d_model": 64,
+      "nhead": 2,
+      "patch_len": 2,
+      "num_layers": 2
+    },
+    "best_iteration": 1
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "folder": "rf-fold2-resume-from-2",
+    "owner": "kienvo134",
+    "version": 2,
+    "url": "https://www.kaggle.com/code/kienvo134/ds317-c3-rf-tpe-fold-2-resume-from-2",
+    "status": "RUNNING",
+    "checkpoint_source": "kienvo134/ds317-c3-rf-tpe-fold-2/1",
+    "checkpoint_completed_trials": 2,
+    "checkpoint_transport": "embedded_sha256"
+  },
+  {
+    "folder": "rf-fold3-resume-from-2",
+    "owner": "kien1344",
+    "version": 2,
+    "url": "https://www.kaggle.com/code/kien1344/ds317-c3-rf-tpe-fold-3-resume-from-2",
+    "status": "RUNNING",
+    "checkpoint_source": "kien1344/ds317-c3-rf-tpe-fold-3/1",
+    "checkpoint_completed_trials": 2,
+    "checkpoint_transport": "embedded_sha256"
+  }
+]

@@ -1,0 +1,272 @@
+[
+  {
+    "folder": "stage2_tpe/bilstm-tpe-f3",
+    "slug": "kienvo134/ds317-b7-s2-bilstm-tpe-f3",
+    "account": "kienvo134",
+    "device": "gpu",
+    "kind": "tpe",
+    "fold": 3,
+    "seed": 42,
+    "models": [
+      "Bi-LSTM"
+    ],
+    "study_name": "c3-bilstm-fold3-tpe",
+    "status": "pending",
+    "predicted_runtime_sec": 4700
+  },
+  {
+    "folder": "stage2_tpe/patchtst-tpe-f3",
+    "slug": "locdovan211/ds317-b7-s2-patchtst-tpe-f3",
+    "account": "locdovan211",
+    "device": "gpu",
+    "kind": "tpe",
+    "fold": 3,
+    "seed": 42,
+    "models": [
+      "PatchTST"
+    ],
+    "study_name": "c3-patchtst-fold3-tpe",
+    "status": "pending",
+    "predicted_runtime_sec": 4700
+  },
+  {
+    "folder": "stage2_tpe/tft-tpe-f3",
+    "slug": "tuankietquach/ds317-b7-s2-tft-tpe-f3",
+    "account": "tuankietquach",
+    "device": "gpu",
+    "kind": "tpe",
+    "fold": 3,
+    "seed": 42,
+    "models": [
+      "TFT"
+    ],
+    "study_name": "c3-tft-fold3-tpe",
+    "status": "pending",
+    "predicted_runtime_sec": 4700
+  },
+  {
+    "folder": "stage2_tpe/stgnn-tpe-f3",
+    "slug": "trnhnglnh/ds317-b7-s2-stgnn-tpe-f3",
+    "account": "trnhnglnh",
+    "device": "gpu",
+    "kind": "tpe",
+    "fold": 3,
+    "seed": 42,
+    "models": [
+      "ST-GNN"
+    ],
+    "study_name": "c3-stgnn-fold3-tpe",
+    "status": "pending",
+    "predicted_runtime_sec": 4700
+  },
+  {
+    "folder": "stage2_tpe/bilstm-tpe-f2",
+    "slug": "liem2006/ds317-b7-s2-bilstm-tpe-f2",
+    "account": "liem2006",
+    "device": "gpu",
+    "kind": "tpe",
+    "fold": 2,
+    "seed": 42,
+    "models": [
+      "Bi-LSTM"
+    ],
+    "study_name": "c3-bilstm-fold2-tpe",
+    "status": "pending",
+    "predicted_runtime_sec": 4200
+  },
+  {
+    "folder": "stage2_tpe/patchtst-tpe-f2",
+    "slug": "lcnguynhubo/ds317-b7-s2-patchtst-tpe-f2",
+    "account": "lcnguynhubo",
+    "device": "gpu",
+    "kind": "tpe",
+    "fold": 2,
+    "seed": 42,
+    "models": [
+      "PatchTST"
+    ],
+    "study_name": "c3-patchtst-fold2-tpe",
+    "status": "pending",
+    "predicted_runtime_sec": 4200
+  },
+  {
+    "folder": "stage2_tpe/tft-tpe-f2",
+    "slug": "liem2006/ds317-b7-s2-tft-tpe-f2",
+    "account": "liem2006",
+    "device": "gpu",
+    "kind": "tpe",
+    "fold": 2,
+    "seed": 42,
+    "models": [
+      "TFT"
+    ],
+    "study_name": "c3-tft-fold2-tpe",
+    "status": "pending",
+    "predicted_runtime_sec": 4200
+  },
+  {
+    "folder": "stage2_tpe/stgnn-tpe-f2",
+    "slug": "lcnguynhubo/ds317-b7-s2-stgnn-tpe-f2",
+    "account": "lcnguynhubo",
+    "device": "gpu",
+    "kind": "tpe",
+    "fold": 2,
+    "seed": 42,
+    "models": [
+      "ST-GNN"
+    ],
+    "study_name": "c3-stgnn-fold2-tpe",
+    "status": "pending",
+    "predicted_runtime_sec": 4200
+  },
+  {
+    "folder": "stage2_tpe/bilstm-tpe-f1",
+    "slug": "kienvo134/ds317-b7-s2-bilstm-tpe-f1",
+    "account": "kienvo134",
+    "device": "gpu",
+    "kind": "tpe",
+    "fold": 1,
+    "seed": 42,
+    "models": [
+      "Bi-LSTM"
+    ],
+    "study_name": "c3-bilstm-fold1-tpe",
+    "status": "pending",
+    "predicted_runtime_sec": 3700
+  },
+  {
+    "folder": "stage2_tpe/patchtst-tpe-f1",
+    "slug": "locdovan211/ds317-b7-s2-patchtst-tpe-f1",
+    "account": "locdovan211",
+    "device": "gpu",
+    "kind": "tpe",
+    "fold": 1,
+    "seed": 42,
+    "models": [
+      "PatchTST"
+    ],
+    "study_name": "c3-patchtst-fold1-tpe",
+    "status": "pending",
+    "predicted_runtime_sec": 3700
+  },
+  {
+    "folder": "stage2_tpe/tft-tpe-f1",
+    "slug": "tuankietquach/ds317-b7-s2-tft-tpe-f1",
+    "account": "tuankietquach",
+    "device": "gpu",
+    "kind": "tpe",
+    "fold": 1,
+    "seed": 42,
+    "models": [
+      "TFT"
+    ],
+    "study_name": "c3-tft-fold1-tpe",
+    "status": "pending",
+    "predicted_runtime_sec": 3700
+  },
+  {
+    "folder": "stage2_tpe/stgnn-tpe-f1",
+    "slug": "trnhnglnh/ds317-b7-s2-stgnn-tpe-f1",
+    "account": "trnhnglnh",
+    "device": "gpu",
+    "kind": "tpe",
+    "fold": 1,
+    "seed": 42,
+    "models": [
+      "ST-GNN"
+    ],
+    "study_name": "c3-stgnn-fold1-tpe",
+    "status": "pending",
+    "predicted_runtime_sec": 3700
+  },
+  {
+    "folder": "stage2_tpe/lgb-tpe-f3",
+    "slug": "kienvo134/ds317-b7-s2-lgb-tpe-f3",
+    "account": "kienvo134",
+    "device": "cpu",
+    "kind": "tpe",
+    "fold": 3,
+    "seed": 42,
+    "models": [
+      "LightGBM"
+    ],
+    "study_name": "c3-lgb-fold3-tpe",
+    "status": "pending",
+    "predicted_runtime_sec": 4100
+  },
+  {
+    "folder": "stage2_tpe/cat-tpe-f3",
+    "slug": "locdovan211/ds317-b7-s2-cat-tpe-f3",
+    "account": "locdovan211",
+    "device": "cpu",
+    "kind": "tpe",
+    "fold": 3,
+    "seed": 42,
+    "models": [
+      "CatBoost"
+    ],
+    "study_name": "c3-cat-fold3-tpe",
+    "status": "pending",
+    "predicted_runtime_sec": 4700
+  },
+  {
+    "folder": "stage2_tpe/lgb-tpe-f2",
+    "slug": "tuankietquach/ds317-b7-s2-lgb-tpe-f2",
+    "account": "tuankietquach",
+    "device": "cpu",
+    "kind": "tpe",
+    "fold": 2,
+    "seed": 42,
+    "models": [
+      "LightGBM"
+    ],
+    "study_name": "c3-lgb-fold2-tpe",
+    "status": "pending",
+    "predicted_runtime_sec": 3600
+  },
+  {
+    "folder": "stage2_tpe/cat-tpe-f2",
+    "slug": "trnhnglnh/ds317-b7-s2-cat-tpe-f2",
+    "account": "trnhnglnh",
+    "device": "cpu",
+    "kind": "tpe",
+    "fold": 2,
+    "seed": 42,
+    "models": [
+      "CatBoost"
+    ],
+    "study_name": "c3-cat-fold2-tpe",
+    "status": "pending",
+    "predicted_runtime_sec": 4200
+  },
+  {
+    "folder": "stage2_tpe/lgb-tpe-f1",
+    "slug": "liem2006/ds317-b7-s2-lgb-tpe-f1",
+    "account": "liem2006",
+    "device": "cpu",
+    "kind": "tpe",
+    "fold": 1,
+    "seed": 42,
+    "models": [
+      "LightGBM"
+    ],
+    "study_name": "c3-lgb-fold1-tpe",
+    "status": "pending",
+    "predicted_runtime_sec": 3100
+  },
+  {
+    "folder": "stage2_tpe/cat-tpe-f1",
+    "slug": "lcnguynhubo/ds317-b7-s2-cat-tpe-f1",
+    "account": "lcnguynhubo",
+    "device": "cpu",
+    "kind": "tpe",
+    "fold": 1,
+    "seed": 42,
+    "models": [
+      "CatBoost"
+    ],
+    "study_name": "c3-cat-fold1-tpe",
+    "status": "pending",
+    "predicted_runtime_sec": 3700
+  }
+]
