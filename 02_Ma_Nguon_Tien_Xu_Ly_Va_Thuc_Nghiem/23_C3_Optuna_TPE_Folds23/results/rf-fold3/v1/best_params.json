@@ -1,0 +1,13 @@
+{
+  "trial": 1,
+  "score": 17.009518866408534,
+  "params": {
+    "n_estimators": 250,
+    "max_depth": 13,
+    "min_samples_leaf": 15,
+    "max_features": 0.572240641647731
+  },
+  "best_iteration": null,
+  "completed_trials": 2,
+  "target_trials": 30
+}

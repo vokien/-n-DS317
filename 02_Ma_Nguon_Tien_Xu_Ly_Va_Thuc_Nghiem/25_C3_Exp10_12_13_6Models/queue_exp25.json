@@ -1,0 +1,1667 @@
+[
+  {
+    "folder": "jobs/dl4-ordinal-f3-s42",
+    "slug": "locdovan211/ds317-e25-dl4-ord-f3-s42",
+    "account": "locdovan211",
+    "device": "gpu",
+    "kind": "exp25",
+    "group": "12_C3_ETA",
+    "variant": "ordinal",
+    "fold_mode": "single",
+    "fold": 3,
+    "seed": 42,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 4,
+    "status": "pending",
+    "predicted_runtime_sec": 5800
+  },
+  {
+    "folder": "jobs/dl4-ordinal-f3-s100",
+    "slug": "tuankietquach/ds317-e25-dl4-ord-f3-s100",
+    "account": "tuankietquach",
+    "device": "gpu",
+    "kind": "exp25",
+    "group": "12_C3_ETA",
+    "variant": "ordinal",
+    "fold_mode": "single",
+    "fold": 3,
+    "seed": 100,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 4,
+    "status": "pending",
+    "predicted_runtime_sec": 5800
+  },
+  {
+    "folder": "jobs/dl4-ordinal-f3-s999",
+    "slug": "trnhnglnh/ds317-e25-dl4-ord-f3-s999",
+    "account": "trnhnglnh",
+    "device": "gpu",
+    "kind": "exp25",
+    "group": "12_C3_ETA",
+    "variant": "ordinal",
+    "fold_mode": "single",
+    "fold": 3,
+    "seed": 999,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 4,
+    "status": "pending",
+    "predicted_runtime_sec": 5800
+  },
+  {
+    "folder": "jobs/dl4-ordinal-f2-s42",
+    "slug": "liem2006/ds317-e25-dl4-ord-f2-s42",
+    "account": "liem2006",
+    "device": "gpu",
+    "kind": "exp25",
+    "group": "12_C3_ETA",
+    "variant": "ordinal",
+    "fold_mode": "single",
+    "fold": 2,
+    "seed": 42,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 4,
+    "status": "pending",
+    "predicted_runtime_sec": 4200
+  },
+  {
+    "folder": "jobs/dl4-ordinal-f2-s100",
+    "slug": "lcnguynhubo/ds317-e25-dl4-ord-f2-s100",
+    "account": "lcnguynhubo",
+    "device": "gpu",
+    "kind": "exp25",
+    "group": "12_C3_ETA",
+    "variant": "ordinal",
+    "fold_mode": "single",
+    "fold": 2,
+    "seed": 100,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 4,
+    "status": "pending",
+    "predicted_runtime_sec": 4200
+  },
+  {
+    "folder": "jobs/dl4-ordinal-f2-s999",
+    "slug": "kinhunhch/ds317-e25-dl4-ord-f2-s999",
+    "account": "kinhunhch",
+    "device": "gpu",
+    "kind": "exp25",
+    "group": "12_C3_ETA",
+    "variant": "ordinal",
+    "fold_mode": "single",
+    "fold": 2,
+    "seed": 999,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 4,
+    "status": "pending",
+    "predicted_runtime_sec": 4200
+  },
+  {
+    "folder": "jobs/dl4-physical-s42",
+    "slug": "kienhuynh22/ds317-e25-dl4-physical-s42",
+    "account": "kienhuynh22",
+    "device": "gpu",
+    "kind": "exp25",
+    "group": "12_C3_ETA",
+    "variant": "physical",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 42,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 12,
+    "status": "pending",
+    "predicted_runtime_sec": 3800
+  },
+  {
+    "folder": "jobs/dl4-physical-s100",
+    "slug": "kienhuynh22/ds317-e25-dl4-physical-s100",
+    "account": "kienhuynh22",
+    "device": "gpu",
+    "kind": "exp25",
+    "group": "12_C3_ETA",
+    "variant": "physical",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 100,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 12,
+    "status": "pending",
+    "predicted_runtime_sec": 3800
+  },
+  {
+    "folder": "jobs/dl4-physical-s999",
+    "slug": "kinhunhch/ds317-e25-dl4-physical-s999",
+    "account": "kinhunhch",
+    "device": "gpu",
+    "kind": "exp25",
+    "group": "12_C3_ETA",
+    "variant": "physical",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 999,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 12,
+    "status": "pending",
+    "predicted_runtime_sec": 3800
+  },
+  {
+    "folder": "jobs/dl4-ordinal-f1-s42",
+    "slug": "kienhuynh22/ds317-e25-dl4-ord-f1-s42",
+    "account": "kienhuynh22",
+    "device": "gpu",
+    "kind": "exp25",
+    "group": "12_C3_ETA",
+    "variant": "ordinal",
+    "fold_mode": "single",
+    "fold": 1,
+    "seed": 42,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 4,
+    "status": "pending",
+    "predicted_runtime_sec": 2800
+  },
+  {
+    "folder": "jobs/dl4-ordinal-f1-s100",
+    "slug": "liem2006/ds317-e25-dl4-ord-f1-s100",
+    "account": "liem2006",
+    "device": "gpu",
+    "kind": "exp25",
+    "group": "12_C3_ETA",
+    "variant": "ordinal",
+    "fold_mode": "single",
+    "fold": 1,
+    "seed": 100,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 4,
+    "status": "pending",
+    "predicted_runtime_sec": 2800
+  },
+  {
+    "folder": "jobs/dl4-ordinal-f1-s999",
+    "slug": "lcnguynhubo/ds317-e25-dl4-ord-f1-s999",
+    "account": "lcnguynhubo",
+    "device": "gpu",
+    "kind": "exp25",
+    "group": "12_C3_ETA",
+    "variant": "ordinal",
+    "fold_mode": "single",
+    "fold": 1,
+    "seed": 999,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 4,
+    "status": "pending",
+    "predicted_runtime_sec": 2800
+  },
+  {
+    "folder": "jobs/dl4-m8_c10-s42",
+    "slug": "kinhunhch/ds317-e25-dl4-m8-c10-s42",
+    "account": "kinhunhch",
+    "device": "gpu",
+    "kind": "exp25",
+    "group": "10_C3_Parallel",
+    "variant": "m8_c10",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 42,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 36,
+    "status": "pending",
+    "predicted_runtime_sec": 2700
+  },
+  {
+    "folder": "jobs/dl4-m8_c10-s100",
+    "slug": "kienhuynh22/ds317-e25-dl4-m8-c10-s100",
+    "account": "kienhuynh22",
+    "device": "gpu",
+    "kind": "exp25",
+    "group": "10_C3_Parallel",
+    "variant": "m8_c10",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 100,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 36,
+    "status": "pending",
+    "predicted_runtime_sec": 2700
+  },
+  {
+    "folder": "jobs/dl4-m8_c10-s999",
+    "slug": "locdovan211/ds317-e25-dl4-m8-c10-s999",
+    "account": "locdovan211",
+    "device": "gpu",
+    "kind": "exp25",
+    "group": "10_C3_Parallel",
+    "variant": "m8_c10",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 999,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 36,
+    "status": "pending",
+    "predicted_runtime_sec": 2700
+  },
+  {
+    "folder": "jobs/dl4-m8_full-s42",
+    "slug": "tuankietquach/ds317-e25-dl4-m8-full-s42",
+    "account": "tuankietquach",
+    "device": "gpu",
+    "kind": "exp25",
+    "group": "10_C3_Parallel",
+    "variant": "m8_full",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 42,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 12,
+    "status": "pending",
+    "predicted_runtime_sec": 2500
+  },
+  {
+    "folder": "jobs/dl4-m8_full-s100",
+    "slug": "trnhnglnh/ds317-e25-dl4-m8-full-s100",
+    "account": "trnhnglnh",
+    "device": "gpu",
+    "kind": "exp25",
+    "group": "10_C3_Parallel",
+    "variant": "m8_full",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 100,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 12,
+    "status": "pending",
+    "predicted_runtime_sec": 2500
+  },
+  {
+    "folder": "jobs/dl4-m8_full-s999",
+    "slug": "kinhunhch/ds317-e25-dl4-m8-full-s999",
+    "account": "kinhunhch",
+    "device": "gpu",
+    "kind": "exp25",
+    "group": "10_C3_Parallel",
+    "variant": "m8_full",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 999,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 12,
+    "status": "pending",
+    "predicted_runtime_sec": 2500
+  },
+  {
+    "folder": "jobs/dl4-hist1h-s42",
+    "slug": "liem2006/ds317-e25-dl4-hist1h-s42",
+    "account": "liem2006",
+    "device": "gpu",
+    "kind": "exp25",
+    "group": "12_C3_ETA",
+    "variant": "hist1h",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 42,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 12,
+    "status": "pending",
+    "predicted_runtime_sec": 2400
+  },
+  {
+    "folder": "jobs/dl4-hist3h-s42",
+    "slug": "lcnguynhubo/ds317-e25-dl4-hist3h-s42",
+    "account": "lcnguynhubo",
+    "device": "gpu",
+    "kind": "exp25",
+    "group": "13_C3_History",
+    "variant": "hist3h",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 42,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 12,
+    "status": "pending",
+    "predicted_runtime_sec": 2400
+  },
+  {
+    "folder": "jobs/dl4-hist6h-s42",
+    "slug": "kienhuynh22/ds317-e25-dl4-hist6h-s42",
+    "account": "kienhuynh22",
+    "device": "gpu",
+    "kind": "exp25",
+    "group": "13_C3_History",
+    "variant": "hist6h",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 42,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 12,
+    "status": "pending",
+    "predicted_runtime_sec": 2400
+  },
+  {
+    "folder": "jobs/dl4-hist12h-s42",
+    "slug": "kinhunhch/ds317-e25-dl4-hist12h-s42",
+    "account": "kinhunhch",
+    "device": "gpu",
+    "kind": "exp25",
+    "group": "13_C3_History",
+    "variant": "hist12h",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 42,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 12,
+    "status": "pending",
+    "predicted_runtime_sec": 2400
+  },
+  {
+    "folder": "jobs/dl4-hist1h-s100",
+    "slug": "tuankietquach/ds317-e25-dl4-hist1h-s100",
+    "account": "tuankietquach",
+    "device": "gpu",
+    "kind": "exp25",
+    "group": "12_C3_ETA",
+    "variant": "hist1h",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 100,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 12,
+    "status": "pending",
+    "predicted_runtime_sec": 2400
+  },
+  {
+    "folder": "jobs/dl4-hist3h-s100",
+    "slug": "trnhnglnh/ds317-e25-dl4-hist3h-s100",
+    "account": "trnhnglnh",
+    "device": "gpu",
+    "kind": "exp25",
+    "group": "13_C3_History",
+    "variant": "hist3h",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 100,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 12,
+    "status": "pending",
+    "predicted_runtime_sec": 2400
+  },
+  {
+    "folder": "jobs/dl4-hist6h-s100",
+    "slug": "locdovan211/ds317-e25-dl4-hist6h-s100",
+    "account": "locdovan211",
+    "device": "gpu",
+    "kind": "exp25",
+    "group": "13_C3_History",
+    "variant": "hist6h",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 100,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 12,
+    "status": "pending",
+    "predicted_runtime_sec": 2400
+  },
+  {
+    "folder": "jobs/dl4-hist12h-s100",
+    "slug": "kienhuynh22/ds317-e25-dl4-hist12h-s100",
+    "account": "kienhuynh22",
+    "device": "gpu",
+    "kind": "exp25",
+    "group": "13_C3_History",
+    "variant": "hist12h",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 100,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 12,
+    "status": "pending",
+    "predicted_runtime_sec": 2400
+  },
+  {
+    "folder": "jobs/dl4-hist1h-s999",
+    "slug": "kinhunhch/ds317-e25-dl4-hist1h-s999",
+    "account": "kinhunhch",
+    "device": "gpu",
+    "kind": "exp25",
+    "group": "12_C3_ETA",
+    "variant": "hist1h",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 999,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 12,
+    "status": "pending",
+    "predicted_runtime_sec": 2400
+  },
+  {
+    "folder": "jobs/dl4-hist3h-s999",
+    "slug": "liem2006/ds317-e25-dl4-hist3h-s999",
+    "account": "liem2006",
+    "device": "gpu",
+    "kind": "exp25",
+    "group": "13_C3_History",
+    "variant": "hist3h",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 999,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 12,
+    "status": "pending",
+    "predicted_runtime_sec": 2400
+  },
+  {
+    "folder": "jobs/dl4-hist6h-s999",
+    "slug": "lcnguynhubo/ds317-e25-dl4-hist6h-s999",
+    "account": "lcnguynhubo",
+    "device": "gpu",
+    "kind": "exp25",
+    "group": "13_C3_History",
+    "variant": "hist6h",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 999,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 12,
+    "status": "pending",
+    "predicted_runtime_sec": 2400
+  },
+  {
+    "folder": "jobs/dl4-hist12h-s999",
+    "slug": "kienhuynh22/ds317-e25-dl4-hist12h-s999",
+    "account": "kienhuynh22",
+    "device": "gpu",
+    "kind": "exp25",
+    "group": "13_C3_History",
+    "variant": "hist12h",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 999,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 12,
+    "status": "pending",
+    "predicted_runtime_sec": 2400
+  },
+  {
+    "folder": "jobs/dl4-m8_off-s42",
+    "slug": "kinhunhch/ds317-e25-dl4-m8-off-s42",
+    "account": "kinhunhch",
+    "device": "gpu",
+    "kind": "exp25",
+    "group": "10_C3_Parallel",
+    "variant": "m8_off",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 42,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 12,
+    "status": "pending",
+    "predicted_runtime_sec": 1800
+  },
+  {
+    "folder": "jobs/dl4-m8_off-s100",
+    "slug": "tuankietquach/ds317-e25-dl4-m8-off-s100",
+    "account": "tuankietquach",
+    "device": "gpu",
+    "kind": "exp25",
+    "group": "10_C3_Parallel",
+    "variant": "m8_off",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 100,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 12,
+    "status": "pending",
+    "predicted_runtime_sec": 1800
+  },
+  {
+    "folder": "jobs/dl4-m8_off-s999",
+    "slug": "trnhnglnh/ds317-e25-dl4-m8-off-s999",
+    "account": "trnhnglnh",
+    "device": "gpu",
+    "kind": "exp25",
+    "group": "10_C3_Parallel",
+    "variant": "m8_off",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 999,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 12,
+    "status": "pending",
+    "predicted_runtime_sec": 1800
+  },
+  {
+    "folder": "jobs/cpu-lgb-ordinal-s42",
+    "slug": "kienvo134/ds317-e25-lgb-ordinal-s42",
+    "account": "kienvo134",
+    "device": "cpu",
+    "kind": "exp25",
+    "group": "12_C3_ETA",
+    "variant": "ordinal",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 42,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 3600
+  },
+  {
+    "folder": "jobs/cpu-cat-ordinal-s42",
+    "slug": "locdovan211/ds317-e25-cat-ordinal-s42",
+    "account": "locdovan211",
+    "device": "cpu",
+    "kind": "exp25",
+    "group": "12_C3_ETA",
+    "variant": "ordinal",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 42,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 3600
+  },
+  {
+    "folder": "jobs/cpu-lgb-ordinal-s100",
+    "slug": "tuankietquach/ds317-e25-lgb-ordinal-s100",
+    "account": "tuankietquach",
+    "device": "cpu",
+    "kind": "exp25",
+    "group": "12_C3_ETA",
+    "variant": "ordinal",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 100,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 3600
+  },
+  {
+    "folder": "jobs/cpu-cat-ordinal-s100",
+    "slug": "trnhnglnh/ds317-e25-cat-ordinal-s100",
+    "account": "trnhnglnh",
+    "device": "cpu",
+    "kind": "exp25",
+    "group": "12_C3_ETA",
+    "variant": "ordinal",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 100,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 3600
+  },
+  {
+    "folder": "jobs/cpu-lgb-ordinal-s999",
+    "slug": "liem2006/ds317-e25-lgb-ordinal-s999",
+    "account": "liem2006",
+    "device": "cpu",
+    "kind": "exp25",
+    "group": "12_C3_ETA",
+    "variant": "ordinal",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 999,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 3600
+  },
+  {
+    "folder": "jobs/cpu-cat-ordinal-s999",
+    "slug": "lcnguynhubo/ds317-e25-cat-ordinal-s999",
+    "account": "lcnguynhubo",
+    "device": "cpu",
+    "kind": "exp25",
+    "group": "12_C3_ETA",
+    "variant": "ordinal",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 999,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 3600
+  },
+  {
+    "folder": "jobs/cpu-lgb-physical-s42",
+    "slug": "kinhunhch/ds317-e25-lgb-physical-s42",
+    "account": "kinhunhch",
+    "device": "cpu",
+    "kind": "exp25",
+    "group": "12_C3_ETA",
+    "variant": "physical",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 42,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 2200
+  },
+  {
+    "folder": "jobs/cpu-cat-physical-s42",
+    "slug": "kienhuynh22/ds317-e25-cat-physical-s42",
+    "account": "kienhuynh22",
+    "device": "cpu",
+    "kind": "exp25",
+    "group": "12_C3_ETA",
+    "variant": "physical",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 42,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 2200
+  },
+  {
+    "folder": "jobs/cpu-lgb-physical-s100",
+    "slug": "kien1344/ds317-e25-lgb-physical-s100",
+    "account": "kien1344",
+    "device": "cpu",
+    "kind": "exp25",
+    "group": "12_C3_ETA",
+    "variant": "physical",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 100,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 2200
+  },
+  {
+    "folder": "jobs/cpu-cat-physical-s100",
+    "slug": "locdovan/ds317-e25-cat-physical-s100",
+    "account": "locdovan",
+    "device": "cpu",
+    "kind": "exp25",
+    "group": "12_C3_ETA",
+    "variant": "physical",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 100,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 2200
+  },
+  {
+    "folder": "jobs/cpu-lgb-physical-s999",
+    "slug": "kinhunhch/ds317-e25-lgb-physical-s999",
+    "account": "kinhunhch",
+    "device": "cpu",
+    "kind": "exp25",
+    "group": "12_C3_ETA",
+    "variant": "physical",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 999,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 2200
+  },
+  {
+    "folder": "jobs/cpu-cat-physical-s999",
+    "slug": "kienhuynh22/ds317-e25-cat-physical-s999",
+    "account": "kienhuynh22",
+    "device": "cpu",
+    "kind": "exp25",
+    "group": "12_C3_ETA",
+    "variant": "physical",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 999,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 2200
+  },
+  {
+    "folder": "jobs/cpu-lgb-m8_c10-s42",
+    "slug": "kien1344/ds317-e25-lgb-m8-c10-s42",
+    "account": "kien1344",
+    "device": "cpu",
+    "kind": "exp25",
+    "group": "10_C3_Parallel",
+    "variant": "m8_c10",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 42,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 9,
+    "status": "pending",
+    "predicted_runtime_sec": 2100
+  },
+  {
+    "folder": "jobs/cpu-cat-m8_c10-s42",
+    "slug": "locdovan/ds317-e25-cat-m8-c10-s42",
+    "account": "locdovan",
+    "device": "cpu",
+    "kind": "exp25",
+    "group": "10_C3_Parallel",
+    "variant": "m8_c10",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 42,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 9,
+    "status": "pending",
+    "predicted_runtime_sec": 2100
+  },
+  {
+    "folder": "jobs/cpu-lgb-m8_c10-s100",
+    "slug": "kienvo134/ds317-e25-lgb-m8-c10-s100",
+    "account": "kienvo134",
+    "device": "cpu",
+    "kind": "exp25",
+    "group": "10_C3_Parallel",
+    "variant": "m8_c10",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 100,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 9,
+    "status": "pending",
+    "predicted_runtime_sec": 2100
+  },
+  {
+    "folder": "jobs/cpu-cat-m8_c10-s100",
+    "slug": "locdovan211/ds317-e25-cat-m8-c10-s100",
+    "account": "locdovan211",
+    "device": "cpu",
+    "kind": "exp25",
+    "group": "10_C3_Parallel",
+    "variant": "m8_c10",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 100,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 9,
+    "status": "pending",
+    "predicted_runtime_sec": 2100
+  },
+  {
+    "folder": "jobs/cpu-lgb-m8_c10-s999",
+    "slug": "tuankietquach/ds317-e25-lgb-m8-c10-s999",
+    "account": "tuankietquach",
+    "device": "cpu",
+    "kind": "exp25",
+    "group": "10_C3_Parallel",
+    "variant": "m8_c10",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 999,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 9,
+    "status": "pending",
+    "predicted_runtime_sec": 2100
+  },
+  {
+    "folder": "jobs/cpu-cat-m8_c10-s999",
+    "slug": "trnhnglnh/ds317-e25-cat-m8-c10-s999",
+    "account": "trnhnglnh",
+    "device": "cpu",
+    "kind": "exp25",
+    "group": "10_C3_Parallel",
+    "variant": "m8_c10",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 999,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 9,
+    "status": "pending",
+    "predicted_runtime_sec": 2100
+  },
+  {
+    "folder": "jobs/cpu-lgb-m8_full-s42",
+    "slug": "liem2006/ds317-e25-lgb-m8-full-s42",
+    "account": "liem2006",
+    "device": "cpu",
+    "kind": "exp25",
+    "group": "10_C3_Parallel",
+    "variant": "m8_full",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 42,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 1800
+  },
+  {
+    "folder": "jobs/cpu-cat-m8_full-s42",
+    "slug": "lcnguynhubo/ds317-e25-cat-m8-full-s42",
+    "account": "lcnguynhubo",
+    "device": "cpu",
+    "kind": "exp25",
+    "group": "10_C3_Parallel",
+    "variant": "m8_full",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 42,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 1800
+  },
+  {
+    "folder": "jobs/cpu-lgb-m8_full-s100",
+    "slug": "kien1344/ds317-e25-lgb-m8-full-s100",
+    "account": "kien1344",
+    "device": "cpu",
+    "kind": "exp25",
+    "group": "10_C3_Parallel",
+    "variant": "m8_full",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 100,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 1800
+  },
+  {
+    "folder": "jobs/cpu-cat-m8_full-s100",
+    "slug": "locdovan/ds317-e25-cat-m8-full-s100",
+    "account": "locdovan",
+    "device": "cpu",
+    "kind": "exp25",
+    "group": "10_C3_Parallel",
+    "variant": "m8_full",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 100,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 1800
+  },
+  {
+    "folder": "jobs/cpu-lgb-m8_full-s999",
+    "slug": "kinhunhch/ds317-e25-lgb-m8-full-s999",
+    "account": "kinhunhch",
+    "device": "cpu",
+    "kind": "exp25",
+    "group": "10_C3_Parallel",
+    "variant": "m8_full",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 999,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 1800
+  },
+  {
+    "folder": "jobs/cpu-cat-m8_full-s999",
+    "slug": "kienhuynh22/ds317-e25-cat-m8-full-s999",
+    "account": "kienhuynh22",
+    "device": "cpu",
+    "kind": "exp25",
+    "group": "10_C3_Parallel",
+    "variant": "m8_full",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 999,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 1800
+  },
+  {
+    "folder": "jobs/cpu-lgb-hist1h-s42",
+    "slug": "liem2006/ds317-e25-lgb-hist1h-s42",
+    "account": "liem2006",
+    "device": "cpu",
+    "kind": "exp25",
+    "group": "12_C3_ETA",
+    "variant": "hist1h",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 42,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 1700
+  },
+  {
+    "folder": "jobs/cpu-cat-hist1h-s42",
+    "slug": "lcnguynhubo/ds317-e25-cat-hist1h-s42",
+    "account": "lcnguynhubo",
+    "device": "cpu",
+    "kind": "exp25",
+    "group": "12_C3_ETA",
+    "variant": "hist1h",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 42,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 1700
+  },
+  {
+    "folder": "jobs/cpu-lgb-hist3h-s42",
+    "slug": "kienvo134/ds317-e25-lgb-hist3h-s42",
+    "account": "kienvo134",
+    "device": "cpu",
+    "kind": "exp25",
+    "group": "13_C3_History",
+    "variant": "hist3h",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 42,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 1700
+  },
+  {
+    "folder": "jobs/cpu-cat-hist3h-s42",
+    "slug": "locdovan211/ds317-e25-cat-hist3h-s42",
+    "account": "locdovan211",
+    "device": "cpu",
+    "kind": "exp25",
+    "group": "13_C3_History",
+    "variant": "hist3h",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 42,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 1700
+  },
+  {
+    "folder": "jobs/cpu-lgb-hist6h-s42",
+    "slug": "tuankietquach/ds317-e25-lgb-hist6h-s42",
+    "account": "tuankietquach",
+    "device": "cpu",
+    "kind": "exp25",
+    "group": "13_C3_History",
+    "variant": "hist6h",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 42,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 1700
+  },
+  {
+    "folder": "jobs/cpu-cat-hist6h-s42",
+    "slug": "trnhnglnh/ds317-e25-cat-hist6h-s42",
+    "account": "trnhnglnh",
+    "device": "cpu",
+    "kind": "exp25",
+    "group": "13_C3_History",
+    "variant": "hist6h",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 42,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 1700
+  },
+  {
+    "folder": "jobs/cpu-lgb-hist12h-s42",
+    "slug": "kien1344/ds317-e25-lgb-hist12h-s42",
+    "account": "kien1344",
+    "device": "cpu",
+    "kind": "exp25",
+    "group": "13_C3_History",
+    "variant": "hist12h",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 42,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 1700
+  },
+  {
+    "folder": "jobs/cpu-cat-hist12h-s42",
+    "slug": "locdovan/ds317-e25-cat-hist12h-s42",
+    "account": "locdovan",
+    "device": "cpu",
+    "kind": "exp25",
+    "group": "13_C3_History",
+    "variant": "hist12h",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 42,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 1700
+  },
+  {
+    "folder": "jobs/cpu-lgb-hist1h-s100",
+    "slug": "kinhunhch/ds317-e25-lgb-hist1h-s100",
+    "account": "kinhunhch",
+    "device": "cpu",
+    "kind": "exp25",
+    "group": "12_C3_ETA",
+    "variant": "hist1h",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 100,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 1700
+  },
+  {
+    "folder": "jobs/cpu-cat-hist1h-s100",
+    "slug": "kienhuynh22/ds317-e25-cat-hist1h-s100",
+    "account": "kienhuynh22",
+    "device": "cpu",
+    "kind": "exp25",
+    "group": "12_C3_ETA",
+    "variant": "hist1h",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 100,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 1700
+  },
+  {
+    "folder": "jobs/cpu-lgb-hist3h-s100",
+    "slug": "liem2006/ds317-e25-lgb-hist3h-s100",
+    "account": "liem2006",
+    "device": "cpu",
+    "kind": "exp25",
+    "group": "13_C3_History",
+    "variant": "hist3h",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 100,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 1700
+  },
+  {
+    "folder": "jobs/cpu-cat-hist3h-s100",
+    "slug": "lcnguynhubo/ds317-e25-cat-hist3h-s100",
+    "account": "lcnguynhubo",
+    "device": "cpu",
+    "kind": "exp25",
+    "group": "13_C3_History",
+    "variant": "hist3h",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 100,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 1700
+  },
+  {
+    "folder": "jobs/cpu-lgb-hist6h-s100",
+    "slug": "kienvo134/ds317-e25-lgb-hist6h-s100",
+    "account": "kienvo134",
+    "device": "cpu",
+    "kind": "exp25",
+    "group": "13_C3_History",
+    "variant": "hist6h",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 100,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 1700
+  },
+  {
+    "folder": "jobs/cpu-cat-hist6h-s100",
+    "slug": "locdovan211/ds317-e25-cat-hist6h-s100",
+    "account": "locdovan211",
+    "device": "cpu",
+    "kind": "exp25",
+    "group": "13_C3_History",
+    "variant": "hist6h",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 100,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 1700
+  },
+  {
+    "folder": "jobs/cpu-lgb-hist12h-s100",
+    "slug": "tuankietquach/ds317-e25-lgb-hist12h-s100",
+    "account": "tuankietquach",
+    "device": "cpu",
+    "kind": "exp25",
+    "group": "13_C3_History",
+    "variant": "hist12h",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 100,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 1700
+  },
+  {
+    "folder": "jobs/cpu-cat-hist12h-s100",
+    "slug": "trnhnglnh/ds317-e25-cat-hist12h-s100",
+    "account": "trnhnglnh",
+    "device": "cpu",
+    "kind": "exp25",
+    "group": "13_C3_History",
+    "variant": "hist12h",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 100,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 1700
+  },
+  {
+    "folder": "jobs/cpu-lgb-hist1h-s999",
+    "slug": "kien1344/ds317-e25-lgb-hist1h-s999",
+    "account": "kien1344",
+    "device": "cpu",
+    "kind": "exp25",
+    "group": "12_C3_ETA",
+    "variant": "hist1h",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 999,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 1700
+  },
+  {
+    "folder": "jobs/cpu-cat-hist1h-s999",
+    "slug": "locdovan/ds317-e25-cat-hist1h-s999",
+    "account": "locdovan",
+    "device": "cpu",
+    "kind": "exp25",
+    "group": "12_C3_ETA",
+    "variant": "hist1h",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 999,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 1700
+  },
+  {
+    "folder": "jobs/cpu-lgb-hist3h-s999",
+    "slug": "kinhunhch/ds317-e25-lgb-hist3h-s999",
+    "account": "kinhunhch",
+    "device": "cpu",
+    "kind": "exp25",
+    "group": "13_C3_History",
+    "variant": "hist3h",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 999,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 1700
+  },
+  {
+    "folder": "jobs/cpu-cat-hist3h-s999",
+    "slug": "kienhuynh22/ds317-e25-cat-hist3h-s999",
+    "account": "kienhuynh22",
+    "device": "cpu",
+    "kind": "exp25",
+    "group": "13_C3_History",
+    "variant": "hist3h",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 999,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 1700
+  },
+  {
+    "folder": "jobs/cpu-lgb-hist6h-s999",
+    "slug": "liem2006/ds317-e25-lgb-hist6h-s999",
+    "account": "liem2006",
+    "device": "cpu",
+    "kind": "exp25",
+    "group": "13_C3_History",
+    "variant": "hist6h",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 999,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 1700
+  },
+  {
+    "folder": "jobs/cpu-cat-hist6h-s999",
+    "slug": "lcnguynhubo/ds317-e25-cat-hist6h-s999",
+    "account": "lcnguynhubo",
+    "device": "cpu",
+    "kind": "exp25",
+    "group": "13_C3_History",
+    "variant": "hist6h",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 999,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 1700
+  },
+  {
+    "folder": "jobs/cpu-lgb-hist12h-s999",
+    "slug": "kienvo134/ds317-e25-lgb-hist12h-s999",
+    "account": "kienvo134",
+    "device": "cpu",
+    "kind": "exp25",
+    "group": "13_C3_History",
+    "variant": "hist12h",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 999,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 1700
+  },
+  {
+    "folder": "jobs/cpu-cat-hist12h-s999",
+    "slug": "locdovan211/ds317-e25-cat-hist12h-s999",
+    "account": "locdovan211",
+    "device": "cpu",
+    "kind": "exp25",
+    "group": "13_C3_History",
+    "variant": "hist12h",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 999,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 1700
+  },
+  {
+    "folder": "jobs/cpu-lgb-m8_off-s42",
+    "slug": "tuankietquach/ds317-e25-lgb-m8-off-s42",
+    "account": "tuankietquach",
+    "device": "cpu",
+    "kind": "exp25",
+    "group": "10_C3_Parallel",
+    "variant": "m8_off",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 42,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 1200
+  },
+  {
+    "folder": "jobs/cpu-cat-m8_off-s42",
+    "slug": "trnhnglnh/ds317-e25-cat-m8-off-s42",
+    "account": "trnhnglnh",
+    "device": "cpu",
+    "kind": "exp25",
+    "group": "10_C3_Parallel",
+    "variant": "m8_off",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 42,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 1200
+  },
+  {
+    "folder": "jobs/cpu-lgb-m8_off-s100",
+    "slug": "kien1344/ds317-e25-lgb-m8-off-s100",
+    "account": "kien1344",
+    "device": "cpu",
+    "kind": "exp25",
+    "group": "10_C3_Parallel",
+    "variant": "m8_off",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 100,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 1200
+  },
+  {
+    "folder": "jobs/cpu-cat-m8_off-s100",
+    "slug": "locdovan/ds317-e25-cat-m8-off-s100",
+    "account": "locdovan",
+    "device": "cpu",
+    "kind": "exp25",
+    "group": "10_C3_Parallel",
+    "variant": "m8_off",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 100,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 1200
+  },
+  {
+    "folder": "jobs/cpu-lgb-m8_off-s999",
+    "slug": "kinhunhch/ds317-e25-lgb-m8-off-s999",
+    "account": "kinhunhch",
+    "device": "cpu",
+    "kind": "exp25",
+    "group": "10_C3_Parallel",
+    "variant": "m8_off",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 999,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 1200
+  },
+  {
+    "folder": "jobs/cpu-cat-m8_off-s999",
+    "slug": "kienhuynh22/ds317-e25-cat-m8-off-s999",
+    "account": "kienhuynh22",
+    "device": "cpu",
+    "kind": "exp25",
+    "group": "10_C3_Parallel",
+    "variant": "m8_off",
+    "fold_mode": "all",
+    "fold": 0,
+    "seed": 999,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 1200
+  }
+]

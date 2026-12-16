@@ -1,0 +1,16 @@
+{
+  "trial": 24,
+  "score": 15.741892,
+  "params": {
+    "learning_rate": 0.024032560187144194,
+    "max_depth": 8,
+    "min_child_weight": 1.789225445752785,
+    "subsample": 0.7484498832135199,
+    "colsample_bytree": 0.8866652569355048,
+    "reg_alpha": 0.03414587195089345,
+    "reg_lambda": 0.23571961198355873
+  },
+  "best_iteration": 75,
+  "completed_trials": 30,
+  "target_trials": 30
+}

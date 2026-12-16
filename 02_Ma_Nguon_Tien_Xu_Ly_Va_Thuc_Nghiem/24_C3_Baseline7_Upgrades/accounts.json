@@ -1,0 +1,75 @@
+{
+  "notes": "Them tai khoan Kaggle moi vao danh sach 'accounts' va dat token vao .env hoac ~/.kaggle/profiles/<owner>/access_token. Khong dat gpu_slots > 0 cho tai khoan khong co GPU.",
+  "accounts": [
+    {
+      "owner": "kienvo134",
+      "auth_mode": "default",
+      "cpu_slots": 5,
+      "gpu_slots": 1,
+      "enabled": true
+    },
+    {
+      "owner": "locdovan211",
+      "auth_mode": "env",
+      "cpu_slots": 5,
+      "gpu_slots": 1,
+      "enabled": true
+    },
+    {
+      "owner": "tuankietquach",
+      "auth_mode": "env",
+      "cpu_slots": 5,
+      "gpu_slots": 1,
+      "enabled": true
+    },
+    {
+      "owner": "trnhnglnh",
+      "auth_mode": "env",
+      "cpu_slots": 5,
+      "gpu_slots": 1,
+      "enabled": true
+    },
+    {
+      "owner": "liem2006",
+      "auth_mode": "env",
+      "cpu_slots": 5,
+      "gpu_slots": 1,
+      "enabled": true
+    },
+    {
+      "owner": "lcnguynhubo",
+      "auth_mode": "env",
+      "cpu_slots": 5,
+      "gpu_slots": 1,
+      "enabled": true
+    },
+    {
+      "owner": "kinhunhch",
+      "auth_mode": "env",
+      "cpu_slots": 5,
+      "gpu_slots": 1,
+      "enabled": true
+    },
+    {
+      "owner": "kienhuynh22",
+      "auth_mode": "env",
+      "cpu_slots": 5,
+      "gpu_slots": 1,
+      "enabled": true
+    },
+    {
+      "owner": "kien1344",
+      "auth_mode": "profile",
+      "cpu_slots": 5,
+      "gpu_slots": 0,
+      "enabled": true
+    },
+    {
+      "owner": "locdovan",
+      "auth_mode": "env",
+      "cpu_slots": 5,
+      "gpu_slots": 0,
+      "enabled": true
+    }
+  ]
+}

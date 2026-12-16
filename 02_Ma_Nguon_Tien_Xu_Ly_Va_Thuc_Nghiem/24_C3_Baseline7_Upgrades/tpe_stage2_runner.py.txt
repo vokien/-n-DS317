@@ -1,0 +1,393 @@
+"""Stage 2 Optuna TPE runner with atomic SQLite checkpointing for LightGBM, CatBoost, and 4 DL models."""
+
+import os
+import shutil
+import sqlite3
+from contextlib import closing
+from hashlib import sha256
+from pathlib import Path
+
+import optuna
+from optuna.trial import TrialState
+
+
+def write_json(path, data):
+    """Atomically write JSON file."""
+    temporary = path.with_suffix(".tmp")
+    temporary.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf8")
+    temporary.replace(path)
+
+
+def save_study(study, work, live_db):
+    """Snapshot SQLite checkpoint and export completed trials + best_params.json."""
+    snapshot = work / "optuna_checkpoint.sqlite3"
+    temporary = work / "optuna_checkpoint.tmp"
+    temporary.unlink(missing_ok=True)
+    with closing(sqlite3.connect(live_db)) as source, closing(sqlite3.connect(temporary)) as backup:
+        source.backup(backup)
+    os.replace(temporary, snapshot)
+
+    completed = study.get_trials(deepcopy=False, states=(TrialState.COMPLETE,))
+    rows = [
+        dict(
+            trial=t.number,
+            score=t.value,
+            params=t.params,
+            best_iteration=t.user_attrs.get("best_iteration"),
+        )
+        for t in completed
+    ]
+    write_json(work / "trials.json", rows)
+    if rows:
+        best = min(rows, key=lambda row: (row["score"], row["trial"]))
+        write_json(
+            work / "best_params.json",
+            {**best, "completed_trials": len(rows), "target_trials": TOTAL_TRIALS},
+        )
+    return len(completed)
+
+
+def run_study(objective, work, contract):
+    """Run Optuna TPE study up to TOTAL_TRIALS with checkpoint resume."""
+    work.mkdir(parents=True, exist_ok=True)
+    live_db = work / "_live_optuna.sqlite3"
+    if RESUME_CHECKPOINT and not live_db.exists():
+        checkpoint = Path(RESUME_CHECKPOINT)
+        if not checkpoint.is_file():
+            raise FileNotFoundError(f"Checkpoint not found: {checkpoint}")
+        with closing(sqlite3.connect(checkpoint.resolve().as_uri() + "?mode=ro", uri=True)) as source:
+            if source.execute("PRAGMA integrity_check").fetchone() != ("ok",):
+                raise ValueError("SQLite checkpoint failed integrity check")
+        temporary = live_db.with_suffix(".restore")
+        shutil.copyfile(checkpoint, temporary)
+        temporary.replace(live_db)
+
+    if live_db.exists():
+        with closing(sqlite3.connect(live_db)) as source:
+            names = {row[0] for row in source.execute("SELECT study_name FROM studies")}
+        if names and names != {STUDY_NAME}:
+            raise ValueError(f"Checkpoint contains {sorted(names)}, expected {STUDY_NAME}")
+
+    storage = optuna.storages.RDBStorage(f"sqlite:///{live_db.as_posix()}")
+    try:
+        study = optuna.create_study(
+            study_name=STUDY_NAME,
+            storage=storage,
+            direction="minimize",
+            load_if_exists=True,
+        )
+        previous = study.user_attrs.get("experiment")
+        if previous is None and not study.trials:
+            study.set_user_attr("experiment", contract)
+        elif previous != contract:
+            raise ValueError("Checkpoint experiment differs in data, versions, or search configuration")
+
+        for trial in study.get_trials(deepcopy=False, states=(TrialState.RUNNING,)):
+            study.tell(trial.number, state=TrialState.FAIL)
+        completed = save_study(study, work, live_db)
+        allowance = min(TOTAL_TRIALS - completed, MAX_TRIALS_THIS_RUN)
+        for _ in range(allowance):
+            next_trial = len(study.trials)
+            study.sampler = optuna.samplers.TPESampler(
+                seed=TPE_SEED + next_trial,
+                n_startup_trials=TPE_STARTUP_TRIALS,
+            )
+            try:
+                study.optimize(objective, n_trials=1, n_jobs=1)
+            finally:
+                completed = save_study(study, work, live_db)
+            print(
+                f"CHECKPOINT completed={completed}/{TOTAL_TRIALS} best={study.best_value:.6f} h",
+                flush=True,
+            )
+    finally:
+        storage.remove_session()
+        storage.engine.dispose()
+
+
+def tune_stage2_with_checkpoint(
+    model_name,
+    x_fit,
+    y_fit,
+    x_valid,
+    y_log_valid,
+    y_valid,
+    seed,
+    fold,
+    data_hashes,
+    dl_fold_cache=None,
+    m6_loss_mod=None,
+):
+    """Run Optuna TPE for LightGBM, CatBoost, or one of the 4 Baseline DL models."""
+    work = Path("/kaggle/working") if IS_KAGGLE else Path("tpe_results").resolve()
+    y_hrs, masks, short_masks = build_val_masks(y_log_valid)
+
+    if model_name == "LightGBM":
+        dtrain = lgb.Dataset(
+            x_fit, label=y_fit, free_raw_data=False,
+            params={"feature_pre_filter": False},
+        )
+        dval = lgb.Dataset(
+            x_valid, label=y_log_valid, reference=dtrain, free_raw_data=False,
+            params={"feature_pre_filter": False},
+        )
+        space = {
+            "learning_rate": [0.015, 0.15, "log"],
+            "num_leaves": [15, 127, "int"],
+            "max_depth": [3, 12, "int"],
+            "min_child_samples": [10, 120, "int"],
+            "subsample": [0.65, 1.0, "float"],
+            "colsample_bytree": [0.65, 1.0, "float"],
+            "reg_alpha": [1e-4, 10.0, "log"],
+            "reg_lambda": [0.1, 30.0, "log"],
+        }
+
+        def macro_feval(pred, _ds):
+            _, m_macro, _ = eval_three_curves(y_log_valid, y_hrs, masks, short_masks, pred)
+            return ("macro_mae_hours", m_macro, False)
+
+        def objective(trial):
+            params = {
+                "learning_rate": trial.suggest_float("learning_rate", 0.015, 0.15, log=True),
+                "num_leaves": trial.suggest_int("num_leaves", 15, 127),
+                "max_depth": trial.suggest_int("max_depth", 3, 12),
+                "min_child_samples": trial.suggest_int("min_child_samples", 10, 120),
+                "subsample": trial.suggest_float("subsample", 0.65, 1.0),
+                "subsample_freq": 1,
+                "colsample_bytree": trial.suggest_float("colsample_bytree", 0.65, 1.0),
+                "reg_alpha": trial.suggest_float("reg_alpha", 1e-4, 10.0, log=True),
+                "reg_lambda": trial.suggest_float("reg_lambda", 0.1, 30.0, log=True),
+                "objective": "regression",
+                "metric": "None",
+                "subsample_for_bin": 50000,
+                "feature_pre_filter": False,
+                "random_state": seed,
+                "n_jobs": -1,
+                "verbosity": -1,
+            }
+            hist = {}
+            booster = lgb.train(
+                params,
+                dtrain,
+                num_boost_round=1000,
+                valid_sets=[dval],
+                valid_names=["Val_ES"],
+                feval=macro_feval,
+                callbacks=[lgb.early_stopping(50, verbose=False), lgb.record_evaluation(hist)],
+            )
+            best_iter = max(0, int(booster.best_iteration) - 1)
+            trial.set_user_attr("best_iteration", best_iter)
+            return float(hist["Val_ES"]["macro_mae_hours"][best_iter])
+
+        contract = dict(
+            model="LightGBM", fold=fold, seed=seed, split="Val_ES",
+            data_hashes=list(data_hashes),
+            feature_hash=sha256(json.dumps(list(x_fit.columns)).encode()).hexdigest(),
+            optuna=optuna.__version__, lgb=lgb.__version__, search_space=space,
+            metric="macro_mae_hours_4_bands", sampler="TPE",
+            tpe_seed=TPE_SEED, startup_trials=TPE_STARTUP_TRIALS,
+        )
+        run_study(objective, work, contract)
+        return
+
+    if model_name == "CatBoost":
+        space = {
+            "learning_rate": [0.015, 0.15, "log"],
+            "depth": [4, 8, "int"],
+            "l2_leaf_reg": [0.5, 20.0, "log"],
+            "random_strength": [0.1, 10.0, "log"],
+            "subsample": [0.65, 1.0, "float"],
+        }
+
+        def objective(trial):
+            params = {
+                "iterations": 600,
+                "learning_rate": trial.suggest_float("learning_rate", 0.015, 0.15, log=True),
+                "depth": trial.suggest_int("depth", 4, 8),
+                "l2_leaf_reg": trial.suggest_float("l2_leaf_reg", 0.5, 20.0, log=True),
+                "random_strength": trial.suggest_float("random_strength", 0.1, 10.0, log=True),
+                "bootstrap_type": "Bernoulli",
+                "subsample": trial.suggest_float("subsample", 0.65, 1.0),
+                "loss_function": "RMSE",
+                "task_type": "CPU",
+                "thread_count": -1,
+                "random_seed": seed,
+                "verbose": 0,
+            }
+            cb = CatBoostRegressor(**params)
+            cb.fit(x_fit, y_fit)
+            curve = []
+            for pred_log in cb.staged_predict(x_valid, eval_period=5):
+                _, m_macro, _ = eval_three_curves(y_log_valid, y_hrs, masks, short_masks, pred_log)
+                curve.append(m_macro)
+            best_step = first_stop_at(curve, patience=10)
+            best_iter = min(599, best_step * 5 + 4)
+            trial.set_user_attr("best_iteration", int(best_iter))
+            return float(curve[best_step])
+
+        contract = dict(
+            model="CatBoost", fold=fold, seed=seed, split="Val_ES",
+            data_hashes=list(data_hashes),
+            feature_hash=sha256(json.dumps(list(x_fit.columns)).encode()).hexdigest(),
+            optuna=optuna.__version__, search_space=space,
+            metric="macro_mae_hours_4_bands", sampler="TPE",
+            tpe_seed=TPE_SEED, startup_trials=TPE_STARTUP_TRIALS,
+        )
+        run_study(objective, work, contract)
+        return
+
+    # 4 Deep Learning Baseline models on GPU T4 (FP32)
+    if not torch.cuda.is_available() and IS_KAGGLE:
+        raise RuntimeError("GPU expected on Kaggle for DL Optuna TPE")
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    fc = dl_fold_cache
+    n_fit = int(fc["n_fit"])
+    ep_size = min(n_fit, int(MAX_DL_WINDOWS_PER_SPLIT))
+    ds_fit = LazyCausalTripDataset(
+        fc["xf_sorted"], fc["ts_f"], np.arange(n_fit, dtype=np.int32),
+        y_sorted=fc["y_fit_sorted"], seq_len=12,
+    )
+    ds_val_c = LazyCausalTripDataset(
+        fc["xvc_sorted"], fc["ts_vc"], np.arange(fc["n_val_clean"], dtype=np.int32),
+        y_sorted=fc["y_vc_sorted"], seq_len=12,
+    )
+    y_vc_sorted = fc["y_vc_sorted"]
+    y_dl_hrs, dl_masks, dl_short = build_val_masks(y_vc_sorted)
+
+    dl_spaces = {
+        "Bi-LSTM": {
+            "hidden_dim": [32, 64, 96, 128],
+            "num_layers": [1, 2],
+            "dropout": [0.0, 0.35],
+            "lr": [2e-4, 5e-3],
+            "weight_decay": [1e-6, 1e-2],
+            "batch_size": [256, 512, 1024],
+        },
+        "PatchTST": {
+            "d_model": [32, 64, 128],
+            "nhead": [2, 4],
+            "patch_len": [2, 3, 4, 6],
+            "num_layers": [1, 2, 3],
+            "dropout": [0.0, 0.35],
+            "lr": [2e-4, 5e-3],
+            "weight_decay": [1e-6, 1e-2],
+            "batch_size": [256, 512, 1024],
+        },
+        "TFT": {
+            "hidden_dim": [32, 64, 96, 128],
+            "nhead": [2, 4],
+            "dropout": [0.0, 0.35],
+            "lr": [2e-4, 5e-3],
+            "weight_decay": [1e-6, 1e-2],
+            "batch_size": [256, 512, 1024],
+        },
+        "ST-GNN": {
+            "hidden_dim": [32, 64, 96, 128],
+            "dropout": [0.0, 0.35],
+            "lr": [2e-4, 5e-3],
+            "weight_decay": [1e-6, 1e-2],
+            "batch_size": [256, 512, 1024],
+        },
+    }
+    space = dl_spaces[model_name]
+
+    def objective(trial):
+        params = {
+            "dropout": trial.suggest_float("dropout", 0.0, 0.35),
+            "lr": trial.suggest_float("lr", 2e-4, 5e-3, log=True),
+            "weight_decay": trial.suggest_float("weight_decay", 1e-6, 1e-2, log=True),
+            "batch_size": trial.suggest_categorical("batch_size", [256, 512, 1024]),
+        }
+        if model_name == "Bi-LSTM":
+            params["hidden_dim"] = trial.suggest_categorical("hidden_dim", [32, 64, 96, 128])
+            params["num_layers"] = trial.suggest_int("num_layers", 1, 2)
+        elif model_name == "PatchTST":
+            params["d_model"] = trial.suggest_categorical("d_model", [32, 64, 128])
+            params["nhead"] = trial.suggest_categorical("nhead", [2, 4])
+            params["patch_len"] = trial.suggest_categorical("patch_len", [2, 3, 4, 6])
+            params["num_layers"] = trial.suggest_int("num_layers", 1, 3)
+        elif model_name == "TFT":
+            params["hidden_dim"] = trial.suggest_categorical("hidden_dim", [32, 64, 96, 128])
+            params["nhead"] = trial.suggest_categorical("nhead", [2, 4])
+        elif model_name == "ST-GNN":
+            params["hidden_dim"] = trial.suggest_categorical("hidden_dim", [32, 64, 96, 128])
+
+        torch.manual_seed(seed)
+        if torch.cuda.is_available():
+            torch.cuda.manual_seed_all(seed)
+        rng = np.random.default_rng(seed)
+        all_perm = rng.permutation(n_fit).astype(np.int32)
+        cursor = 0
+
+        model = build_dl_model_with_params(model_name, fc["in_dim"], params, seq_len=12).to(device)
+        optimizer = torch.optim.AdamW(
+            model.parameters(), lr=params["lr"], weight_decay=params["weight_decay"]
+        )
+        batch_size = int(params["batch_size"])
+        best_val = float("inf")
+        best_ep = 0
+        no_imp = 0
+
+        try:
+            ds_fit.stage_to_device(device)
+            ds_val_c.stage_to_device(device)
+            for ep in range(20):
+                model.train()
+                if ep_size >= n_fit:
+                    shuffled = rng.permutation(n_fit).astype(np.int32)
+                else:
+                    end_c = cursor + ep_size
+                    if end_c <= n_fit:
+                        ep_pos = all_perm[cursor:end_c]
+                        cursor = end_c if end_c < n_fit else 0
+                        if cursor == 0:
+                            all_perm = rng.permutation(n_fit).astype(np.int32)
+                    else:
+                        tail = all_perm[cursor:]
+                        need = ep_size - len(tail)
+                        all_perm = rng.permutation(n_fit).astype(np.int32)
+                        ep_pos = np.concatenate((tail, all_perm[:need]))
+                        cursor = need
+                    shuffled = rng.permutation(ep_pos)
+
+                for s_i in range(0, len(shuffled), batch_size):
+                    b_pos = shuffled[s_i : s_i + batch_size]
+                    bx, by = ds_fit.fetch_batch_tensors(b_pos, device)
+                    optimizer.zero_grad(set_to_none=True)
+                    loss = m6_loss_mod.torch_loss(model(bx) - by)
+                    loss.backward()
+                    torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
+                    optimizer.step()
+
+                vp_sorted = _predict_lazy_dl(model, ds_val_c, batch_size * 4, device, is_stgnn=False)
+                _, m_macro, _ = eval_three_curves(
+                    y_vc_sorted, y_dl_hrs, dl_masks, dl_short, vp_sorted
+                )
+                if m_macro < best_val:
+                    best_val = m_macro
+                    best_ep = ep
+                    no_imp = 0
+                else:
+                    no_imp += 1
+                    if no_imp >= 4:
+                        break
+        finally:
+            ds_fit.release_device()
+            ds_val_c.release_device()
+            del model, optimizer
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
+            gc.collect()
+
+        trial.set_user_attr("best_iteration", int(best_ep))
+        return float(best_val)
+
+    contract = dict(
+        model=model_name, fold=fold, seed=seed, split="Val_ES",
+        data_hashes=list(data_hashes),
+        feature_hash=sha256(json.dumps(list(x_fit.columns)).encode()).hexdigest(),
+        optuna=optuna.__version__, search_space=space,
+        metric="macro_mae_hours_4_bands", sampler="TPE",
+        tpe_seed=TPE_SEED, startup_trials=TPE_STARTUP_TRIALS,
+    )
+    run_study(objective, work, contract)

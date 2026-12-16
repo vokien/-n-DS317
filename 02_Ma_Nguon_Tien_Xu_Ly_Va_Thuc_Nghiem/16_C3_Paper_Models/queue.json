@@ -1,0 +1,1406 @@
+[
+  {
+    "folder": "gbdt-f3-s42",
+    "slug": "kienvo134/ds317-c3-paper-gbdt-f3-s42",
+    "account": "kienvo134",
+    "device": "cpu",
+    "fold": 3,
+    "seed": 42,
+    "models": [
+      "LightGBM",
+      "XGBoost",
+      "CatBoost",
+      "Stacked_Ensemble_GBDT"
+    ],
+    "profile": "gbdt",
+    "dependency": [],
+    "status": "pending",
+    "predicted_runtime_sec": 2754,
+    "source_evidence": {
+      "prior_sota_fit_predict_sec": {
+        "LightGBM": 214.76284778000013,
+        "XGBoost": 209.75937051300025,
+        "CatBoost": 307.27617917199996,
+        "Stacked_Ensemble_GBDT": 1.7644458530012344
+      },
+      "rule": "1.30 \u00d7 archived model time plus 1800s C3 prep"
+    },
+    "pushed_at": null,
+    "check_at": null,
+    "last_api_check": null,
+    "retries": 0
+  },
+  {
+    "folder": "gbdt-f3-s100",
+    "slug": "kien1344/ds317-c3-paper-gbdt-f3-s100",
+    "account": "kien1344",
+    "device": "cpu",
+    "fold": 3,
+    "seed": 100,
+    "models": [
+      "LightGBM",
+      "XGBoost",
+      "CatBoost",
+      "Stacked_Ensemble_GBDT"
+    ],
+    "profile": "gbdt",
+    "dependency": [],
+    "status": "pending",
+    "predicted_runtime_sec": 2565,
+    "source_evidence": {
+      "prior_sota_fit_predict_sec": {
+        "LightGBM": 152.92828357999974,
+        "XGBoost": 219.4491296440001,
+        "CatBoost": 214.553936152,
+        "Stacked_Ensemble_GBDT": 1.7006779670009564
+      },
+      "rule": "1.30 \u00d7 archived model time plus 1800s C3 prep"
+    },
+    "pushed_at": null,
+    "check_at": null,
+    "last_api_check": null,
+    "retries": 0
+  },
+  {
+    "folder": "gbdt-f3-s999",
+    "slug": "tuankietquach/ds317-c3-paper-gbdt-f3-s999",
+    "account": "tuankietquach",
+    "device": "cpu",
+    "fold": 3,
+    "seed": 999,
+    "models": [
+      "LightGBM",
+      "XGBoost",
+      "CatBoost",
+      "Stacked_Ensemble_GBDT"
+    ],
+    "profile": "gbdt",
+    "dependency": [],
+    "status": "pending",
+    "predicted_runtime_sec": 2340,
+    "source_evidence": {
+      "prior_sota_fit_predict_sec": {
+        "LightGBM": 157.47247563700012,
+        "XGBoost": 166.92882908900037,
+        "CatBoost": 89.17434361200003,
+        "Stacked_Ensemble_GBDT": 1.675535262998892
+      },
+      "rule": "1.30 \u00d7 archived model time plus 1800s C3 prep"
+    },
+    "pushed_at": null,
+    "check_at": null,
+    "last_api_check": null,
+    "retries": 0
+  },
+  {
+    "folder": "rf-f3-s42",
+    "slug": "locdovan211/ds317-c3-paper-rf-f3-s42",
+    "account": "locdovan211",
+    "device": "cpu",
+    "fold": 3,
+    "seed": 42,
+    "models": [
+      "RandomForest"
+    ],
+    "profile": "rf",
+    "dependency": [],
+    "status": "pending",
+    "predicted_runtime_sec": 12022,
+    "source_evidence": {
+      "prior_sota_fit_predict_sec": {
+        "RandomForest": 7862.756928633999
+      },
+      "rule": "1.30 \u00d7 archived model time plus 1800s C3 prep"
+    },
+    "pushed_at": null,
+    "check_at": null,
+    "last_api_check": null,
+    "retries": 0
+  },
+  {
+    "folder": "rf-f3-s100",
+    "slug": "locdovan/ds317-c3-paper-rf-f3-s100",
+    "account": "locdovan",
+    "device": "cpu",
+    "fold": 3,
+    "seed": 100,
+    "models": [
+      "RandomForest"
+    ],
+    "profile": "rf",
+    "dependency": [],
+    "status": "pending",
+    "predicted_runtime_sec": 11556,
+    "source_evidence": {
+      "prior_sota_fit_predict_sec": {
+        "RandomForest": 7504.8653927840005
+      },
+      "rule": "1.30 \u00d7 archived model time plus 1800s C3 prep"
+    },
+    "pushed_at": null,
+    "check_at": null,
+    "last_api_check": null,
+    "retries": 0
+  },
+  {
+    "folder": "rf-f3-s999",
+    "slug": "liem2006/ds317-c3-paper-rf-f3-s999",
+    "account": "liem2006",
+    "device": "cpu",
+    "fold": 3,
+    "seed": 999,
+    "models": [
+      "RandomForest"
+    ],
+    "profile": "rf",
+    "dependency": [],
+    "status": "pending",
+    "predicted_runtime_sec": 11979,
+    "source_evidence": {
+      "prior_sota_fit_predict_sec": {
+        "RandomForest": 7829.63474186
+      },
+      "rule": "1.30 \u00d7 archived model time plus 1800s C3 prep"
+    },
+    "pushed_at": null,
+    "check_at": null,
+    "last_api_check": null,
+    "retries": 0
+  },
+  {
+    "folder": "vatp-f3-s42",
+    "slug": "tuankietquach/ds317-c3-paper-vatp-f3-s42",
+    "account": "tuankietquach",
+    "device": "cpu",
+    "fold": 3,
+    "seed": 42,
+    "models": [
+      "VATP_CNN_Attn_LSTM"
+    ],
+    "profile": "vatp",
+    "dependency": [],
+    "status": "pending",
+    "predicted_runtime_sec": 2496,
+    "source_evidence": {
+      "prior_sota_fit_predict_sec": {
+        "VATP_CNN_Attn_LSTM": 535.0402554129998
+      },
+      "rule": "1.30 \u00d7 archived model time plus 1800s C3 prep"
+    },
+    "pushed_at": null,
+    "check_at": null,
+    "last_api_check": null,
+    "retries": 0
+  },
+  {
+    "folder": "vatp-f3-s100",
+    "slug": "kienvo134/ds317-c3-paper-vatp-f3-s100",
+    "account": "kienvo134",
+    "device": "cpu",
+    "fold": 3,
+    "seed": 100,
+    "models": [
+      "VATP_CNN_Attn_LSTM"
+    ],
+    "profile": "vatp",
+    "dependency": [],
+    "status": "pending",
+    "predicted_runtime_sec": 2512,
+    "source_evidence": {
+      "prior_sota_fit_predict_sec": {
+        "VATP_CNN_Attn_LSTM": 547.8679555409999
+      },
+      "rule": "1.30 \u00d7 archived model time plus 1800s C3 prep"
+    },
+    "pushed_at": null,
+    "check_at": null,
+    "last_api_check": null,
+    "retries": 0
+  },
+  {
+    "folder": "vatp-f3-s999",
+    "slug": "tuankietquach/ds317-c3-paper-vatp-f3-s999",
+    "account": "tuankietquach",
+    "device": "gpu",
+    "fold": 3,
+    "seed": 999,
+    "models": [
+      "VATP_CNN_Attn_LSTM"
+    ],
+    "profile": "vatp",
+    "dependency": [],
+    "status": "pending",
+    "predicted_runtime_sec": 7969,
+    "source_evidence": {
+      "prior_sota_fit_predict_sec": {
+        "VATP_CNN_Attn_LSTM": 4745.330617677
+      },
+      "rule": "1.30 \u00d7 archived model time plus 1800s C3 prep"
+    },
+    "pushed_at": null,
+    "check_at": null,
+    "last_api_check": null,
+    "retries": 0
+  },
+  {
+    "folder": "gru-f3-s42",
+    "slug": "kien1344/ds317-c3-paper-gru-f3-s42",
+    "account": "kien1344",
+    "device": "cpu",
+    "fold": 3,
+    "seed": 42,
+    "models": [
+      "GRU"
+    ],
+    "profile": "gru",
+    "dependency": [],
+    "status": "pending",
+    "predicted_runtime_sec": 3048,
+    "source_evidence": {
+      "prior_sota_fit_predict_sec": {
+        "GRU": 959.9666921150001
+      },
+      "rule": "1.30 \u00d7 archived model time plus 1800s C3 prep"
+    },
+    "pushed_at": null,
+    "check_at": null,
+    "last_api_check": null,
+    "retries": 0
+  },
+  {
+    "folder": "gru-f3-s100",
+    "slug": "tuankietquach/ds317-c3-paper-gru-f3-s100",
+    "account": "tuankietquach",
+    "device": "cpu",
+    "fold": 3,
+    "seed": 100,
+    "models": [
+      "GRU"
+    ],
+    "profile": "gru",
+    "dependency": [],
+    "status": "pending",
+    "predicted_runtime_sec": 2684,
+    "source_evidence": {
+      "prior_sota_fit_predict_sec": {
+        "GRU": 680.0216828930002
+      },
+      "rule": "1.30 \u00d7 archived model time plus 1800s C3 prep"
+    },
+    "pushed_at": null,
+    "check_at": null,
+    "last_api_check": null,
+    "retries": 0
+  },
+  {
+    "folder": "gru-f3-s999",
+    "slug": "kienvo134/ds317-c3-paper-gru-f3-s999",
+    "account": "kienvo134",
+    "device": "gpu",
+    "fold": 3,
+    "seed": 999,
+    "models": [
+      "GRU"
+    ],
+    "profile": "gru",
+    "dependency": [],
+    "status": "pending",
+    "predicted_runtime_sec": 4946,
+    "source_evidence": {
+      "prior_sota_fit_predict_sec": {
+        "GRU": 2420.2859476880003
+      },
+      "rule": "1.30 \u00d7 archived model time plus 1800s C3 prep"
+    },
+    "pushed_at": null,
+    "check_at": null,
+    "last_api_check": null,
+    "retries": 0
+  },
+  {
+    "folder": "tcn-f3-s42",
+    "slug": "kienvo134/ds317-c3-paper-tcn-f3-s42",
+    "account": "kienvo134",
+    "device": "cpu",
+    "fold": 3,
+    "seed": 42,
+    "models": [
+      "TCN"
+    ],
+    "profile": "tcn",
+    "dependency": [],
+    "status": "pending",
+    "predicted_runtime_sec": 6518,
+    "source_evidence": {
+      "prior_sota_fit_predict_sec": {
+        "TCN": 3628.8756407040005
+      },
+      "rule": "1.30 \u00d7 archived model time plus 1800s C3 prep"
+    },
+    "pushed_at": null,
+    "check_at": null,
+    "last_api_check": null,
+    "retries": 0
+  },
+  {
+    "folder": "tcn-f3-s100",
+    "slug": "kien1344/ds317-c3-paper-tcn-f3-s100",
+    "account": "kien1344",
+    "device": "cpu",
+    "fold": 3,
+    "seed": 100,
+    "models": [
+      "TCN"
+    ],
+    "profile": "tcn",
+    "dependency": [],
+    "status": "pending",
+    "predicted_runtime_sec": 2429,
+    "source_evidence": {
+      "prior_sota_fit_predict_sec": {
+        "TCN": 483.51652445600007
+      },
+      "rule": "1.30 \u00d7 archived model time plus 1800s C3 prep"
+    },
+    "pushed_at": null,
+    "check_at": null,
+    "last_api_check": null,
+    "retries": 0
+  },
+  {
+    "folder": "tcn-f3-s999",
+    "slug": "locdovan211/ds317-c3-paper-tcn-f3-s999",
+    "account": "locdovan211",
+    "device": "gpu",
+    "fold": 3,
+    "seed": 999,
+    "models": [
+      "TCN"
+    ],
+    "profile": "tcn",
+    "dependency": [],
+    "status": "pending",
+    "predicted_runtime_sec": 5691,
+    "source_evidence": {
+      "prior_sota_fit_predict_sec": {
+        "TCN": 2992.9587335270003
+      },
+      "rule": "1.30 \u00d7 archived model time plus 1800s C3 prep"
+    },
+    "pushed_at": null,
+    "check_at": null,
+    "last_api_check": null,
+    "retries": 0
+  },
+  {
+    "folder": "bilstm-f3-s42",
+    "slug": "tuankietquach/ds317-c3-paper-bilstm-f3-s42",
+    "account": "tuankietquach",
+    "device": "cpu",
+    "fold": 3,
+    "seed": 42,
+    "models": [
+      "BiLSTM_Attention"
+    ],
+    "profile": "bilstm",
+    "dependency": [],
+    "status": "pending",
+    "predicted_runtime_sec": 4004,
+    "source_evidence": {
+      "prior_sota_fit_predict_sec": {
+        "BiLSTM_Attention": 1695.603382872
+      },
+      "rule": "1.30 \u00d7 archived model time plus 1800s C3 prep"
+    },
+    "pushed_at": null,
+    "check_at": null,
+    "last_api_check": null,
+    "retries": 0
+  },
+  {
+    "folder": "bilstm-f3-s100",
+    "slug": "kien1344/ds317-c3-paper-bilstm-f3-s100",
+    "account": "kien1344",
+    "device": "cpu",
+    "fold": 3,
+    "seed": 100,
+    "models": [
+      "BiLSTM_Attention"
+    ],
+    "profile": "bilstm",
+    "dependency": [],
+    "status": "pending",
+    "predicted_runtime_sec": 2448,
+    "source_evidence": {
+      "prior_sota_fit_predict_sec": {
+        "BiLSTM_Attention": 498.171077214
+      },
+      "rule": "1.30 \u00d7 archived model time plus 1800s C3 prep"
+    },
+    "pushed_at": null,
+    "check_at": null,
+    "last_api_check": null,
+    "retries": 0
+  },
+  {
+    "folder": "bilstm-f3-s999",
+    "slug": "kienvo134/ds317-c3-paper-bilstm-f3-s999",
+    "account": "kienvo134",
+    "device": "gpu",
+    "fold": 3,
+    "seed": 999,
+    "models": [
+      "BiLSTM_Attention"
+    ],
+    "profile": "bilstm",
+    "dependency": [],
+    "status": "pending",
+    "predicted_runtime_sec": 4163,
+    "source_evidence": {
+      "prior_sota_fit_predict_sec": {
+        "BiLSTM_Attention": 1817.7683592270005
+      },
+      "rule": "1.30 \u00d7 archived model time plus 1800s C3 prep"
+    },
+    "pushed_at": null,
+    "check_at": null,
+    "last_api_check": null,
+    "retries": 0
+  },
+  {
+    "folder": "gbdt-f2-s42",
+    "slug": "tuankietquach/ds317-c3-paper-gbdt-f2-s42",
+    "account": "tuankietquach",
+    "device": "cpu",
+    "fold": 2,
+    "seed": 42,
+    "models": [
+      "LightGBM",
+      "XGBoost",
+      "CatBoost",
+      "Stacked_Ensemble_GBDT"
+    ],
+    "profile": "gbdt",
+    "dependency": [],
+    "status": "pending",
+    "predicted_runtime_sec": 2170,
+    "source_evidence": {
+      "prior_sota_fit_predict_sec": {
+        "LightGBM": 64.05194493600015,
+        "XGBoost": 120.29542358200001,
+        "CatBoost": 99.33379520099993,
+        "Stacked_Ensemble_GBDT": 1.0718684169996777
+      },
+      "rule": "1.30 \u00d7 archived model time plus 1800s C3 prep"
+    },
+    "pushed_at": null,
+    "check_at": null,
+    "last_api_check": null,
+    "retries": 0
+  },
+  {
+    "folder": "gbdt-f2-s100",
+    "slug": "locdovan/ds317-c3-paper-gbdt-f2-s100",
+    "account": "locdovan",
+    "device": "cpu",
+    "fold": 2,
+    "seed": 100,
+    "models": [
+      "LightGBM",
+      "XGBoost",
+      "CatBoost",
+      "Stacked_Ensemble_GBDT"
+    ],
+    "profile": "gbdt",
+    "dependency": [],
+    "status": "pending",
+    "predicted_runtime_sec": 2180,
+    "source_evidence": {
+      "prior_sota_fit_predict_sec": {
+        "LightGBM": 64.46013789500012,
+        "XGBoost": 106.57217188599998,
+        "CatBoost": 120.47141027299995,
+        "Stacked_Ensemble_GBDT": 1.1290577460003988
+      },
+      "rule": "1.30 \u00d7 archived model time plus 1800s C3 prep"
+    },
+    "pushed_at": null,
+    "check_at": null,
+    "last_api_check": null,
+    "retries": 0
+  },
+  {
+    "folder": "gbdt-f2-s999",
+    "slug": "kienvo134/ds317-c3-paper-gbdt-f2-s999",
+    "account": "kienvo134",
+    "device": "cpu",
+    "fold": 2,
+    "seed": 999,
+    "models": [
+      "LightGBM",
+      "XGBoost",
+      "CatBoost",
+      "Stacked_Ensemble_GBDT"
+    ],
+    "profile": "gbdt",
+    "dependency": [],
+    "status": "pending",
+    "predicted_runtime_sec": 2267,
+    "source_evidence": {
+      "prior_sota_fit_predict_sec": {
+        "LightGBM": 112.21822182799997,
+        "XGBoost": 110.36413183100012,
+        "CatBoost": 135.85076174300002,
+        "Stacked_Ensemble_GBDT": 1.1023124620005547
+      },
+      "rule": "1.30 \u00d7 archived model time plus 1800s C3 prep"
+    },
+    "pushed_at": null,
+    "check_at": null,
+    "last_api_check": null,
+    "retries": 0
+  },
+  {
+    "folder": "rf-f2-s42",
+    "slug": "liem2006/ds317-c3-paper-rf-f2-s42",
+    "account": "liem2006",
+    "device": "cpu",
+    "fold": 2,
+    "seed": 42,
+    "models": [
+      "RandomForest"
+    ],
+    "profile": "rf",
+    "dependency": [],
+    "status": "pending",
+    "predicted_runtime_sec": 8225,
+    "source_evidence": {
+      "prior_sota_fit_predict_sec": {
+        "RandomForest": 4942.45872296
+      },
+      "rule": "1.30 \u00d7 archived model time plus 1800s C3 prep"
+    },
+    "pushed_at": null,
+    "check_at": null,
+    "last_api_check": null,
+    "retries": 0
+  },
+  {
+    "folder": "rf-f2-s100",
+    "slug": "locdovan211/ds317-c3-paper-rf-f2-s100",
+    "account": "locdovan211",
+    "device": "cpu",
+    "fold": 2,
+    "seed": 100,
+    "models": [
+      "RandomForest"
+    ],
+    "profile": "rf",
+    "dependency": [],
+    "status": "pending",
+    "predicted_runtime_sec": 8272,
+    "source_evidence": {
+      "prior_sota_fit_predict_sec": {
+        "RandomForest": 4978.155760382
+      },
+      "rule": "1.30 \u00d7 archived model time plus 1800s C3 prep"
+    },
+    "pushed_at": null,
+    "check_at": null,
+    "last_api_check": null,
+    "retries": 0
+  },
+  {
+    "folder": "rf-f2-s999",
+    "slug": "kien1344/ds317-c3-paper-rf-f2-s999",
+    "account": "kien1344",
+    "device": "cpu",
+    "fold": 2,
+    "seed": 999,
+    "models": [
+      "RandomForest"
+    ],
+    "profile": "rf",
+    "dependency": [],
+    "status": "pending",
+    "predicted_runtime_sec": 7846,
+    "source_evidence": {
+      "prior_sota_fit_predict_sec": {
+        "RandomForest": 4650.591840794999
+      },
+      "rule": "1.30 \u00d7 archived model time plus 1800s C3 prep"
+    },
+    "pushed_at": null,
+    "check_at": null,
+    "last_api_check": null,
+    "retries": 0
+  },
+  {
+    "folder": "vatp-f2-s42",
+    "slug": "tuankietquach/ds317-c3-paper-vatp-f2-s42",
+    "account": "tuankietquach",
+    "device": "cpu",
+    "fold": 2,
+    "seed": 42,
+    "models": [
+      "VATP_CNN_Attn_LSTM"
+    ],
+    "profile": "vatp",
+    "dependency": [],
+    "status": "pending",
+    "predicted_runtime_sec": 6608,
+    "source_evidence": {
+      "prior_sota_fit_predict_sec": {
+        "VATP_CNN_Attn_LSTM": 3698.8439673029998
+      },
+      "rule": "1.30 \u00d7 archived model time plus 1800s C3 prep"
+    },
+    "pushed_at": null,
+    "check_at": null,
+    "last_api_check": null,
+    "retries": 0
+  },
+  {
+    "folder": "vatp-f2-s100",
+    "slug": "locdovan211/ds317-c3-paper-vatp-f2-s100",
+    "account": "locdovan211",
+    "device": "gpu",
+    "fold": 2,
+    "seed": 100,
+    "models": [
+      "VATP_CNN_Attn_LSTM"
+    ],
+    "profile": "vatp",
+    "dependency": [],
+    "status": "pending",
+    "predicted_runtime_sec": 7817,
+    "source_evidence": {
+      "prior_sota_fit_predict_sec": {
+        "VATP_CNN_Attn_LSTM": 4628.161387210001
+      },
+      "rule": "1.30 \u00d7 archived model time plus 1800s C3 prep"
+    },
+    "pushed_at": null,
+    "check_at": null,
+    "last_api_check": null,
+    "retries": 0
+  },
+  {
+    "folder": "vatp-f2-s999",
+    "slug": "locdovan/ds317-c3-paper-vatp-f2-s999",
+    "account": "locdovan",
+    "device": "cpu",
+    "fold": 2,
+    "seed": 999,
+    "models": [
+      "VATP_CNN_Attn_LSTM"
+    ],
+    "profile": "vatp",
+    "dependency": [],
+    "status": "pending",
+    "predicted_runtime_sec": 5423,
+    "source_evidence": {
+      "prior_sota_fit_predict_sec": {
+        "VATP_CNN_Attn_LSTM": 2786.644148827
+      },
+      "rule": "1.30 \u00d7 archived model time plus 1800s C3 prep"
+    },
+    "pushed_at": null,
+    "check_at": null,
+    "last_api_check": null,
+    "retries": 0
+  },
+  {
+    "folder": "gru-f2-s42",
+    "slug": "kienvo134/ds317-c3-paper-gru-f2-s42",
+    "account": "kienvo134",
+    "device": "cpu",
+    "fold": 2,
+    "seed": 42,
+    "models": [
+      "GRU"
+    ],
+    "profile": "gru",
+    "dependency": [],
+    "status": "pending",
+    "predicted_runtime_sec": 3888,
+    "source_evidence": {
+      "prior_sota_fit_predict_sec": {
+        "GRU": 1606.0628355179997
+      },
+      "rule": "1.30 \u00d7 archived model time plus 1800s C3 prep"
+    },
+    "pushed_at": null,
+    "check_at": null,
+    "last_api_check": null,
+    "retries": 0
+  },
+  {
+    "folder": "gru-f2-s100",
+    "slug": "tuankietquach/ds317-c3-paper-gru-f2-s100",
+    "account": "tuankietquach",
+    "device": "gpu",
+    "fold": 2,
+    "seed": 100,
+    "models": [
+      "GRU"
+    ],
+    "profile": "gru",
+    "dependency": [],
+    "status": "pending",
+    "predicted_runtime_sec": 6307,
+    "source_evidence": {
+      "prior_sota_fit_predict_sec": {
+        "GRU": 3466.692512918
+      },
+      "rule": "1.30 \u00d7 archived model time plus 1800s C3 prep"
+    },
+    "pushed_at": null,
+    "check_at": null,
+    "last_api_check": null,
+    "retries": 0
+  },
+  {
+    "folder": "gru-f2-s999",
+    "slug": "kienvo134/ds317-c3-paper-gru-f2-s999",
+    "account": "kienvo134",
+    "device": "cpu",
+    "fold": 2,
+    "seed": 999,
+    "models": [
+      "GRU"
+    ],
+    "profile": "gru",
+    "dependency": [],
+    "status": "pending",
+    "predicted_runtime_sec": 5650,
+    "source_evidence": {
+      "prior_sota_fit_predict_sec": {
+        "GRU": 2961.5230759710003
+      },
+      "rule": "1.30 \u00d7 archived model time plus 1800s C3 prep"
+    },
+    "pushed_at": null,
+    "check_at": null,
+    "last_api_check": null,
+    "retries": 0
+  },
+  {
+    "folder": "tcn-f2-s42",
+    "slug": "locdovan/ds317-c3-paper-tcn-f2-s42",
+    "account": "locdovan",
+    "device": "cpu",
+    "fold": 2,
+    "seed": 42,
+    "models": [
+      "TCN"
+    ],
+    "profile": "tcn",
+    "dependency": [],
+    "status": "pending",
+    "predicted_runtime_sec": 4391,
+    "source_evidence": {
+      "prior_sota_fit_predict_sec": {
+        "TCN": 1992.8883197720002
+      },
+      "rule": "1.30 \u00d7 archived model time plus 1800s C3 prep"
+    },
+    "pushed_at": null,
+    "check_at": null,
+    "last_api_check": null,
+    "retries": 0
+  },
+  {
+    "folder": "tcn-f2-s100",
+    "slug": "kienvo134/ds317-c3-paper-tcn-f2-s100",
+    "account": "kienvo134",
+    "device": "gpu",
+    "fold": 2,
+    "seed": 100,
+    "models": [
+      "TCN"
+    ],
+    "profile": "tcn",
+    "dependency": [],
+    "status": "pending",
+    "predicted_runtime_sec": 6583,
+    "source_evidence": {
+      "prior_sota_fit_predict_sec": {
+        "TCN": 3679.561519146
+      },
+      "rule": "1.30 \u00d7 archived model time plus 1800s C3 prep"
+    },
+    "pushed_at": null,
+    "check_at": null,
+    "last_api_check": null,
+    "retries": 0
+  },
+  {
+    "folder": "tcn-f2-s999",
+    "slug": "liem2006/ds317-c3-paper-tcn-f2-s999",
+    "account": "liem2006",
+    "device": "cpu",
+    "fold": 2,
+    "seed": 999,
+    "models": [
+      "TCN"
+    ],
+    "profile": "tcn",
+    "dependency": [],
+    "status": "pending",
+    "predicted_runtime_sec": 5004,
+    "source_evidence": {
+      "prior_sota_fit_predict_sec": {
+        "TCN": 2464.314041473
+      },
+      "rule": "1.30 \u00d7 archived model time plus 1800s C3 prep"
+    },
+    "pushed_at": null,
+    "check_at": null,
+    "last_api_check": null,
+    "retries": 0
+  },
+  {
+    "folder": "bilstm-f2-s42",
+    "slug": "locdovan211/ds317-c3-paper-bilstm-f2-s42",
+    "account": "locdovan211",
+    "device": "cpu",
+    "fold": 2,
+    "seed": 42,
+    "models": [
+      "BiLSTM_Attention"
+    ],
+    "profile": "bilstm",
+    "dependency": [],
+    "status": "pending",
+    "predicted_runtime_sec": 3345,
+    "source_evidence": {
+      "prior_sota_fit_predict_sec": {
+        "BiLSTM_Attention": 1188.1752322900002
+      },
+      "rule": "1.30 \u00d7 archived model time plus 1800s C3 prep"
+    },
+    "pushed_at": null,
+    "check_at": null,
+    "last_api_check": null,
+    "retries": 0
+  },
+  {
+    "folder": "bilstm-f2-s100",
+    "slug": "locdovan211/ds317-c3-paper-bilstm-f2-s100",
+    "account": "locdovan211",
+    "device": "gpu",
+    "fold": 2,
+    "seed": 100,
+    "models": [
+      "BiLSTM_Attention"
+    ],
+    "profile": "bilstm",
+    "dependency": [],
+    "status": "pending",
+    "predicted_runtime_sec": 3237,
+    "source_evidence": {
+      "prior_sota_fit_predict_sec": {
+        "BiLSTM_Attention": 1105.665306453
+      },
+      "rule": "1.30 \u00d7 archived model time plus 1800s C3 prep"
+    },
+    "pushed_at": null,
+    "check_at": null,
+    "last_api_check": null,
+    "retries": 0
+  },
+  {
+    "folder": "bilstm-f2-s999",
+    "slug": "tuankietquach/ds317-c3-paper-bilstm-f2-s999",
+    "account": "tuankietquach",
+    "device": "cpu",
+    "fold": 2,
+    "seed": 999,
+    "models": [
+      "BiLSTM_Attention"
+    ],
+    "profile": "bilstm",
+    "dependency": [],
+    "status": "pending",
+    "predicted_runtime_sec": 3101,
+    "source_evidence": {
+      "prior_sota_fit_predict_sec": {
+        "BiLSTM_Attention": 1000.7894655649998
+      },
+      "rule": "1.30 \u00d7 archived model time plus 1800s C3 prep"
+    },
+    "pushed_at": null,
+    "check_at": null,
+    "last_api_check": null,
+    "retries": 0
+  },
+  {
+    "folder": "gbdt-f1-s42",
+    "slug": "kien1344/ds317-c3-paper-gbdt-f1-s42",
+    "account": "kien1344",
+    "device": "cpu",
+    "fold": 1,
+    "seed": 42,
+    "models": [
+      "LightGBM",
+      "XGBoost",
+      "CatBoost",
+      "Stacked_Ensemble_GBDT"
+    ],
+    "profile": "gbdt",
+    "dependency": [],
+    "status": "pending",
+    "predicted_runtime_sec": 1992,
+    "source_evidence": {
+      "prior_sota_fit_predict_sec": {
+        "LightGBM": 41.994332145000044,
+        "XGBoost": 71.50039279900011,
+        "CatBoost": 33.69380924799998,
+        "Stacked_Ensemble_GBDT": 0.46414250899988474
+      },
+      "rule": "1.30 \u00d7 archived model time plus 1800s C3 prep"
+    },
+    "pushed_at": null,
+    "check_at": null,
+    "last_api_check": null,
+    "retries": 0
+  },
+  {
+    "folder": "gbdt-f1-s100",
+    "slug": "tuankietquach/ds317-c3-paper-gbdt-f1-s100",
+    "account": "tuankietquach",
+    "device": "cpu",
+    "fold": 1,
+    "seed": 100,
+    "models": [
+      "LightGBM",
+      "XGBoost",
+      "CatBoost",
+      "Stacked_Ensemble_GBDT"
+    ],
+    "profile": "gbdt",
+    "dependency": [],
+    "status": "pending",
+    "predicted_runtime_sec": 2091,
+    "source_evidence": {
+      "prior_sota_fit_predict_sec": {
+        "LightGBM": 65.37695576099986,
+        "XGBoost": 85.04806672600012,
+        "CatBoost": 73.35849925100001,
+        "Stacked_Ensemble_GBDT": 0.42878593200020987
+      },
+      "rule": "1.30 \u00d7 archived model time plus 1800s C3 prep"
+    },
+    "pushed_at": null,
+    "check_at": null,
+    "last_api_check": null,
+    "retries": 0
+  },
+  {
+    "folder": "gbdt-f1-s999",
+    "slug": "locdovan/ds317-c3-paper-gbdt-f1-s999",
+    "account": "locdovan",
+    "device": "cpu",
+    "fold": 1,
+    "seed": 999,
+    "models": [
+      "LightGBM",
+      "XGBoost",
+      "CatBoost",
+      "Stacked_Ensemble_GBDT"
+    ],
+    "profile": "gbdt",
+    "dependency": [],
+    "status": "pending",
+    "predicted_runtime_sec": 1895,
+    "source_evidence": {
+      "prior_sota_fit_predict_sec": {
+        "LightGBM": 17.858371403000092,
+        "XGBoost": 37.63245810399985,
+        "CatBoost": 16.91764064899985,
+        "Stacked_Ensemble_GBDT": 0.28969569199989564
+      },
+      "rule": "1.30 \u00d7 archived model time plus 1800s C3 prep"
+    },
+    "pushed_at": null,
+    "check_at": null,
+    "last_api_check": null,
+    "retries": 0
+  },
+  {
+    "folder": "rf-f1-s42",
+    "slug": "kienvo134/ds317-c3-paper-rf-f1-s42",
+    "account": "kienvo134",
+    "device": "cpu",
+    "fold": 1,
+    "seed": 42,
+    "models": [
+      "RandomForest"
+    ],
+    "profile": "rf",
+    "dependency": [],
+    "status": "pending",
+    "predicted_runtime_sec": 4446,
+    "source_evidence": {
+      "prior_sota_fit_predict_sec": {
+        "RandomForest": 2035.6764401300002
+      },
+      "rule": "1.30 \u00d7 archived model time plus 1800s C3 prep"
+    },
+    "pushed_at": null,
+    "check_at": null,
+    "last_api_check": null,
+    "retries": 0
+  },
+  {
+    "folder": "rf-f1-s100",
+    "slug": "locdovan211/ds317-c3-paper-rf-f1-s100",
+    "account": "locdovan211",
+    "device": "cpu",
+    "fold": 1,
+    "seed": 100,
+    "models": [
+      "RandomForest"
+    ],
+    "profile": "rf",
+    "dependency": [],
+    "status": "pending",
+    "predicted_runtime_sec": 4825,
+    "source_evidence": {
+      "prior_sota_fit_predict_sec": {
+        "RandomForest": 2326.9658665469997
+      },
+      "rule": "1.30 \u00d7 archived model time plus 1800s C3 prep"
+    },
+    "pushed_at": null,
+    "check_at": null,
+    "last_api_check": null,
+    "retries": 0
+  },
+  {
+    "folder": "rf-f1-s999",
+    "slug": "liem2006/ds317-c3-paper-rf-f1-s999",
+    "account": "liem2006",
+    "device": "cpu",
+    "fold": 1,
+    "seed": 999,
+    "models": [
+      "RandomForest"
+    ],
+    "profile": "rf",
+    "dependency": [],
+    "status": "pending",
+    "predicted_runtime_sec": 3634,
+    "source_evidence": {
+      "prior_sota_fit_predict_sec": {
+        "RandomForest": 1410.498732167
+      },
+      "rule": "1.30 \u00d7 archived model time plus 1800s C3 prep"
+    },
+    "pushed_at": null,
+    "check_at": null,
+    "last_api_check": null,
+    "retries": 0
+  },
+  {
+    "folder": "vatp-f1-s42",
+    "slug": "tuankietquach/ds317-c3-paper-vatp-f1-s42",
+    "account": "tuankietquach",
+    "device": "gpu",
+    "fold": 1,
+    "seed": 42,
+    "models": [
+      "VATP_CNN_Attn_LSTM"
+    ],
+    "profile": "vatp",
+    "dependency": [],
+    "status": "pending",
+    "predicted_runtime_sec": 2050,
+    "source_evidence": {
+      "prior_sota_fit_predict_sec": {
+        "VATP_CNN_Attn_LSTM": 192.6621692000001
+      },
+      "rule": "1.30 \u00d7 archived model time plus 1800s C3 prep"
+    },
+    "pushed_at": null,
+    "check_at": null,
+    "last_api_check": null,
+    "retries": 0
+  },
+  {
+    "folder": "vatp-f1-s100",
+    "slug": "kien1344/ds317-c3-paper-vatp-f1-s100",
+    "account": "kien1344",
+    "device": "cpu",
+    "fold": 1,
+    "seed": 100,
+    "models": [
+      "VATP_CNN_Attn_LSTM"
+    ],
+    "profile": "vatp",
+    "dependency": [],
+    "status": "pending",
+    "predicted_runtime_sec": 3568,
+    "source_evidence": {
+      "prior_sota_fit_predict_sec": {
+        "VATP_CNN_Attn_LSTM": 1360.0872375870001
+      },
+      "rule": "1.30 \u00d7 archived model time plus 1800s C3 prep"
+    },
+    "pushed_at": null,
+    "check_at": null,
+    "last_api_check": null,
+    "retries": 0
+  },
+  {
+    "folder": "vatp-f1-s999",
+    "slug": "locdovan/ds317-c3-paper-vatp-f1-s999",
+    "account": "locdovan",
+    "device": "cpu",
+    "fold": 1,
+    "seed": 999,
+    "models": [
+      "VATP_CNN_Attn_LSTM"
+    ],
+    "profile": "vatp",
+    "dependency": [],
+    "status": "pending",
+    "predicted_runtime_sec": 3684,
+    "source_evidence": {
+      "prior_sota_fit_predict_sec": {
+        "VATP_CNN_Attn_LSTM": 1449.1694786199998
+      },
+      "rule": "1.30 \u00d7 archived model time plus 1800s C3 prep"
+    },
+    "pushed_at": null,
+    "check_at": null,
+    "last_api_check": null,
+    "retries": 0
+  },
+  {
+    "folder": "gru-f1-s42",
+    "slug": "kienvo134/ds317-c3-paper-gru-f1-s42",
+    "account": "kienvo134",
+    "device": "gpu",
+    "fold": 1,
+    "seed": 42,
+    "models": [
+      "GRU"
+    ],
+    "profile": "gru",
+    "dependency": [],
+    "status": "pending",
+    "predicted_runtime_sec": 2014,
+    "source_evidence": {
+      "prior_sota_fit_predict_sec": {
+        "GRU": 164.96938375599984
+      },
+      "rule": "1.30 \u00d7 archived model time plus 1800s C3 prep"
+    },
+    "pushed_at": null,
+    "check_at": null,
+    "last_api_check": null,
+    "retries": 0
+  },
+  {
+    "folder": "gru-f1-s100",
+    "slug": "tuankietquach/ds317-c3-paper-gru-f1-s100",
+    "account": "tuankietquach",
+    "device": "cpu",
+    "fold": 1,
+    "seed": 100,
+    "models": [
+      "GRU"
+    ],
+    "profile": "gru",
+    "dependency": [],
+    "status": "pending",
+    "predicted_runtime_sec": 3189,
+    "source_evidence": {
+      "prior_sota_fit_predict_sec": {
+        "GRU": 1068.589338672
+      },
+      "rule": "1.30 \u00d7 archived model time plus 1800s C3 prep"
+    },
+    "pushed_at": null,
+    "check_at": null,
+    "last_api_check": null,
+    "retries": 0
+  },
+  {
+    "folder": "gru-f1-s999",
+    "slug": "kienvo134/ds317-c3-paper-gru-f1-s999",
+    "account": "kienvo134",
+    "device": "cpu",
+    "fold": 1,
+    "seed": 999,
+    "models": [
+      "GRU"
+    ],
+    "profile": "gru",
+    "dependency": [],
+    "status": "pending",
+    "predicted_runtime_sec": 2849,
+    "source_evidence": {
+      "prior_sota_fit_predict_sec": {
+        "GRU": 806.9964573699999
+      },
+      "rule": "1.30 \u00d7 archived model time plus 1800s C3 prep"
+    },
+    "pushed_at": null,
+    "check_at": null,
+    "last_api_check": null,
+    "retries": 0
+  },
+  {
+    "folder": "tcn-f1-s42",
+    "slug": "tuankietquach/ds317-c3-paper-tcn-f1-s42",
+    "account": "tuankietquach",
+    "device": "gpu",
+    "fold": 1,
+    "seed": 42,
+    "models": [
+      "TCN"
+    ],
+    "profile": "tcn",
+    "dependency": [],
+    "status": "pending",
+    "predicted_runtime_sec": 3125,
+    "source_evidence": {
+      "prior_sota_fit_predict_sec": {
+        "TCN": 1019.4640733319998
+      },
+      "rule": "1.30 \u00d7 archived model time plus 1800s C3 prep"
+    },
+    "pushed_at": null,
+    "check_at": null,
+    "last_api_check": null,
+    "retries": 0
+  },
+  {
+    "folder": "tcn-f1-s100",
+    "slug": "locdovan211/ds317-c3-paper-tcn-f1-s100",
+    "account": "locdovan211",
+    "device": "cpu",
+    "fold": 1,
+    "seed": 100,
+    "models": [
+      "TCN"
+    ],
+    "profile": "tcn",
+    "dependency": [],
+    "status": "pending",
+    "predicted_runtime_sec": 3110,
+    "source_evidence": {
+      "prior_sota_fit_predict_sec": {
+        "TCN": 1007.7252569339998
+      },
+      "rule": "1.30 \u00d7 archived model time plus 1800s C3 prep"
+    },
+    "pushed_at": null,
+    "check_at": null,
+    "last_api_check": null,
+    "retries": 0
+  },
+  {
+    "folder": "tcn-f1-s999",
+    "slug": "tuankietquach/ds317-c3-paper-tcn-f1-s999",
+    "account": "tuankietquach",
+    "device": "cpu",
+    "fold": 1,
+    "seed": 999,
+    "models": [
+      "TCN"
+    ],
+    "profile": "tcn",
+    "dependency": [],
+    "status": "pending",
+    "predicted_runtime_sec": 3083,
+    "source_evidence": {
+      "prior_sota_fit_predict_sec": {
+        "TCN": 986.8532299399999
+      },
+      "rule": "1.30 \u00d7 archived model time plus 1800s C3 prep"
+    },
+    "pushed_at": null,
+    "check_at": null,
+    "last_api_check": null,
+    "retries": 0
+  },
+  {
+    "folder": "bilstm-f1-s42",
+    "slug": "locdovan211/ds317-c3-paper-bilstm-f1-s42",
+    "account": "locdovan211",
+    "device": "gpu",
+    "fold": 1,
+    "seed": 42,
+    "models": [
+      "BiLSTM_Attention"
+    ],
+    "profile": "bilstm",
+    "dependency": [],
+    "status": "pending",
+    "predicted_runtime_sec": 2579,
+    "source_evidence": {
+      "prior_sota_fit_predict_sec": {
+        "BiLSTM_Attention": 598.8584204219997
+      },
+      "rule": "1.30 \u00d7 archived model time plus 1800s C3 prep"
+    },
+    "pushed_at": null,
+    "check_at": null,
+    "last_api_check": null,
+    "retries": 0
+  },
+  {
+    "folder": "bilstm-f1-s100",
+    "slug": "liem2006/ds317-c3-paper-bilstm-f1-s100",
+    "account": "liem2006",
+    "device": "cpu",
+    "fold": 1,
+    "seed": 100,
+    "models": [
+      "BiLSTM_Attention"
+    ],
+    "profile": "bilstm",
+    "dependency": [],
+    "status": "pending",
+    "predicted_runtime_sec": 2601,
+    "source_evidence": {
+      "prior_sota_fit_predict_sec": {
+        "BiLSTM_Attention": 616.2095715260002
+      },
+      "rule": "1.30 \u00d7 archived model time plus 1800s C3 prep"
+    },
+    "pushed_at": null,
+    "check_at": null,
+    "last_api_check": null,
+    "retries": 0
+  },
+  {
+    "folder": "bilstm-f1-s999",
+    "slug": "locdovan/ds317-c3-paper-bilstm-f1-s999",
+    "account": "locdovan",
+    "device": "cpu",
+    "fold": 1,
+    "seed": 999,
+    "models": [
+      "BiLSTM_Attention"
+    ],
+    "profile": "bilstm",
+    "dependency": [],
+    "status": "pending",
+    "predicted_runtime_sec": 3036,
+    "source_evidence": {
+      "prior_sota_fit_predict_sec": {
+        "BiLSTM_Attention": 950.8835778520001
+      },
+      "rule": "1.30 \u00d7 archived model time plus 1800s C3 prep"
+    },
+    "pushed_at": null,
+    "check_at": null,
+    "last_api_check": null,
+    "retries": 0
+  }
+]

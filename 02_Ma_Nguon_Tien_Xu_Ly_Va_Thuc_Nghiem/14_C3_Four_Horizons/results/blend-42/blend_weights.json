@@ -1,0 +1,50 @@
+[
+  {
+    "seed": 42,
+    "fold": "Fold_1",
+    "global_weight": 1.0,
+    "weights": [
+      0.35000000000000003,
+      0.0,
+      0.55,
+      0.9,
+      1.0
+    ],
+    "best_iteration": {
+      "mae_log": 189,
+      "macro_hours": 37
+    }
+  },
+  {
+    "seed": 42,
+    "fold": "Fold_2",
+    "global_weight": 0.9500000000000001,
+    "weights": [
+      0.25,
+      0.0,
+      0.4,
+      1.0,
+      1.0
+    ],
+    "best_iteration": {
+      "mae_log": 272,
+      "macro_hours": 34
+    }
+  },
+  {
+    "seed": 42,
+    "fold": "Fold_3",
+    "global_weight": 0.9,
+    "weights": [
+      0.1,
+      0.0,
+      0.30000000000000004,
+      1.0,
+      1.0
+    ],
+    "best_iteration": {
+      "mae_log": 428,
+      "macro_hours": 34
+    }
+  }
+]

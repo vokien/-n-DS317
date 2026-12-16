@@ -1,0 +1,434 @@
+[
+  {
+    "folder": "tabular-f1-s42",
+    "slug": "tuankietquach/ds317-sota-exp-tabular-f1-s42",
+    "account": "tuankietquach",
+    "dependency": [],
+    "fold": 1,
+    "seed": 42,
+    "profile": "tabular",
+    "models": [
+      "LightGBM",
+      "XGBoost",
+      "CatBoost",
+      "RandomForest",
+      "Stacked_Ensemble_GBDT"
+    ],
+    "device": "cpu",
+    "status": "pending"
+  },
+  {
+    "folder": "tabular-f1-s100",
+    "slug": "tuankietquach/ds317-sota-exp-tabular-f1-s100",
+    "account": "tuankietquach",
+    "dependency": [],
+    "fold": 1,
+    "seed": 100,
+    "profile": "tabular",
+    "models": [
+      "LightGBM",
+      "XGBoost",
+      "CatBoost",
+      "RandomForest",
+      "Stacked_Ensemble_GBDT"
+    ],
+    "device": "cpu",
+    "status": "pending"
+  },
+  {
+    "folder": "tabular-f1-s999",
+    "slug": "tuankietquach/ds317-sota-exp-tabular-f1-s999",
+    "account": "tuankietquach",
+    "dependency": [],
+    "fold": 1,
+    "seed": 999,
+    "profile": "tabular",
+    "models": [
+      "LightGBM",
+      "XGBoost",
+      "CatBoost",
+      "RandomForest",
+      "Stacked_Ensemble_GBDT"
+    ],
+    "device": "cpu",
+    "status": "pending"
+  },
+  {
+    "folder": "dl-a-f1-s42",
+    "slug": "tuankietquach/ds317-sota-exp-dl-a-f1-s42",
+    "account": "tuankietquach",
+    "dependency": [],
+    "fold": 1,
+    "seed": 42,
+    "profile": "dl-a",
+    "models": [
+      "VATP_CNN_Attn_LSTM",
+      "GRU"
+    ],
+    "device": "gpu",
+    "status": "pending"
+  },
+  {
+    "folder": "dl-a-f1-s100",
+    "slug": "tuankietquach/ds317-sota-exp-dl-a-f1-s100",
+    "account": "tuankietquach",
+    "dependency": [],
+    "fold": 1,
+    "seed": 100,
+    "profile": "dl-a",
+    "models": [
+      "VATP_CNN_Attn_LSTM",
+      "GRU"
+    ],
+    "device": "cpu",
+    "status": "pending"
+  },
+  {
+    "folder": "dl-a-f1-s999",
+    "slug": "tuankietquach/ds317-sota-exp-dl-a-f1-s999",
+    "account": "tuankietquach",
+    "dependency": [],
+    "fold": 1,
+    "seed": 999,
+    "profile": "dl-a",
+    "models": [
+      "VATP_CNN_Attn_LSTM",
+      "GRU"
+    ],
+    "device": "cpu",
+    "status": "pending"
+  },
+  {
+    "folder": "dl-b-f1-s42",
+    "slug": "locdovan211/ds317-sota-exp-dl-b-f1-s42",
+    "account": "locdovan211",
+    "dependency": [],
+    "fold": 1,
+    "seed": 42,
+    "profile": "dl-b",
+    "models": [
+      "TCN",
+      "BiLSTM_Attention"
+    ],
+    "device": "cpu",
+    "status": "pending"
+  },
+  {
+    "folder": "dl-b-f1-s100",
+    "slug": "kien1344/ds317-sota-exp-dl-b-f1-s100",
+    "account": "kien1344",
+    "dependency": [],
+    "fold": 1,
+    "seed": 100,
+    "profile": "dl-b",
+    "models": [
+      "TCN",
+      "BiLSTM_Attention"
+    ],
+    "device": "cpu",
+    "status": "pending"
+  },
+  {
+    "folder": "dl-b-f1-s999",
+    "slug": "locdovan211/ds317-sota-exp-dl-b-f1-s999",
+    "account": "locdovan211",
+    "dependency": [],
+    "fold": 1,
+    "seed": 999,
+    "profile": "dl-b",
+    "models": [
+      "TCN",
+      "BiLSTM_Attention"
+    ],
+    "device": "cpu",
+    "status": "pending"
+  },
+  {
+    "folder": "tabular-f2-s42",
+    "slug": "kien1344/ds317-sota-exp-tabular-f2-s42",
+    "account": "kien1344",
+    "dependency": [],
+    "fold": 2,
+    "seed": 42,
+    "profile": "tabular",
+    "models": [
+      "LightGBM",
+      "XGBoost",
+      "CatBoost",
+      "RandomForest",
+      "Stacked_Ensemble_GBDT"
+    ],
+    "device": "cpu",
+    "status": "pending"
+  },
+  {
+    "folder": "tabular-f2-s100",
+    "slug": "locdovan211/ds317-sota-exp-tabular-f2-s100",
+    "account": "locdovan211",
+    "dependency": [],
+    "fold": 2,
+    "seed": 100,
+    "profile": "tabular",
+    "models": [
+      "LightGBM",
+      "XGBoost",
+      "CatBoost",
+      "RandomForest",
+      "Stacked_Ensemble_GBDT"
+    ],
+    "device": "cpu",
+    "status": "pending"
+  },
+  {
+    "folder": "tabular-f2-s999",
+    "slug": "kienvo134/ds317-sota-exp-tabular-f2-s999",
+    "account": "kienvo134",
+    "dependency": [],
+    "fold": 2,
+    "seed": 999,
+    "profile": "tabular",
+    "models": [
+      "LightGBM",
+      "XGBoost",
+      "CatBoost",
+      "RandomForest",
+      "Stacked_Ensemble_GBDT"
+    ],
+    "device": "cpu",
+    "status": "pending"
+  },
+  {
+    "folder": "dl-a-f2-s42",
+    "slug": "locdovan211/ds317-sota-exp-dl-a-f2-s42",
+    "account": "locdovan211",
+    "dependency": [],
+    "fold": 2,
+    "seed": 42,
+    "profile": "dl-a",
+    "models": [
+      "VATP_CNN_Attn_LSTM",
+      "GRU"
+    ],
+    "device": "cpu",
+    "status": "pending"
+  },
+  {
+    "folder": "dl-a-f2-s100",
+    "slug": "locdovan/ds317-sota-exp-dl-a-f2-s100",
+    "account": "locdovan",
+    "dependency": [],
+    "fold": 2,
+    "seed": 100,
+    "profile": "dl-a",
+    "models": [
+      "VATP_CNN_Attn_LSTM",
+      "GRU"
+    ],
+    "device": "cpu",
+    "status": "pending"
+  },
+  {
+    "folder": "dl-a-f2-s999",
+    "slug": "locdovan211/ds317-sota-exp-dl-a-f2-s999",
+    "account": "locdovan211",
+    "dependency": [],
+    "fold": 2,
+    "seed": 999,
+    "profile": "dl-a",
+    "models": [
+      "VATP_CNN_Attn_LSTM",
+      "GRU"
+    ],
+    "device": "cpu",
+    "status": "pending"
+  },
+  {
+    "folder": "dl-b-f2-s42",
+    "slug": "kien1344/ds317-sota-exp-dl-b-f2-s42",
+    "account": "kien1344",
+    "dependency": [],
+    "fold": 2,
+    "seed": 42,
+    "profile": "dl-b",
+    "models": [
+      "TCN",
+      "BiLSTM_Attention"
+    ],
+    "device": "cpu",
+    "status": "pending"
+  },
+  {
+    "folder": "dl-b-f2-s100",
+    "slug": "locdovan/ds317-sota-exp-dl-b-f2-s100",
+    "account": "locdovan",
+    "dependency": [],
+    "fold": 2,
+    "seed": 100,
+    "profile": "dl-b",
+    "models": [
+      "TCN",
+      "BiLSTM_Attention"
+    ],
+    "device": "cpu",
+    "status": "pending"
+  },
+  {
+    "folder": "dl-b-f2-s999",
+    "slug": "kienvo134/ds317-sota-exp-dl-b-f2-s999",
+    "account": "kienvo134",
+    "dependency": [],
+    "fold": 2,
+    "seed": 999,
+    "profile": "dl-b",
+    "models": [
+      "TCN",
+      "BiLSTM_Attention"
+    ],
+    "device": "cpu",
+    "status": "pending"
+  },
+  {
+    "folder": "tabular-f3-s42",
+    "slug": "kien1344/ds317-sota-exp-tabular-f3-s42",
+    "account": "kien1344",
+    "dependency": [],
+    "fold": 3,
+    "seed": 42,
+    "profile": "tabular",
+    "models": [
+      "LightGBM",
+      "XGBoost",
+      "CatBoost",
+      "RandomForest",
+      "Stacked_Ensemble_GBDT"
+    ],
+    "device": "cpu",
+    "status": "pending"
+  },
+  {
+    "folder": "tabular-f3-s100",
+    "slug": "locdovan/ds317-sota-exp-tabular-f3-s100",
+    "account": "locdovan",
+    "dependency": [],
+    "fold": 3,
+    "seed": 100,
+    "profile": "tabular",
+    "models": [
+      "LightGBM",
+      "XGBoost",
+      "CatBoost",
+      "RandomForest",
+      "Stacked_Ensemble_GBDT"
+    ],
+    "device": "cpu",
+    "status": "pending"
+  },
+  {
+    "folder": "tabular-f3-s999",
+    "slug": "kienvo134/ds317-sota-exp-tabular-f3-s999",
+    "account": "kienvo134",
+    "dependency": [],
+    "fold": 3,
+    "seed": 999,
+    "profile": "tabular",
+    "models": [
+      "LightGBM",
+      "XGBoost",
+      "CatBoost",
+      "RandomForest",
+      "Stacked_Ensemble_GBDT"
+    ],
+    "device": "cpu",
+    "status": "pending"
+  },
+  {
+    "folder": "dl-a-f3-s42",
+    "slug": "kienvo134/ds317-sota-exp-dl-a-f3-s42",
+    "account": "kienvo134",
+    "dependency": [],
+    "fold": 3,
+    "seed": 42,
+    "profile": "dl-a",
+    "models": [
+      "VATP_CNN_Attn_LSTM",
+      "GRU"
+    ],
+    "device": "gpu",
+    "status": "pending"
+  },
+  {
+    "folder": "dl-a-f3-s100",
+    "slug": "locdovan211/ds317-sota-exp-dl-a-f3-s100",
+    "account": "locdovan211",
+    "dependency": [],
+    "fold": 3,
+    "seed": 100,
+    "profile": "dl-a",
+    "models": [
+      "VATP_CNN_Attn_LSTM",
+      "GRU"
+    ],
+    "device": "gpu",
+    "status": "pending"
+  },
+  {
+    "folder": "dl-a-f3-s999",
+    "slug": "locdovan/ds317-sota-exp-dl-a-f3-s999",
+    "account": "locdovan",
+    "dependency": [],
+    "fold": 3,
+    "seed": 999,
+    "profile": "dl-a",
+    "models": [
+      "VATP_CNN_Attn_LSTM",
+      "GRU"
+    ],
+    "device": "cpu",
+    "status": "pending"
+  },
+  {
+    "folder": "dl-b-f3-s42",
+    "slug": "kien1344/ds317-sota-exp-dl-b-f3-s42",
+    "account": "kien1344",
+    "dependency": [],
+    "fold": 3,
+    "seed": 42,
+    "profile": "dl-b",
+    "models": [
+      "TCN",
+      "BiLSTM_Attention"
+    ],
+    "device": "gpu",
+    "status": "pending"
+  },
+  {
+    "folder": "dl-b-f3-s100",
+    "slug": "locdovan/ds317-sota-exp-dl-b-f3-s100",
+    "account": "locdovan",
+    "dependency": [],
+    "fold": 3,
+    "seed": 100,
+    "profile": "dl-b",
+    "models": [
+      "TCN",
+      "BiLSTM_Attention"
+    ],
+    "device": "gpu",
+    "status": "pending"
+  },
+  {
+    "folder": "dl-b-f3-s999",
+    "slug": "locdovan/ds317-sota-exp-dl-b-f3-s999",
+    "account": "locdovan",
+    "dependency": [],
+    "fold": 3,
+    "seed": 999,
+    "profile": "dl-b",
+    "models": [
+      "TCN",
+      "BiLSTM_Attention"
+    ],
+    "device": "cpu",
+    "status": "pending"
+  }
+]

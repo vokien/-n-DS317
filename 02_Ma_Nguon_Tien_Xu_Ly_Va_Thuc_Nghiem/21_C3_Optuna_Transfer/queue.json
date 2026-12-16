@@ -1,0 +1,80 @@
+[
+  {
+    "folder": "tune-0",
+    "slug": "kienvo134/ds317-c3-optuna30-tune-0",
+    "account": "kienvo134",
+    "kind": "tune",
+    "fold": 1,
+    "seed": 42,
+    "status": "pending",
+    "device": "cpu",
+    "dependency": [],
+    "predicted_runtime_sec": 15200,
+    "source_evidence": "C3 checkpoints fold runtime scaled by number of XGBoost fits"
+  },
+  {
+    "folder": "tune-1",
+    "slug": "kien1344/ds317-c3-optuna30-tune-1",
+    "account": "kien1344",
+    "kind": "tune",
+    "fold": 1,
+    "seed": 42,
+    "status": "pending",
+    "device": "cpu",
+    "dependency": [],
+    "predicted_runtime_sec": 15200,
+    "source_evidence": "C3 checkpoints fold runtime scaled by number of XGBoost fits"
+  },
+  {
+    "folder": "tune-2",
+    "slug": "tuankietquach/ds317-c3-optuna30-tune-2",
+    "account": "tuankietquach",
+    "kind": "tune",
+    "fold": 1,
+    "seed": 42,
+    "status": "pending",
+    "device": "cpu",
+    "dependency": [],
+    "predicted_runtime_sec": 15200,
+    "source_evidence": "C3 checkpoints fold runtime scaled by number of XGBoost fits"
+  },
+  {
+    "folder": "tune-3",
+    "slug": "locdovan211/ds317-c3-optuna30-tune-3",
+    "account": "locdovan211",
+    "kind": "tune",
+    "fold": 1,
+    "seed": 42,
+    "status": "pending",
+    "device": "cpu",
+    "dependency": [],
+    "predicted_runtime_sec": 15200,
+    "source_evidence": "C3 checkpoints fold runtime scaled by number of XGBoost fits"
+  },
+  {
+    "folder": "tune-4",
+    "slug": "locdovan/ds317-c3-optuna30-tune-4",
+    "account": "locdovan",
+    "kind": "tune",
+    "fold": 1,
+    "seed": 42,
+    "status": "pending",
+    "device": "cpu",
+    "dependency": [],
+    "predicted_runtime_sec": 15200,
+    "source_evidence": "C3 checkpoints fold runtime scaled by number of XGBoost fits"
+  },
+  {
+    "folder": "tune-5",
+    "slug": "liem2006/ds317-c3-optuna30-tune-5",
+    "account": "liem2006",
+    "kind": "tune",
+    "fold": 1,
+    "seed": 42,
+    "status": "pending",
+    "device": "cpu",
+    "dependency": [],
+    "predicted_runtime_sec": 15200,
+    "source_evidence": "C3 checkpoints fold runtime scaled by number of XGBoost fits"
+  }
+]
