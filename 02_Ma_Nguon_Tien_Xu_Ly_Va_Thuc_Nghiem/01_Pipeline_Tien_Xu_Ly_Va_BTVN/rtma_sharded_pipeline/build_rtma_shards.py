@@ -214,25 +214,24 @@ def process_quarter_shard_streaming(
     return meta
 '''
 
-AGGREGATOR_CELL_0 = """# DS317_05 Aggregator - Tổng hợp 15 Shards RTMA 2025 thành Sidecar 4 Quý (`q1..q4.parquet`)
+AGGREGATOR_CELL_0 = """# DS317_05 Aggregator - Tự kéo Output 15 Shards RTMA 2025 & Tổng hợp Sidecar 4 Quý (`q1..q4.parquet`)
 
-- **Nguồn đầu vào:**
-  1. Dataset nền tảng: `kienvo134/noaa-ais-2025-full-year-tin-x-l-nn-tng` (`03_ban_tien_xu_ly_27_thuoc_tinh/q{1..4}.parquet`).
-  2. Output của **15 shard kernels** (`q1`: 3 parts, `q2..q4`: mỗi quý 4 parts):
-     - **3 shards trên `kienvo134`:** `q1-p00`, `q1-p01`, `q1-p02`.
-     - **12 shards trên tài khoản thành viên:** `kinhunhch` (`q2-p00`, `q3-p01`), `trnhnglnh` (`q2-p01`, `q2-p03`), `locdovan211` (`q2-p02`, `q3-p03`, `q4-p03`), `liem2006` (`q3-p00`), `kienhuynh22` (`q3-p02`), `locdovan` (`q4-p00`), `tuankietquach` (`q4-p01`), `lcnguynhubo` (`q4-p02`).
-- **Lưu ý gắn Input khi chạy thủ công trên `kienvo134/t-i-d-li-u-th-i-ti-t`:**
-  - Vì 12 shards thành viên mặc định đang ở chế độ Private (`is_private: true`), trước khi gắn `Add Input -> Notebook` trên Kaggle cần chọn **một trong hai cách**:
-    - **Cách A (Khuyên dùng):** Mỗi tài khoản thành viên mở kernel tương ứng -> **Share -> Can View cho `kienvo134`** (hoặc chuyển Public), sau đó gắn đủ 15 Notebook Outputs vào `t-i-d-li-u-th-i-ti-t`.
-    - **Cách B:** Tải toàn bộ file `*_part*_of_*.parquet` và `*_part*_of_*_meta.json` từ 15 shards (hoặc 12 shards thành viên) gom vào 1 Kaggle Dataset rồi gắn vào notebook (code dùng `INPUT_ROOT.rglob(...)` nên tự nhận diện cả 2 cách mà không cần sửa code).
-- **Đầu ra:** `weather_rtma_2025_sidecar/{q1,q2,q3,q4}.parquet` (16 cột chuẩn, `row_id` liên tục `0..N-1`) + `rtma_sidecar_manifest.json` đã đối chiếu 1-1 với `03_ban_tien_xu_ly_27_thuoc_tinh/q{1..4}.parquet`.
+- **Cơ chế tự động kéo output (không cần gắn tay 15 Notebook Inputs):**
+  - Với mỗi quý (`q1`: 3 parts, `q2..q4`: mỗi quý 4 parts), notebook kiểm tra `/kaggle/input` trước; phần nào chưa gắn sẵn sẽ **tự gọi Kaggle API (`kaggle kernels output <slug>`)** tải về thư mục tạm, ghép thành `weather_rtma_2025_sidecar/q{1..4}.parquet`, đối chiếu 1-1 với `03_ban_tien_xu_ly_27_thuoc_tinh/q{1..4}.parquet`, rồi **xóa ngay thư mục tạm của quý đó** để không tràn 20 GB `/kaggle/working`.
+- **Điều kiện chạy trên Kaggle (`kienvo134/t-i-d-li-u-th-i-ti-t`):**
+  1. Bật **Internet ON** trong Notebook Settings và gắn Dataset `kienvo134/noaa-ais-2025-full-year-tin-x-l-nn-tng`.
+  2. Khai báo **Add-ons -> Secrets** trên Kaggle (khuyên dùng `KAGGLE_API_TOKEN`, hoặc cặp `KAGGLE_USERNAME` + `KAGGLE_KEY`; có thể gắn dataset chứa `kaggle.json` vào `/kaggle/input`). Nếu có shard chưa share cho `kienvo134` (ví dụ `lcnguynhubo/ds317-rtma-2025-q4-p02-04`), hãy share `Can View` cho `kienvo134` hoặc thêm Secret `KAGGLE_KEY_<TEN_ACC_IN_HOA>`.
+- **Đầu ra:** `weather_rtma_2025_sidecar/{q1,q2,q3,q4}.parquet` (16 cột chuẩn, `row_id` liên tục `0..N-1`) + `rtma_sidecar_manifest.json`.
 """
 
-AGGREGATOR_CELL_1 = '''"""Merge 15 RTMA shard outputs into weather_rtma_2025_sidecar/q1..q4.parquet."""
+AGGREGATOR_CELL_1 = '''"""Auto-pull 15 RTMA shard outputs via Kaggle API and merge into q1..q4.parquet."""
 
-import glob
 import json
 import os
+import shutil
+import subprocess
+import tempfile
+import time
 from pathlib import Path
 
 import numpy as np
@@ -251,10 +250,32 @@ WORK_DIR = Path(
 INPUT_ROOT = Path(
     os.environ.get("RTMA_AGG_INPUT_ROOT", "/kaggle/input")
 )
+DOWNLOAD_DIR = WORK_DIR / "_tmp_shard_downloads"
 OUT_DIR = WORK_DIR / "weather_rtma_2025_sidecar"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
+AUTO_PULL_MISSING = os.environ.get("RTMA_AGG_AUTO_PULL", "1") != "0"
+CLEANUP_DOWNLOADS = os.environ.get("RTMA_AGG_KEEP_DOWNLOADS", "0") != "1"
+
 QUARTER_PLAN = {"q1": 3, "q2": 4, "q3": 4, "q4": 4}
+
+SHARD_SLUGS: dict[tuple[str, int], str] = {
+    ("q1", 0): "kienvo134/ds317-rtma-2025-q1-p00-03",
+    ("q1", 1): "kienvo134/ds317-rtma-2025-q1-p01-03",
+    ("q1", 2): "kienvo134/ds317-rtma-2025-q1-p02-03",
+    ("q2", 0): "kinhunhch/ds317-rtma-2025-q2-p00-04",
+    ("q2", 1): "trnhnglnh/ds317-rtma-2025-q2-p01-04",
+    ("q2", 2): "locdovan211/ds317-rtma-2025-q2-p02-04",
+    ("q2", 3): "trnhnglnh/ds317-rtma-2025-q2-p03-04",
+    ("q3", 0): "liem2006/ds317-rtma-2025-q3-p00-04",
+    ("q3", 1): "kinhunhch/ds317-rtma-2025-q3-p01-04",
+    ("q3", 2): "kienhuynh22/ds317-rtma-2025-q3-p02-04",
+    ("q3", 3): "locdovan211/ds317-rtma-2025-q3-p03-04",
+    ("q4", 0): "locdovan/ds317-rtma-2025-q4-p00-04",
+    ("q4", 1): "tuankietquach/ds317-rtma-2025-q4-p01-04",
+    ("q4", 2): "lcnguynhubo/ds317-rtma-2025-q4-p02-04",
+    ("q4", 3): "locdovan211/ds317-rtma-2025-q4-p03-04",
+}
 
 SCHEMA_WEATHER_SIDECAR = pa.schema([
     ("row_id", pa.int64()),
@@ -276,6 +297,201 @@ SCHEMA_WEATHER_SIDECAR = pa.schema([
 ])
 
 
+def _read_kaggle_secret(client: object, name: str) -> str | None:
+    """Safely read one Kaggle UserSecret without failing if absent."""
+    if client is None:
+        return None
+    try:
+        val = client.get_secret(name)
+        return str(val).strip() if val else None
+    except Exception:
+        return None
+
+
+def setup_kaggle_auth() -> dict:
+    """Resolve default and optional per-owner Kaggle auth cleanly."""
+    secrets_client = None
+    if IS_KAGGLE:
+        try:
+            from kaggle_secrets import UserSecretsClient
+            secrets_client = UserSecretsClient()
+        except Exception:
+            secrets_client = None
+
+    token = _read_kaggle_secret(secrets_client, "KAGGLE_API_TOKEN") or os.environ.get(
+        "KAGGLE_API_TOKEN", ""
+    ).strip()
+    user = _read_kaggle_secret(secrets_client, "KAGGLE_USERNAME") or os.environ.get(
+        "KAGGLE_USERNAME", ""
+    ).strip()
+    key = _read_kaggle_secret(secrets_client, "KAGGLE_KEY") or os.environ.get(
+        "KAGGLE_KEY", ""
+    ).strip()
+
+    kaggle_json_path: Path | None = None
+    default_kj = Path.home() / ".kaggle" / "kaggle.json"
+    if default_kj.is_file():
+        kaggle_json_path = default_kj
+    elif INPUT_ROOT.exists():
+        found_kj = sorted(INPUT_ROOT.rglob("kaggle.json"))
+        if found_kj:
+            kaggle_json_path = found_kj[0]
+
+    if kaggle_json_path and not (user and key) and not token:
+        cfg = json.loads(kaggle_json_path.read_text(encoding="utf-8"))
+        user = str(cfg.get("username", "")).strip()
+        key = str(cfg.get("key", "")).strip()
+
+    per_owner: dict[str, dict[str, str]] = {}
+    raw_acc_json = _read_kaggle_secret(secrets_client, "KAGGLE_ACCOUNTS_JSON") or os.environ.get(
+        "KAGGLE_ACCOUNTS_JSON", ""
+    ).strip()
+    if raw_acc_json:
+        parsed = json.loads(raw_acc_json)
+        if isinstance(parsed, dict):
+            for owner_k, info in parsed.items():
+                if isinstance(info, dict):
+                    per_owner[owner_k] = {str(k): str(v) for k, v in info.items()}
+
+    owners = sorted({slug.split("/", 1)[0] for slug in SHARD_SLUGS.values()})
+    for owner in owners:
+        sec_key = f"KAGGLE_KEY_{owner.upper()}"
+        sec_tok = f"KAGGLE_TOKEN_{owner.upper()}"
+        o_key = _read_kaggle_secret(secrets_client, sec_key) or os.environ.get(sec_key, "").strip()
+        o_tok = _read_kaggle_secret(secrets_client, sec_tok) or os.environ.get(sec_tok, "").strip()
+        if o_key or o_tok:
+            per_owner[owner] = {"username": owner, "key": o_key, "api_token": o_tok}
+
+    return {
+        "username": user,
+        "key": key,
+        "api_token": token,
+        "per_owner": per_owner,
+    }
+
+
+def _run_kaggle_cmd(args: list[str], auth: dict, owner: str | None = None, timeout: int = 1800) -> subprocess.CompletedProcess:
+    """Execute kaggle CLI with isolated temp config directory."""
+    ov = (auth.get("per_owner") or {}).get(owner or "", {})
+    api_token = ov.get("api_token") or ("" if ov.get("key") else auth.get("api_token", ""))
+    username = ov.get("username") or auth.get("username", "")
+    key = ov.get("key") or auth.get("key", "")
+
+    if not api_token and not (username and key):
+        raise RuntimeError(
+            "Chưa có thông tin xác thực Kaggle! Trên Kaggle Notebook, hãy vào "
+            "Add-ons -> Secrets và thêm 'KAGGLE_API_TOKEN' (hoặc 'KAGGLE_USERNAME' + 'KAGGLE_KEY'), "
+            "hoặc gắn một Private Dataset chứa tệp kaggle.json."
+        )
+
+    cfg_dir = Path(tempfile.mkdtemp(prefix="kcfg_"))
+    try:
+        env = os.environ.copy()
+        env["KAGGLE_CONFIG_DIR"] = str(cfg_dir)
+        if api_token:
+            env["KAGGLE_API_TOKEN"] = api_token
+            env.pop("KAGGLE_KEY", None)
+        else:
+            env.pop("KAGGLE_API_TOKEN", None)
+            env["KAGGLE_USERNAME"] = username
+            env["KAGGLE_KEY"] = key
+            kj = cfg_dir / "kaggle.json"
+            kj.write_text(
+                json.dumps({"username": username, "key": key}),
+                encoding="utf-8",
+            )
+            os.chmod(kj, 0o600)
+        return subprocess.run(
+            ["kaggle", *args],
+            env=env,
+            text=True,
+            capture_output=True,
+            timeout=timeout,
+            check=False,
+        )
+    finally:
+        shutil.rmtree(cfg_dir, ignore_errors=True)
+
+
+def _locate_local_artifact(split_name: str, idx: int, num_shards: int, extra_dir: Path | None = None) -> tuple[Path, dict] | None:
+    """Find shard parquet + meta under INPUT_ROOT or optional download folder."""
+    pat_pq = f"{split_name}_part{idx:02d}_of_{num_shards:02d}.parquet"
+    pat_js = f"{split_name}_part{idx:02d}_of_{num_shards:02d}_meta.json"
+    roots = [r for r in (extra_dir, INPUT_ROOT) if r is not None and r.exists()]
+    for root in roots:
+        pq_hits = sorted(root.rglob(pat_pq))
+        js_hits = sorted(root.rglob(pat_js))
+        if pq_hits and js_hits:
+            meta = json.loads(js_hits[0].read_text(encoding="utf-8"))
+            return pq_hits[0], meta
+    return None
+
+
+def preflight_check_missing_shards(auth: dict) -> list[tuple[str, int, str]]:
+    """Verify fast access (0 bytes) to all shards not yet in INPUT_ROOT."""
+    missing_items: list[tuple[str, int, str]] = []
+    for split_name, n_shards in QUARTER_PLAN.items():
+        for idx in range(n_shards):
+            if _locate_local_artifact(split_name, idx, n_shards, extra_dir=DOWNLOAD_DIR) is None:
+                missing_items.append((split_name, idx, SHARD_SLUGS[(split_name, idx)]))
+
+    if not missing_items:
+        print("[PREFLIGHT] Đủ 15/15 shards tại chỗ, không cần tải từ Kaggle API.", flush=True)
+        return []
+
+    if not AUTO_PULL_MISSING:
+        raise FileNotFoundError(
+            f"Thiếu {len(missing_items)} shard và AUTO_PULL_MISSING đang tắt."
+        )
+
+    print(f"[PREFLIGHT] Cần tự kéo {len(missing_items)}/15 shards qua Kaggle API; đang kiểm tra quyền...", flush=True)
+    denied: list[str] = []
+    for _, _, slug in missing_items:
+        owner = slug.split("/", 1)[0]
+        proc = _run_kaggle_cmd(["kernels", "status", slug], auth=auth, owner=owner, timeout=60)
+        msg = (proc.stdout + " " + proc.stderr).strip()
+        if proc.returncode != 0 or "COMPLETE" not in msg.upper():
+            denied.append(f"{slug} -> {msg[-160:]}")
+    if denied:
+        joined = "\\n  - ".join(denied)
+        raise PermissionError(
+            "Không thể truy cập một số shard từ Kaggle API (cần Share Can View cho kienvo134 "
+            "hoặc bổ sung KAGGLE_KEY_<OWNER> trong Secrets):\\n  - " + joined
+        )
+    print(f"[PREFLIGHT OK] Xác nhận đủ quyền tải {len(missing_items)}/15 shards.", flush=True)
+    return missing_items
+
+
+def download_shard_output(split_name: str, idx: int, num_shards: int, auth: dict) -> tuple[Path, dict, Path]:
+    """Download one shard output with retry into DOWNLOAD_DIR."""
+    slug = SHARD_SLUGS[(split_name, idx)]
+    owner = slug.split("/", 1)[0]
+    part_dir = DOWNLOAD_DIR / f"{split_name}_p{idx:02d}"
+    part_dir.mkdir(parents=True, exist_ok=True)
+
+    last_err = ""
+    for attempt in range(1, 4):
+        print(f"[PULL] ({attempt}/3) {slug} -> {part_dir}", flush=True)
+        proc = _run_kaggle_cmd(
+            ["kernels", "output", slug, "-p", str(part_dir), "--force"],
+            auth=auth,
+            owner=owner,
+            timeout=1800,
+        )
+        found = _locate_local_artifact(split_name, idx, num_shards, extra_dir=part_dir)
+        if proc.returncode == 0 and found is not None:
+            pq_path, meta = found
+            print(
+                f"[PULL OK] {slug} | rows={meta['num_rows']:,} | bytes={pq_path.stat().st_size:,}",
+                flush=True,
+            )
+            return pq_path, meta, part_dir
+        last_err = (proc.stdout + "\\n" + proc.stderr).strip()[-300:]
+        time.sleep(5 * attempt)
+
+    raise RuntimeError(f"Tải thất bại shard {slug} sau 3 lần thử: {last_err}")
+
+
 def find_prep_quarter(split_name: str) -> Path:
     """Locate DS317_01 27-col quarter parquet for strict 1-1 verification."""
     fname = f"{split_name}.parquet"
@@ -287,115 +503,140 @@ def find_prep_quarter(split_name: str) -> Path:
     )
 
 
-def find_quarter_parts(split_name: str, num_shards: int) -> list[tuple[Path, dict]]:
-    """Locate and validate all part parquets and metas for a quarter."""
+def find_or_pull_quarter_parts(
+    split_name: str, num_shards: int, auth: dict | None
+) -> tuple[list[tuple[Path, dict]], list[Path]]:
+    """Locate all parts for one quarter, downloading missing parts if needed."""
     parts: list[tuple[Path, dict]] = []
+    downloaded_dirs: list[Path] = []
     for idx in range(num_shards):
-        pat_pq = f"{split_name}_part{idx:02d}_of_{num_shards:02d}.parquet"
-        pat_js = f"{split_name}_part{idx:02d}_of_{num_shards:02d}_meta.json"
-        pq_hits = sorted(INPUT_ROOT.rglob(pat_pq))
-        js_hits = sorted(INPUT_ROOT.rglob(pat_js))
-        if not pq_hits or not js_hits:
-            raise FileNotFoundError(
-                f"Missing shard artifact {pat_pq} / {pat_js} under {INPUT_ROOT}"
-            )
-        meta = json.loads(js_hits[0].read_text(encoding="utf-8"))
-        parts.append((pq_hits[0], meta))
-    return parts
+        found = _locate_local_artifact(split_name, idx, num_shards, extra_dir=DOWNLOAD_DIR)
+        if found is not None:
+            parts.append(found)
+            continue
+        if not AUTO_PULL_MISSING or auth is None:
+            pat = f"{split_name}_part{idx:02d}_of_{num_shards:02d}.parquet"
+            raise FileNotFoundError(f"Missing shard artifact {pat} under {INPUT_ROOT}")
+        pq_path, meta, dl_dir = download_shard_output(split_name, idx, num_shards, auth)
+        parts.append((pq_path, meta))
+        downloaded_dirs.append(dl_dir)
+    return parts, downloaded_dirs
 
 
 def merge_all_quarters() -> dict:
-    """Validate contiguous row_id alignment, merge shards, and verify spots."""
+    """Auto-pull missing shards quarter-by-quarter, merge, verify, and clean temp."""
+    auth: dict | None = None
+    missing_local = [
+        (sp, idx)
+        for sp, n_sh in QUARTER_PLAN.items()
+        for idx in range(n_sh)
+        if _locate_local_artifact(sp, idx, n_sh, extra_dir=DOWNLOAD_DIR) is None
+    ]
+    if missing_local and AUTO_PULL_MISSING:
+        auth = setup_kaggle_auth()
+        preflight_check_missing_shards(auth)
+
     manifest: dict = {
         "schema_cols": [f.name for f in SCHEMA_WEATHER_SIDECAR],
         "splits": {},
     }
-    for split_name, n_shards in QUARTER_PLAN.items():
-        prep_path = find_prep_quarter(split_name)
-        pf_prep = pq.ParquetFile(prep_path)
-        n_expected = int(pf_prep.metadata.num_rows)
-        parts = find_quarter_parts(split_name, n_shards)
+    try:
+        for split_name, n_shards in QUARTER_PLAN.items():
+            prep_path = find_prep_quarter(split_name)
+            pf_prep = pq.ParquetFile(prep_path)
+            n_expected = int(pf_prep.metadata.num_rows)
+            parts, dl_dirs = find_or_pull_quarter_parts(split_name, n_shards, auth)
 
-        cursor = 0
-        for idx, (_, meta) in enumerate(parts):
-            if int(meta["expected_total_rows"]) != n_expected:
-                raise AssertionError(
-                    f"{split_name} part {idx} expected_total_rows={meta['expected_total_rows']} != {n_expected}"
-                )
-            if int(meta["row_id_start"]) != cursor:
-                raise AssertionError(
-                    f"{split_name} part {idx} gap/overlap: start={meta['row_id_start']} != cursor={cursor}"
-                )
-            cursor = int(meta["row_id_end"])
-        if cursor != n_expected:
-            raise AssertionError(
-                f"{split_name} final row_id_end={cursor} != n_expected={n_expected}"
-            )
-
-        out_path = OUT_DIR / f"{split_name}.parquet"
-        tmp_path = OUT_DIR / f"{split_name}.parquet.writing"
-        writer = pq.ParquetWriter(
-            str(tmp_path), SCHEMA_WEATHER_SIDECAR, compression="zstd"
-        )
-        written_rows = 0
-        missing_rows = 0
-        dom_counts = {str(d): 0 for d in range(5)}
-        try:
-            for part_pq, meta in parts:
-                pf_p = pq.ParquetFile(part_pq)
-                for batch in pf_p.iter_batches(batch_size=500_000, use_threads=True):
-                    tbl = pa.Table.from_batches(
-                        [batch], schema=SCHEMA_WEATHER_SIDECAR
+            cursor = 0
+            for idx, (_, meta) in enumerate(parts):
+                if int(meta["expected_total_rows"]) != n_expected:
+                    raise AssertionError(
+                        f"{split_name} part {idx} expected_total_rows={meta['expected_total_rows']} != {n_expected}"
                     )
-                    writer.write_table(tbl)
-                    written_rows += tbl.num_rows
-                missing_rows += int(meta["missing_rows"])
-                for k, v in meta["domain_counts"].items():
-                    dom_counts[str(k)] = dom_counts.get(str(k), 0) + int(v)
-        finally:
-            writer.close()
+                if int(meta["row_id_start"]) != cursor:
+                    raise AssertionError(
+                        f"{split_name} part {idx} gap/overlap: start={meta['row_id_start']} != cursor={cursor}"
+                    )
+                cursor = int(meta["row_id_end"])
+            if cursor != n_expected:
+                raise AssertionError(
+                    f"{split_name} final row_id_end={cursor} != n_expected={n_expected}"
+                )
 
-        os.replace(tmp_path, out_path)
-        pf_out = pq.ParquetFile(out_path)
-        assert pf_out.metadata.num_rows == n_expected
-
-        # Spot-check first 5,000 rows 1-1 identity vs DS317_01 Prep 27
-        b_prep = next(
-            pf_prep.iter_batches(
-                batch_size=5000, columns=["mmsi", "trip_id", "base_date_time"]
+            out_path = OUT_DIR / f"{split_name}.parquet"
+            tmp_path = OUT_DIR / f"{split_name}.parquet.writing"
+            writer = pq.ParquetWriter(
+                str(tmp_path), SCHEMA_WEATHER_SIDECAR, compression="zstd"
             )
-        ).to_pandas()
-        b_side = next(
-            pf_out.iter_batches(
-                batch_size=5000,
-                columns=["row_id", "mmsi", "trip_id", "base_date_time"],
-            )
-        ).to_pandas()
-        assert np.array_equal(
-            b_side["row_id"].to_numpy(), np.arange(len(b_prep), dtype=np.int64)
-        )
-        assert np.array_equal(
-            b_side["mmsi"].to_numpy(dtype=np.int64),
-            b_prep["mmsi"].to_numpy(dtype=np.int64),
-        )
-        assert list(b_side["trip_id"].astype(str)) == list(
-            b_prep["trip_id"].astype(str)
-        )
+            written_rows = 0
+            missing_rows = 0
+            dom_counts = {str(d): 0 for d in range(5)}
+            try:
+                for part_pq, meta in parts:
+                    pf_p = pq.ParquetFile(part_pq)
+                    try:
+                        for batch in pf_p.iter_batches(batch_size=500_000, use_threads=True):
+                            tbl = pa.Table.from_batches(
+                                [batch], schema=SCHEMA_WEATHER_SIDECAR
+                            )
+                            writer.write_table(tbl)
+                            written_rows += tbl.num_rows
+                    finally:
+                        del pf_p
+                    missing_rows += int(meta["missing_rows"])
+                    for k, v in meta["domain_counts"].items():
+                        dom_counts[str(k)] = dom_counts.get(str(k), 0) + int(v)
+            finally:
+                writer.close()
 
-        miss_pct = round(100.0 * missing_rows / max(1, written_rows), 4)
-        manifest["splits"][split_name] = {
-            "num_shards": n_shards,
-            "total_rows": int(written_rows),
-            "missing_rows": int(missing_rows),
-            "missing_pct": miss_pct,
-            "domain_counts": dom_counts,
-            "file_bytes": out_path.stat().st_size,
-        }
-        print(
-            f"[AGG OK {split_name}] rows={written_rows:,} | "
-            f"missing={miss_pct:.3f}% | bytes={out_path.stat().st_size:,}",
-            flush=True,
-        )
+            os.replace(tmp_path, out_path)
+            pf_out = pq.ParquetFile(out_path)
+            assert pf_out.metadata.num_rows == n_expected
+
+            # Spot-check first 5,000 rows 1-1 identity vs DS317_01 Prep 27
+            b_prep = next(
+                pf_prep.iter_batches(
+                    batch_size=5000, columns=["mmsi", "trip_id", "base_date_time"]
+                )
+            ).to_pandas()
+            b_side = next(
+                pf_out.iter_batches(
+                    batch_size=5000,
+                    columns=["row_id", "mmsi", "trip_id", "base_date_time"],
+                )
+            ).to_pandas()
+            assert np.array_equal(
+                b_side["row_id"].to_numpy(), np.arange(len(b_prep), dtype=np.int64)
+            )
+            assert np.array_equal(
+                b_side["mmsi"].to_numpy(dtype=np.int64),
+                b_prep["mmsi"].to_numpy(dtype=np.int64),
+            )
+            assert list(b_side["trip_id"].astype(str)) == list(
+                b_prep["trip_id"].astype(str)
+            )
+
+            if CLEANUP_DOWNLOADS:
+                for ddir in dl_dirs:
+                    shutil.rmtree(ddir, ignore_errors=True)
+
+            miss_pct = round(100.0 * missing_rows / max(1, written_rows), 4)
+            manifest["splits"][split_name] = {
+                "num_shards": n_shards,
+                "total_rows": int(written_rows),
+                "missing_rows": int(missing_rows),
+                "missing_pct": miss_pct,
+                "domain_counts": dom_counts,
+                "file_bytes": out_path.stat().st_size,
+            }
+            print(
+                f"[AGG OK {split_name}] rows={written_rows:,} | "
+                f"missing={miss_pct:.3f}% | bytes={out_path.stat().st_size:,}",
+                flush=True,
+            )
+    finally:
+        if CLEANUP_DOWNLOADS and DOWNLOAD_DIR.exists():
+            shutil.rmtree(DOWNLOAD_DIR, ignore_errors=True)
 
     man_path = OUT_DIR / "rtma_sidecar_manifest.json"
     man_path.write_text(
@@ -571,10 +812,10 @@ def build_all() -> None:
         "kernel_type": "notebook",
         "is_private": "true",
         "enable_gpu": "false",
-        "enable_internet": "false",
+        "enable_internet": "true",
         "dataset_sources": [DATASET_AIS],
         "competition_sources": [],
-        "kernel_sources": shard_slugs,
+        "kernel_sources": [],
         "model_sources": [],
     }
     (agg_dir / "kernel-metadata.json").write_text(
