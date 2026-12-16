@@ -35,3 +35,15 @@
   - Nghiệm thu 24 lượt giải thích SHAP (~3.48M dòng Eval Fold 3), `21,924` dòng kiểm định Wilcoxon (`35` cặp x `7` mô hình x `9` lượt x `6` tầng, Holm-Bonferroni), và mở rộng hệ chuẩn đánh giá lên **5 khoảng thời gian rời** (`[0,24]h`, `(24,48]h`, `(48,72]h`, `(72,168]h`, `>168h`) kèm bộ hiệu chuẩn `M7+ E4_Asym_Norm_0.030_0.070`.
   - Chốt lộ trình 2 đợt đồng bộ: Đợt 1 (13/12) chuẩn hóa số liệu 5 khoảng rời, bút danh hóa `demo_sample_3000` (`Trip_Hash_ID`), đồng bộ BTVN BT1-BT5 và bản khai báo AI; Đợt 2 (15/12) tinh gọn Web Demo `app.py` (2 tab, zoom cụm cảng, `C3_Full_Log1p - XGBoost`), hoàn tất Báo cáo 7 Chương, Slide 10 phần, Video Demo và hồ sơ `08_QuanLyNhom/`.
 - **Kết luận / Giao việc:** Chốt mốc bàn giao Đợt 1 trước `23:59 ngày 13/12/2026` và tổng hợp đóng gói Đợt 2 trước `23:59 ngày 15/12/2026`.
+
+---
+
+## Phiên họp 4: Rà soát Thực nghiệm Mở rộng Sau M7+ (Đợt 07 - Đợt 26) & Chốt Phân tầng Báo cáo
+- **Thời gian:** 20:00 - 21:00, ngày 16/12/2026 (bản nháp theo mốc cập nhật `Hướng dẫn cập nhật phân công theo các thực nghiệm mới từ M7+.md`)
+- **Hình thức:** Họp trực tuyến (Google Meet / Discord)
+- **Thành viên tham dự:** 7/7 thành viên (Võ Đình Kiên, Đỗ Văn Lộc, Quách Tuấn Kiệt, Huỳnh Chí Kiên, Nguyễn Hữu Bảo Lộc, Lê Sỹ Liêm, Trần Hồng Lĩnh)
+- **Nội dung chính:**
+  - Nghiệm thu hoàn tất chuỗi thực nghiệm mở rộng sau `M7+` tới `Đợt 26` (`Đợt 24`: `81/81` NB xác lập cấu hình dẫn đầu 1-checkpoint `xgb_tpe_macro_hours` và trộn đa checkpoint `cat_tpe_disagreement_grouped_mix` / `xgb_tpe_two_checkpoint`; `Đợt 25`: `87/87` NB, `594` dòng Eval; `Đợt 26`: `99/99` NB Kaggle + tổng hợp offline = `3,735` dòng Eval, `0` lỗi SHA-256).
+  - Thống nhất áp dụng chỉ đạo của giảng viên về ranh giới báo cáo: giữ nội dung chính trong khung `30-50` trang (tập trung `M7+`, `Đợt 24`, tóm lược đối chứng SOTA `Đợt 15-16` và tóm lược `Đợt 25-26`), chuyển toàn bộ bảng chi tiết `Đợt 07-23`, `Đợt 25-26` và thí nghiệm bị dừng `Đợt 20 (BATCH_SUSPENDED)` sang Phụ lục báo cáo.
+  - Thống nhất giữ nguyên hồ sơ BTVN `BT1-BT5` và `Lab 3` đã đồng bộ theo mốc `Engine v2.1 (3 Seeds)`, không đồng bộ ngược `Đợt 07-26` vào các bài tập cũ.
+- **Kết luận / Giao việc:** `TV01` và `TV02` chốt phương án mô hình triển khai cuối cho `demo_app/` (1-checkpoint `xgb_tpe_macro_hours` vs trộn đa checkpoint `cat_tpe_disagreement_grouped_mix` / `xgb_tpe_two_checkpoint`) để đồng bộ `03_SourceCode/demo_app/`, `05_Model/`, Chương 6 và quay video demo; `TV05`, `TV06`, `TV04`, `TV07`, `TV03` cập nhật tương ứng Báo cáo chính, Phụ lục, Slide Phần 6 và `README.md` theo đúng bảng phân công bổ sung.
