@@ -112,6 +112,7 @@ Do giới hạn dung lượng tệp và lưu trữ của GitHub (`100 MB`/tệp)
 - **Bộ dữ liệu AIS đầy đủ (`RAW_18` & `PREP_27`):** [kienvo134/noaa-ais-2025-full-year-tin-x-l-nn-tng](https://www.kaggle.com/datasets/kienvo134/noaa-ais-2025-full-year-tin-x-l-nn-tng)
 - **Bộ dữ liệu thời tiết RTMA 2025 (`weather_rtma_2025_sidecar`):** [kienvo134/dataset-noaa-rtma-2025](https://www.kaggle.com/datasets/kienvo134/dataset-noaa-rtma-2025)
 - **Phạm vi dữ liệu:** `RAW_18` (`208,622,888` dòng), `PREP_27` (`96,998,859` dòng), và `weather_rtma_2025_sidecar` (`train.parquet` `68,489,376` dòng, `test.parquet` `24,192,474` dòng). Đây là dữ liệu đầy đủ giữ định danh nguồn, khác với bộ mẫu offline đã bút danh hóa tại `04_Data/`.
+- **Giải thích chênh lệch `4,317,009` dòng ở `RTMA train.parquet`:** Con số `68,489,376` dòng là số lượng thực tế xuất ra từ notebook `DS317_05b_Tai_Du_Lieu_Thoi_Tiet_RTMA.ipynb` (`[DONE train] rows=68,489,376`, đọc từ phiên bản `train.parquet` trước khi bộ `q1..q3.parquet` cập nhật đủ `72,806,385` dòng; trong khi `test.parquet` khớp 100% với `q4.parquet` = `24,192,474` dòng). Do đó khi ghép thời tiết vào `PREP_27 Q1-Q3`, các pipeline huấn luyện bắt buộc dùng `left join` theo khóa `(mmsi, trip_id, base_date_time)` (không ghép theo vị trí dòng `row_id`), các dòng chưa khớp được gắn `weather_missing_flag = 1`.
 
 Có thể gắn trực tiếp 2 dataset trên vào Kaggle Kernel (`/kaggle/input/...`) hoặc tải về máy qua Kaggle CLI:
 
