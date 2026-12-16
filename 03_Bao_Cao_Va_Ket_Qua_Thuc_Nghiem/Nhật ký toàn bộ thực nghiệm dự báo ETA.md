@@ -872,3 +872,89 @@ Yêu cầu triển khai là cấu hình đơn mô hình trên `C3_Full_Log1p`. T
 | `TFT \| physical` | 8,056 | 18,046 | 31,675 | 64,903 | 26,197 |
 
 [Bảng MAE đầy đủ 7 mô hình × 9 biến thể Đợt 25](../02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/25_C3_Exp10_12_13_6Models/results/tong_hop_mae_exp25.md) · [CSV Eval 594 dòng](../02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/25_C3_Exp10_12_13_6Models/results/exp25_6models_eval.csv) · [Trạng thái điều phối 87/87](../02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/25_C3_Exp10_12_13_6Models/dispatch_state_exp25.json)
+
+---
+
+## 25. Hoàn tất toàn bộ thực nghiệm còn lại từ Đợt 09–19 cho 6 mô hình Baseline và `XGBoost quantile` · Đợt 26
+
+Đợt 26 hoàn tất toàn bộ các nhánh còn thiếu từ các đợt `09`, `11`, `14`, `17`, `18`, `19` (bổ sung cả `09/objective quantile` cho `XGBoost`, bỏ qua `Đợt 20` đã dừng vì rò rỉ dữ liệu trong mẫu và `CatBoost · approach` đã chạy ở Đợt 11) trên cùng bộ dữ liệu chuẩn 3 folds × 3 seeds (`42`, `100`, `999`):
+
+- **Chạy trên Kaggle:** `99/99` notebook hoàn tất (`0` lỗi), thu được `1.899` dòng `Eval` với `0` sai lệch `eval_sha256` trên cả `9/9` cặp `fold × seed`.
+- **Tổng hợp offline (`17/rf_blend_*` & `19_C3_Linear_Ensemble`):** tái sử dụng trực tiếp `pred_c3_*.npz`, `pred_g1_*.npz` của Đợt 26 cùng `33` mảnh `rf_refine.npz` từ Đợt 17 (kiểm tra khớp `cal_hash` và `eval_hash`), sinh thêm `1.836` dòng `Eval`, nâng tổng số liệu `Eval` mới của Đợt 26 lên `3.735` dòng.
+- **Kết luận chính (không làm thay đổi lựa chọn vô địch từ Đợt 24):**
+  - `quantile_log` (`L1/alpha=0,5` trên `log1p`) vượt `c3_mae_log` (`L2`) ở cả `7` mô hình trên cả `3` fold (ví dụ Fold 2: `CatBoost` giảm từ `20,329h` xuống `19,600h`, `LightGBM` từ `20,517h` xuống `19,676h`, `TFT` từ `20,485h` xuống `20,031h`), nhưng vẫn xếp sau các cấu hình tối ưu `TPE + macro_hours / trộn đa checkpoint` ở Đợt 24.
+  - `rf_blend_by_pred` và `eq_3+5` giúp hạ MAE của các mô hình học sâu ở Fold 2–3 (ví dụ `TFT · rf_blend_by_pred` đạt `19,641h` ở Fold 2; `TFT · eq_3+5` đạt `19,730h` ở Fold 2 và `20,451h` ở Fold 3).
+  - Các nhánh `cal_global_*`, `cal_by_pred_*`, `soft_gate 24h`, `weighted` và đặc biệt `ols_full` (`103,551–151,047h`) đều làm tăng sai số nhất quán trên cả `7` mô hình, củng cố kết luận chỉ dùng `XGBoost TPE (macro_hours)` cho phương án 1-checkpoint hoặc `CatBoost TPE (disagreement_grouped_mix)` / `XGBoost TPE (two_checkpoint)` cho phương án trộn đa checkpoint.
+
+Bảng chọn lọc dưới đây trình bày MAE trung bình đều 3 seeds (`42`, `100`, `999`) theo giờ cho các cấu hình đại diện trên từng fold (bảng đầy đủ xem trong tệp liên kết cuối mục).
+
+### Fold 1
+
+| Thực nghiệm | 0–24h | >24–48h | >48–72h | >72–168h | Gộp ≤168h |
+|---|---:|---:|---:|---:|---:|
+| `CatBoost · disagreement_grouped_mix` | 5,058 | 13,424 | 21,585 | 53,322 | 19,845 |
+| `CatBoost · eq_2+3+4` | 5,585 | 12,310 | 22,153 | 53,247 | 19,880 |
+| `XGBoost · disagreement_grouped_mix` | 5,196 | 13,269 | 21,493 | 53,535 | 19,903 |
+| `LightGBM · disagreement_grouped_mix` | 5,156 | 13,443 | 21,601 | 53,395 | 19,911 |
+| `LightGBM · gps_two_checkpoint` | 4,973 | 13,708 | 22,016 | 53,258 | 19,919 |
+| `XGBoost · rf_blend_by_pred` | 4,897 | 13,817 | 22,889 | 52,885 | 19,949 |
+| `CatBoost · ais_two_checkpoint` | 5,038 | 13,801 | 22,524 | 52,954 | 19,968 |
+| `CatBoost · rf_blend_by_pred` | 4,971 | 13,883 | 22,763 | 52,865 | 19,972 |
+| `LightGBM · ais_two_checkpoint` | 4,942 | 13,808 | 22,424 | 53,339 | 20,004 |
+| `LightGBM · quantile_log` | 4,262 | 14,438 | 25,596 | 55,489 | 20,767 |
+| `CatBoost · quantile_log` | 4,138 | 14,099 | 25,673 | 56,519 | 20,876 |
+| `TFT · rf_blend_by_pred` | 4,861 | 14,720 | 26,461 | 55,733 | 21,249 |
+| `TFT · g1_macro_hours` | 4,990 | 14,497 | 26,351 | 56,218 | 21,369 |
+| `XGBoost · quantile_log` | 4,512 | 14,423 | 26,201 | 57,796 | 21,461 |
+| `ST-GNN · quantile_log` | 4,943 | 15,822 | 27,949 | 58,141 | 22,271 |
+| `LightGBM · cal_global_1.0` | 9,441 | 17,028 | 26,958 | 54,966 | 23,588 |
+| `TFT · ols_full` | 83,570 | 107,500 | 118,004 | 128,500 | 103,551 |
+| `XGBoost · ols_full` | 102,953 | 115,890 | 121,981 | 127,012 | 113,947 |
+
+### Fold 2
+
+| Thực nghiệm | 0–24h | >24–48h | >48–72h | >72–168h | Gộp ≤168h |
+|---|---:|---:|---:|---:|---:|
+| `CatBoost · disagreement_grouped_mix` | 4,414 | 12,209 | 21,035 | 52,567 | 18,769 |
+| `LightGBM · disagreement_grouped_mix` | 4,278 | 11,963 | 20,898 | 53,541 | 18,853 |
+| `XGBoost · disagreement_grouped_mix` | 4,379 | 12,158 | 20,840 | 53,195 | 18,856 |
+| `CatBoost · rf_blend_by_pred` | 4,112 | 12,566 | 21,959 | 52,635 | 18,862 |
+| `CatBoost · ais_two_checkpoint` | 4,077 | 12,603 | 22,002 | 52,636 | 18,863 |
+| `CatBoost · gps_two_checkpoint` | 4,085 | 12,685 | 22,116 | 52,568 | 18,886 |
+| `XGBoost · rf_blend_by_pred` | 4,151 | 12,477 | 21,654 | 53,001 | 18,896 |
+| `LightGBM · ais_two_checkpoint` | 4,120 | 12,461 | 21,673 | 53,377 | 18,962 |
+| `CatBoost · weighted_two_checkpoint` | 4,905 | 12,701 | 21,461 | 51,879 | 19,001 |
+| `CatBoost · quantile_log` | 3,379 | 12,563 | 23,735 | 56,410 | 19,600 |
+| `TFT · rf_blend_by_pred` | 3,656 | 12,159 | 23,679 | 56,450 | 19,641 |
+| `LightGBM · quantile_log` | 3,460 | 12,559 | 24,015 | 56,414 | 19,676 |
+| `TFT · eq_3+5` | 3,655 | 12,155 | 23,949 | 56,713 | 19,730 |
+| `TFT · quantile_log` | 3,286 | 13,143 | 25,133 | 57,015 | 20,031 |
+| `XGBoost · quantile_log` | 3,608 | 12,928 | 24,396 | 58,248 | 20,261 |
+| `CatBoost · soft_gate` | 4,418 | 13,051 | 24,166 | 56,684 | 20,271 |
+| `LightGBM · cal_global_1.0` | 8,070 | 14,061 | 24,071 | 56,148 | 21,923 |
+| `XGBoost · ols_full` | 117,450 | 159,590 | 181,948 | 189,124 | 151,047 |
+
+### Fold 3
+
+| Thực nghiệm | 0–24h | >24–48h | >48–72h | >72–168h | Gộp ≤168h |
+|---|---:|---:|---:|---:|---:|
+| `CatBoost · eq_3+5` | 3,959 | 13,476 | 23,292 | 53,112 | 19,690 |
+| `LightGBM · eq_3+5` | 3,888 | 13,421 | 23,247 | 53,346 | 19,695 |
+| `XGBoost · disagreement_grouped_mix` | 4,067 | 13,168 | 21,711 | 54,241 | 19,715 |
+| `CatBoost · rf_blend_by_pred` | 3,859 | 13,649 | 22,994 | 53,473 | 19,725 |
+| `XGBoost · rf_blend_by_pred` | 3,867 | 13,541 | 22,752 | 53,721 | 19,730 |
+| `LightGBM · rf_blend_by_pred` | 3,877 | 13,546 | 22,577 | 53,831 | 19,738 |
+| `LightGBM · disagreement_grouped_mix` | 3,996 | 13,346 | 21,917 | 54,300 | 19,765 |
+| `CatBoost · gps_two_checkpoint` | 3,972 | 13,523 | 22,787 | 53,915 | 19,824 |
+| `LightGBM · ais_two_checkpoint` | 3,971 | 13,559 | 22,450 | 54,243 | 19,858 |
+| `LightGBM · quantile_log` | 3,318 | 13,423 | 24,933 | 55,773 | 20,231 |
+| `CatBoost · quantile_log` | 3,295 | 13,309 | 25,210 | 55,955 | 20,272 |
+| `XGBoost · quantile_log` | 3,368 | 13,460 | 24,928 | 56,615 | 20,445 |
+| `TFT · eq_3+5` | 3,654 | 13,788 | 25,020 | 55,738 | 20,451 |
+| `TFT · rf_blend_by_pred` | 3,694 | 13,943 | 25,145 | 56,502 | 20,693 |
+| `LightGBM · soft_gate` | 4,351 | 14,040 | 25,161 | 55,475 | 20,762 |
+| `LightGBM · cal_global_1.0` | 7,264 | 14,704 | 25,211 | 54,202 | 21,873 |
+| `CatBoost · ols_full` | 95,289 | 144,161 | 160,136 | 158,861 | 128,922 |
+| `XGBoost · ols_full` | 104,181 | 142,359 | 156,759 | 150,662 | 129,967 |
+
+[Bảng MAE đầy đủ 7 mô hình × 6 nhóm thực nghiệm Đợt 26](../02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/26_C3_Remaining_6Models/results/tong_hop_mae_exp26.md) · [CSV Eval 3.735 dòng](../02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/26_C3_Remaining_6Models/results/exp26_all_eval.csv) · [Trọng số OLS Đợt 26](../02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/26_C3_Remaining_6Models/results/exp26_offline_ols_weights.json) · [Trạng thái điều phối 99/99](../02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/26_C3_Remaining_6Models/dispatch_state_exp26.json)
