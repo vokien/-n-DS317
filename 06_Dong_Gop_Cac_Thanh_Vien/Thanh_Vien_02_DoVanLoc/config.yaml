@@ -2,7 +2,7 @@
 
 app:
   title: "Trung Tâm Điều Độ Cầu Bến & Dự Báo ETA (3 Seeds)"
-  subtitle: "Hệ thống Hỗ trợ Lập lịch Cầu bến Just-In-Time (C3_Full_Log1p + XGBoost | 5 Khoảng Rời | Conformal M7+)"
+  subtitle: "Hệ thống Hỗ trợ Lập lịch Cầu bến Just-In-Time (C3_Full_Log1p + CatBoost Quantile:alpha=0.5 | 5 Khoảng Rời | Conformal M7+)"
   layout: "wide"
 
 paths:
@@ -15,8 +15,8 @@ paths:
   experiment_log_csv: "DS317_R11_Nhom03_HoSoNopDoAn/06_Results/experiment_log.csv"
   drift_csv: "DS317_R11_Nhom03_HoSoNopDoAn/06_Results/Engine_v2_1_3Seeds/11_Phan_Tich_Bo_Sung_3Seeds/drift_monitoring_psi_jsd_3seeds.csv"
   model_dir: "DS317_R11_Nhom03_HoSoNopDoAn/05_Model/Engine_v2_1_3Seeds"
-  calibrator_rel: "09_Modules/M7_Plus_Conformal_3Seeds/parameters/m7_plus_demo_calibrator_seed42_fold3.joblib"
-  calibrator_name: "m7_plus_demo_calibrator_seed42_fold3.joblib"
+  calibrator_rel: "09_Modules/M7_Plus_Conformal_3Seeds/parameters/m7_plus_catboost_quantile_calibrator_seed42_fold3.joblib"
+  calibrator_name: "m7_plus_catboost_quantile_calibrator_seed42_fold3.joblib"
   m7_plus_summary_csv: "DS317_R11_Nhom03_HoSoNopDoAn/06_Results/Engine_v2_1_3Seeds/09_Modules/M7_Plus_Conformal_3Seeds/results/m7_plus_7models_summary_mean_std.csv"
   acctempo_summary_csv: "DS317_R11_Nhom03_HoSoNopDoAn/06_Results/Engine_v2_1_3Seeds/11_Phan_Tich_Bo_Sung_3Seeds/acctempo_diagnostic_summary.csv"
   wape_mase_csv: "DS317_R11_Nhom03_HoSoNopDoAn/06_Results/Engine_v2_1_3Seeds/11_Phan_Tich_Bo_Sung_3Seeds/wape_mase_summary_3seeds.csv"
@@ -29,22 +29,25 @@ berth_profiles:
     cargo_berths: ["Bến 1A (Tàu hàng)", "Bến 1B (Tàu hàng)"]
     tanker_berths: ["Bến 2A (Tàu dầu)", "Bến 2B (Tàu dầu)"]
 
-# Nguyen tac so 5: Khoa duy nhat 1 to hop pipeline + mo hinh tot nhat theo ket qua thuc nghiem 3-Seed
+# Nguyen tac so 5: Khoa duy nhat 1 to hop pipeline + mo hinh 1-checkpoint toi uu cho khung 0-24h va <= 168h
 models:
-  default_key: "c3_full_xgboost"
+  default_key: "c3_full_catboost_quantile"
   candidates:
-    c3_full_xgboost:
-      label: "Tổ hợp khóa duy nhất: Pipeline C3_Full_Log1p (M1-M8 Log1p) + XGBoost + M7+ Conformal"
-      tech_label: "C3_Full_Log1p - XGBoost (3-Seed LE_168h MAE 20.92h / 20.89h, R2 0.2237, WAPE 47.45%)"
-      pipeline_summary: "M1-M8 (57 dac trung, log1p) + XGBoost Booster (Seed 42, Fold 3) + M7+ Safe Conformal"
-      selection_basis: "benchmark_5horizons_mean_std.csv & Tong_Hop_Ket_Qua_Thuc_Nghiem_Ablation_7_Module.md (tot nhat phan tang <= 168h)"
+    c3_full_catboost_quantile:
+      label: "Tổ hợp khóa duy nhất: C3_Full_Log1p + CatBoostRegressor (Quantile:alpha=0.5, target=log1p) + M7+ Conformal"
+      tech_label: "C3_Full_Log1p + CatBoostRegressor (Quantile:alpha=0.5, target=log1p) - 3-Seed Fold 3: 0-24h 3.30h | LE_168h 20.27h (Seed42: 0-24h 3.26h, Within_3h 66.63%, R2 0.2534)"
+      pipeline_summary: "M1-M8 (57 dac trung, log1p) + CatBoostRegressor (Quantile:alpha=0.5, Seed 42, Fold 3) + M7+ Safe Conformal"
+      selection_basis: "EXP27_SUMMARY.md & Ban_Giao_CatBoost_Quantile_Demo.md (1-checkpoint, MAE 0-24h thap nhat phuc vu goi hoa tieu va to boc xep)"
       module_rel: "10_Combined_Enrichment/Ket_Hop_Module_3Seeds"
-      meta_rel: "10_Combined_Enrichment/Ket_Hop_Module_3Seeds/parameters/seed_42/combined_modules_c3_full_log1p_Fold_3_XGBoost_meta.json"
-      weight_rel: "10_Combined_Enrichment/Ket_Hop_Module_3Seeds/saved_models/seed_42/combined_modules_c3_full_log1p_Fold_3_XGBoost.json"
-      preprocessor_rel: "10_Combined_Enrichment/Ket_Hop_Module_3Seeds/parameters/seed_42/combined_modules_c3_full_log1p_Fold_3_preprocessors.joblib"
-      preprocessor_name: "combined_modules_c3_full_log1p_Fold_3_preprocessors.joblib"
-      weight_name: "combined_modules_c3_full_log1p_Fold_3_XGBoost.json"
-      format: "xgboost_json"
+      meta_rel: "10_Combined_Enrichment/Ket_Hop_Module_3Seeds/parameters/seed_42/combined_modules_c3_quantile_log_Fold_3_CatBoost_meta.json"
+      meta_name: "combined_modules_c3_quantile_log_Fold_3_CatBoost_meta.json"
+      weight_rel: "10_Combined_Enrichment/Ket_Hop_Module_3Seeds/saved_models/seed_42/combined_modules_c3_quantile_log_Fold_3_CatBoost.cbm"
+      weight_name: "combined_modules_c3_quantile_log_Fold_3_CatBoost.cbm"
+      preprocessor_rel: "10_Combined_Enrichment/Ket_Hop_Module_3Seeds/parameters/seed_42/combined_modules_c3_quantile_log_Fold_3_preprocessors.joblib"
+      preprocessor_name: "combined_modules_c3_quantile_log_Fold_3_preprocessors.joblib"
+      calibrator_rel: "09_Modules/M7_Plus_Conformal_3Seeds/parameters/m7_plus_catboost_quantile_calibrator_seed42_fold3.joblib"
+      calibrator_name: "m7_plus_catboost_quantile_calibrator_seed42_fold3.joblib"
+      format: "catboost_cbm"
 
 business:
   demurrage_usd_per_day_min: 15800

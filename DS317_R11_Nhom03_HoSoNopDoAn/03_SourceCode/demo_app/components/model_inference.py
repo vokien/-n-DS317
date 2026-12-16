@@ -14,9 +14,9 @@ import streamlit as st
 
 from components.data_loader import classify_horizon_hours, load_config, resolve_repo_path
 
-ACTIVE_MODEL_KEY: str = "c3_full_xgboost"
-ACTIVE_MODEL_NAME: str = "XGBoost"
-ACTIVE_PIPELINE_NAME: str = "C3_Full_Log1p (M1-M8 Log1p) + XGBoost + M7+ Conformal"
+ACTIVE_MODEL_KEY: str = "c3_full_catboost_quantile"
+ACTIVE_MODEL_NAME: str = "CatBoost"
+ACTIVE_PIPELINE_NAME: str = "C3_Full_Log1p + CatBoostRegressor (Quantile:alpha=0.5, target=log1p) + M7+ Conformal"
 
 M8_CLUSTER_INPUT_COLS: List[str] = [
     "sog",
@@ -31,14 +31,18 @@ M8_CLUSTER_INPUT_COLS: List[str] = [
 
 
 def _resolve_meta_path(cfg: Dict[str, Any], candidate: Dict[str, Any]) -> Optional[Path]:
-    """Tim tep metadata JSON trong 05_Model/Engine_v2_1_3Seeds/."""
+    """Tim tep metadata JSON trong 05_Model/Engine_v2_1_3Seeds/ hoac saved_models/ cuc bo."""
     base_rel = cfg["paths"]["model_dir"]
     p = resolve_repo_path(f"{base_rel}/{candidate['meta_rel']}")
-    return p if p.is_file() else None
+    if p.is_file():
+        return p
+    meta_name = candidate.get("meta_name") or Path(candidate["meta_rel"]).name
+    p_local = Path(__file__).resolve().parent.parent / "saved_models" / meta_name
+    return p_local if p_local.is_file() else None
 
 
 def _resolve_weight_path(cfg: Dict[str, Any], candidate: Dict[str, Any]) -> Optional[Path]:
-    """Tim tep trong so XGBoost 3-seed trong 05_Model/Engine_v2_1_3Seeds/ hoac saved_models/ cuc bo."""
+    """Tim tep trong so CatBoost Quantile 3-seed trong 05_Model/Engine_v2_1_3Seeds/ hoac saved_models/ cuc bo."""
     wname = candidate["weight_name"]
     model_base = cfg["paths"]["model_dir"]
     p1 = resolve_repo_path(f"{model_base}/{candidate['weight_rel']}")
@@ -66,20 +70,26 @@ def _resolve_preproc_path(cfg: Dict[str, Any], candidate: Dict[str, Any]) -> Opt
 
 
 @st.cache_resource(show_spinner=False)
-def load_m7_plus_calibrator() -> Optional[Dict[str, Any]]:
-    """Nap bo hieu chuan M7+ 3-Seed (Aux regime p_dwell, scale sigma & E4_Asym_Norm)."""
+def load_m7_plus_calibrator(
+    cal_rel: Optional[str] = None,
+    cal_name: Optional[str] = None,
+) -> Optional[Dict[str, Any]]:
+    """Nap bo hieu chuan M7+ 3-Seed rieng cho CatBoost Quantile (Aux regime p_dwell, scale sigma & E4_Asym_Norm)."""
     cfg = load_config()
     model_base = cfg["paths"]["model_dir"]
-    cal_rel = cfg["paths"].get(
+    resolved_rel = cal_rel or cfg["paths"].get(
         "calibrator_rel",
-        "09_Modules/M7_Plus_Conformal_3Seeds/parameters/m7_plus_demo_calibrator_seed42_fold3.joblib",
+        "09_Modules/M7_Plus_Conformal_3Seeds/parameters/m7_plus_catboost_quantile_calibrator_seed42_fold3.joblib",
     )
-    cal_name = cfg["paths"].get("calibrator_name", "m7_plus_demo_calibrator_seed42_fold3.joblib")
+    resolved_name = cal_name or cfg["paths"].get(
+        "calibrator_name",
+        "m7_plus_catboost_quantile_calibrator_seed42_fold3.joblib",
+    )
 
     candidates = [
-        resolve_repo_path(f"{model_base}/{cal_rel}"),
-        resolve_repo_path(f"05_Output_Cac_Notebook/09_Notebook_Tach_Le_Tung_Module/M7_Plus_Conformal_3Seeds/parameters/{cal_name}"),
-        Path(__file__).resolve().parent.parent / "saved_models" / cal_name,
+        resolve_repo_path(f"{model_base}/{resolved_rel}"),
+        resolve_repo_path(f"05_Output_Cac_Notebook/09_Notebook_Tach_Le_Tung_Module/M7_Plus_Conformal_3Seeds/parameters/{resolved_name}"),
+        Path(__file__).resolve().parent.parent / "saved_models" / resolved_name,
     ]
     for p in candidates:
         if p.is_file():
@@ -94,7 +104,7 @@ def load_m7_plus_calibrator() -> Optional[Dict[str, Any]]:
 
 @st.cache_resource(show_spinner=False)
 def load_model_bundle(model_key: str = ACTIVE_MODEL_KEY) -> Dict[str, Any]:
-    """Nap duy nhat to hop khoa cung: Pipeline C3_Full_Log1p (M1-M8) + XGBoost 3-seed."""
+    """Nap duy nhat to hop khoa cung: C3_Full_Log1p + CatBoostRegressor (Quantile:alpha=0.5, target=log1p)."""
     cfg = load_config()
     locked_key = str(cfg["models"]["default_key"])
     candidate = cfg["models"]["candidates"][locked_key]
@@ -121,11 +131,11 @@ def load_model_bundle(model_key: str = ACTIVE_MODEL_KEY) -> Dict[str, Any]:
 
     if wpath is not None and wpath.is_file():
         try:
-            import xgboost as xgb
+            from catboost import CatBoostRegressor
 
-            b = xgb.Booster()
-            b.load_model(str(wpath))
-            model_obj = b
+            m = CatBoostRegressor()
+            m.load_model(str(wpath))
+            model_obj = m
             mode = "real_weights"
         except Exception as exc:
             load_error = str(exc)
@@ -134,11 +144,13 @@ def load_model_bundle(model_key: str = ACTIVE_MODEL_KEY) -> Dict[str, Any]:
         "key": locked_key,
         "label": candidate["label"],
         "pipeline": candidate.get("pipeline_summary", ACTIVE_PIPELINE_NAME),
-        "format": "xgboost_json",
+        "format": "catboost_cbm",
         "meta": meta,
         "model": model_obj,
         "scaler": None,
         "preproc_state": preproc_state,
+        "calibrator_rel": candidate.get("calibrator_rel"),
+        "calibrator_name": candidate.get("calibrator_name"),
         "weight_path": str(wpath) if wpath else None,
         "mode": mode,
         "load_error": load_error,
@@ -423,11 +435,13 @@ def compute_conformal_bounds(
     df: pd.DataFrame,
     y_pred: np.ndarray,
     meta: Dict[str, Any],
-    model_format: str = "xgboost_json",
+    model_format: str = "catboost_cbm",
     operational_mode: bool = True,
     interval_method: str = "e0",
+    calibrator_rel: Optional[str] = None,
+    calibrator_name: Optional[str] = None,
 ) -> Tuple[np.ndarray, np.ndarray, np.ndarray, str]:
-    """Return operational bounds or the selected conformal interval for locked XGBoost pipeline."""
+    """Return operational bounds or the selected conformal interval for locked CatBoost Quantile pipeline."""
     yp = np.maximum(0.0, np.asarray(y_pred, dtype=np.float64))
     if operational_mode:
         distance = _num_array(df, "Dist_To_Berth_NM", 100.0)
@@ -435,7 +449,7 @@ def compute_conformal_bounds(
         lower = np.maximum(0.0, yp - half_width)
         return lower, yp + half_width, half_width, "operational_heuristic"
 
-    cal = load_m7_plus_calibrator()
+    cal = load_m7_plus_calibrator(cal_rel=calibrator_rel, cal_name=calibrator_name)
     dist = _num_array(df, "Dist_To_Berth_NM", 150.0)
     stages = np.clip(np.digitize(dist, bins=[25.0, 75.0, 250.0]), 0, 3).astype(np.int64)
 
@@ -516,15 +530,13 @@ def predict_eta_hours(
     fmt = bundle["format"]
 
     if mode == "real_weights" and bundle["model"] is not None:
-        import xgboost as xgb
-
         fcols = meta.get("feature_cols") or (
             (bundle.get("preproc_state") or {}).get("feature_cols") or []
         )
         x_df = pd.DataFrame(index=enriched.index)
         for col in fcols:
             x_df[col] = pd.to_numeric(enriched[col], errors="coerce") if col in enriched.columns else np.nan
-        y_pred = np.asarray(bundle["model"].predict(xgb.DMatrix(x_df)), dtype=np.float64)
+        y_pred = np.asarray(bundle["model"].predict(x_df), dtype=np.float64)
 
         if meta.get("is_custom_objective"):
             y_pred = y_pred + float(meta.get("init_score_base") or 0.0)
@@ -544,6 +556,8 @@ def predict_eta_hours(
         model_format=fmt,
         operational_mode=operational_mode,
         interval_method=interval_method,
+        calibrator_rel=bundle.get("calibrator_rel"),
+        calibrator_name=bundle.get("calibrator_name"),
     )
     res = enriched.copy()
     res["Pred_Hours"] = np.round(y_pred, 2)

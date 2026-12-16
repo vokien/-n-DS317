@@ -29,7 +29,7 @@ Thư mục này quản lý các sản phẩm phục vụ phần trình diễn tr
 
 ## 3. Kiến Trúc Ứng Dụng Web Demo Streamlit (`03_SourceCode/demo_app/app.py`)
 
-Mã nguồn đóng gói đồng bộ tại [`../03_SourceCode/demo_app/app.py`](../03_SourceCode/demo_app/) (phát triển tại [`06_Dong_Gop_Cac_Thanh_Vien/Thanh_Vien_02_DoVanLoc/`](../../06_Dong_Gop_Cac_Thanh_Vien/Thanh_Vien_02_DoVanLoc/app.py)), khóa duy nhất tổ hợp có hiệu năng tốt nhất ở cửa sổ tác nghiệp `<= 168h`: **`Pipeline C3_Full_Log1p (M1-M8 Log1p, 57 đặc trưng) + XGBoost (Fold 3, Seed 42) + M7+ Safe Conformal`** (`benchmark_5horizons_mean_std.csv`: `LE_168h MAE = 20.92h / 20.89h`, `R2 = 0.2237`, `WAPE = 47.45%`).
+Mã nguồn đóng gói đồng bộ tại [`../03_SourceCode/demo_app/app.py`](../03_SourceCode/demo_app/) (phát triển tại [`06_Dong_Gop_Cac_Thanh_Vien/Thanh_Vien_02_DoVanLoc/`](../../06_Dong_Gop_Cac_Thanh_Vien/Thanh_Vien_02_DoVanLoc/app.py)), khóa duy nhất tổ hợp 1-checkpoint tối ưu cho khung gọi ca `0-24h` và điều độ `<= 168h`: **`C3_Full_Log1p + CatBoostRegressor (Quantile:alpha=0.5, target=log1p) + M7+ Safe Conformal`** (`Thực nghiệm 27 - EXP27_SUMMARY.md`: 3-Seed Fold 3 `0-24h MAE = 3.295h`, `LE_168h MAE = 20.272h`; trọng số triển khai Seed 42 Fold 3 `H1_LE_24h MAE = 3.264h`, `Within_3h = 66.63%`, `LE_168h MAE = 20.209h`, `R2 = 0.2534`).
 
 1. **Tab 1 - `1. Điều độ Cầu Bến` (Quy trình 4 bước):**
    - Nạp dữ liệu AIS Quý 4 (`demo_sample_3000.parquet`: `3,000` dòng x `39` cột, `1,691` `Vessel_Hash_ID`, `2,476` `Trip_Hash_ID`, cân bằng `600` dòng mỗi khoảng trong `5` khoảng rời, `0` cột `mmsi`/`trip_id` thô).
@@ -64,4 +64,4 @@ python -m streamlit run DS317_R11_Nhom03_HoSoNopDoAn/03_SourceCode/demo_app/app.
 
 - **Đỗ Văn Lộc (`TV02` - Thư ký):** Thiết kế sơ đồ Use Case (`Demo_User_Flow.drawio`) & đặc tả Use Case, lập trình và tinh gọn ứng dụng 2 tab `app.py`, đồng bộ `demo_app/` & `07_Demo/`, chuẩn bị kịch bản thuyết trình và quay video demo màn hình dự phòng (`<= 3` phút).
 - **Quách Tuấn Kiệt (`TV03`):** Cung cấp bộ dữ liệu mẫu `demo_sample_3000.*` đủ 5 khoảng rời dùng `Trip_Hash_ID` và kiểm thử tái lập môi trường.
-- **Võ Đình Kiên (`TV01`):** Cung cấp trọng số 3-Seed `C3_Full_Log1p - XGBoost` / `M7+ calibrator` và kiểm duyệt nghiệm thu.
+- **Võ Đình Kiên (`TV01`):** Cung cấp trọng số 3-Seed `C3_Full_Log1p + CatBoostRegressor (Quantile:alpha=0.5)` / `m7_plus_catboost_quantile_calibrator_seed42_fold3.joblib` (`Thực nghiệm 27`) và kiểm duyệt nghiệm thu.

@@ -24,8 +24,8 @@ Hoặc dùng nhanh tệp `06_Dong_Gop_Cac_Thanh_Vien/Thanh_Vien_02_DoVanLoc/requ
    - Quy mô `3,000` dòng x `39` cột (`1,691` tàu `Vessel_Hash_ID`, `2,476` chuyến `Trip_Hash_ID`, không chứa `mmsi` hay `trip_id` thô).
    - Phân bổ cân bằng `600` dòng cho mỗi khung trong **5 khoảng thời gian rời đóng bên phải**: `[0, 24]` giờ (`<= 24h`), `(24, 48]` giờ, `(48, 72]` giờ, `(72, 168]` giờ (`3 - 7 ngày`), và `> 168` giờ (`> 7 ngày`).
 2. **Tổ hợp pipeline + mô hình khóa cứng duy nhất (Nguyên tắc số 5):**
-   - Mã nguồn `config.yaml` và `components/model_inference.py` khóa duy nhất tổ hợp tối ưu cho phân tầng điều độ `<= 168h` là **`C3_Full_Log1p (M1-M8 Log1p, 57 đặc trưng) + XGBoost + M7+ Conformal`** (`3-Seed LE_168h MAE = 20.92h / 20.89h`, `R2 = 0.2237`, `WAPE = 47.45%`, căn cứ `benchmark_5horizons_mean_std.csv`).
-   - Trọng số Fold 3 Seed 42 (`combined_modules_c3_full_log1p_Fold_3_XGBoost.json`), bộ tiền xử lý `M8` (`combined_modules_c3_full_log1p_Fold_3_preprocessors.joblib`) và bộ hiệu chuẩn `M7+` (`m7_plus_demo_calibrator_seed42_fold3.joblib`) được nạp tự động từ `DS317_R11_Nhom03_HoSoNopDoAn/05_Model/Engine_v2_1_3Seeds/` hoặc `saved_models/`.
+   - Mã nguồn `config.yaml` và `components/model_inference.py` khóa duy nhất tổ hợp 1-checkpoint tối ưu cho khung gọi ca `0-24h` và điều độ `<= 168h` là **`C3_Full_Log1p + CatBoostRegressor (Quantile:alpha=0.5, target=log1p) + M7+ Conformal`** (`Thực nghiệm 27 - EXP27_SUMMARY.md`: trung bình 3-Seed Fold 3 đạt `0-24h MAE = 3.295h`, `LE_168h MAE = 20.272h`; trọng số triển khai Seed 42 Fold 3 đạt `H1_LE_24h MAE = 3.264h`, `MedAE = 1.397h`, `Within_3h = 66.63%`, `LE_168h MAE = 20.209h`, `R2 = 0.2534`).
+   - Trọng số Fold 3 Seed 42 (`combined_modules_c3_quantile_log_Fold_3_CatBoost.cbm`), metadata (`combined_modules_c3_quantile_log_Fold_3_CatBoost_meta.json`), bộ tiền xử lý `M8` (`combined_modules_c3_quantile_log_Fold_3_preprocessors.joblib`) và bộ hiệu chuẩn `M7+` riêng cho phần dư Quantile (`m7_plus_catboost_quantile_calibrator_seed42_fold3.joblib`) được nạp tự động từ `DS317_R11_Nhom03_HoSoNopDoAn/05_Model/Engine_v2_1_3Seeds/` hoặc `saved_models/`.
 
 ---
 
@@ -60,4 +60,4 @@ Hoặc bấm đúp tệp `06_Dong_Gop_Cac_Thanh_Vien/Thanh_Vien_02_DoVanLoc/Mo_W
 2. **Bước 2 - Bản đồ phân bố đội tàu & Cụm cảng đích:** Bản đồ toàn chiều ngang (`height = 560px`) **tự động đặt tâm và tự động zoom vào cụm cảng đích**, phân biệt Tàu hàng (`70-79`) và Tàu dầu (`80-89`), kèm tùy chọn mở rộng sang `Toàn tuyến ngoài khơi` hoặc xem `Toàn bộ tín hiệu`.
 3. **Bước 3 - Yếu tố ảnh hưởng mạnh nhất đến giờ cập bến:** Xếp hạng các thông số ảnh hưởng đến ETA và biểu đồ tương quan Cự ly - Thời gian còn lại (với mốc `24h`, `48h`, `168h`). Khi bật `Chế độ Kỹ thuật`, hiển thị thêm các bảng đối chứng `3-Seed` (`benchmark_5horizons`, `wilcoxon_summary`, `shap_3m`, `m7_plus_bang_chung_cai_thien`).
 
-> **Ghi chú tuân thủ nguồn dữ liệu:** Dữ liệu AIS/RTMA từ NOAA (Hoa Kỳ) đã được nhóm xử lý và bút danh hóa; sản phẩm chỉ phục vụ nghiên cứu học thuật và mô phỏng lập kế hoạch, **không sử dụng cho mục đích dẫn đường hàng hải**.
+> **Ghi chú tuân thủ nguồn dữ liệu:** Dữ liệu AIS/RTMA từ NOAA (Hoa Kỳ) đã được nhóm xử lý và ẩn danh; sản phẩm chỉ phục vụ nghiên cứu học thuật và mô phỏng lập kế hoạch, **không sử dụng cho mục đích dẫn đường hàng hải**.
