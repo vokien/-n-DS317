@@ -54,3 +54,26 @@ Hình fig9_m7plus_7models lấy trung bình số học của bảy mô hình tro
 - Fig5 dùng CPU03_Fig5_FromSource. Tệp fig5.csv lưu thống kê tổng hợp. Muốn vẽ lại đường phân bố cần dự báo từng dòng của hai cấu hình. Chạy generate_buoc4_fig5_fig6.py với tham số là thư mục chứa hai tệp dự báo trong seed_42, hoặc chạy notebook CPU03 với AIS và RTMA.
 - Các hình theo mô hình dùng CPU04_M7plus và m7_plus_summary_12strata.csv. Hình tổng hợp dùng m7plus.csv. Chạy python Ma_nguon/ve_bieu_do.py để dựng lại EDA 1-6, Fig3, Fig6 và Fig9 từ Du_lieu. Cần pandas, numpy và matplotlib.
 - Fig7 và Fig8 trong BT2_TV03 là bản gốc của nhóm dùng cho BT2. Fig7 đối chiếu sáu chiều DAMA theo quý. Fig8 trình bày AccTEMPO.
+
+## Hình bổ sung cho Chương 5 · Đợt 24 và 25
+![So sánh C3 theo ba fold](Dot24_C3_TPE.png)
+
+**Hình Đợt 24. Sai số dự báo thời gian cập cảng của bảy mô hình C3 trong 168 giờ cuối.** Mỗi ô là MAE gộp theo giờ trên tập Eval của một fold, tổng hợp ba seed 42, 100 và 999. Giá trị nhỏ hơn cho biết sai số thấp hơn. F1–F3 là ba fold. Màu xanh đậm đánh dấu MAE thấp nhất trong từng fold.
+
+Với một checkpoint chọn theo `macro_hours`, XGBoost sau TPE dẫn đầu cả ba fold với MAE lần lượt là 20,022, 19,382 và 19,989 giờ. Khi trộn theo mức bất đồng giữa các checkpoint, CatBoost đạt MAE thấp nhất ở Fold 1 và 2 với 19,840 và 18,671 giờ. Ở Fold 3, XGBoost trộn hai checkpoint đạt 19,646 giờ, thấp hơn CatBoost trộn theo bất đồng 0,044 giờ. Các chênh lệch này mô tả kết quả Eval. TV01 và TV02 sẽ chốt cấu hình triển khai.
+
+## Đoạn đối chứng Đợt 25
+
+Đợt 25 cho kết quả gần nhau giữa `pooled_hours` và `macro_hours`. Khi chọn mốc theo `mae_log`, lịch sử AIS ba giờ giúp CatBoost giảm MAE ở Fold 3 từ 20,998 xuống 20,749 giờ và LightGBM từ 20,923 xuống 20,771 giờ. Hai hướng `physical` và `ordinal` chưa cho thấy lợi ích đủ rõ để ưu tiên triển khai.
+
+
+## Đối chiếu nguồn
+
+
+Dữ liệu từ [Đợt 24](https://github.com/vokien/-n-DS317/blob/3e5e06c5e467f3365dc7cf8874002545481cfe02/02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/24_C3_Baseline7_Upgrades/results/tong_hop_mae_full.md), [TPE](https://github.com/vokien/-n-DS317/blob/3e5e06c5e467f3365dc7cf8874002545481cfe02/02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/24_C3_Baseline7_Upgrades/results/stage2_tpe/tong_hop_best_params.md) và [Đợt 25](https://github.com/vokien/-n-DS317/blob/3e5e06c5e467f3365dc7cf8874002545481cfe02/02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/25_C3_Exp10_12_13_6Models/results/tong_hop_mae_exp25.md) tại commit `3e5e06c`. CSV ghi tên tệp và khóa từng dòng.
+
+- Bảng Đợt 24 thiếu XGBoost mặc định. Dòng đối chứng lấy từ `XGBoost | m8_c10 (macro_hours)` trong bảng Đợt 25, truy nguyên về Đợt 10.
+- Với ST-GNN mặc định ở Fold 3, Đợt 24 ghi 21,648 giờ và Đợt 25 ghi 21,768 giờ. Hình giữ mốc Đợt 24. Các giá trị mặc định còn lại có mặt ở cả hai bảng đều khớp.
+- `xgb_tpe_two_checkpoint` ở Fold 2 đạt 18,975 giờ theo Đợt 24. Đây là giá trị còn trống trong bản hướng dẫn.
+
+[Bảng dữ liệu](Du_lieu/Dot24_C3_TPE.csv)

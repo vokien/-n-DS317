@@ -53,3 +53,16 @@ Vị trí ghép đề xuất: Kết quả thực nghiệm hoặc phụ lục.
 Trong 48 giờ cuối, logarit khoảng cách đứng thứ hai ở C3. Khi còn hơn 48 giờ, vị trí này thuộc về thời gian ước tính từ chuyển động của tàu. Vì thế, để giải thích một dự báo xa bến, nhóm xem cả tốc độ lẫn quãng đường còn lại.
 
 Nguồn: Kết quả Tree SHAP theo năm khoảng, Fold 3, seed 42. Màu sắc dùng thang riêng cho từng mô hình.
+
+## Phần 6 bổ sung cho TV07 · Đợt 24 và 25
+[PowerPoint](Dot24_C3_TPE.pptx) · [PDF](Dot24_C3_TPE.pdf)
+
+![MAE Đợt 24](PNG/Dot24_C3_TPE.png)
+
+**Hình Đợt 24. Sai số dự báo thời gian cập cảng của bảy mô hình C3 trong 168 giờ cuối.** Mỗi ô là MAE gộp theo giờ trên tập Eval của một fold, tổng hợp ba seed 42, 100 và 999. Giá trị nhỏ hơn cho biết sai số thấp hơn. F1–F3 là ba fold. Màu xanh đậm đánh dấu MAE thấp nhất trong từng fold.
+
+Với một checkpoint chọn theo `macro_hours`, XGBoost sau TPE dẫn đầu cả ba fold với MAE lần lượt là 20,022, 19,382 và 19,989 giờ. Khi trộn theo mức bất đồng giữa các checkpoint, CatBoost đạt MAE thấp nhất ở Fold 1 và 2 với 19,840 và 18,671 giờ. Ở Fold 3, XGBoost trộn hai checkpoint đạt 19,646 giờ, thấp hơn CatBoost trộn theo bất đồng 0,044 giờ. Các chênh lệch này mô tả kết quả Eval. TV01 và TV02 sẽ chốt cấu hình triển khai.
+
+Đợt 25 cho kết quả gần nhau giữa `pooled_hours` và `macro_hours`. Khi chọn mốc theo `mae_log`, lịch sử AIS ba giờ giúp CatBoost giảm MAE ở Fold 3 từ 20,998 xuống 20,749 giờ và LightGBM từ 20,923 xuống 20,771 giờ. Hai hướng `physical` và `ordinal` chưa cho thấy lợi ích đủ rõ để ưu tiên triển khai.
+
+Nguồn gồm [Đợt 24](https://github.com/vokien/-n-DS317/blob/3e5e06c5e467f3365dc7cf8874002545481cfe02/02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/24_C3_Baseline7_Upgrades/results/tong_hop_mae_full.md), [TPE](https://github.com/vokien/-n-DS317/blob/3e5e06c5e467f3365dc7cf8874002545481cfe02/02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/24_C3_Baseline7_Upgrades/results/stage2_tpe/tong_hop_best_params.md) và [Đợt 25](https://github.com/vokien/-n-DS317/blob/3e5e06c5e467f3365dc7cf8874002545481cfe02/02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/25_C3_Exp10_12_13_6Models/results/tong_hop_mae_exp25.md). Mốc XGBoost mặc định lấy từ Đợt 25.
