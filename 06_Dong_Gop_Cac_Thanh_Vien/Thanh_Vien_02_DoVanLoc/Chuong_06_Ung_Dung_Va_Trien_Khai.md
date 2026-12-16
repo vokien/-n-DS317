@@ -59,6 +59,15 @@ Khi người dùng chọn nguồn dữ liệu ở `app.py`, luồng xử lý bê
 3. **`predict_eta_hours()`:** Nạp `xgb.Booster` của `C3_Full_Log1p`, dự đoán theo không gian `log1p` và biến đổi ngược `expm1` (kèm ngưỡng sàn vật lý `>= 0.05` giờ).
 4. **Hiệu chuẩn Conformal `M7+` (`apply_m7_plus_conformal()`):** Nạp `m7_plus_demo_calibrator_seed42_fold3.joblib`, tính xác suất neo/chậm (`p_dwell`) từ bộ phân lớp phụ trợ và tính biên `[Conformal_Lower_h, Conformal_Upper_h]` 90% thích ứng theo nhóm tàu và chặng hành trình.
 
+### 6.2.4. Lý giải chênh lệch sai số giữa các ngày gần cảng và xa cảng trong vận hành
+Trong thực nghiệm và trên giao diện vận hành, sai số tuyệt đối trung bình (`MAE`) ở các khung xa cảng (`(24, 48]`, `(48, 72]`, `(72, 168]` và `> 168` giờ) lớn hơn nhiều lần so với khung gần cảng (`[0, 24]` giờ, chỉ khoảng `3.3 - 4.3` giờ) do 4 nguyên nhân trực tiếp:
+- **Sai số tuyệt đối tăng tỷ lệ thuận với độ lớn của ETA:** `MAE` đo bằng giờ tuyệt đối; cùng một mức sai số tương đối khoảng `40% - 50%` (`WAPE`), tàu chỉ còn `10` giờ vào bến sẽ lệch khoảng `4` giờ, còn tàu cách cảng `5` ngày (`120` giờ) tất yếu lệch khoảng `50 - 60` giờ.
+- **Biến cố ngoài dữ liệu AIS tích lũy theo thời gian:** Ở khung `[0, 24]` giờ, tàu đã vào luồng tiếp cận cảng, quãng đường ngắn và vận tốc ổn định nên dễ dự báo. Ngược lại, khi còn cách cảng `2 - 7` ngày hoặc hơn `7` ngày, tàu có thể gặp gió bão giữa biển, giảm tốc tiết kiệm nhiên liệu (slow steaming), ghé cảng trung gian hoặc phải neo chờ bến đột xuất; các biến cố tương lai này chưa xuất hiện trong bản tin AIS tại thời điểm dự báo.
+- **Phương sai đuôi dài và hiện tượng neo chờ (`> 168` giờ):** Nhóm hành trình dài ngày có phân phối thời gian lệch phải mạnh do tàu neo chờ dài hạn hoặc đổi lịch khai thác, tạo ra mức bất định nội tại lớn không thể triệt tiêu hoàn toàn chỉ từ dữ liệu AIS.
+- **Hiệu ứng khuếch đại của phép biến đổi `log1p` - `expm1`:** Huấn luyện trên thang `log1p(ETA)` giúp mô hình nén sai số rất sắc ở vùng gần cảng (`[0, 24]` giờ, phục vụ gọi hoa tiêu và tổ bốc xếp), nhưng khi biến đổi ngược `expm1`, cùng một độ lệch nhỏ trên thang log sẽ bị nhân lớn hơn nhiều lần ở các mốc ETA xa.
+
+Vì bản chất trên, trong thực tế điều độ, người vận hành sử dụng dự báo điểm kết hợp khoảng an toàn `M7+` để chốt nhân công và cầu bến ở tầm gần (`[0, 24]` giờ và `(24, 48]` giờ), còn các khung xa (`(72, 168]` giờ và `> 168` giờ) chỉ dùng để theo dõi sớm lưu lượng đội tàu và lập kế hoạch dự phòng dài hạn.
+
 ---
 
 ## 6.3. Giám sát Vận hành, Chế độ lỗi và Cơ chế Tái huấn luyện
