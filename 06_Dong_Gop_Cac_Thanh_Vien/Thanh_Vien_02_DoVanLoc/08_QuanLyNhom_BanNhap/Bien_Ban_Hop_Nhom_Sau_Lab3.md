@@ -1,6 +1,6 @@
 # Biên Bản Họp Nhóm - Nhóm 03 (DS317.R11) - Giai Đoạn Sau Lab 3 Đến Cuối Kỳ
 
-> **Ghi chú:** Tài liệu dự thảo được chuẩn hóa từ mẫu `Mau_Bien_Ban_Hop_Nhom.md` của nhóm, điền đầy đủ các mốc họp theo đúng tiến trình thực tế trên kho lưu trữ để phục vụ hoàn thiện hồ sơ `08_QuanLyNhom/` (cần Nhóm trưởng xác nhận lại thời gian họp cụ thể trước khi nộp chính thức).
+> **Ghi chú:** Tài liệu dự thảo được chuẩn hóa từ mẫu `Mau_Bien_Ban_Hop_Nhom.md` của nhóm, ghi nhận các mốc ngày/giờ họp dự kiến theo tiến trình Git trên kho lưu trữ để phục vụ hoàn thiện hồ sơ `08_QuanLyNhom/` (chờ Nhóm trưởng Võ Đình Kiên xác nhận lại thời gian họp thực tế trước khi nộp chính thức).
 
 ---
 

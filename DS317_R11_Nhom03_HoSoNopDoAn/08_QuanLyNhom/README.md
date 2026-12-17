@@ -13,8 +13,12 @@ Thư mục này quản lý toàn bộ hồ sơ hành chính, nhật ký thực n
 ├── Lab3_DS317.R11_Nhom03_DataInventory.xlsx       <- Hồ sơ kiểm kê dữ liệu 7 tiêu chí
 ├── Tai_Lieu_Tuan_Thu_Phap_Ly_Va_Dao_Duc_AI.docx   <- Tuân thủ Luật 91/2025/QH15 & Luật 60/2024/QH15
 ├── Ban_Khai_Bao_Su_Dung_AI.docx                   <- Bản khai báo sử dụng công cụ AI minh bạch
-├── Mau_Bang_Danh_Gia_Dong_Gop_Cuoi_Ky.md          <- Khung mẫu bảng % đóng góp (chờ ĐẠI CA điền & chốt)
-├── Mau_Bien_Ban_Hop_Nhom.md                       <- Khung mẫu biên bản họp nhóm (chờ ĐẠI CA bổ sung ngày/giờ)
+├── Bang_Danh_Gia_Dong_Gop_Cuoi_Ky.md              <- Bảng đánh giá đóng góp % cuối kỳ 7/7 thành viên (tổng 100.00%, chờ ký xác nhận)
+├── Bien_Ban_Hop_Nhom_Sau_Lab3.md                  <- Biên bản họp nhóm giai đoạn sau Lab 3 (mốc ngày/giờ theo tiến trình Git, chờ Nhóm trưởng xác nhận)
+├── Nhat_Ky_Thay_Doi_Va_Doi_Chieu_Lab3.md          <- Nhật ký đối chiếu Lab 3 -> Engine v2.1 -> Đợt 26 & Thực nghiệm 27
+├── Nhat_Ky_Thuc_Nghiem_Tong_Hop.md                <- Nhật ký thực nghiệm tổng hợp (đủ tới Đợt 26 & Thực nghiệm 27)
+├── Mau_Bang_Danh_Gia_Dong_Gop_Cuoi_Ky.md          <- Khung mẫu bảng % đóng góp
+├── Mau_Bien_Ban_Hop_Nhom.md                       <- Khung mẫu biên bản họp nhóm
 └── README.md
 ```
 
@@ -26,13 +30,13 @@ Nhóm 03 hoạt động theo cơ chế phối hợp đa tác tử, phân quyền
 
 | STT | Họ và Tên | MSSV | Vai trò trong nhóm | Trách nhiệm chính trong đồ án (Engine v2.1 - 3 Seeds) | Đóng góp |
 | :-: | :--- | :---: | :--- | :--- | :---: |
-| 1 | **Võ Đình Kiên** | `24520893` | **Nhóm trưởng** | Kiến trúc Pipeline dữ liệu lớn 2-Pass, quản trị repo, điều phối **Engine v2.1 3-Seed** (`49` notebook, M4 RTMA, C0-C3, SHAP 3.48M & Wilcoxon 35 cặp), tích hợp Báo cáo cuối kỳ. | *Xem `Mau_Bang_Danh_Gia...md`* |
-| 2 | **Đỗ Văn Lộc** | `24520977` | **Thư ký** | Phát triển ứng dụng Web Demo Streamlit (`app.py`), xuất model C2/C3 (`GPU03`), kịch bản & video Demo, tập hợp biên bản họp nhóm. | *Xem `Mau_Bang_Danh_Gia...md`* |
-| 3 | **Quách Tuấn Kiệt** | `24520911` | Thành viên | Data Inventory 7 tiêu chí, kiểm toán 6 chiều DAMA, từ điển 27 thuộc tính, trích xuất bộ dữ liệu mẫu demo, Module M3 Feature Engineering. | *Xem `Mau_Bang_Danh_Gia...md`* |
-| 4 | **Huỳnh Chí Kiên** | `24520880` | Thành viên | Biểu đồ chất lượng cao ($DPI \ge 300$), Module M1 Outlier, tổng hợp SHAP toàn tập `~3.48M` dòng (`shap_3m/`). | *Xem `Mau_Bang_Danh_Gia...md`* |
-| 5 | **Nguyễn Hữu Bảo Lộc** | `24520983` | Thành viên | Khảo sát SOTA 6 bài báo quốc tế, danh mục IEEE `references.bib`, Module M5 (MI & `log1p`), soạn thảo tài liệu Pháp lý & Đạo đức AI. | *Xem `Mau_Bang_Danh_Gia...md`* |
-| 6 | **Lê Sỹ Liêm** | `24520951` | Thành viên | Kiểm định Wilcoxon 35 cặp × 9 lượt, giám sát độ trôi PSI/JSD, Module M7 Adaptive Conformal Prediction, mô hình ROI 3-seed. | *Xem `Mau_Bang_Danh_Gia...md`* |
-| 7 | **Trần Hồng Lĩnh** | `24520970` | Thành viên | Huấn luyện Baseline Ridge, Module M6 (Asymmetric Loss 7 mô hình), phân tích 20 Case Study lỗi ẩn danh, chủ trì toàn bộ bộ Slide Bảo vệ 10 phần. | *Xem `Mau_Bang_Danh_Gia...md`* |
+| 1 | **Võ Đình Kiên** | `24520893` | **Nhóm trưởng** | Kiến trúc Pipeline dữ liệu lớn 2-Pass, quản trị repo, điều phối **Engine v2.1 3-Seed** (`49` notebook, M4 RTMA, C0-C3, SHAP 3.48M & Wilcoxon 35 cặp), tích hợp Báo cáo cuối kỳ. | `14.29%` *(Xem `Bang_Danh_Gia...md`)* |
+| 2 | **Đỗ Văn Lộc** | `24520977` | **Thư ký** | Phát triển ứng dụng Web Demo Streamlit (`app.py`), xuất model C2/C3 (`GPU03`), kịch bản & video Demo, tập hợp biên bản họp nhóm. | `14.28%` *(Xem `Bang_Danh_Gia...md`)* |
+| 3 | **Quách Tuấn Kiệt** | `24520911` | Thành viên | Data Inventory 7 tiêu chí, kiểm toán 6 chiều DAMA, từ điển 27 thuộc tính, trích xuất bộ dữ liệu mẫu demo, Module M3 Feature Engineering. | `14.29%` *(Xem `Bang_Danh_Gia...md`)* |
+| 4 | **Huỳnh Chí Kiên** | `24520880` | Thành viên | Biểu đồ chất lượng cao ($DPI \ge 300$), Module M1 Outlier, tổng hợp SHAP toàn tập `~3.48M` dòng (`shap_3m/`). | `14.29%` *(Xem `Bang_Danh_Gia...md`)* |
+| 5 | **Nguyễn Hữu Bảo Lộc** | `24520983` | Thành viên | Khảo sát SOTA 6 bài báo quốc tế, danh mục IEEE `references.bib`, Module M5 (MI & `log1p`), soạn thảo tài liệu Pháp lý & Đạo đức AI. | `14.29%` *(Xem `Bang_Danh_Gia...md`)* |
+| 6 | **Lê Sỹ Liêm** | `24520951` | Thành viên | Kiểm định Wilcoxon 35 cặp × 9 lượt, giám sát độ trôi PSI/JSD, Module M7 Adaptive Conformal Prediction, mô hình ROI 3-seed. | `14.28%` *(Xem `Bang_Danh_Gia...md`)* |
+| 7 | **Trần Hồng Lĩnh** | `24520970` | Thành viên | Huấn luyện Baseline Ridge, Module M6 (Asymmetric Loss 7 mô hình), phân tích 20 Case Study lỗi ẩn danh, chủ trì toàn bộ bộ Slide Bảo vệ 10 phần. | `14.28%` *(Xem `Bang_Danh_Gia...md`)* |
 
 ---
 
