@@ -13,10 +13,12 @@ Dữ liệu mô hình được tổ chức phân tầng rõ ràng giữa "Tham s
 ├── 04_Baseline_Ridge/                         <- Phân hệ mô hình cơ sở (4 tệp)
 │   ├── parameters/                            <- raw_baseline_metadata.json, scaler_readable.csv
 │   └── saved_models/                          <- ridge_raw_cc_model.joblib, scaler_raw_cc.joblib
-├── Engine_v2_1_3Seeds/                        <- Phân hệ chính thức Engine v2.1 3-seed (2,418 tệp, 92.08 MB)
+├── Engine_v2_1_3Seeds/                        <- Phân hệ chính thức Engine v2.1 3-seed (2,448 tệp, 102.26 MB)
 │   ├── parameters_summary_3seeds.csv          <- Bảng tổng hợp tham số 2,268 lượt (đầy đủ 49/49 notebook)
-│   ├── 09_Modules/                            <- 00_Baseline, M1..M8 (parameters/, saved_models/, manifests/)
-│   └── 10_Combined_Enrichment/                <- Ket_Hop_Module_3Seeds (parameters/, saved_models/, manifests/)
+│   ├── 09_Modules/                            <- 00_Baseline, M1..M8 (2,132 tệp, 72.25 MB)
+│   └── 10_Combined_Enrichment/                <- Ket_Hop_Module_3Seeds (315 tệp, 29.22 MB)
+├── parameters/                                <- Tham số & calibrator CatBoost Quantile M7+ cho Demo (3 tệp, 0.90 MB)
+├── saved_models/                              <- Trọng số CatBoost Quantile M7+ cho Demo (1 tệp, 1.18 MB)
 └── README.md
 ```
 
@@ -27,8 +29,9 @@ Dữ liệu mô hình được tổ chức phân tầng rõ ràng giữa "Tham s
 | Phân hệ thực nghiệm | Tham số (`parameters/`) | Trọng số (`saved_models/`) | Manifest (`manifests/`) | Định dạng lưu trữ | Mô hình đại diện |
 | :--- | :---: | :---: | :---: | :--- | :--- |
 | **Baseline Ridge** | 2 tệp | 2 tệp | - | `.joblib`, `.json`, `.csv` | Scikit-learn Ridge Regression & StandardScaler |
-| **Engine v2.1 (3 Seeds - `09_Modules` & `10_Combined`)** | 2,281 tệp (12.66 MB) | 88 tệp (76.60 MB, Fold 3 Seed 42) | 49 tệp (2.04 MB) | `.cbm`, `.txt`, `.json`, `.pt`, `.joblib`, `.csv` | LightGBM, XGBoost, CatBoost, Bi-LSTM, PatchTST, TFT, ST-GNN |
-| **TỔNG CỘNG (`05_Model/`, gồm `parameters_summary_3seeds.csv`)** | **2,283 tệp** | **90 tệp** | **49 tệp** | **2,422 tệp (92.08 MB)** | **Chuẩn 3 seeds `42, 100, 999` (đầy đủ `49/49` notebook, dưới ngưỡng 100 MB/file GitHub)** |
+| **Engine v2.1 (3 Seeds - `09_Modules` & `10_Combined`)** | 2,301 tệp (16.56 MB) | 96 tệp (82.76 MB) | 50 tệp (2.15 MB) | `.cbm`, `.txt`, `.json`, `.pt`, `.joblib`, `.csv` | LightGBM, XGBoost, CatBoost, Bi-LSTM, PatchTST, TFT, ST-GNN |
+| **M7+ CatBoost Quantile Demo (`parameters/`, `saved_models/`)** | 3 tệp (0.90 MB) | 1 tệp (1.18 MB) | - | `.cbm`, `.json`, `.joblib` | CatBoost Quantile (`C3_Quantile_Log`, Fold 3 Seed 42) + Calibrator |
+| **TỔNG CỘNG (`05_Model/`, gồm `parameters_summary_3seeds.csv`, chưa tính `README.md`/`.gitkeep`)** | **2,306 tệp** | **99 tệp** | **50 tệp** | **2,456 tệp (104.34 MB)** | **Toàn thư mục gồm `README.md` và `.gitkeep`: 2,458 tệp (104.35 MB), 100% dưới ngưỡng 100 MB/file GitHub** |
 
 ---
 
