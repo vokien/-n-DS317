@@ -1,0 +1,16 @@
+{
+  "id": "locdovan211/ds317-c3-eta-refine-rf-f3-s999-t280",
+  "title": "DS317 C3 ETA Refine rf-f3-s999-t280",
+  "code_file": "experiment.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "kienvo134/dataset-noaa-rtma-2025",
+    "kienvo134/noaa-ais-2025-full-year-tin-x-l-nn-tng"
+  ],
+  "kernel_sources": [],
+  "competition_sources": []
+}

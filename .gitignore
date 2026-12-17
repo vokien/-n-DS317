@@ -61,3 +61,25 @@ __pycache__/
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# 6. Output nang & notebook sinh tu dong trong 02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem (Dot 08-25)
+02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/**/unified_combined_c1_c2_c3_3seeds/
+02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/**/detailed_predictions/
+02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/**/*.parquet
+02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/**/*.npz
+02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/**/*.joblib
+02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/**/*.sqlite3
+02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/**/*.tfevents
+02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/**/*.log
+02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/**/*.lock
+02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/**/*.kaggle-partial
+02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/**/*.previous
+02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/*/jobs/
+02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/*/stage1/
+02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/*/stage2_tpe/
+02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/*/stage2_eval/
+02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/*/*/experiment.ipynb
+02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/01_Pipeline_Tien_Xu_Ly_Va_BTVN/rtma_sharded_pipeline/
+02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/27_CatBoost_Quantile_Demo_Export/results/jobs/**/saved_models/
+02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/27_CatBoost_Quantile_Demo_Export/results/jobs/**/parameters/
+

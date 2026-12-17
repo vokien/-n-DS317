@@ -1,0 +1,1685 @@
+[
+  {
+    "folder": "jobs/dl4-c3_export-s42",
+    "slug": "kienvo134/ds317-e26-dl4-c3-export-s42",
+    "account": "kienvo134",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "09_14_17_18_19_BaseExport",
+    "variant": "c3_export",
+    "seed": 42,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 180,
+    "status": "pending",
+    "predicted_runtime_sec": 4000
+  },
+  {
+    "folder": "jobs/dl4-c3_export-s100",
+    "slug": "locdovan211/ds317-e26-dl4-c3-export-s100",
+    "account": "locdovan211",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "09_14_17_18_19_BaseExport",
+    "variant": "c3_export",
+    "seed": 100,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 180,
+    "status": "pending",
+    "predicted_runtime_sec": 4000
+  },
+  {
+    "folder": "jobs/dl4-c3_export-s999",
+    "slug": "tuankietquach/ds317-e26-dl4-c3-export-s999",
+    "account": "tuankietquach",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "09_14_17_18_19_BaseExport",
+    "variant": "c3_export",
+    "seed": 999,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 180,
+    "status": "pending",
+    "predicted_runtime_sec": 4000
+  },
+  {
+    "folder": "jobs/dl4-g1-s42",
+    "slug": "trnhnglnh/ds317-e26-dl4-g1-s42",
+    "account": "trnhnglnh",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "09_14_19_G1",
+    "variant": "g1",
+    "seed": 42,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 24,
+    "status": "pending",
+    "predicted_runtime_sec": 3600
+  },
+  {
+    "folder": "jobs/dl4-g1-s100",
+    "slug": "liem2006/ds317-e26-dl4-g1-s100",
+    "account": "liem2006",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "09_14_19_G1",
+    "variant": "g1",
+    "seed": 100,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 24,
+    "status": "pending",
+    "predicted_runtime_sec": 3600
+  },
+  {
+    "folder": "jobs/dl4-g1-s999",
+    "slug": "lcnguynhubo/ds317-e26-dl4-g1-s999",
+    "account": "lcnguynhubo",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "09_14_19_G1",
+    "variant": "g1",
+    "seed": 999,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 24,
+    "status": "pending",
+    "predicted_runtime_sec": 3600
+  },
+  {
+    "folder": "jobs/dl4-soft_gate-s42",
+    "slug": "kinhunhch/ds317-e26-dl4-soft-gate-s42",
+    "account": "kinhunhch",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "11_Structural",
+    "variant": "soft_gate",
+    "seed": 42,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 12,
+    "status": "pending",
+    "predicted_runtime_sec": 5200
+  },
+  {
+    "folder": "jobs/dl4-soft_gate-s100",
+    "slug": "kienhuynh22/ds317-e26-dl4-soft-gate-s100",
+    "account": "kienhuynh22",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "11_Structural",
+    "variant": "soft_gate",
+    "seed": 100,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 12,
+    "status": "pending",
+    "predicted_runtime_sec": 5200
+  },
+  {
+    "folder": "jobs/dl4-soft_gate-s999",
+    "slug": "trnhnglnh/ds317-e26-dl4-soft-gate-s999",
+    "account": "trnhnglnh",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "11_Structural",
+    "variant": "soft_gate",
+    "seed": 999,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 12,
+    "status": "pending",
+    "predicted_runtime_sec": 5200
+  },
+  {
+    "folder": "jobs/dl4-objective-s42",
+    "slug": "liem2006/ds317-e26-dl4-objective-s42",
+    "account": "liem2006",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "09_Objective_Quantile",
+    "variant": "objective",
+    "seed": 42,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 24,
+    "status": "pending",
+    "predicted_runtime_sec": 4600
+  },
+  {
+    "folder": "jobs/dl4-objective-s100",
+    "slug": "lcnguynhubo/ds317-e26-dl4-objective-s100",
+    "account": "lcnguynhubo",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "09_Objective_Quantile",
+    "variant": "objective",
+    "seed": 100,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 24,
+    "status": "pending",
+    "predicted_runtime_sec": 4600
+  },
+  {
+    "folder": "jobs/dl4-objective-s999",
+    "slug": "kienvo134/ds317-e26-dl4-objective-s999",
+    "account": "kienvo134",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "09_Objective_Quantile",
+    "variant": "objective",
+    "seed": 999,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 24,
+    "status": "pending",
+    "predicted_runtime_sec": 4600
+  },
+  {
+    "folder": "jobs/dl4-gps-s42",
+    "slug": "locdovan211/ds317-e26-dl4-gps-s42",
+    "account": "locdovan211",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "14_Four_Horizons",
+    "variant": "gps",
+    "seed": 42,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 36,
+    "status": "pending",
+    "predicted_runtime_sec": 3700
+  },
+  {
+    "folder": "jobs/dl4-waiting-s42",
+    "slug": "tuankietquach/ds317-e26-dl4-waiting-s42",
+    "account": "tuankietquach",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "17_ETA_Refinement",
+    "variant": "waiting",
+    "seed": 42,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 36,
+    "status": "pending",
+    "predicted_runtime_sec": 3700
+  },
+  {
+    "folder": "jobs/dl4-ais-s42",
+    "slug": "kinhunhch/ds317-e26-dl4-ais-s42",
+    "account": "kinhunhch",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "18_Pipeline_Upgrade",
+    "variant": "ais",
+    "seed": 42,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 36,
+    "status": "pending",
+    "predicted_runtime_sec": 3700
+  },
+  {
+    "folder": "jobs/dl4-gps-s100",
+    "slug": "kienhuynh22/ds317-e26-dl4-gps-s100",
+    "account": "kienhuynh22",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "14_Four_Horizons",
+    "variant": "gps",
+    "seed": 100,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 36,
+    "status": "pending",
+    "predicted_runtime_sec": 3700
+  },
+  {
+    "folder": "jobs/dl4-waiting-s100",
+    "slug": "locdovan211/ds317-e26-dl4-waiting-s100",
+    "account": "locdovan211",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "17_ETA_Refinement",
+    "variant": "waiting",
+    "seed": 100,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 36,
+    "status": "pending",
+    "predicted_runtime_sec": 3700
+  },
+  {
+    "folder": "jobs/dl4-ais-s100",
+    "slug": "tuankietquach/ds317-e26-dl4-ais-s100",
+    "account": "tuankietquach",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "18_Pipeline_Upgrade",
+    "variant": "ais",
+    "seed": 100,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 36,
+    "status": "pending",
+    "predicted_runtime_sec": 3700
+  },
+  {
+    "folder": "jobs/dl4-gps-s999",
+    "slug": "liem2006/ds317-e26-dl4-gps-s999",
+    "account": "liem2006",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "14_Four_Horizons",
+    "variant": "gps",
+    "seed": 999,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 36,
+    "status": "pending",
+    "predicted_runtime_sec": 3700
+  },
+  {
+    "folder": "jobs/dl4-waiting-s999",
+    "slug": "lcnguynhubo/ds317-e26-dl4-waiting-s999",
+    "account": "lcnguynhubo",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "17_ETA_Refinement",
+    "variant": "waiting",
+    "seed": 999,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 36,
+    "status": "pending",
+    "predicted_runtime_sec": 3700
+  },
+  {
+    "folder": "jobs/dl4-ais-s999",
+    "slug": "kienvo134/ds317-e26-dl4-ais-s999",
+    "account": "kienvo134",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "18_Pipeline_Upgrade",
+    "variant": "ais",
+    "seed": 999,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 36,
+    "status": "pending",
+    "predicted_runtime_sec": 3700
+  },
+  {
+    "folder": "jobs/dl4-approach-s42",
+    "slug": "trnhnglnh/ds317-e26-dl4-approach-s42",
+    "account": "trnhnglnh",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "11_Structural",
+    "variant": "approach",
+    "seed": 42,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 12,
+    "status": "pending",
+    "predicted_runtime_sec": 3600
+  },
+  {
+    "folder": "jobs/dl4-weighted-s42",
+    "slug": "kinhunhch/ds317-e26-dl4-weighted-s42",
+    "account": "kinhunhch",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "18_Pipeline_Upgrade",
+    "variant": "weighted",
+    "seed": 42,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 36,
+    "status": "pending",
+    "predicted_runtime_sec": 3600
+  },
+  {
+    "folder": "jobs/dl4-approach-s100",
+    "slug": "kienhuynh22/ds317-e26-dl4-approach-s100",
+    "account": "kienhuynh22",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "11_Structural",
+    "variant": "approach",
+    "seed": 100,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 12,
+    "status": "pending",
+    "predicted_runtime_sec": 3600
+  },
+  {
+    "folder": "jobs/dl4-weighted-s100",
+    "slug": "locdovan211/ds317-e26-dl4-weighted-s100",
+    "account": "locdovan211",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "18_Pipeline_Upgrade",
+    "variant": "weighted",
+    "seed": 100,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 36,
+    "status": "pending",
+    "predicted_runtime_sec": 3600
+  },
+  {
+    "folder": "jobs/dl4-approach-s999",
+    "slug": "tuankietquach/ds317-e26-dl4-approach-s999",
+    "account": "tuankietquach",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "11_Structural",
+    "variant": "approach",
+    "seed": 999,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 12,
+    "status": "pending",
+    "predicted_runtime_sec": 3600
+  },
+  {
+    "folder": "jobs/dl4-weighted-s999",
+    "slug": "liem2006/ds317-e26-dl4-weighted-s999",
+    "account": "liem2006",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "18_Pipeline_Upgrade",
+    "variant": "weighted",
+    "seed": 999,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 36,
+    "status": "pending",
+    "predicted_runtime_sec": 3600
+  },
+  {
+    "folder": "jobs/dl4-g1_g4-s42",
+    "slug": "lcnguynhubo/ds317-e26-dl4-g1-g4-s42",
+    "account": "lcnguynhubo",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "09_M3_Ablation",
+    "variant": "g1_g4",
+    "seed": 42,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 12,
+    "status": "pending",
+    "predicted_runtime_sec": 3500
+  },
+  {
+    "folder": "jobs/dl4-without_g2-s42",
+    "slug": "kienvo134/ds317-e26-dl4-without-g2-s42",
+    "account": "kienvo134",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "09_M3_Ablation",
+    "variant": "without_g2",
+    "seed": 42,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 12,
+    "status": "pending",
+    "predicted_runtime_sec": 3500
+  },
+  {
+    "folder": "jobs/dl4-g1_g4-s100",
+    "slug": "trnhnglnh/ds317-e26-dl4-g1-g4-s100",
+    "account": "trnhnglnh",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "09_M3_Ablation",
+    "variant": "g1_g4",
+    "seed": 100,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 12,
+    "status": "pending",
+    "predicted_runtime_sec": 3500
+  },
+  {
+    "folder": "jobs/dl4-without_g2-s100",
+    "slug": "kinhunhch/ds317-e26-dl4-without-g2-s100",
+    "account": "kinhunhch",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "09_M3_Ablation",
+    "variant": "without_g2",
+    "seed": 100,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 12,
+    "status": "pending",
+    "predicted_runtime_sec": 3500
+  },
+  {
+    "folder": "jobs/dl4-g1_g4-s999",
+    "slug": "kienhuynh22/ds317-e26-dl4-g1-g4-s999",
+    "account": "kienhuynh22",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "09_M3_Ablation",
+    "variant": "g1_g4",
+    "seed": 999,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 12,
+    "status": "pending",
+    "predicted_runtime_sec": 3500
+  },
+  {
+    "folder": "jobs/dl4-without_g2-s999",
+    "slug": "locdovan211/ds317-e26-dl4-without-g2-s999",
+    "account": "locdovan211",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "09_M3_Ablation",
+    "variant": "without_g2",
+    "seed": 999,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 12,
+    "status": "pending",
+    "predicted_runtime_sec": 3500
+  },
+  {
+    "folder": "jobs/cpu-lgb-c3_export-s42",
+    "slug": "kienvo134/ds317-e26-lgb-c3-export-s42",
+    "account": "kienvo134",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_14_17_18_19_BaseExport",
+    "variant": "c3_export",
+    "seed": 42,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 45,
+    "status": "pending",
+    "predicted_runtime_sec": 5200
+  },
+  {
+    "folder": "jobs/cpu-cat-c3_export-s42",
+    "slug": "locdovan211/ds317-e26-cat-c3-export-s42",
+    "account": "locdovan211",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_14_17_18_19_BaseExport",
+    "variant": "c3_export",
+    "seed": 42,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 45,
+    "status": "pending",
+    "predicted_runtime_sec": 5200
+  },
+  {
+    "folder": "jobs/cpu-lgb-c3_export-s100",
+    "slug": "tuankietquach/ds317-e26-lgb-c3-export-s100",
+    "account": "tuankietquach",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_14_17_18_19_BaseExport",
+    "variant": "c3_export",
+    "seed": 100,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 45,
+    "status": "pending",
+    "predicted_runtime_sec": 5200
+  },
+  {
+    "folder": "jobs/cpu-cat-c3_export-s100",
+    "slug": "trnhnglnh/ds317-e26-cat-c3-export-s100",
+    "account": "trnhnglnh",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_14_17_18_19_BaseExport",
+    "variant": "c3_export",
+    "seed": 100,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 45,
+    "status": "pending",
+    "predicted_runtime_sec": 5200
+  },
+  {
+    "folder": "jobs/cpu-lgb-c3_export-s999",
+    "slug": "liem2006/ds317-e26-lgb-c3-export-s999",
+    "account": "liem2006",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_14_17_18_19_BaseExport",
+    "variant": "c3_export",
+    "seed": 999,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 45,
+    "status": "pending",
+    "predicted_runtime_sec": 5200
+  },
+  {
+    "folder": "jobs/cpu-cat-c3_export-s999",
+    "slug": "lcnguynhubo/ds317-e26-cat-c3-export-s999",
+    "account": "lcnguynhubo",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_14_17_18_19_BaseExport",
+    "variant": "c3_export",
+    "seed": 999,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 45,
+    "status": "pending",
+    "predicted_runtime_sec": 5200
+  },
+  {
+    "folder": "jobs/cpu-lgb-g1-s42",
+    "slug": "kinhunhch/ds317-e26-lgb-g1-s42",
+    "account": "kinhunhch",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_14_19_G1",
+    "variant": "g1",
+    "seed": 42,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 6,
+    "status": "pending",
+    "predicted_runtime_sec": 4600
+  },
+  {
+    "folder": "jobs/cpu-cat-g1-s42",
+    "slug": "kienhuynh22/ds317-e26-cat-g1-s42",
+    "account": "kienhuynh22",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_14_19_G1",
+    "variant": "g1",
+    "seed": 42,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 6,
+    "status": "pending",
+    "predicted_runtime_sec": 4600
+  },
+  {
+    "folder": "jobs/cpu-lgb-g1-s100",
+    "slug": "kien1344/ds317-e26-lgb-g1-s100",
+    "account": "kien1344",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_14_19_G1",
+    "variant": "g1",
+    "seed": 100,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 6,
+    "status": "pending",
+    "predicted_runtime_sec": 4600
+  },
+  {
+    "folder": "jobs/cpu-cat-g1-s100",
+    "slug": "locdovan/ds317-e26-cat-g1-s100",
+    "account": "locdovan",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_14_19_G1",
+    "variant": "g1",
+    "seed": 100,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 6,
+    "status": "pending",
+    "predicted_runtime_sec": 4600
+  },
+  {
+    "folder": "jobs/cpu-lgb-g1-s999",
+    "slug": "kinhunhch/ds317-e26-lgb-g1-s999",
+    "account": "kinhunhch",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_14_19_G1",
+    "variant": "g1",
+    "seed": 999,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 6,
+    "status": "pending",
+    "predicted_runtime_sec": 4600
+  },
+  {
+    "folder": "jobs/cpu-cat-g1-s999",
+    "slug": "kienhuynh22/ds317-e26-cat-g1-s999",
+    "account": "kienhuynh22",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_14_19_G1",
+    "variant": "g1",
+    "seed": 999,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 6,
+    "status": "pending",
+    "predicted_runtime_sec": 4600
+  },
+  {
+    "folder": "jobs/cpu-lgb-objective-s42",
+    "slug": "kien1344/ds317-e26-lgb-objective-s42",
+    "account": "kien1344",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_Objective_Quantile",
+    "variant": "objective",
+    "seed": 42,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 6,
+    "status": "pending",
+    "predicted_runtime_sec": 5600
+  },
+  {
+    "folder": "jobs/cpu-cat-objective-s42",
+    "slug": "locdovan/ds317-e26-cat-objective-s42",
+    "account": "locdovan",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_Objective_Quantile",
+    "variant": "objective",
+    "seed": 42,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 6,
+    "status": "pending",
+    "predicted_runtime_sec": 5600
+  },
+  {
+    "folder": "jobs/cpu-xgb-objective-s42",
+    "slug": "kienvo134/ds317-e26-xgb-objective-s42",
+    "account": "kienvo134",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_Objective_Quantile",
+    "variant": "objective",
+    "seed": 42,
+    "models": [
+      "XGBoost"
+    ],
+    "expected_eval_rows": 6,
+    "status": "pending",
+    "predicted_runtime_sec": 5600
+  },
+  {
+    "folder": "jobs/cpu-lgb-objective-s100",
+    "slug": "locdovan211/ds317-e26-lgb-objective-s100",
+    "account": "locdovan211",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_Objective_Quantile",
+    "variant": "objective",
+    "seed": 100,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 6,
+    "status": "pending",
+    "predicted_runtime_sec": 5600
+  },
+  {
+    "folder": "jobs/cpu-cat-objective-s100",
+    "slug": "tuankietquach/ds317-e26-cat-objective-s100",
+    "account": "tuankietquach",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_Objective_Quantile",
+    "variant": "objective",
+    "seed": 100,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 6,
+    "status": "pending",
+    "predicted_runtime_sec": 5600
+  },
+  {
+    "folder": "jobs/cpu-xgb-objective-s100",
+    "slug": "trnhnglnh/ds317-e26-xgb-objective-s100",
+    "account": "trnhnglnh",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_Objective_Quantile",
+    "variant": "objective",
+    "seed": 100,
+    "models": [
+      "XGBoost"
+    ],
+    "expected_eval_rows": 6,
+    "status": "pending",
+    "predicted_runtime_sec": 5600
+  },
+  {
+    "folder": "jobs/cpu-lgb-objective-s999",
+    "slug": "liem2006/ds317-e26-lgb-objective-s999",
+    "account": "liem2006",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_Objective_Quantile",
+    "variant": "objective",
+    "seed": 999,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 6,
+    "status": "pending",
+    "predicted_runtime_sec": 5600
+  },
+  {
+    "folder": "jobs/cpu-cat-objective-s999",
+    "slug": "lcnguynhubo/ds317-e26-cat-objective-s999",
+    "account": "lcnguynhubo",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_Objective_Quantile",
+    "variant": "objective",
+    "seed": 999,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 6,
+    "status": "pending",
+    "predicted_runtime_sec": 5600
+  },
+  {
+    "folder": "jobs/cpu-xgb-objective-s999",
+    "slug": "kinhunhch/ds317-e26-xgb-objective-s999",
+    "account": "kinhunhch",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_Objective_Quantile",
+    "variant": "objective",
+    "seed": 999,
+    "models": [
+      "XGBoost"
+    ],
+    "expected_eval_rows": 6,
+    "status": "pending",
+    "predicted_runtime_sec": 5600
+  },
+  {
+    "folder": "jobs/cpu-lgb-soft_gate-s42",
+    "slug": "kienhuynh22/ds317-e26-lgb-soft-gate-s42",
+    "account": "kienhuynh22",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "11_Structural",
+    "variant": "soft_gate",
+    "seed": 42,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 5400
+  },
+  {
+    "folder": "jobs/cpu-cat-soft_gate-s42",
+    "slug": "kien1344/ds317-e26-cat-soft-gate-s42",
+    "account": "kien1344",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "11_Structural",
+    "variant": "soft_gate",
+    "seed": 42,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 5400
+  },
+  {
+    "folder": "jobs/cpu-lgb-soft_gate-s100",
+    "slug": "locdovan/ds317-e26-lgb-soft-gate-s100",
+    "account": "locdovan",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "11_Structural",
+    "variant": "soft_gate",
+    "seed": 100,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 5400
+  },
+  {
+    "folder": "jobs/cpu-cat-soft_gate-s100",
+    "slug": "kienvo134/ds317-e26-cat-soft-gate-s100",
+    "account": "kienvo134",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "11_Structural",
+    "variant": "soft_gate",
+    "seed": 100,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 5400
+  },
+  {
+    "folder": "jobs/cpu-lgb-soft_gate-s999",
+    "slug": "locdovan211/ds317-e26-lgb-soft-gate-s999",
+    "account": "locdovan211",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "11_Structural",
+    "variant": "soft_gate",
+    "seed": 999,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 5400
+  },
+  {
+    "folder": "jobs/cpu-cat-soft_gate-s999",
+    "slug": "tuankietquach/ds317-e26-cat-soft-gate-s999",
+    "account": "tuankietquach",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "11_Structural",
+    "variant": "soft_gate",
+    "seed": 999,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 5400
+  },
+  {
+    "folder": "jobs/cpu-lgb-ais-s42",
+    "slug": "trnhnglnh/ds317-e26-lgb-ais-s42",
+    "account": "trnhnglnh",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "18_Pipeline_Upgrade",
+    "variant": "ais",
+    "seed": 42,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 9,
+    "status": "pending",
+    "predicted_runtime_sec": 4900
+  },
+  {
+    "folder": "jobs/cpu-cat-ais-s42",
+    "slug": "liem2006/ds317-e26-cat-ais-s42",
+    "account": "liem2006",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "18_Pipeline_Upgrade",
+    "variant": "ais",
+    "seed": 42,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 9,
+    "status": "pending",
+    "predicted_runtime_sec": 4900
+  },
+  {
+    "folder": "jobs/cpu-lgb-ais-s100",
+    "slug": "lcnguynhubo/ds317-e26-lgb-ais-s100",
+    "account": "lcnguynhubo",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "18_Pipeline_Upgrade",
+    "variant": "ais",
+    "seed": 100,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 9,
+    "status": "pending",
+    "predicted_runtime_sec": 4900
+  },
+  {
+    "folder": "jobs/cpu-cat-ais-s100",
+    "slug": "kienhuynh22/ds317-e26-cat-ais-s100",
+    "account": "kienhuynh22",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "18_Pipeline_Upgrade",
+    "variant": "ais",
+    "seed": 100,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 9,
+    "status": "pending",
+    "predicted_runtime_sec": 4900
+  },
+  {
+    "folder": "jobs/cpu-lgb-ais-s999",
+    "slug": "kinhunhch/ds317-e26-lgb-ais-s999",
+    "account": "kinhunhch",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "18_Pipeline_Upgrade",
+    "variant": "ais",
+    "seed": 999,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 9,
+    "status": "pending",
+    "predicted_runtime_sec": 4900
+  },
+  {
+    "folder": "jobs/cpu-cat-ais-s999",
+    "slug": "kien1344/ds317-e26-cat-ais-s999",
+    "account": "kien1344",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "18_Pipeline_Upgrade",
+    "variant": "ais",
+    "seed": 999,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 9,
+    "status": "pending",
+    "predicted_runtime_sec": 4900
+  },
+  {
+    "folder": "jobs/cpu-lgb-approach-s42",
+    "slug": "locdovan/ds317-e26-lgb-approach-s42",
+    "account": "locdovan",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "11_Structural",
+    "variant": "approach",
+    "seed": 42,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 4800
+  },
+  {
+    "folder": "jobs/cpu-lgb-gps-s42",
+    "slug": "trnhnglnh/ds317-e26-lgb-gps-s42",
+    "account": "trnhnglnh",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "14_Four_Horizons",
+    "variant": "gps",
+    "seed": 42,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 9,
+    "status": "pending",
+    "predicted_runtime_sec": 4800
+  },
+  {
+    "folder": "jobs/cpu-cat-gps-s42",
+    "slug": "liem2006/ds317-e26-cat-gps-s42",
+    "account": "liem2006",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "14_Four_Horizons",
+    "variant": "gps",
+    "seed": 42,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 9,
+    "status": "pending",
+    "predicted_runtime_sec": 4800
+  },
+  {
+    "folder": "jobs/cpu-lgb-waiting-s42",
+    "slug": "lcnguynhubo/ds317-e26-lgb-waiting-s42",
+    "account": "lcnguynhubo",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "17_ETA_Refinement",
+    "variant": "waiting",
+    "seed": 42,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 9,
+    "status": "pending",
+    "predicted_runtime_sec": 4800
+  },
+  {
+    "folder": "jobs/cpu-cat-waiting-s42",
+    "slug": "kienvo134/ds317-e26-cat-waiting-s42",
+    "account": "kienvo134",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "17_ETA_Refinement",
+    "variant": "waiting",
+    "seed": 42,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 9,
+    "status": "pending",
+    "predicted_runtime_sec": 4800
+  },
+  {
+    "folder": "jobs/cpu-lgb-approach-s100",
+    "slug": "locdovan211/ds317-e26-lgb-approach-s100",
+    "account": "locdovan211",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "11_Structural",
+    "variant": "approach",
+    "seed": 100,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 4800
+  },
+  {
+    "folder": "jobs/cpu-lgb-gps-s100",
+    "slug": "tuankietquach/ds317-e26-lgb-gps-s100",
+    "account": "tuankietquach",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "14_Four_Horizons",
+    "variant": "gps",
+    "seed": 100,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 9,
+    "status": "pending",
+    "predicted_runtime_sec": 4800
+  },
+  {
+    "folder": "jobs/cpu-cat-gps-s100",
+    "slug": "kienhuynh22/ds317-e26-cat-gps-s100",
+    "account": "kienhuynh22",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "14_Four_Horizons",
+    "variant": "gps",
+    "seed": 100,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 9,
+    "status": "pending",
+    "predicted_runtime_sec": 4800
+  },
+  {
+    "folder": "jobs/cpu-lgb-waiting-s100",
+    "slug": "kinhunhch/ds317-e26-lgb-waiting-s100",
+    "account": "kinhunhch",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "17_ETA_Refinement",
+    "variant": "waiting",
+    "seed": 100,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 9,
+    "status": "pending",
+    "predicted_runtime_sec": 4800
+  },
+  {
+    "folder": "jobs/cpu-cat-waiting-s100",
+    "slug": "locdovan/ds317-e26-cat-waiting-s100",
+    "account": "locdovan",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "17_ETA_Refinement",
+    "variant": "waiting",
+    "seed": 100,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 9,
+    "status": "pending",
+    "predicted_runtime_sec": 4800
+  },
+  {
+    "folder": "jobs/cpu-lgb-approach-s999",
+    "slug": "trnhnglnh/ds317-e26-lgb-approach-s999",
+    "account": "trnhnglnh",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "11_Structural",
+    "variant": "approach",
+    "seed": 999,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 4800
+  },
+  {
+    "folder": "jobs/cpu-lgb-gps-s999",
+    "slug": "liem2006/ds317-e26-lgb-gps-s999",
+    "account": "liem2006",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "14_Four_Horizons",
+    "variant": "gps",
+    "seed": 999,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 9,
+    "status": "pending",
+    "predicted_runtime_sec": 4800
+  },
+  {
+    "folder": "jobs/cpu-cat-gps-s999",
+    "slug": "lcnguynhubo/ds317-e26-cat-gps-s999",
+    "account": "lcnguynhubo",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "14_Four_Horizons",
+    "variant": "gps",
+    "seed": 999,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 9,
+    "status": "pending",
+    "predicted_runtime_sec": 4800
+  },
+  {
+    "folder": "jobs/cpu-lgb-waiting-s999",
+    "slug": "kien1344/ds317-e26-lgb-waiting-s999",
+    "account": "kien1344",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "17_ETA_Refinement",
+    "variant": "waiting",
+    "seed": 999,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 9,
+    "status": "pending",
+    "predicted_runtime_sec": 4800
+  },
+  {
+    "folder": "jobs/cpu-cat-waiting-s999",
+    "slug": "kienvo134/ds317-e26-cat-waiting-s999",
+    "account": "kienvo134",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "17_ETA_Refinement",
+    "variant": "waiting",
+    "seed": 999,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 9,
+    "status": "pending",
+    "predicted_runtime_sec": 4800
+  },
+  {
+    "folder": "jobs/cpu-lgb-weighted-s42",
+    "slug": "locdovan211/ds317-e26-lgb-weighted-s42",
+    "account": "locdovan211",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "18_Pipeline_Upgrade",
+    "variant": "weighted",
+    "seed": 42,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 9,
+    "status": "pending",
+    "predicted_runtime_sec": 4700
+  },
+  {
+    "folder": "jobs/cpu-cat-weighted-s42",
+    "slug": "tuankietquach/ds317-e26-cat-weighted-s42",
+    "account": "tuankietquach",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "18_Pipeline_Upgrade",
+    "variant": "weighted",
+    "seed": 42,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 9,
+    "status": "pending",
+    "predicted_runtime_sec": 4700
+  },
+  {
+    "folder": "jobs/cpu-lgb-weighted-s100",
+    "slug": "kienhuynh22/ds317-e26-lgb-weighted-s100",
+    "account": "kienhuynh22",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "18_Pipeline_Upgrade",
+    "variant": "weighted",
+    "seed": 100,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 9,
+    "status": "pending",
+    "predicted_runtime_sec": 4700
+  },
+  {
+    "folder": "jobs/cpu-cat-weighted-s100",
+    "slug": "kinhunhch/ds317-e26-cat-weighted-s100",
+    "account": "kinhunhch",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "18_Pipeline_Upgrade",
+    "variant": "weighted",
+    "seed": 100,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 9,
+    "status": "pending",
+    "predicted_runtime_sec": 4700
+  },
+  {
+    "folder": "jobs/cpu-lgb-weighted-s999",
+    "slug": "locdovan/ds317-e26-lgb-weighted-s999",
+    "account": "locdovan",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "18_Pipeline_Upgrade",
+    "variant": "weighted",
+    "seed": 999,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 9,
+    "status": "pending",
+    "predicted_runtime_sec": 4700
+  },
+  {
+    "folder": "jobs/cpu-cat-weighted-s999",
+    "slug": "trnhnglnh/ds317-e26-cat-weighted-s999",
+    "account": "trnhnglnh",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "18_Pipeline_Upgrade",
+    "variant": "weighted",
+    "seed": 999,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 9,
+    "status": "pending",
+    "predicted_runtime_sec": 4700
+  },
+  {
+    "folder": "jobs/cpu-lgb-g1_g4-s42",
+    "slug": "liem2006/ds317-e26-lgb-g1-g4-s42",
+    "account": "liem2006",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_M3_Ablation",
+    "variant": "g1_g4",
+    "seed": 42,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 4400
+  },
+  {
+    "folder": "jobs/cpu-cat-g1_g4-s42",
+    "slug": "lcnguynhubo/ds317-e26-cat-g1-g4-s42",
+    "account": "lcnguynhubo",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_M3_Ablation",
+    "variant": "g1_g4",
+    "seed": 42,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 4400
+  },
+  {
+    "folder": "jobs/cpu-lgb-without_g2-s42",
+    "slug": "kien1344/ds317-e26-lgb-without-g2-s42",
+    "account": "kien1344",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_M3_Ablation",
+    "variant": "without_g2",
+    "seed": 42,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 4400
+  },
+  {
+    "folder": "jobs/cpu-cat-without_g2-s42",
+    "slug": "locdovan211/ds317-e26-cat-without-g2-s42",
+    "account": "locdovan211",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_M3_Ablation",
+    "variant": "without_g2",
+    "seed": 42,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 4400
+  },
+  {
+    "folder": "jobs/cpu-lgb-g1_g4-s100",
+    "slug": "tuankietquach/ds317-e26-lgb-g1-g4-s100",
+    "account": "tuankietquach",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_M3_Ablation",
+    "variant": "g1_g4",
+    "seed": 100,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 4400
+  },
+  {
+    "folder": "jobs/cpu-cat-g1_g4-s100",
+    "slug": "kienvo134/ds317-e26-cat-g1-g4-s100",
+    "account": "kienvo134",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_M3_Ablation",
+    "variant": "g1_g4",
+    "seed": 100,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 4400
+  },
+  {
+    "folder": "jobs/cpu-lgb-without_g2-s100",
+    "slug": "kienhuynh22/ds317-e26-lgb-without-g2-s100",
+    "account": "kienhuynh22",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_M3_Ablation",
+    "variant": "without_g2",
+    "seed": 100,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 4400
+  },
+  {
+    "folder": "jobs/cpu-cat-without_g2-s100",
+    "slug": "kinhunhch/ds317-e26-cat-without-g2-s100",
+    "account": "kinhunhch",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_M3_Ablation",
+    "variant": "without_g2",
+    "seed": 100,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 4400
+  },
+  {
+    "folder": "jobs/cpu-lgb-g1_g4-s999",
+    "slug": "liem2006/ds317-e26-lgb-g1-g4-s999",
+    "account": "liem2006",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_M3_Ablation",
+    "variant": "g1_g4",
+    "seed": 999,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 4400
+  },
+  {
+    "folder": "jobs/cpu-cat-g1_g4-s999",
+    "slug": "lcnguynhubo/ds317-e26-cat-g1-g4-s999",
+    "account": "lcnguynhubo",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_M3_Ablation",
+    "variant": "g1_g4",
+    "seed": 999,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 4400
+  },
+  {
+    "folder": "jobs/cpu-lgb-without_g2-s999",
+    "slug": "kien1344/ds317-e26-lgb-without-g2-s999",
+    "account": "kien1344",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_M3_Ablation",
+    "variant": "without_g2",
+    "seed": 999,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 4400
+  },
+  {
+    "folder": "jobs/cpu-cat-without_g2-s999",
+    "slug": "locdovan/ds317-e26-cat-without-g2-s999",
+    "account": "locdovan",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_M3_Ablation",
+    "variant": "without_g2",
+    "seed": 999,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 3,
+    "status": "pending",
+    "predicted_runtime_sec": 4400
+  }
+]

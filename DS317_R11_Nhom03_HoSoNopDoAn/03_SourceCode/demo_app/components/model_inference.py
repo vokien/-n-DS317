@@ -84,20 +84,25 @@ def _resolve_preproc_path(cfg: Dict[str, Any], candidate: Dict[str, Any]) -> Opt
 
 
 @st.cache_resource(show_spinner=False)
-def load_m7_plus_calibrator() -> Optional[Dict[str, Any]]:
+def load_m7_plus_calibrator(
+    cal_rel: Optional[str] = None,
+    cal_name: Optional[str] = None,
+) -> Optional[Dict[str, Any]]:
     """Nap bo hieu chuan M7+ 3-Seed (Aux regime p_dwell, scale sigma & E4_Asym_Norm)."""
     cfg = load_config()
     model_base = cfg["paths"]["model_dir"]
-    cal_rel = cfg["paths"].get(
+    resolved_rel = cal_rel or cfg["paths"].get(
         "calibrator_rel",
         "09_Modules/M7_Plus_Conformal_3Seeds/parameters/m7_plus_demo_calibrator_seed42_fold3.joblib",
     )
-    cal_name = cfg["paths"].get("calibrator_name", "m7_plus_demo_calibrator_seed42_fold3.joblib")
+    resolved_name = cal_name or cfg["paths"].get(
+        "calibrator_name", "m7_plus_demo_calibrator_seed42_fold3.joblib"
+    )
 
     candidates = [
-        resolve_repo_path(f"{model_base}/{cal_rel}"),
-        resolve_repo_path(f"05_Output_Cac_Notebook/09_Notebook_Tach_Le_Tung_Module/M7_Plus_Conformal_3Seeds/parameters/{cal_name}"),
-        Path(__file__).resolve().parent.parent / "saved_models" / cal_name,
+        resolve_repo_path(f"{model_base}/{resolved_rel}"),
+        resolve_repo_path(f"05_Output_Cac_Notebook/09_Notebook_Tach_Le_Tung_Module/M7_Plus_Conformal_3Seeds/parameters/{resolved_name}"),
+        Path(__file__).resolve().parent.parent / "saved_models" / resolved_name,
     ]
     for p in candidates:
         if p.is_file():
@@ -179,6 +184,8 @@ def load_model_bundle(model_key: str) -> Dict[str, Any]:
         "model": model_obj,
         "scaler": scaler_obj,
         "preproc_state": preproc_state,
+        "calibrator_rel": candidate.get("calibrator_rel"),
+        "calibrator_name": candidate.get("calibrator_name"),
         "weight_path": str(wpath) if wpath else None,
         "mode": mode,
         "load_error": load_error,
@@ -455,10 +462,19 @@ def compute_conformal_bounds(
     meta: Dict[str, Any],
     model_format: str = "catboost_cbm",
     operational_mode: bool = True,
+    interval_method: str = "e0",
+    calibrator_rel: Optional[str] = None,
+    calibrator_name: Optional[str] = None,
 ) -> Tuple[np.ndarray, np.ndarray, np.ndarray, str]:
-    """Tinh khoang an toan 90% Conformal thuc nghiem 3-Seed (M7+ E4_Asym_Norm vs E0_M7_Adaptive)."""
+    """Return operational bounds or the selected conformal interval."""
     yp = np.maximum(0.0, np.asarray(y_pred, dtype=np.float64))
-    cal = load_m7_plus_calibrator()
+    if operational_mode:
+        distance = _num_array(df, "Dist_To_Berth_NM", 100.0)
+        half_width = np.clip(0.10 * yp + 2.5 + 0.008 * distance, 2.5, 36.0)
+        lower = np.maximum(0.0, yp - half_width)
+        return lower, yp + half_width, half_width, "operational_heuristic"
+
+    cal = load_m7_plus_calibrator(cal_rel=calibrator_rel, cal_name=calibrator_name)
     dist = _num_array(df, "Dist_To_Berth_NM", 150.0)
     stages = np.clip(np.digitize(dist, bins=[25.0, 75.0, 250.0]), 0, 3).astype(np.int64)
 
@@ -489,7 +505,7 @@ def compute_conformal_bounds(
                     )
                 g_ids = stages * 2 + regime_id
 
-                if operational_mode and "e4_asym_state" in states:
+                if interval_method == "e4" and "e4_asym_state" in states:
                     st_e4 = states["e4_asym_state"]
                     ql = np.asarray(st_e4["q_low_group"], dtype=np.float64)[g_ids]
                     qh = np.asarray(st_e4["q_high_group"], dtype=np.float64)[g_ids]
@@ -498,7 +514,7 @@ def compute_conformal_bounds(
                     half_w = 0.5 * (upper - lower)
                     return lower, upper, half_w, f"M7+ E4_Asym_Norm ({cal_model_name})"
 
-                if (not operational_mode) and "e0_adaptive_state" in states:
+                if "e0_adaptive_state" in states:
                     st_e0 = states["e0_adaptive_state"]
                     tanker = (_num_array(df, "Is_Tanker", 0.0) > 0.5).astype(np.int64)
                     c_ids = stages * 2 + tanker
@@ -530,6 +546,7 @@ def predict_eta_hours(
     df: pd.DataFrame,
     bundle: Dict[str, Any],
     operational_mode: bool = True,
+    interval_method: str = "e0",
 ) -> pd.DataFrame:
     """Chay suy luan ETA va tra ve bang ket qua kem ATA du bao va Conformal M7+."""
     enriched = apply_training_preprocessing(df, preproc_state=bundle.get("preproc_state"))
@@ -573,6 +590,9 @@ def predict_eta_hours(
         meta,
         model_format=fmt,
         operational_mode=operational_mode,
+        interval_method=interval_method,
+        calibrator_rel=bundle.get("calibrator_rel"),
+        calibrator_name=bundle.get("calibrator_name"),
     )
     res = enriched.copy()
     res["Pred_Hours"] = np.round(y_pred, 2)

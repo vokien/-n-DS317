@@ -1,0 +1,15 @@
+{
+  "id": "kienvo134/ds317-ensemble-c3-q4",
+  "title": "DS317 Ensemble C3 Q4",
+  "code_file": "ensemble_c3.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [
+    "kienvo134/ds317-export-cpu05-combined-c3-full-log1p-3seeds"
+  ]
+}
