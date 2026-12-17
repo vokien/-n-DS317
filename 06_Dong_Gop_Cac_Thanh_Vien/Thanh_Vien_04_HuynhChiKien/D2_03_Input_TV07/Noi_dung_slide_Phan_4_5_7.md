@@ -32,7 +32,7 @@ Vị trí ghép đề xuất: Kết quả thực nghiệm.
 
 Với CatBoost, M8 giảm MAE trung bình ở cả năm khoảng. Tại H2b, MAE giảm cả 9 lượt nhưng chỉ 7 lượt đạt ý nghĩa sau Holm. Xét cả 7 mô hình trên toàn tập, 5 mô hình đạt ý nghĩa cả 9 lượt và cả 5 có MAE trung bình giảm. Kiểm định Wilcoxon hai phía cho biết có khác biệt, còn dấu của chênh lệch cho biết chiều thay đổi. M6 giảm gần 14 giờ ở nhóm trên một tuần nhưng tăng sai số trong bốn khoảng đầu.
 
-Nguồn: benchmark_5horizons_mean_std.csv và fig3_delta.csv. Engine v2.1, 3 fold, seed 42, 100 và 999. H1 [0,24], H2a (24,48], H2b (48,72], H3 (72,168], H4 trên 168 giờ.
+Nguồn gồm benchmark_5horizons_mean_std.csv và fig3_delta.csv sau cập nhật RTMA Q1–Q4. Engine v2.1, 3 fold, seed 42, 100 và 999. H1 [0,24], H2a (24,48], H2b (48,72], H3 (72,168], H4 trên 168 giờ.
 
 ## Phần 7 | Khoảng cách đến bến đứng đầu ở cả hai mô hình
 
@@ -54,15 +54,22 @@ Trong 48 giờ cuối, logarit khoảng cách đứng thứ hai ở C3. Khi còn
 
 Nguồn: Kết quả Tree SHAP theo năm khoảng, Fold 3, seed 42. Màu sắc dùng thang riêng cho từng mô hình.
 
-## Phần 6 bổ sung cho TV07 · Đợt 24 và 25
-[PowerPoint](Dot24_C3_TPE.pptx) · [PDF](Dot24_C3_TPE.pdf)
+## Cập nhật RTMA Q1–Q4 cho Phần 4 và Phần 6
 
-![MAE Đợt 24](PNG/Dot24_C3_TPE.png)
+AccTEMPO V2_Enriched_M3_M4 đạt M1 trung bình 0,8188 ± 0,0011, tăng 0,0494 so với bản cũ và cao hơn V1_Prep27_Clean (0,8144).
 
-**Hình Đợt 24. Sai số dự báo thời gian cập cảng của bảy mô hình C3 trong 168 giờ cuối.** Mỗi ô là MAE gộp theo giờ trên tập Eval của một fold, tổng hợp ba seed 42, 100 và 999. Giá trị nhỏ hơn cho biết sai số thấp hơn. F1–F3 là ba fold. Màu xanh đậm đánh dấu MAE thấp nhất trong từng fold.
+![AccTEMPO](PNG/fig8_acctempo_diagnostic_plane.png)
 
-Với một checkpoint chọn theo `macro_hours`, XGBoost sau TPE dẫn đầu cả ba fold với MAE lần lượt là 20,022, 19,382 và 19,989 giờ. Khi trộn theo mức bất đồng giữa các checkpoint, CatBoost đạt MAE thấp nhất ở Fold 1 và 2 với 19,840 và 18,671 giờ. Ở Fold 3, XGBoost trộn hai checkpoint đạt 19,646 giờ, thấp hơn CatBoost trộn theo bất đồng 0,044 giờ. Các chênh lệch này mô tả kết quả Eval. TV01 và TV02 sẽ chốt cấu hình triển khai.
+Với CatBoost, C2 đạt MAE toàn tập 106,611 giờ và WAPE 71,971%. C3 đạt MAE 21,038 giờ trong 168 giờ cuối. Thứ hạng SHAP Fold 3, seed 42 giữ nguyên.
 
-Đợt 25 cho kết quả gần nhau giữa `pooled_hours` và `macro_hours`. Khi chọn mốc theo `mae_log`, lịch sử AIS ba giờ giúp CatBoost giảm MAE ở Fold 3 từ 20,998 xuống 20,749 giờ và LightGBM từ 20,923 xuống 20,771 giờ. Hai hướng `physical` và `ordinal` chưa cho thấy lợi ích đủ rõ để ưu tiên triển khai.
+Hình 3 dùng MAE CatBoost. Với M4, C2 và C3, bốn khoảng đầu lấy trung bình đều các bảng theo fold ở mục 3.2 rồi trừ B0 của benchmark năm khoảng. Riêng H4 dùng GT168_MAE_Mean của cả hai phía trong wape_mase_summary_3seeds.csv. Đây là đối chiếu mô tả giữa các bảng tổng hợp. Các dòng còn lại giữ nguồn benchmark cũ.
 
-Nguồn gồm [Đợt 24](https://github.com/vokien/-n-DS317/blob/3e5e06c5e467f3365dc7cf8874002545481cfe02/02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/24_C3_Baseline7_Upgrades/results/tong_hop_mae_full.md), [TPE](https://github.com/vokien/-n-DS317/blob/3e5e06c5e467f3365dc7cf8874002545481cfe02/02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/24_C3_Baseline7_Upgrades/results/stage2_tpe/tong_hop_best_params.md) và [Đợt 25](https://github.com/vokien/-n-DS317/blob/3e5e06c5e467f3365dc7cf8874002545481cfe02/02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/25_C3_Exp10_12_13_6Models/results/tong_hop_mae_exp25.md). Mốc XGBoost mặc định lấy từ Đợt 25.
+![Đợt 24](PNG/Dot24_C3_TPE.png)
+
+Trong 78 cấu hình sau cập nhật RTMA, CatBoost trộn theo mức bất đồng dẫn đầu Fold 1 và 2 với MAE 19,840 và 18,788 giờ. XGBoost trộn hai checkpoint dẫn đầu Fold 3 với 19,679 giờ. Trong nhóm macro_hours, XGBoost sau TPE đạt 19,988, 19,384 và 19,989 giờ. Bảng Đợt 24 không có XGBoost mặc định sau cập nhật.
+
+Ở Đợt 27, CatBoost quantile_log có MAE gộp trong 168 giờ cuối lần lượt là 20,869, 19,696 và 20,272 giờ theo thứ tự Fold 1, 2 và 3.
+
+[Đối chiếu RTMA Q1–Q4](https://github.com/vokien/-n-DS317/blob/0d5463420a625d2da3fa909895362c6f3ae7f066/03_Bao_Cao_Va_Ket_Qua_Thuc_Nghiem/So_Sanh_Truoc_Sau_RTMA_q1_q4.md)
+
+Đợt 25 là đối chứng trước khi cập nhật RTMA. Lịch sử AIS ba giờ cải thiện nhẹ kết quả CatBoost và LightGBM theo mae_log. Chi tiết physical và ordinal đặt ở phụ lục.

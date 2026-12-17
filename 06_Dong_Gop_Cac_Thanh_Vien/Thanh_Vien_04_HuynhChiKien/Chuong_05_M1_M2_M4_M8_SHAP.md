@@ -48,36 +48,36 @@ Nếu giới hạn bài toán trong 168 giờ, V2 đạt 24,230 giờ, thấp h�
 
 ## 5.4. M4 và giá trị của dữ liệu khí tượng RTMA
 
-Cấu hình RTMA_32 kết hợp dữ liệu AIS với nhiệt độ, áp suất, tầm nhìn, gió và các thành phần gió theo hướng chuyển động. Nhóm so sánh RTMA_32 với B0 trên cùng thuật toán để tách ảnh hưởng của việc bổ sung thông tin khí tượng.
+Nhóm đánh giá lại M4 với dữ liệu khí tượng RTMA tách theo quý từ Q1 đến Q4. Bảng 5.4 giữ nguyên cấu hình RTMA_32 và so sánh hai phiên bản dữ liệu. Chênh lệch dương cho biết sai số tăng sau cập nhật.
 
-**Bảng 5.4. MAE toàn tập khi bổ sung RTMA (giờ)**
+**Bảng 5.4. MAE toàn tập của M4 trước và sau cập nhật RTMA (giờ)**
 
-| Mô hình | B0 | RTMA_32 | Chênh lệch |
+| Mô hình | Trước | Sau | Sau − trước |
 | --- | --- | --- | --- |
-| Bi-LSTM | 110,246 | 111,033 | 0,787 |
-| CatBoost | 109,375 | 109,002 | -0,373 |
-| LightGBM | 109,206 | 108,886 | -0,320 |
-| PatchTST | 110,816 | 111,199 | 0,383 |
-| ST-GNN | 110,379 | 109,580 | -0,799 |
-| TFT | 110,833 | 107,660 | -3,173 |
-| XGBoost | 109,324 | 109,243 | -0,081 |
+| XGBoost | 109,250 | 109,496 | +0,246 |
+| CatBoost | 109,220 | 109,375 | +0,154 |
+| LightGBM | 108,886 | 109,434 | +0,548 |
+| Bi-LSTM | 111,033 | 110,837 | -0,196 |
+| TFT | 107,660 | 111,673 | +4,013 |
+| PatchTST | 111,199 | 111,504 | +0,306 |
+| ST-GNN | 109,580 | 111,507 | +1,928 |
 
-MAE toàn tập giảm ở 5/7 mô hình. TFT có mức giảm lớn nhất, 3,173 giờ. Độ lệch chuẩn MAE giữa các lượt của TFT cũng giảm từ 3,765 xuống 0,733 giờ. Trong khi đó, Bi-LSTM và PatchTST có MAE cao hơn khi thêm RTMA.
+MAE tăng ở 6/7 mô hình. TFT tăng mạnh nhất, từ 107,660 lên 111,673 giờ. Riêng Bi-LSTM giảm 0,196 giờ. Trong phạm vi 168 giờ, MAE của TFT tăng 0,207 giờ, từ 25,062 lên 25,269 giờ.
 
-**Bảng 5.5. Hiệu quả của RTMA theo thời gian còn lại (giờ)**
+**Bảng 5.5. Kết quả M4, C2 và C3 sau cập nhật RTMA**
 
-| Cấu hình | All | H1 | H2a | H2b | H3 | H4 |
+| Cấu hình | All | ≤168 h | >168 h | WAPE (%) | MASE | Biến |
 | --- | --- | --- | --- | --- | --- | --- |
-| TFT B0 | 110,833 | 6,488 | 16,903 | 30,706 | 62,475 | 436,842 |
-| TFT M4 | 107,660 | 9,882 | 17,892 | 30,083 | 58,223 | 419,995 |
-| CatBoost B0 | 109,375 | 6,956 | 17,261 | 30,060 | 61,484 | 430,081 |
-| CatBoost M4 | 109,002 | 7,075 | 16,944 | 29,688 | 60,804 | 429,107 |
+| CatBoost M4 | 109,375 | 24,243 | 430,566 | 73,837 | 0,840 | 32 |
+| CatBoost C2 | 106,611 | 23,397 | 420,653 | 71,971 | 0,819 | 57 |
+| CatBoost C3 | 107,005 | 21,038 | 431,411 | 72,237 | 0,822 | 57 |
+| XGBoost C3 | 107,167 | 20,945 | 432,525 | 72,346 | 0,823 | 57 |
 
-Ở TFT, mức giảm 16,847 giờ tại H4 tương phản với mức tăng 3,394 giờ tại H1. Khi chỉ xét LE_168h, MAE tăng từ 24,411 lên 25,062 giờ. Do đó, mức giảm MAE toàn tập của TFT chủ yếu gắn với các chuyến còn trên một tuần.
+Ba cột đầu sau tên cấu hình là MAE theo giờ. WAPE và MASE dùng toàn tập, với MASE tính theo trung vị chung. Cột cuối ghi số biến đầu vào. Với CatBoost, C2 có MAE toàn tập thấp hơn C3, nhưng C3 giảm sai số từ 23,397 xuống 21,038 giờ trong 168 giờ cuối.
 
-Ở CatBoost, RTMA giúp giảm sai số từ H2a đến H4 nhưng làm tăng khoảng 7 phút tại H1. Hai kết quả cùng cho thấy lợi ích của dữ liệu khí tượng phụ thuộc vào thời điểm ra quyết định. Với kế hoạch điều tàu lai trong ngày, nên ưu tiên chỉ số H1 khi lựa chọn cấu hình.
+Trong cả bảy mô hình, C2 XGBoost có MAE toàn tập thấp nhất trong nhóm C2 (106,599 giờ). Ở nhóm C3, XGBoost đạt MAE thấp nhất trong 168 giờ cuối (20,945 giờ). Chênh lệch giữa các cấu hình kết hợp phản ánh nhiều thay đổi cùng lúc, nên không thể quy riêng cho thời tiết.
 
-*Nguồn: benchmark_5horizons_mean_std.csv, các cột MAE_hours_mean và MAE_hours_std. Chênh lệch bằng MAE của RTMA_32 trừ MAE của B0.*
+Nguồn dữ liệu gồm So_Sanh_Truoc_Sau_RTMA_q1_q4.md, mục 3.1 và wape_mase_summary_3seeds.csv tại 0d54634. Nhóm tính chênh lệch trước khi làm tròn.
 
 ## 5.8. M8 và đóng góp của đặc trưng làm giàu
 
@@ -126,9 +126,9 @@ Nhóm xếp hạng đặc trưng theo trung bình trị tuyệt đối của gi�
 
 Khoảng cách đến bến đứng đầu ở cả hai mô hình. Với C2, mức đóng góp tuyệt đối trung bình của Dist_To_Berth_NM là 22,016 giờ. Ở C3, eta_kinematic_prior xếp thứ hai, vượt log_dist_to_berth. Cả ba biến đều liên quan đến quãng đường, nên thứ hạng phản ánh cách mô hình phân bổ đóng góp giữa các biến có liên hệ với nhau.
 
-Khi chạy lại trên Q4, MAE của C2 là 101,644 giờ trên toàn tập và 22,351 giờ trong phạm vi 168 giờ. C3 đạt lần lượt 102,562 và 20,798 giờ. C2 có lợi thế trên toàn tập, còn C3 có sai số thấp hơn trong tuần cuối trước khi tàu cập bến.
+Ở Fold 3, seed 42, bảng time_group_4horizons_fold3_seed42.csv ghi nhận C3 XGBoost đạt MAE 102,563 giờ trên toàn tập và 20,798 giờ trong 168 giờ cuối. Đây là kết quả riêng của quý IV.
 
-*Nguồn: Kết quả Tree SHAP của C2 CatBoost và C3 XGBoost, Fold 3, seed 42. MAE khi chạy lại lệch lần lượt 0,0202 và 0,0015 giờ so với giá trị lưu cùng mô hình.*
+Theo mục 4.2 của báo cáo đối chiếu RTMA, thứ hạng SHAP không đổi ở Fold 3, seed 42. Chênh lệch tuyệt đối lớn nhất của mean_abs_shap là 2,63 × 10⁻¹¹.
 
 ### 5.9.2. Đóng góp của khoảng cách theo thời gian còn lại
 
