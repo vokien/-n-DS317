@@ -1,50 +1,79 @@
-# CHÚ THÍCH BIỂU ĐỒ ENGINE V2.1 (3 SEEDS - BƯỚC 4)
+﻿# TV04 | Chú thích hình và phạm vi số liệu Đợt 1
 
-- **Thành viên thực hiện:** Huỳnh Chí Kiên (MSSV: `24520880`, nhóm `DS317.R11` - Nhóm 03)
-- **Thư mục sản phẩm:** `06_Dong_Gop_Cac_Thanh_Vien/Thanh_Vien_04_HuynhChiKien/buoc4_bieu_do/`
-- **Script tái lập biểu đồ chuẩn 3-Seed:**
-  - `generate_buoc4_charts.py`: gọi trực tiếp script chuẩn 3-Seed [`05_Output_Cac_Notebook/11_Phan_Tich_Bo_Sung_3Seeds/generate_charts_and_roi_3seeds.py`](../../../05_Output_Cac_Notebook/11_Phan_Tich_Bo_Sung_3Seeds/generate_charts_and_roi_3seeds.py) (xuất PNG `300 DPI` + PDF đồng bộ vào cả `11_Phan_Tich_Bo_Sung_3Seeds/charts/` và `buoc4_bieu_do/`).
+Các khoảng tính bằng giờ theo Target_Hours. H1 [0,24], H2a (24,48], H2b (48,72], H3 (72,168], H4 trên 168. Engine v2.1 dùng seeds 42, 100, 999. Hình 5 và 6 trình bày riêng Fold 3, seed 42.
 
----
+## EDA 1 | Số bản ghi theo tháng
 
-## 1. Danh mục Biểu đồ đã xuất và Đồng bộ (`PNG` + `PDF`)
+PREP_27 có 5,48 triệu bản ghi vào tháng 2 và 10,72 triệu vào tháng 5. Khi tổng hợp sai số theo từng bản ghi, tháng 5 đóng góp gần gấp đôi tháng 2. Cần theo dõi thêm hiệu năng theo quý để nhận diện biến động theo thời gian.
 
-| STT | Tệp hình ảnh | Nội dung chính | Nguồn dữ liệu chuẩn 3-Seed |
-| :-: | :--- | :--- | :--- |
-| 1 | `fig1_engine_v2_architecture.png` / `.pdf` | Sơ đồ kiến trúc Engine v2.1 (`SEEDS = [42, 100, 999]`, `80/10/10` tách theo `trip_id`, 49 notebook Kaggle, `M1-M8`, `C0-C3`, tích hợp Demo Streamlit). | [`05_Output_Cac_Notebook/README.md`](../../../05_Output_Cac_Notebook/README.md), [`generate_charts_and_roi_3seeds.py`](../../../05_Output_Cac_Notebook/11_Phan_Tich_Bo_Sung_3Seeds/generate_charts_and_roi_3seeds.py). |
-| 2 | `fig2_b0_7models_stratified.png` / `.pdf` | So sánh `MAE (Mean ± Std)` qua 3 Seeds của 7 mô hình ở Baseline `B0` trên `All` (`100%`) và `LE_168h` (`79.05%`). | `05_Output_Cac_Notebook/09_Notebook_Tach_Le_Tung_Module/00_Baseline/results/baseline_v2_master_summary_mean_std.csv`. |
-| 3 | `fig3_delta_ablation_m1_m7.png` / `.pdf` | Biểu đồ $\Delta\text{MAE}$ (giờ, âm = tốt hơn) của các đại diện `M1-M8` + `C2_Plus_M4_M8` + `C3_Full_Log1p` trên `All` và `LE_168h` (trung bình 3 Seeds). | `baseline_v2_master_summary_mean_std.csv`, `m1..m8_v2_master_summary_mean_std.csv`, `enrichment_3seed_mean_std.csv`, `combined_3seed_mean_std.csv`. |
-| 4 | `fig4_m6_m7_specialized_metrics.png` / `.pdf` | Chỉ số chuyên biệt `M6` (`AsymCost_w2_5` vs `Underprediction_pct` theo $\alpha \in [0.0, 2.5]$ cho `CatBoost`, `LightGBM`, `ST-GNN`) và `M7` (`M7_Global` vs `M7_Adaptive MPIW` & `LE_168h PICP` trên 7 mô hình). | `m6_v2_master_summary_mean_std.csv`, `m7_v2_master_summary_mean_std.csv`. |
-| 5 | `fig5_residual_dist_3groups_b0_catboost.png` / `.pdf` | Phân phối phần dư có dấu ($\hat{y} - y$) tại Fold 3 (Seed 42): đối sánh `B0 CatBoost` vs `C3_Full_Log1p XGBoost` qua 3 tầng (`<= 24h`, `24-168h`, `> 168h`). | `00_Baseline/detailed_predictions/seed_42/` & `10_Ket_Hop_Module_Va_Lam_Giau_3Seeds/Ket_Hop_Module_3Seeds/detailed_predictions/seed_42/`. |
-| 6 | `fig6_mae_3groups_b0_catboost.png` / `.pdf` | So sánh `MAE` và `Within_3h (%)` qua 4 tầng (`H1 <= 24h`, `H2 24-72h`, `H3 72-168h`, `H4 > 168h`) tại Fold 3 (Seed 42) giữa `B0 CatBoost`, `B0 XGBoost`, `C3_Full_Log1p XGBoost`. | `05_Output_Cac_Notebook/11_Phan_Tich_Bo_Sung_3Seeds/time_group_4horizons_fold3_seed42.csv`. |
-| 7 | `fig7_dama_quarterly_before_after_6dims.png` / `.pdf` | Biểu đồ kiểm toán DAMA 6 chiều trước (`RAW_18`) và sau tiền xử lý (`PREP_27`) theo 4 Quý (`Q1-Q4`). | `dama_quarterly_before_after_summary.csv`. |
-| 9 | `fig9_m7_plus_3seeds_7models.png` / `.pdf` | So sánh `M7+ Conformal` (`E0_M7_Adaptive`, `E1_Norm_Mondrian`, `E3_CQR`, `E4_Asym_Norm`) trên cả 7 mô hình chuẩn 3 Seeds tại tầng `LE_168h` (`MPIW`, `Winkler Score`, `PICP %`). | `09_Notebook_Tach_Le_Tung_Module/M7_Plus_Conformal_3Seeds/results/m7_plus_7models_summary_mean_std.csv`. |
+## EDA 2 | Khoảng cách và thời gian còn lại
 
----
+Trong mẫu 320.000 bản ghi PREP_27, nhóm dưới 25 hải lý có trung vị 2,92 giờ và trung bình 58,45 giờ. Chênh lệch lớn cho thấy một số hành trình gần bến vẫn kéo dài. Khi chốt lịch cho tàu ở gần cảng, cần xem thêm khoảng dự báo. Mẫu này chỉ dùng để phân tích khoảng cách.
 
-## 2. Đối chiếu Số liệu 3-Seed Chính trên Các Hình
+## EDA 3 | Cơ cấu bản ghi theo mã loại tàu
 
-### Hình 2 (`fig2_b0_7models_stratified`): Baseline B0 (Mean ± Std qua 3 Seeds × 3 Folds)
-- **`All` (`100%` Eval, TB `3,494,499` dòng/Fold):** `XGBoost` `109.1404 ± 3.1548h`, `CatBoost` `109.2108 ± 3.7896h`, `LightGBM` `109.2787 ± 3.4220h`, `Bi-LSTM` `110.2456 ± 3.6418h`, `ST-GNN` `110.3789 ± 3.0587h`, `PatchTST` `110.8157 ± 3.7863h`, `TFT` `110.8330 ± 3.7653h`.
-- **`LE_168h` (`79.05%` Eval):** `XGBoost` `24.2287 ± 0.3602h`, `Bi-LSTM` `24.2674 ± 0.3701h`, `LightGBM` `24.3099 ± 0.2588h`, `TFT` `24.4106 ± 0.5648h`, `CatBoost` `24.4361 ± 0.2830h`, `PatchTST` `24.5884 ± 0.5270h`, `ST-GNN` `24.8272 ± 0.7269h`.
+Mã 70 và 80 chiếm khoảng 73,64% số bản ghi PREP_27. Khi đánh giá trên toàn bộ dữ liệu, hai mã này có ảnh hưởng lớn. Nên đối chiếu thêm sai số của những mã ít gặp trước khi áp dụng cho các nhóm đó.
 
-### Hình 3 (`fig3_delta_ablation_m1_m7`): Mức cải thiện MAE $\Delta\text{MAE}$ (3-Seed Mean)
-- **`M1_b` (`Bi-LSTM` vs `B0` nội bộ):** `All = -0.6416h` (`109.6040 vs 110.2456h`), `LE_168h = -0.0100h` (`24.2575 vs 24.2674h`).
-- **`M2_V4` (`Bi-LSTM` vs `V0` nội bộ):** `All = -0.4449h` (`109.8007 vs 110.2456h`), `LE_168h = +0.2087h`.
-- **`M3_G1` (`CatBoost` vs `B0`):** `All = -2.9192h` (`106.2916 vs 109.2108h`), `LE_168h = -1.0051h` (`23.4310 vs 24.4361h`).
-- **`M4_RTMA` (`TFT` vs `B0`):** `All = -3.1730h` (`107.6600 vs 110.8330h`), `LE_168h = +0.6515h`.
-- **`M5_ST1_log1p` (`CatBoost` vs `B0`):** `All = -0.2490h` (`108.9618 vs 109.2108h`), `LE_168h = -2.7474h` (`21.6887 vs 24.4361h`).
-- **`M6_V3_a2.5` (`CatBoost` vs `V0c`):** Đánh đổi MAE đối xứng (`All = +2.6782h`, `LE_168h = +7.1109h`) để giảm `Underprediction_pct All` `49.91% -> 40.73%`.
-- **`M8_C10` (`CatBoost` vs `EXP0`):** `All = -1.9206h` (`107.2588 vs 109.1794h`), `LE_168h = -0.8049h` (`23.6274 vs 24.4323h`).
-- **`C2_Plus_M4_M8` (`CatBoost` vs `B0`):** `All = -3.0879h` (**`106.1229h`** — tốt nhất toàn cục), `LE_168h = -1.2254h` (`23.2108h`).
-- **`C3_Full_Log1p` (`XGBoost` vs `B0`):** `All = -2.2841h` (`106.8563h`), `LE_168h = -3.3395h` (**`20.8892h`** — kỷ lục tầng tác nghiệp).
+## EDA 4 | Trạng thái AIS
 
-### Hình 4 & Hình 9: `M7_Adaptive` và `M7+ Conformal` trên 7 Mô hình (3-Seed)
-- **Hình 4 (`M7_Global` vs `M7_Adaptive`):** `CatBoost` thu hẹp `1,028.84h -> 948.37h` (`-80.47h`, `LE_168h PICP = 93.49%`); `ST-GNN` thu hẹp `1,039.39h -> 952.36h` (`-87.03h`, `LE_168h PICP = 93.33%`).
-- **Hình 9 (`M7+` 7 mô hình, tầng `LE_168h`):** `E4_Asym_Norm_0.030_0.070` thu hẹp `MPIW` còn **`306.81h - 310.55h`** (so với `924.81h - 932.02h` của `E0_M7_Adaptive`), giữ `PICP = 93.30% - 94.06%`.
+Tỷ trọng mã 0 tăng từ 58,98% ở RAW_18 lên 98,67% ở PREP_27. Mã 5 và mã 1 không còn bản ghi ở PREP_27. Vì vậy, kết quả thực nghiệm chủ yếu phản ánh các bản ghi ở trạng thái 0. Việc suy rộng sang giai đoạn tàu neo hoặc đã cập bến cần dữ liệu riêng.
 
-### Hình 6 (`fig6_mae_3groups_b0_catboost`): Fold 3 Seed 42 (`C3_Full_Log1p XGBoost` vs `B0`)
-- `H1_LE_24h` (`<= 24h`, `33.90%`): `B0 CatBoost 6.27h` / `B0 XGBoost 5.94h` -> `C3 XGBoost 3.94h` (`Within_3h: 58.80%`).
-- `H2_24_72h` (`24-72h`, `27.54%`): `21.04h / 21.21h -> 18.60h`.
-- `H3_72_168h` (`72-168h`, `18.83%`): `55.48h / 57.49h -> 54.37h`.
-- `H4_GT_168h` (`> 168h`, `19.74%`): `432.13h / 435.15h -> 435.21h`.
+## EDA 5 | Phân bố thời gian còn lại theo quý
+
+Trong 96.998.859 bản ghi PREP_27, H1 chiếm 44,68% ở Q1 và 33,08% ở Q2. Tỷ trọng H4 tăng từ 8,88% lên 21,62% giữa hai quý này. Khi so sánh MAE giữa các quý, cần xem cả cơ cấu thời gian dự báo vì H4 có sai số lớn hơn nhiều so với H1. Đơn vị thống kê là bản ghi AIS, một chuyến có thể đóng góp nhiều bản ghi.
+
+## EDA 6 | Tỷ lệ bản ghi thiếu ít nhất một trường
+
+Tỷ lệ được tính bằng 100% trừ completeness_rec_all_pct của từng phiên bản. Q1 giảm từ 4,65% xuống 0,46%. Q3 có tỷ lệ thiếu sau xử lý cao nhất, 3,90%. RAW_18 và PREP_27 khác cả số trường và số dòng, nên chênh lệch phản ánh toàn bộ quy trình chọn lọc và xử lý dữ liệu.
+
+## Fig3 | Đóng góp của từng cấu hình CatBoost
+
+Delta MAE bằng MAE thử nghiệm trừ MAE đối chứng, tính bằng giờ. Ô âm cho biết MAE giảm. Bảng nhiệt dùng năm khoảng với M4, C2, C3 cập nhật theo quy ước cuối tài liệu, đối chứng B0, riêng M2 dùng V0 và M6 dùng V0c. M8 EXP2 giảm MAE trên cả năm khoảng, từ 0,23 giờ ở H1 đến 7,30 giờ ở H4. M7 Adaptive giữ nguyên MAE điểm, cần đánh giá thêm độ bao phủ và độ rộng khoảng. Phần C0-C3 bên dưới dùng combined_3seed_mean_std.csv ở phạm vi All với C0 làm đối chứng.
+
+## Fig5 | Phân bố sai số có dấu
+
+Sai số bằng thời gian dự báo trừ thời gian thực. Biểu đồ hiển thị phân vị 1 đến 99 của hai mẫu gộp ở từng khoảng. Thống kê trong CSV dùng toàn bộ mẫu. Tại H4, trung vị sai số của B0 CatBoost là -279,35 giờ và của C3 XGBoost là -283,45 giờ. Cả hai có xu hướng dự báo tàu đến sớm ở nhóm này, cần thận trọng khi dùng để bố trí cầu cảng dài hạn.
+
+## Fig6 | MAE và tỷ lệ dự báo lệch tối đa 3 giờ
+
+Ở H1, B0 XGBoost đạt MAE 5,94 giờ và Within_3h 41,08%, còn C3 XGBoost đạt 3,94 giờ và 58,80%. Tại H4, MAE tương ứng là 435,15 và 435,21 giờ. Trục MAE dùng thang log. Hình 5 và 6 so sánh các tập đánh giá riêng, có số dòng khác nhau giữa B0 và C3. Kết luận về ý nghĩa thống kê cần dùng bảng ghép cặp.
+
+## Fig9 M7+ | Độ bao phủ, độ rộng và chi phí cầu cảng
+
+Mỗi hình ứng với một mô hình trong m7plus.csv. Đường tham chiếu độ bao phủ là 90%. Với CatBoost tại H1, E4 Asym Norm đạt PICP 95,22%, MPIW 134,25 giờ và chi phí kỳ vọng 18.519,56 USD. Tại H4, PICP giảm còn 69,03% và chi phí lên 276.030,18 USD, cao hơn E0 Adaptive ở mức 189.683,04 USD. Khi đưa vào slide ROI, ghi rõ tên mô hình hoặc phạm vi tổng hợp.
+
+### Hình tổng hợp dùng cho ROI và slide
+
+Hình fig9_m7plus_7models lấy trung bình số học của bảy mô hình trong từng khoảng. E4 Asym Norm có chi phí kỳ vọng lần lượt 18.587, 37.296, 55.005, 90.944 và 276.640 USD từ H1 đến H4. Đây là mức chi phí, không phải khoản tiết kiệm. Ở H3, độ bao phủ chỉ đạt 87,05%, thấp hơn mục tiêu 90% dù chi phí thấp hơn E0 Adaptive. Ở H4, E4 vừa có chi phí cao hơn E0 Adaptive (190.290 USD), vừa có độ bao phủ thấp hơn (68,89% so với 83,48%). Kết quả ủng hộ việc đánh giá từng khoảng riêng trước khi chọn phương án điều độ.
+
+## Nguồn và tái lập
+
+- EDA 1-4 dùng các bảng tháng, mẫu khoảng cách, mã tàu và trạng thái trong 05_Output_Cac_Notebook/02_DS317_02_Kham_Pha_DAMA_26_Dac_Trung của nhóm. Đây là bộ hình mới thay cho các hình EDA 100 DPI. Các tệp CSV đi kèm giữ nguyên tên nguồn.
+
+- EDA 5-6 dùng CPU01_EDA và dama_quarterly_before_after_summary.csv. Fig3 và Fig6 dùng CPU02 với benchmark_5horizons_mean_std.csv, combined_3seed_mean_std.csv và benchmark_5horizons_all_runs.csv.
+
+- Fig5 dùng CPU03_Fig5_FromSource. Tệp fig5.csv lưu thống kê tổng hợp. Muốn vẽ lại đường phân bố cần dự báo từng dòng của hai cấu hình. Chạy generate_buoc4_fig5_fig6.py với tham số là thư mục chứa hai tệp dự báo trong seed_42, hoặc chạy notebook CPU03 với AIS và RTMA.
+
+- Các hình theo mô hình dùng CPU04_M7plus và m7_plus_summary_12strata.csv. Hình tổng hợp dùng m7plus.csv. Chạy python Ma_nguon/ve_bieu_do.py để dựng lại EDA 1-6, Fig3, Fig6 và Fig9 từ Du_lieu. Cần pandas, numpy và matplotlib.
+
+- Fig7 và Fig8 trong BT2_TV03 là bản gốc của nhóm dùng cho BT2. Fig7 đối chiếu sáu chiều DAMA theo quý. Fig8 trình bày AccTEMPO.
+
+## Cập nhật RTMA Q1–Q4 cho Phần 4 và Phần 6
+
+AccTEMPO V2_Enriched_M3_M4 đạt M1 trung bình 0,8188 ± 0,0011, tăng 0,0494 so với bản cũ và cao hơn V1_Prep27_Clean (0,8144).
+
+![AccTEMPO](fig8_acctempo_diagnostic_plane.png)
+
+Với CatBoost, C2 đạt MAE toàn tập 106,611 giờ và WAPE 71,971%. C3 đạt MAE 21,038 giờ trong 168 giờ cuối. Thứ hạng SHAP Fold 3, seed 42 giữ nguyên.
+
+Hình 3 dùng MAE CatBoost. Với M4, C2 và C3, bốn khoảng đầu lấy trung bình đều các bảng theo fold ở mục 3.2 rồi trừ B0 của benchmark năm khoảng. Riêng H4 dùng GT168_MAE_Mean của cả hai phía trong wape_mase_summary_3seeds.csv. Đây là đối chiếu mô tả giữa các bảng tổng hợp. Các dòng còn lại giữ nguồn benchmark cũ.
+
+![Đợt 24](Dot24_C3_TPE.png)
+
+Trong 78 cấu hình sau cập nhật RTMA, CatBoost trộn theo mức bất đồng dẫn đầu Fold 1 và 2 với MAE 19,840 và 18,788 giờ. XGBoost trộn hai checkpoint dẫn đầu Fold 3 với 19,679 giờ. Trong nhóm macro_hours, XGBoost sau TPE đạt 19,988, 19,384 và 19,989 giờ. Bảng Đợt 24 không có XGBoost mặc định sau cập nhật.
+
+Ở Đợt 27, CatBoost quantile_log có MAE gộp trong 168 giờ cuối lần lượt là 20,869, 19,696 và 20,272 giờ theo thứ tự Fold 1, 2 và 3.
+
+[Đối chiếu RTMA Q1–Q4](https://github.com/vokien/-n-DS317/blob/0d5463420a625d2da3fa909895362c6f3ae7f066/03_Bao_Cao_Va_Ket_Qua_Thuc_Nghiem/So_Sanh_Truoc_Sau_RTMA_q1_q4.md)
+
+Đợt 25 là đối chứng trước khi cập nhật RTMA. Lịch sử AIS ba giờ cải thiện nhẹ kết quả CatBoost và LightGBM theo mae_log. Chi tiết physical và ordinal đặt ở phụ lục.
