@@ -71,3 +71,4 @@ flowchart LR
 
 - **Trong cửa sổ tác nghiệp `<= 168h` (`H1`, `H2a`, `H2b`, `H3`):** Bật **`M7+ E4_Asym_Norm_0.030_0.070`** giúp giảm chi phí cầu bến kỳ vọng từ `127,905.82 USD` xuống **`43,619.82 USD`** (`-65.90%`), đồng thời tăng độ phủ thực tế lên `93.75%`.
 - **Với tầng viễn dương / neo dài ngày `H4 > 168h`:** Giữ nguyên **`E0_M7_Adaptive`** (`190,289.59 USD`, `PICP = 83.48%`), **không** bật `E4_Asym_Norm` vì tại `H4` cấu hình này làm `Exp_Berth_Cost_USD` tăng lên `276,640.18 USD`.
+- **Nguyên tắc không cộng dồn (`No Double-Counting`) giữa `M7` và `M7+`:** Giá trị quy đổi của đòn bẩy số `3` (`M7_Adaptive CatBoost = 1,167,925.19 USD/năm`) và mức cắt giảm chỉ số `Exp_Berth_Cost_USD` của `M7+ E4_Asym_Norm` (`127,905.82 -> 43,619.82 USD`, `-65.90%` trên `LE_168h`) đều phản ánh hiệu quả thu hẹp khoảng bất định cầu bến ở hai góc đo khác nhau, do đó **tuyệt đối không cộng dồn** hai khoản này vào tổng ROI năm (nhất quán trong cả Mô hình ROI và Chương 5 báo cáo).
