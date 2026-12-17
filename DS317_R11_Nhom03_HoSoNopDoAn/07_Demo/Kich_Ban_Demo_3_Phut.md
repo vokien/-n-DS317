@@ -19,7 +19,7 @@
 3. **1:50 - 2:55 | Tab 2 (`UC-2.1`) & Chế Độ Kỹ Thuật (Đối Soát 3-Seed):**
    - Chuyển sang Tab **2. Thống kê Đội tàu**: giới thiệu thống kê theo tàu duy nhất (`Vessel_Hash_ID`), bấm chuyển đổi qua lại giữa 2 nút nổi bật **`Đội tàu hiện tại (Dự báo ETA)`** và **`Đội tàu hiện tại (Thực tế AIS)`** để xem số tàu ở đủ **5 khoảng rời**.
    - Cuộn xuống **Bản đồ cụm cảng đích**: cho thấy bản đồ kích thước lớn tự động zoom vào khu vực cảng đích (phân biệt Tàu hàng `70-79` và Tàu dầu `80-89`), kèm biểu đồ yếu tố ảnh hưởng mạnh nhất đến ETA.
-   - Bật công tắc **`Chế độ Kỹ thuật / Đối soát Báo cáo`** ở cuối thanh bên để xác nhận tổ hợp khóa cứng `C3_Full_Log1p + CatBoostRegressor (Quantile:alpha=0.5, target=log1p)`, chọn so sánh `E0 M7 Adaptive` vs `M7+ E4 Asym Norm` khi tắt biên tác nghiệp (`Cov <= 168h = 95.54%` trên `demo_sample_3000`), và hiển thị bảng đối chứng `3-Seed` (`benchmark_5horizons`, `wilcoxon_summary`, `shap_3m`, `m7_plus`, `AccTEMPO`, `WAPE/MASE`).
+   - Bật công tắc **`Chế độ Kỹ thuật / Đối soát Báo cáo`** ở cuối thanh bên để xác nhận tổ hợp khóa cứng `C3_Full_Log1p + CatBoostRegressor (Quantile:alpha=0.5, target=log1p)`, chọn so sánh `E0 M7 Adaptive` vs `M7+ E4 Asym Norm` khi tắt biên tác nghiệp (`Cov <= 168h = 95.83%` trên `demo_sample_3000`), và hiển thị bảng đối chứng `3-Seed` (`benchmark_5horizons`, `wilcoxon_summary`, `shap_3m`, `m7_plus`, `AccTEMPO`, `WAPE/MASE`).
 
 ---
 

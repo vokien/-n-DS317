@@ -64,8 +64,8 @@
   "conformal_q90": {
     "m7_class": "Module7ClusteringIntervals",
     "alpha_interval": 0.1,
-    "q_low": -28.606505393981934,
-    "q_high": 1099.3486595153809
+    "q_low": -28.633981704711914,
+    "q_high": 1084.8957317501306
   },
   "hyperparameters": {
     "epochs": 15,
@@ -138,14 +138,14 @@
     "eval": 3442599,
     "eval_trips": 2500
   },
-  "train_sec": 46.13,
+  "train_sec": 46.74,
   "sanity_metrics": {
     "All_MAE_hours": 106.0726,
     "All_RMSE_hours": 260.7063,
     "LE168_MAE_hours": 24.1521,
     "LE168_R2": 0.0446,
-    "LE168_PICP_90_pct": 92.9339,
-    "LE168_MPIW_hours": 1116.5291,
+    "LE168_PICP_90_pct": 92.9433,
+    "LE168_MPIW_hours": 1102.0869,
     "LE168_Underprediction_pct": 57.6146,
     "GT168_MAE_hours": 429.2416
   },
