@@ -47,7 +47,7 @@ models:
       format: "catboost_cbm"
     c3_full_xgboost:
       label: "Mô hình Tốt nhất <= 7 ngày (C3 Full + M8 + Log1p - XGBoost)"
-      tech_label: "C3_Full_Log1p - XGBoost (3-Seed LE_168h MAE 20.89h, R2 0.2237)"
+      tech_label: "C3_Full_Log1p - XGBoost (3-Seed LE_168h MAE 20.94h, R2 0.2211)"
       module_rel: "10_Combined_Enrichment/Ket_Hop_Module_3Seeds"
       meta_rel: "10_Combined_Enrichment/Ket_Hop_Module_3Seeds/parameters/seed_42/combined_modules_c3_full_log1p_Fold_3_XGBoost_meta.json"
       weight_rel: "10_Combined_Enrichment/Ket_Hop_Module_3Seeds/saved_models/seed_42/combined_modules_c3_full_log1p_Fold_3_XGBoost.json"
@@ -57,7 +57,7 @@ models:
       format: "xgboost_json"
     c2_plus_catboost:
       label: "Mô hình Tốt nhất Toàn hành trình (C2 Plus M4+M8 - CatBoost)"
-      tech_label: "C2_Plus_M4_M8 - CatBoost (3-Seed All MAE 106.12h, LE_168h 23.21h)"
+      tech_label: "C2_Plus_M4_M8 - CatBoost (3-Seed All MAE 106.61h, LE_168h 23.40h)"
       module_rel: "10_Combined_Enrichment/Ket_Hop_Module_3Seeds"
       meta_rel: "10_Combined_Enrichment/Ket_Hop_Module_3Seeds/parameters/seed_42/combined_modules_c2_plus_m4_m8_Fold_3_CatBoost_meta.json"
       weight_rel: "10_Combined_Enrichment/Ket_Hop_Module_3Seeds/saved_models/seed_42/combined_modules_c2_plus_m4_m8_Fold_3_CatBoost.cbm"
@@ -83,7 +83,7 @@ models:
       format: "catboost_cbm"
     m4_rtma_catboost:
       label: "Dự báo Kết hợp Thời tiết Biển RTMA (CatBoost)"
-      tech_label: "M4 RTMA_32 - CatBoost (3-Seed All MAE 109.22h)"
+      tech_label: "M4 RTMA_32 - CatBoost (3-Seed All MAE 109.37h)"
       module_rel: "09_Modules/M4_Thoi_Tiet_RTMA"
       meta_rel: "09_Modules/M4_Thoi_Tiet_RTMA/parameters/seed_42/m4_rtma_rtma_32_Fold_3_CatBoost_meta.json"
       weight_rel: "09_Modules/M4_Thoi_Tiet_RTMA/saved_models/seed_42/m4_rtma_rtma_32_Fold_3_CatBoost.cbm"
