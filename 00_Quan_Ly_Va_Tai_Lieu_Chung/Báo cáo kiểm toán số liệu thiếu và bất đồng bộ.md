@@ -127,11 +127,11 @@ Mọi thành viên **bắt buộc** lấy số liệu từ bảng chốt dưới
 - **AccTEMPO** (nguồn [`acctempo_diagnostic_summary.csv`](../05_Output_Cac_Notebook/11_Phan_Tich_Bo_Sung_3Seeds/acctempo_diagnostic_summary.csv)):
   - `V0_Raw18`: `M1 = 0.7948`, `S_perf = 0.9304`, `S_san = 0.6459`.
   - `V1_Prep27_Clean`: `M1 = 0.8144`, `S_perf = 0.8490`, `S_san = 0.7702`.
-  - `V2_Enriched_M3_M4`: `M1 = 0.7694`, `S_perf = 0.8238`, `S_san = 0.7074`.
+  - `V2_Enriched_M3_M4` (sau cập nhật RTMA `q1..q4`): `M1 = 0.8188`, `S_perf = 0.8612`, `S_san = 0.7659`.
   - `V3_Leak_Control`: `M1 = 0.6320`, `S_perf = 0.9891`, `S_san = 0.3923`.
 
-### 5.2. Số liệu thực nghiệm chuẩn 3 Seeds (`42, 100, 999`) theo 5 khoảng rời + 3 tầng tổng
-Nguồn chính thức: [`benchmark_5horizons_mean_std.csv`](../05_Output_Cac_Notebook/11_Phan_Tich_Bo_Sung_3Seeds/benchmark_5horizons/benchmark_5horizons_mean_std.csv) và [`m7_plus_summary_12strata.csv`](../05_Output_Cac_Notebook/11_Phan_Tich_Bo_Sung_3Seeds/benchmark_5horizons/m7_plus_summary_12strata.csv):
+### 5.2. Số liệu thực nghiệm chuẩn 3 Seeds (`42, 100, 999`) theo 5 khoảng rời + 3 tầng tổng (`benchmark_5horizons`, bản `2026-12-10` trước RTMA `q1..q4`)
+Nguồn 5 khoảng rời (`2026-12-10`): [`benchmark_5horizons_mean_std.csv`](../05_Output_Cac_Notebook/11_Phan_Tich_Bo_Sung_3Seeds/benchmark_5horizons/benchmark_5horizons_mean_std.csv) và [`m7_plus_summary_12strata.csv`](../05_Output_Cac_Notebook/11_Phan_Tich_Bo_Sung_3Seeds/benchmark_5horizons/m7_plus_summary_12strata.csv); số liệu 4 khoảng rời và tổng hợp **sau RTMA `q1..q4`** cho `M4/C2/C3` và Đợt `16/24/25/26/27` xem tại [`So_Sanh_Truoc_Sau_RTMA_q1_q4.md`](../03_Bao_Cao_Va_Ket_Qua_Thuc_Nghiem/So_Sanh_Truoc_Sau_RTMA_q1_q4.md):
 
 | Tầng / Khoảng thời gian | Tỷ trọng Eval (`B0`) | Mô hình tốt nhất `B0` (MAE / WAPE) | Mô hình tốt nhất `C3_Full_Log1p` (MAE / WAPE) | `E0_M7_Adaptive` (TB 7 mô hình: PICP / MPIW / ExpCost) | `E4_Asym_Norm_0.030_0.070` (TB 7 mô hình: PICP / MPIW / ExpCost) |
 | :--- | :---: | :--- | :--- | :--- | :--- |
@@ -143,7 +143,7 @@ Nguồn chính thức: [`benchmark_5horizons_mean_std.csv`](../05_Output_Cac_Not
 | **`H3_72_168h` `(72,168]h`** | `17.49%` | `CatBoost`: `61.4839h` / `56.12%` | **`CatBoost`: `56.5078h` / `51.58%`** | `93.56%` / `1,054.04h` / `147,383.29 USD` | **`87.05%` / `629.98h` / `90,943.70 USD`** |
 | **`H4_GT_168h` `>168h`** | `20.95%` | `LightGBM`: `429.6579h` / `79.52%` | `PatchTST`: `425.1990h` / `78.73%` *(`C2 ST-GNN`: `419.1441h`)* | `83.48%` / `1,041.12h` / `190,289.59 USD` | `68.89%` / `1,194.16h` / `276,640.18 USD` |
 
-*Lưu ý đối khớp số liệu nguồn:* Trong [`Tong_Hop_Ket_Qua_Thuc_Nghiem_Ablation_7_Module.md`](../03_Bao_Cao_Va_Ket_Qua_Thuc_Nghiem/Tong_Hop_Ket_Qua_Thuc_Nghiem_Ablation_7_Module.md) (trích trực tiếp từ thư mục `09_Notebook_Tach_Le_Tung_Module/` và `10_Ket_Hop_Module_Va_Lam_Giau_3Seeds/`), các mô hình GBDT của `B0` và `C3` có chênh lệch nhỏ ở chữ số thập phân thứ 2-3 do dùng bản xuất chuẩn GPU vs CPU parity (ví dụ `B0 XGBoost MAE_All = 109.1404h`, `B0 LE_168h = 24.2287h`, `C3 XGBoost LE_168h = 20.8892h` trên bản tổng hợp so với `109.2057h`, `24.2674h`, `20.9209h` khi tính trên cùng tệp `detailed_predictions` ở `benchmark_5horizons`). Khi trình bày trong Báo cáo và Bảng tổng hợp, **phải chú thích rõ phạm vi tệp nguồn** (`09_.../10_...` cho bảng 3 tầng tổng hoặc `benchmark_5horizons_mean_std.csv` cho bảng 5 khoảng rời) để đảm bảo đối khớp 100%, không trộn lẫn hai nguồn gây nghi vấn sai số.
+*Lưu ý đối khớp số liệu nguồn:* Trong [`Tong_Hop_Ket_Qua_Thuc_Nghiem_Ablation_7_Module.md`](../03_Bao_Cao_Va_Ket_Qua_Thuc_Nghiem/Tong_Hop_Ket_Qua_Thuc_Nghiem_Ablation_7_Module.md) (trích trực tiếp từ `09_Notebook_Tach_Le_Tung_Module/` và `10_Ket_Hop_Module_Va_Lam_Giau_3Seeds/` đã cập nhật trên RTMA `q1..q4`), các cấu hình dùng thời tiết RTMA (`M4`, `C2`, `C3`) đạt `C2_Plus_M4_M8 XGBoost MAE_All = 106.5993h`, `CatBoost = 106.6108h` và `C3_Full_Log1p XGBoost LE_168h = 20.9445h` (khác nhẹ so với bảng `benchmark_5horizons` ngày `2026-12-10` trước RTMA `q1..q4` và khác phần parity GPU vs CPU ở các chữ số thập phân thứ 2-3). Khi trình bày trong Báo cáo và Bảng tổng hợp, **phải chú thích rõ phạm vi tệp nguồn** (`09_.../10_...` sau RTMA `q1..q4` cho bảng 3 tầng tổng hoặc `benchmark_5horizons_mean_std.csv` ngày `2026-12-10` cho bảng 5 khoảng rời) để đảm bảo đối khớp 100%, không trộn lẫn hai nguồn gây nghi vấn sai số.
 
 ### 5.3. Quy chuẩn Hành chính, Thuật ngữ & Đơn giá Kinh tế
 - **Tên trường / Khoa / Lớp:** `TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN - ĐHQG-HCM`, `KHOA KHOA HỌC VÀ KỸ THUẬT THÔNG TIN`, Lớp `DS317.R11`, Nhóm `03`, GVHD `ThS. Nguyễn Thị Anh Thư`.
