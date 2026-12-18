@@ -68,7 +68,7 @@
       "owner": "locdovan",
       "auth_mode": "env",
       "cpu_slots": 5,
-      "gpu_slots": 0,
+      "gpu_slots": 1,
       "enabled": true
     }
   ]
