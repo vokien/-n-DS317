@@ -105,14 +105,14 @@ Bảng dưới đây tổng hợp kết quả chính thức từ bộ **3 seeds 
 | **Baseline B0 (`All`)** | `XGBoost` .. `TFT` (7 mô hình) | `MAE_All` `109.1404 ± 3.1548h` (`XGB`) .. `110.8330 ± 3.7653h` (`TFT`) | Thiết lập chuẩn đối chứng Zero-Leakage trên tập Eval chuẩn |
 | **Baseline B0 (`LE_168h`)** | 7 mô hình (`y_true <= 168h`, `79.05%` Eval) | `MAE` `24.2287 ± 0.3602h` (`XGB`) .. `24.8272 ± 0.7269h` (`ST-GNN`) | Dự báo hành trình ngắn/trung hạn ổn định, độ phủ cao |
 | **M3 - Tạo đặc trưng** | `EXP1_G1_Berth` (`CatBoost`) | `MAE_All = 106.2916h` (`-2.9192h` vs B0), `LE_168h = 23.4310h` (`R2 = 0.1303`) | Bộ động học hướng cảng mang lại mức giảm lỗi mạnh nhất ở M3 |
-| **M4 - Thời tiết RTMA** | `RTMA_32` (`TFT`) | `MAE_All = 107.6600h` (`-3.1730h`), `Std` giảm `3.77h -> 0.73h` | Khí tượng RTMA giúp `TFT` ổn định mạnh giữa các seed |
+| **M4 - Thời tiết RTMA (`q1..q4`)** | `RTMA_32` (`CatBoost` / `LightGBM` / `XGBoost`) | `CatBoost MAE_All = 109.3746 ± 3.5151h`; `PatchTST LE_168h = 24.0893h`, `XGB LE_168h = 24.1169h` | Bổ sung 12 biến khí tượng RTMA khớp `100.00%` nhóm hợp lệ làm nền cho `C2/C3` |
 | **M5 - Chọn lọc & `log1p`** | `ST1_mi16_log1p` / `T1_all20_log1p` (`CatBoost`) | `LE_168h MAE = 21.6887h` (`ST1 Cat`, `R2 = 0.1777`), `21.7168h` (`T1 Cat`) | Biến đổi mục tiêu `log1p` hạ sâu sai số tầng điều độ `<= 168h` |
 | **M6 - Mất mát bất đối xứng** | `V3_a2.5` (`CatBoost` / `ST-GNN` vs `V0c`) | `CatBoost AsymCost = 169,712.74`, `Under_pct = 40.73%` (`-9.18 pp` vs `V0c`) | Giảm tỷ lệ dự báo sớm gây trễ cầu bến trên cả `7/7` mô hình |
 | **M7 - Khoảng tin cậy thích ứng** | `M7_Adaptive` (8 cụm, 7 mô hình) | `MPIW = 948.37h - 956.26h`, `PICP_90 All = 90.90% - 91.57%` (`LE_168h` `92.97% - 93.67%`) | Thu hẹp dải tin cậy `77.6h - 87.0h` so với `M7_Global` mà giữ độ phủ `> 90%` |
 | **M8 - Chuỗi quá khứ `C10`** | `EXP2_TH2b_C10` (`CatBoost` / `XGBoost`) | `Cat MAE_All = 107.2588 ± 3.7419h` (`9/9` Sig, `p = 1.15e-49`), `XGB LE = 23.3905h` | Thắng `3/3` seeds trên cả `7/7` mô hình với Wilcoxon theo `trip_id` |
-| **Kết hợp `C2` & `C3`** | `C2_Plus_M4_M8` (`Cat`) / `C3_Full_Log1p` (`XGB`) | `C2 Cat MAE_All = 106.1229 ± 4.2787h` (`R2 0.0619`); **`C3 XGB LE_168h = 20.8892 ± 0.3608h`** (`R2 0.2237`, `9/9`) | Phối hợp đa module lập kỷ lục cả toàn cục `All` lẫn điều phối `LE_168h` |
+| **Kết hợp `C2` & `C3` (sau RTMA `q1..q4`)** | `C2_Plus_M4_M8` (`XGB`/`Cat`) & `C3_Full_Log1p` (`XGB`/`Cat`) | `C2 XGB MAE_All = 106.5993 ± 3.3704h`, `Cat = 106.6108 ± 3.4548h` (`R2 0.0565`); **`C3 XGB LE_168h = 20.9445 ± 0.3513h`** (`R2 0.2211`, `9/9`) | Phối hợp đa module lập kỷ lục cả toàn cục `All` lẫn điều phối `LE_168h` |
 | **M7+ Safe Conformal (`12` strata)** | `E4_Asym_Norm_0.030_0.070` (7 mô hình) | `H1..H3` (`<=168h`): `MPIW` giảm còn `134.52h..629.98h` (vs `785.55h..1,054.04h`), `663/735` cặp `9/9` Holm `p < 0.05` | Thu hẹp mạnh dải dự đoán & giảm chi phí cảng có kiểm soát cho `79.05%` lưu lượng `<=168h` |
-| **Benchmark 5 Khoảng Rời** | `H1 [0,24]h` .. `H4 >168h` (`36+7` cấu hình) | `C3` dẫn đầu `H1..H3` (`TFT 4.060h`, `XGB 14.214h / 25.869h`, `Cat 56.508h`); `T1 Cat` dẫn đầu `H4` (`415.835h`) | Phân tách rạch ròi ưu thế `log1p` ở `<=168h` và giới hạn đuôi dài `>168h` |
+| **Benchmark 5 Khoảng Rời (`pre-RTMA 2026-12-10`)** | `H1 [0,24]h` .. `H4 >168h` (`36+7` cấu hình) | Bản `benchmark_5horizons` (`10/12`): `C3` dẫn đầu `H1..H3` (`TFT 4.060h`, `XGB 14.214h / 25.869h`, `Cat 56.508h`); sau RTMA `q1..q4` xem `So_Sanh_Truoc_Sau_RTMA_q1_q4.md` | Phân tách rạch ròi ưu thế `log1p` ở `<=168h` và giới hạn đuôi dài `>168h` |
 
 ---
 

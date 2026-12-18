@@ -32,12 +32,12 @@
 - **`M1_b` (`Bi-LSTM` vs `B0` nội bộ):** `All = -0.6416h` (`109.6040 vs 110.2456h`), `LE_168h = -0.0100h` (`24.2575 vs 24.2674h`).
 - **`M2_V4` (`Bi-LSTM` vs `V0` nội bộ):** `All = -0.4449h` (`109.8007 vs 110.2456h`), `LE_168h = +0.2087h`.
 - **`M3_G1` (`CatBoost` vs `B0`):** `All = -2.9192h` (`106.2916 vs 109.2108h`), `LE_168h = -1.0051h` (`23.4310 vs 24.4361h`).
-- **`M4_RTMA` (`TFT` vs `B0`):** `All = -3.1730h` (`107.6600 vs 110.8330h`), `LE_168h = +0.6515h`.
+- **`M4_RTMA` (sau RTMA `q1..q4`, so với `B0`):** `CatBoost` dẫn đầu `MAE_All` (`109.3746 vs 109.2108h`, `+0.1638h`), `LightGBM` (`109.4342h`, `LE_168h = 24.1593h`), `XGBoost` (`109.4956h`, `LE_168h = 24.1169h`); `TFT` (`111.6732 vs 110.8330h`). *(Lưu ý: tệp ảnh biểu đồ `fig3` vẽ từ bản `09_.../10_...` trước khi vá RTMA `q1..q4`)*
 - **`M5_ST1_log1p` (`CatBoost` vs `B0`):** `All = -0.2490h` (`108.9618 vs 109.2108h`), `LE_168h = -2.7474h` (`21.6887 vs 24.4361h`).
 - **`M6_V3_a2.5` (`CatBoost` vs `V0c`):** Đánh đổi MAE đối xứng (`All = +2.6782h`, `LE_168h = +7.1109h`) để giảm `Underprediction_pct All` `49.91% -> 40.73%`.
 - **`M8_C10` (`CatBoost` vs `EXP0`):** `All = -1.9206h` (`107.2588 vs 109.1794h`), `LE_168h = -0.8049h` (`23.6274 vs 24.4323h`).
-- **`C2_Plus_M4_M8` (`CatBoost` vs `B0`):** `All = -3.0879h` (**`106.1229h`** — tốt nhất toàn cục), `LE_168h = -1.2254h` (`23.2108h`).
-- **`C3_Full_Log1p` (`XGBoost` vs `B0`):** `All = -2.2841h` (`106.8563h`), `LE_168h = -3.3395h` (**`20.8892h`** — kỷ lục tầng tác nghiệp).
+- **`C2_Plus_M4_M8` (sau RTMA `q1..q4`, vs `B0`):** `XGBoost` đạt `MAE_All = 106.5993h` (`-2.5411h`, `LE_168h = 23.0304h`), `CatBoost` đạt **`106.6108h`** (`-2.6000h`, `LE_168h = 23.3972h`).
+- **`C3_Full_Log1p` (`XGBoost` sau RTMA `q1..q4`, vs `B0`):** `All = -1.9732h` (`107.1672h`), `LE_168h = -3.2842h` (**`20.9445h`** — kỷ lục tầng tác nghiệp).
 
 ### Hình 4 & Hình 9: `M7_Adaptive` và `M7+ Conformal` trên 7 Mô hình (3-Seed)
 - **Hình 4 (`M7_Global` vs `M7_Adaptive`):** `CatBoost` thu hẹp `1,028.84h -> 948.37h` (`-80.47h`, `LE_168h PICP = 93.49%`); `ST-GNN` thu hẹp `1,039.39h -> 952.36h` (`-87.03h`, `LE_168h PICP = 93.33%`).

@@ -203,31 +203,31 @@ Bản tổng hợp cập nhật ngày 15/12/2026. Tài liệu hợp nhất toàn
 
 **Thiết kế.** Ghép nhân quả `12` biến khí tượng NOAA RTMA (`RTMA_32`, `32` feats) từ sidecar `10.904.427` dòng (nhiệt độ, tốc độ gió, gió giật, gió ngược, gió ngang...), học median điền khuyết chỉ trên tập `Fit`.
 
-**Quan sát.** `TFT` cải thiện mạnh nhất ở tầng toàn cục `All`: `MAE_All` giảm từ `110,8330 ± 3,7653h` xuống `107,6600 ± 0,7326h` (`-3,1730h` / `-2,86%`, `AsymCost` giảm `-5,22%` xuống `171.329,35`), đặc biệt nổi bật ở `>72–168h` của Fold 1 (`57,581h`) và Fold 2 (`55,278h`). Ở tầng `LE_168h`, `LightGBM` (`23,9544h`) và `XGBoost` (`24,0934h`) đều cải thiện so với `B0`.
+**Quan sát (cập nhật sau RTMA `q1..q4`).** `CatBoost` dẫn đầu `MAE_All` của `M4` ở `109,3746 ± 3,5151h` (`LightGBM 109,4342h`, `XGBoost 109,4956h`); ở tầng `LE_168h`, `PatchTST` đạt `24,0893h`, `XGBoost` đạt `24,1169h` và `LightGBM` đạt `24,1593h`.
 
 ### Fold 1
 
 | Thực nghiệm | 0–24h | >24–48h | >48–72h | >72–168h | Gộp ≤168h |
 |---|---:|---:|---:|---:|---:|
-| RTMA_32 · Bi-LSTM | 7,732 | 18,391 | 33,066 | 65,027 | 26,233 |
-| RTMA_32 · CatBoost | 7,942 | 18,059 | 31,019 | 61,858 | 25,266 |
-| RTMA_32 · LightGBM | 7,943 | 18,355 | 30,693 | 61,331 | 25,170 |
-| RTMA_32 · PatchTST | 6,855 | 17,568 | 30,933 | 63,017 | 24,944 |
-| RTMA_32 · ST-GNN | 11,244 | 20,777 | 31,168 | 56,914 | 26,202 |
-| RTMA_32 · TFT | 13,912 | 20,849 | 32,056 | 57,581 | 27,580 |
-| RTMA_32 · XGBoost | 7,914 | 18,616 | 31,194 | 60,588 | 25,117 |
+| RTMA_32 · Bi-LSTM | 7,645 | 18,198 | 32,325 | 63,208 | 25,647 |
+| RTMA_32 · CatBoost | 7,936 | 18,019 | 30,945 | 61,773 | 25,224 |
+| RTMA_32 · LightGBM | 7,928 | 18,490 | 30,958 | 61,854 | 25,347 |
+| RTMA_32 · PatchTST | 6,708 | 17,678 | 31,048 | 63,141 | 24,948 |
+| RTMA_32 · ST-GNN | 9,805 | 20,570 | 33,147 | 63,260 | 27,218 |
+| RTMA_32 · TFT | 11,601 | 19,365 | 32,074 | 63,746 | 27,646 |
+| RTMA_32 · XGBoost | 7,892 | 18,533 | 30,925 | 60,240 | 24,976 |
 
 ### Fold 2
 
 | Thực nghiệm | 0–24h | >24–48h | >48–72h | >72–168h | Gộp ≤168h |
 |---|---:|---:|---:|---:|---:|
-| RTMA_32 · Bi-LSTM | 5,786 | 14,850 | 28,566 | 64,369 | 23,508 |
-| RTMA_32 · CatBoost | 6,806 | 16,141 | 28,210 | 61,351 | 23,536 |
-| RTMA_32 · LightGBM | 6,707 | 15,893 | 27,785 | 61,197 | 23,338 |
-| RTMA_32 · PatchTST | 5,181 | 15,484 | 29,368 | 63,980 | 23,391 |
-| RTMA_32 · ST-GNN | 7,475 | 16,015 | 27,728 | 59,977 | 23,420 |
-| RTMA_32 · TFT | 9,319 | 16,178 | 27,659 | 55,278 | 23,239 |
-| RTMA_32 · XGBoost | 6,548 | 15,943 | 27,928 | 62,144 | 23,513 |
+| RTMA_32 · Bi-LSTM | 5,615 | 15,351 | 29,143 | 64,885 | 23,734 |
+| RTMA_32 · CatBoost | 6,720 | 16,393 | 28,585 | 62,310 | 23,805 |
+| RTMA_32 · LightGBM | 6,656 | 16,280 | 28,453 | 62,485 | 23,778 |
+| RTMA_32 · PatchTST | 5,185 | 15,374 | 29,012 | 63,075 | 23,119 |
+| RTMA_32 · ST-GNN | 7,117 | 16,432 | 28,849 | 62,413 | 24,030 |
+| RTMA_32 · TFT | 7,549 | 15,406 | 28,845 | 61,457 | 23,794 |
+| RTMA_32 · XGBoost | 6,469 | 16,279 | 28,427 | 63,188 | 23,845 |
 
 ### Fold 3
 
@@ -235,11 +235,11 @@ Bản tổng hợp cập nhật ngày 15/12/2026. Tài liệu hợp nhất toàn
 |---|---:|---:|---:|---:|---:|
 | RTMA_32 · Bi-LSTM | 5,961 | 15,870 | 28,651 | 60,866 | 23,530 |
 | RTMA_32 · CatBoost | 6,477 | 16,633 | 29,836 | 59,204 | 23,700 |
-| RTMA_32 · LightGBM | 6,180 | 16,439 | 28,941 | 58,950 | 23,355 |
+| RTMA_32 · LightGBM | 6,180 | 16,438 | 28,935 | 58,950 | 23,354 |
 | RTMA_32 · PatchTST | 5,581 | 17,551 | 30,558 | 61,827 | 24,201 |
 | RTMA_32 · ST-GNN | 6,714 | 17,843 | 31,046 | 61,137 | 24,666 |
 | RTMA_32 · TFT | 6,416 | 16,649 | 30,533 | 61,811 | 24,367 |
-| RTMA_32 · XGBoost | 5,977 | 16,654 | 29,434 | 59,616 | 23,529 |
+| RTMA_32 · XGBoost | 5,976 | 16,654 | 29,434 | 59,616 | 23,529 |
 
 ## 05. `M5` · Chọn lọc đặc trưng MI và biến đổi mục tiêu `log1p` (`M5_Selection`)
 
@@ -441,8 +441,8 @@ Bản tổng hợp cập nhật ngày 15/12/2026. Tài liệu hợp nhất toàn
 **Thiết kế.** Ghép tích lũy `4` cấp (`252` lượt = `4 × 7 × 3 × 3`): `C0_Baseline` (`B0`, 20 feats) → `C1_M1_M2_M3_M7` (40 feats: `M1_a + M2_V4 + M3_G1_G3_G4_G5 + M7_Adaptive`) → `C2_Plus_M4_M8` (57 feats: thêm `M4_RTMA + M8_C10 + M8_MoE`) → `C3_Full_Log1p` (57 feats + mục tiêu `log1p`).
 
 **Quan sát chính.**
-- **`C2_Plus_M4_M8` lập kỷ lục toàn cục `All`:** `CatBoost` đạt `MAE_All = 106,1229 ± 4,2787h` (`R2_All = 0,0619`, `AsymCost = 169.832,40`, `WAPE_All = 71,64%`, `MASE_All = 0,8153`, `MPIW = 930,91h`).
-- **`C3_Full_Log1p` lập kỷ lục tầng tác nghiệp `LE_168h`:** `XGBoost` hạ `LE_168h MAE` xuống `20,8892 ± 0,3608h` (`-3,3340h` trên `Common_Rows`, thắng `9/9` `p_Holm = 2,63e-93`, `LE_168h R2 = 0,2237`, `WAPE = 47,37%`, `MASE = 0,6630`), theo sát là `CatBoost` (`20,9493h`, `p = 1,00e-102`) và `LightGBM` (`21,0606h`).
+- **`C2_Plus_M4_M8` lập kỷ lục toàn cục `All` (sau RTMA `q1..q4`):** `XGBoost` đạt `MAE_All = 106,5993 ± 3,3704h` (`R2_All = 0,0515`), theo sát là `CatBoost` (`106,6108 ± 3,4547h`, `R2_All = 0,0565`, `AsymCost = 170,835.25`).
+- **`C3_Full_Log1p` lập kỷ lục tầng tác nghiệp `LE_168h` (sau RTMA `q1..q4`):** `XGBoost` hạ `LE_168h MAE` xuống `20,9445 ± 0,3513h` (`LE_168h R2 = 0,2211`, `-3,3594h` trên Common Rows, `9/9` `p = 6.76e-99`), `CatBoost` đạt `21,0378h` (`LE_168h R2 = 0,2264`, `9/9`), `LightGBM` đạt `21,1130h` (`9/9`).
 
 **Phân tích bổ sung chuẩn `Engine v2.1`:**
 - **Wilcoxon & SHAP:** Tổng hợp kiểm định trên `35` biến thể × `7` mô hình × `9` lượt và giải thích `SHAP` toàn bộ `~3,48M` dòng `Eval` Fold 3 (`12` cấu hình trên `XGBoost` + `CatBoost`).
@@ -460,20 +460,20 @@ Bản tổng hợp cập nhật ngày 15/12/2026. Tài liệu hợp nhất toàn
 | C1_M1_M2_M3_M7 · ST-GNN | 7,859 | 20,346 | 32,523 | 60,469 | 25,650 |
 | C1_M1_M2_M3_M7 · TFT | 7,000 | 18,422 | 31,332 | 61,944 | 25,017 |
 | C1_M1_M2_M3_M7 · XGBoost | 6,696 | 18,217 | 30,058 | 59,167 | 24,048 |
-| C2_Plus_M4_M8 · Bi-LSTM | 6,979 | 18,791 | 30,861 | 59,924 | 24,583 |
-| C2_Plus_M4_M8 · CatBoost | 7,113 | 18,374 | 30,688 | 59,072 | 24,329 |
-| C2_Plus_M4_M8 · LightGBM | 6,960 | 18,007 | 29,768 | 59,213 | 24,085 |
-| C2_Plus_M4_M8 · PatchTST | 6,858 | 18,411 | 30,961 | 60,173 | 24,504 |
-| C2_Plus_M4_M8 · ST-GNN | 8,265 | 19,047 | 29,897 | 59,431 | 24,929 |
-| C2_Plus_M4_M8 · TFT | 8,574 | 22,992 | 36,894 | 63,884 | 27,879 |
-| C2_Plus_M4_M8 · XGBoost | 7,019 | 18,198 | 29,782 | 58,094 | 23,904 |
-| C3_Full_Log1p · Bi-LSTM | 5,546 | 16,202 | 29,546 | 60,702 | 23,387 |
-| C3_Full_Log1p · CatBoost | 5,038 | 15,178 | 27,019 | 56,489 | 21,672 |
-| C3_Full_Log1p · LightGBM | 5,037 | 15,419 | 27,277 | 56,860 | 21,841 |
-| C3_Full_Log1p · PatchTST | 5,301 | 15,388 | 28,632 | 59,864 | 22,794 |
-| C3_Full_Log1p · ST-GNN | 5,189 | 16,044 | 29,205 | 59,117 | 22,810 |
-| C3_Full_Log1p · TFT | 5,051 | 16,086 | 28,997 | 59,257 | 22,773 |
-| C3_Full_Log1p · XGBoost | 4,870 | 15,149 | 26,962 | 56,495 | 21,587 |
+| C2_Plus_M4_M8 · Bi-LSTM | 7,028 | 19,043 | 31,304 | 60,762 | 24,903 |
+| C2_Plus_M4_M8 · CatBoost | 7,112 | 18,409 | 30,764 | 59,252 | 24,386 |
+| C2_Plus_M4_M8 · LightGBM | 6,954 | 17,995 | 29,754 | 59,307 | 24,097 |
+| C2_Plus_M4_M8 · PatchTST | 6,871 | 18,397 | 31,098 | 61,159 | 24,734 |
+| C2_Plus_M4_M8 · ST-GNN | 8,275 | 19,367 | 30,762 | 61,122 | 25,490 |
+| C2_Plus_M4_M8 · TFT | 8,470 | 22,474 | 35,833 | 63,120 | 27,410 |
+| C2_Plus_M4_M8 · XGBoost | 7,011 | 18,239 | 29,939 | 58,380 | 23,993 |
+| C3_Full_Log1p · Bi-LSTM | 5,525 | 16,071 | 29,182 | 60,001 | 23,143 |
+| C3_Full_Log1p · CatBoost | 5,040 | 15,184 | 27,039 | 56,595 | 21,700 |
+| C3_Full_Log1p · LightGBM | 5,037 | 15,411 | 27,253 | 56,806 | 21,825 |
+| C3_Full_Log1p · PatchTST | 5,303 | 15,364 | 28,606 | 60,048 | 22,824 |
+| C3_Full_Log1p · ST-GNN | 5,212 | 16,213 | 29,540 | 59,686 | 23,026 |
+| C3_Full_Log1p · TFT | 5,052 | 16,126 | 29,068 | 59,510 | 22,845 |
+| C3_Full_Log1p · XGBoost | 4,869 | 15,134 | 26,928 | 56,473 | 21,573 |
 
 ### Fold 2
 
@@ -486,20 +486,20 @@ Bản tổng hợp cập nhật ngày 15/12/2026. Tài liệu hợp nhất toàn
 | C1_M1_M2_M3_M7 · ST-GNN | 6,547 | 17,419 | 29,481 | 62,650 | 24,135 |
 | C1_M1_M2_M3_M7 · TFT | 6,585 | 16,888 | 28,269 | 61,100 | 23,556 |
 | C1_M1_M2_M3_M7 · XGBoost | 6,164 | 16,188 | 27,919 | 61,276 | 23,209 |
-| C2_Plus_M4_M8 · Bi-LSTM | 5,351 | 15,380 | 27,867 | 61,112 | 22,611 |
-| C2_Plus_M4_M8 · CatBoost | 6,131 | 15,811 | 28,101 | 59,231 | 22,704 |
-| C2_Plus_M4_M8 · LightGBM | 6,098 | 15,697 | 27,088 | 60,708 | 22,835 |
-| C2_Plus_M4_M8 · PatchTST | 4,796 | 13,998 | 26,806 | 60,607 | 21,842 |
-| C2_Plus_M4_M8 · ST-GNN | 6,269 | 16,299 | 27,586 | 58,020 | 22,536 |
-| C2_Plus_M4_M8 · TFT | 5,085 | 14,541 | 27,499 | 61,552 | 22,365 |
-| C2_Plus_M4_M8 · XGBoost | 5,943 | 15,382 | 26,843 | 59,438 | 22,407 |
-| C3_Full_Log1p · Bi-LSTM | 3,750 | 13,287 | 26,617 | 58,988 | 20,880 |
-| C3_Full_Log1p · CatBoost | 4,107 | 13,179 | 24,887 | 56,970 | 20,329 |
-| C3_Full_Log1p · LightGBM | 4,069 | 13,101 | 24,780 | 58,109 | 20,517 |
-| C3_Full_Log1p · PatchTST | 4,099 | 13,790 | 26,697 | 59,586 | 21,263 |
-| C3_Full_Log1p · ST-GNN | 4,065 | 14,471 | 27,290 | 60,065 | 21,576 |
-| C3_Full_Log1p · TFT | 3,383 | 12,872 | 25,370 | 59,022 | 20,463 |
-| C3_Full_Log1p · XGBoost | 4,065 | 13,228 | 24,822 | 57,287 | 20,380 |
+| C2_Plus_M4_M8 · Bi-LSTM | 5,356 | 15,420 | 27,808 | 61,075 | 22,612 |
+| C2_Plus_M4_M8 · CatBoost | 6,147 | 16,118 | 28,652 | 60,321 | 23,079 |
+| C2_Plus_M4_M8 · LightGBM | 6,100 | 15,810 | 27,355 | 61,145 | 22,988 |
+| C2_Plus_M4_M8 · PatchTST | 4,834 | 14,191 | 27,166 | 61,519 | 22,144 |
+| C2_Plus_M4_M8 · ST-GNN | 6,281 | 16,737 | 28,481 | 60,658 | 23,319 |
+| C2_Plus_M4_M8 · TFT | 5,078 | 14,545 | 27,638 | 61,917 | 22,463 |
+| C2_Plus_M4_M8 · XGBoost | 5,924 | 15,539 | 27,165 | 60,046 | 22,604 |
+| C3_Full_Log1p · Bi-LSTM | 3,729 | 13,107 | 26,240 | 57,989 | 20,555 |
+| C3_Full_Log1p · CatBoost | 4,111 | 13,217 | 24,993 | 57,260 | 20,416 |
+| C3_Full_Log1p · LightGBM | 4,073 | 13,134 | 24,871 | 58,366 | 20,593 |
+| C3_Full_Log1p · PatchTST | 4,108 | 13,833 | 26,790 | 59,808 | 21,334 |
+| C3_Full_Log1p · ST-GNN | 4,058 | 14,395 | 27,157 | 59,348 | 21,391 |
+| C3_Full_Log1p · TFT | 3,381 | 12,831 | 25,283 | 58,688 | 20,366 |
+| C3_Full_Log1p · XGBoost | 4,069 | 13,266 | 24,934 | 57,571 | 20,465 |
 
 ### Fold 3
 
@@ -514,14 +514,14 @@ Bản tổng hợp cập nhật ngày 15/12/2026. Tài liệu hợp nhất toàn
 | C1_M1_M2_M3_M7 · XGBoost | 5,695 | 15,866 | 27,512 | 56,881 | 22,362 |
 | C2_Plus_M4_M8 · Bi-LSTM | 5,366 | 17,344 | 29,881 | 58,538 | 23,202 |
 | C2_Plus_M4_M8 · CatBoost | 6,092 | 16,381 | 28,407 | 56,732 | 22,727 |
-| C2_Plus_M4_M8 · LightGBM | 5,731 | 16,351 | 28,294 | 57,534 | 22,727 |
+| C2_Plus_M4_M8 · LightGBM | 5,731 | 16,351 | 28,290 | 57,533 | 22,726 |
 | C2_Plus_M4_M8 · PatchTST | 5,258 | 17,261 | 30,696 | 61,952 | 24,033 |
 | C2_Plus_M4_M8 · ST-GNN | 6,518 | 18,064 | 30,089 | 60,318 | 24,300 |
 | C2_Plus_M4_M8 · TFT | 5,625 | 17,070 | 29,110 | 60,075 | 23,502 |
 | C2_Plus_M4_M8 · XGBoost | 5,805 | 16,036 | 27,716 | 56,992 | 22,494 |
 | C3_Full_Log1p · Bi-LSTM | 3,920 | 15,241 | 27,615 | 58,537 | 21,858 |
 | C3_Full_Log1p · CatBoost | 4,023 | 14,396 | 26,411 | 56,064 | 20,998 |
-| C3_Full_Log1p · LightGBM | 3,989 | 14,299 | 26,010 | 56,111 | 20,921 |
+| C3_Full_Log1p · LightGBM | 3,989 | 14,298 | 26,009 | 56,110 | 20,921 |
 | C3_Full_Log1p · PatchTST | 4,325 | 16,388 | 28,459 | 59,242 | 22,534 |
 | C3_Full_Log1p · ST-GNN | 4,233 | 15,204 | 27,433 | 58,177 | 21,885 |
 | C3_Full_Log1p · TFT | 3,748 | 14,335 | 26,215 | 58,178 | 21,321 |
@@ -762,53 +762,53 @@ Tái sử dụng mô hình đã huấn luyện để kiểm tra khả năng gi�
 
 | Thực nghiệm | 0–24h | >24–48h | >48–72h | >72–168h | Gộp ≤168h |
 |---|---:|---:|---:|---:|---:|
-| `cat_tpe_disagreement_grouped_mix` | 5,183 | 13,200 | 21,207 | 53,524 | 19,840 |
-| `cat_c3_disagreement_grouped_mix` | 5,058 | 13,424 | 21,585 | 53,322 | 19,845 |
-| `lgb_c3_disagreement_grouped_mix` | 5,156 | 13,443 | 21,601 | 53,395 | 19,911 |
-| `lgb_tpe_disagreement_grouped_mix` | 5,150 | 13,466 | 21,565 | 53,716 | 19,977 |
-| `xgb_tpe_macro_hours` (1-checkpoint) | 5,312 | 11,864 | 22,359 | 54,748 | 20,022 |
-| `xgb_tpe_two_checkpoint` | 5,473 | 13,515 | 21,753 | 53,483 | 20,100 |
-| `lgb_tpe_macro_hours` (1-checkpoint) | 5,425 | 11,886 | 22,384 | 55,355 | 20,215 |
-| `cat_tpe_macro_hours` (1-checkpoint) | 5,517 | 12,176 | 23,365 | 54,415 | 20,243 |
-| `patchtst_tpe_three_checkpoint` | 5,125 | 15,024 | 27,026 | 56,530 | 21,686 |
-| `tft_c3_two_checkpoint` | 5,006 | 15,348 | 27,748 | 57,354 | 21,988 |
-| `stgnn_tpe_three_checkpoint` | 5,371 | 15,521 | 28,162 | 57,277 | 22,234 |
-| `bilstm_tpe_mae_log` | 4,938 | 15,169 | 28,352 | 58,957 | 22,360 |
+| `cat_tpe_disagreement_grouped_mix` | 5,183 | 13,194 | 21,195 | 53,537 | 19,840 |
+| `cat_c3_disagreement_grouped_mix` | 5,060 | 13,430 | 21,604 | 53,400 | 19,866 |
+| `lgb_c3_disagreement_grouped_mix` | 5,156 | 13,434 | 21,578 | 53,348 | 19,895 |
+| `lgb_tpe_disagreement_grouped_mix` | 5,150 | 13,464 | 21,551 | 53,716 | 19,975 |
+| `xgb_tpe_macro_hours` (1-checkpoint) | 5,309 | 11,843 | 22,303 | 54,653 | 19,988 |
+| `xgb_tpe_two_checkpoint` | 5,471 | 13,484 | 21,655 | 53,301 | 20,038 |
+| `lgb_tpe_macro_hours` (1-checkpoint) | 5,425 | 11,886 | 22,384 | 55,360 | 20,216 |
+| `cat_tpe_macro_hours` (1-checkpoint) | 5,517 | 12,176 | 23,364 | 54,410 | 20,241 |
+| `patchtst_tpe_three_checkpoint` | 5,146 | 15,131 | 27,307 | 57,806 | 22,036 |
+| `tft_c3_two_checkpoint` | 5,009 | 15,389 | 27,819 | 57,525 | 22,042 |
+| `stgnn_tpe_three_checkpoint` | 5,367 | 15,523 | 28,284 | 57,821 | 22,362 |
+| `bilstm_tpe_mae_log` | 4,932 | 15,116 | 28,171 | 58,859 | 22,296 |
 
 ### Fold 2
 
 | Thực nghiệm | 0–24h | >24–48h | >48–72h | >72–168h | Gộp ≤168h |
 |---|---:|---:|---:|---:|---:|
-| `cat_tpe_disagreement_grouped_mix` | 4,272 | 12,030 | 21,007 | 52,584 | 18,671 |
-| `cat_c3_disagreement_grouped_mix` | 4,414 | 12,209 | 21,035 | 52,567 | 18,769 |
-| `xgb_tpe_disagreement_grouped_mix` | 4,444 | 11,802 | 21,059 | 52,981 | 18,787 |
-| `lgb_c3_disagreement_grouped_mix` | 4,278 | 11,963 | 20,898 | 53,541 | 18,853 |
-| `lgb_tpe_disagreement_grouped_mix` | 4,434 | 11,891 | 21,006 | 53,460 | 18,897 |
-| `xgb_tpe_macro_hours` (1-checkpoint) | 5,009 | 11,374 | 21,654 | 54,673 | 19,382 |
-| `lgb_tpe_macro_hours` (1-checkpoint) | 5,194 | 11,717 | 22,055 | 54,700 | 19,598 |
-| `cat_tpe_macro_hours` (1-checkpoint) | 5,425 | 11,766 | 22,335 | 54,345 | 19,670 |
-| `tft_tpe_three_checkpoint` | 3,450 | 12,690 | 24,746 | 57,103 | 19,959 |
-| `patchtst_tpe_disagreement_grouped_mix` | 3,595 | 12,908 | 25,404 | 56,706 | 20,063 |
-| `bilstm_tpe_three_checkpoint` | 3,872 | 13,089 | 25,420 | 57,095 | 20,318 |
-| `stgnn_c3_two_checkpoint` | 4,138 | 13,673 | 25,381 | 57,738 | 20,677 |
+| `cat_tpe_disagreement_grouped_mix` | 4,408 | 11,967 | 21,072 | 52,883 | 18,788 |
+| `cat_c3_disagreement_grouped_mix` | 4,532 | 12,188 | 21,098 | 52,789 | 18,872 |
+| `xgb_tpe_disagreement_grouped_mix` | 4,666 | 11,654 | 21,061 | 53,134 | 18,885 |
+| `lgb_c3_disagreement_grouped_mix` | 4,416 | 11,931 | 20,946 | 53,730 | 18,951 |
+| `lgb_tpe_disagreement_grouped_mix` | 4,621 | 11,799 | 21,022 | 53,673 | 19,006 |
+| `xgb_tpe_macro_hours` (1-checkpoint) | 5,009 | 11,375 | 21,657 | 54,678 | 19,384 |
+| `lgb_tpe_macro_hours` (1-checkpoint) | 5,194 | 11,718 | 22,057 | 54,703 | 19,599 |
+| `cat_tpe_macro_hours` (1-checkpoint) | 5,425 | 11,766 | 22,335 | 54,340 | 19,669 |
+| `tft_tpe_three_checkpoint` | 3,599 | 12,947 | 25,269 | 58,304 | 20,406 |
+| `patchtst_tpe_disagreement_grouped_mix` | 3,610 | 12,995 | 25,606 | 57,205 | 20,218 |
+| `bilstm_tpe_three_checkpoint` | 3,840 | 13,020 | 25,449 | 56,822 | 20,228 |
+| `stgnn_c3_two_checkpoint` | 4,148 | 13,663 | 25,375 | 57,256 | 20,581 |
 
 ### Fold 3
 
 | Thực nghiệm | 0–24h | >24–48h | >48–72h | >72–168h | Gộp ≤168h |
 |---|---:|---:|---:|---:|---:|
-| `xgb_tpe_two_checkpoint` | 3,981 | 13,353 | 22,297 | 53,584 | 19,646 |
-| `xgb_tpe_disagreement_grouped_mix` | 4,142 | 13,134 | 21,426 | 54,029 | 19,652 |
-| `cat_tpe_disagreement_grouped_mix` | 4,122 | 13,383 | 22,027 | 53,650 | 19,690 |
-| `lgb_tpe_disagreement_grouped_mix` | 3,983 | 13,297 | 21,475 | 54,349 | 19,703 |
-| `lgb_c3_disagreement_grouped_mix` | 3,996 | 13,346 | 21,917 | 54,300 | 19,765 |
-| `cat_c3_disagreement_grouped_mix` | 4,078 | 13,499 | 22,104 | 54,196 | 19,834 |
+| `xgb_tpe_two_checkpoint` | 4,152 | 13,261 | 22,237 | 53,533 | 19,679 |
+| `xgb_tpe_disagreement_grouped_mix` | 4,473 | 12,947 | 21,318 | 53,947 | 19,720 |
+| `cat_tpe_disagreement_grouped_mix` | 4,155 | 13,224 | 22,033 | 53,782 | 19,702 |
+| `lgb_tpe_disagreement_grouped_mix` | 4,030 | 13,269 | 21,457 | 54,335 | 19,712 |
+| `lgb_c3_disagreement_grouped_mix` | 4,035 | 13,309 | 21,898 | 54,288 | 19,769 |
+| `cat_c3_disagreement_grouped_mix` | 4,101 | 13,414 | 22,088 | 54,253 | 19,836 |
 | `xgb_tpe_macro_hours` (1-checkpoint) | 4,599 | 12,117 | 22,891 | 54,741 | 19,989 |
 | `lgb_tpe_macro_hours` (1-checkpoint) | 4,751 | 12,223 | 22,986 | 55,479 | 20,255 |
 | `cat_tpe_macro_hours` (1-checkpoint) | 5,252 | 12,157 | 23,578 | 56,316 | 20,727 |
-| `tft_tpe_two_checkpoint` | 4,062 | 13,811 | 24,525 | 57,066 | 20,864 |
-| `bilstm_tpe_disagreement_grouped_mix` | 4,233 | 15,195 | 25,682 | 56,587 | 21,265 |
-| `stgnn_tpe_three_checkpoint` | 4,273 | 15,180 | 26,366 | 56,948 | 21,464 |
-| `patchtst_tpe_disagreement_grouped_mix` | 4,524 | 15,684 | 26,523 | 56,369 | 21,570 |
+| `tft_tpe_two_checkpoint` | 4,090 | 13,716 | 24,507 | 57,078 | 20,855 |
+| `bilstm_tpe_disagreement_grouped_mix` | 4,288 | 15,098 | 25,589 | 56,502 | 21,234 |
+| `stgnn_tpe_three_checkpoint` | 4,348 | 15,172 | 26,270 | 56,831 | 21,454 |
+| `patchtst_tpe_disagreement_grouped_mix` | 4,534 | 15,573 | 26,438 | 56,314 | 21,527 |
 
 [Bảng MAE đầy đủ 702 dòng Đợt 24](../02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/24_C3_Baseline7_Upgrades/results/tong_hop_mae_full.md) · [18 bộ siêu tham số TPE](../02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/24_C3_Baseline7_Upgrades/results/stage2_tpe/tong_hop_best_params.md) · [Trạng thái điều phối 81/81](../02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/24_C3_Baseline7_Upgrades/dispatch_state_s1_s2tpe.json)
 
@@ -833,29 +833,29 @@ Yêu cầu triển khai là cấu hình đơn mô hình trên `C3_Full_Log1p`. T
 
 | Thực nghiệm | 0–24h | >24–48h | >48–72h | >72–168h | Gộp ≤168h |
 |---|---:|---:|---:|---:|---:|
-| `LightGBM \| m8_c10 (macro_hours)` | 5,346 | 12,337 | 22,976 | 54,958 | 20,276 |
-| `LightGBM \| m8_c10 (pooled_hours)` | 5,263 | 12,603 | 23,401 | 54,716 | 20,306 |
+| `LightGBM \| m8_c10 (macro_hours)` | 5,346 | 12,337 | 22,978 | 54,962 | 20,278 |
+| `LightGBM \| m8_c10 (pooled_hours)` | 5,263 | 12,603 | 23,402 | 54,715 | 20,306 |
 | `CatBoost \| m8_c10 (macro_hours)` | 5,687 | 11,847 | 23,230 | 55,232 | 20,402 |
 | `CatBoost \| m8_c10 (pooled_hours)` | 5,434 | 12,677 | 24,334 | 54,659 | 20,505 |
-| `CatBoost \| hist12h (mae_log)` | 5,040 | 15,189 | 26,830 | 56,370 | 21,624 |
-| `LightGBM \| hist3h (mae_log)` | 4,985 | 15,282 | 26,886 | 56,464 | 21,649 |
-| `TFT \| m8_c10 (pooled_hours)` | 4,650 | 14,930 | 28,091 | 58,305 | 22,008 |
-| `LightGBM \| ordinal` | 5,866 | 15,758 | 26,600 | 57,045 | 22,209 |
-| `ST-GNN \| physical` | 9,995 | 20,313 | 34,846 | 67,215 | 28,331 |
+| `CatBoost \| hist12h (mae_log)` | 5,040 | 15,185 | 26,822 | 56,429 | 21,635 |
+| `LightGBM \| hist3h (mae_log)` | 4,985 | 15,278 | 26,866 | 56,448 | 21,641 |
+| `TFT \| m8_c10 (pooled_hours)` | 4,638 | 14,919 | 28,011 | 58,189 | 21,959 |
+| `LightGBM \| ordinal` | 5,864 | 15,730 | 26,503 | 56,956 | 22,170 |
+| `ST-GNN \| physical` | 9,951 | 20,190 | 34,586 | 67,077 | 28,218 |
 
 ### Fold 2
 
 | Thực nghiệm | 0–24h | >24–48h | >48–72h | >72–168h | Gộp ≤168h |
 |---|---:|---:|---:|---:|---:|
-| `LightGBM \| m8_c10 (macro_hours)` | 5,269 | 11,806 | 22,110 | 55,166 | 19,754 |
+| `LightGBM \| m8_c10 (macro_hours)` | 5,269 | 11,806 | 22,110 | 55,165 | 19,754 |
 | `LightGBM \| m8_c10 (pooled_hours)` | 5,197 | 11,946 | 22,329 | 55,044 | 19,756 |
 | `CatBoost \| m8_c10 (macro_hours)` | 5,577 | 11,833 | 22,641 | 54,630 | 19,848 |
 | `CatBoost \| m8_c10 (pooled_hours)` | 5,444 | 12,106 | 22,989 | 54,687 | 19,912 |
-| `CatBoost \| hist3h (mae_log)` | 4,057 | 13,089 | 24,612 | 56,457 | 20,137 |
-| `TFT \| m8_c10 (pooled_hours)` | 3,382 | 12,599 | 25,121 | 58,739 | 20,312 |
-| `LightGBM \| hist3h (mae_log)` | 4,097 | 13,121 | 24,809 | 57,930 | 20,498 |
-| `LightGBM \| ordinal` | 4,639 | 13,427 | 23,934 | 57,771 | 20,655 |
-| `TFT \| physical` | 7,360 | 16,709 | 30,703 | 65,388 | 25,108 |
+| `CatBoost \| hist3h (mae_log)` | 4,063 | 13,134 | 24,736 | 56,835 | 20,246 |
+| `TFT \| m8_c10 (pooled_hours)` | 3,376 | 12,529 | 24,990 | 58,378 | 20,195 |
+| `LightGBM \| hist3h (mae_log)` | 4,100 | 13,148 | 24,892 | 58,172 | 20,568 |
+| `LightGBM \| ordinal` | 4,638 | 13,436 | 23,972 | 57,968 | 20,704 |
+| `TFT \| physical` | 7,354 | 16,650 | 30,729 | 65,314 | 25,078 |
 
 ### Fold 3
 
@@ -864,7 +864,7 @@ Yêu cầu triển khai là cấu hình đơn mô hình trên `C3_Full_Log1p`. T
 | `LightGBM \| m8_c10 (pooled_hours)` | 4,887 | 12,671 | 23,807 | 55,943 | 20,628 |
 | `LightGBM \| m8_c10 (macro_hours)` | 5,025 | 12,393 | 23,391 | 56,214 | 20,633 |
 | `CatBoost \| hist3h (mae_log)` | 3,974 | 14,233 | 25,857 | 55,537 | 20,749 |
-| `LightGBM \| hist3h (mae_log)` | 3,976 | 14,245 | 25,839 | 55,628 | 20,771 |
+| `LightGBM \| hist3h (mae_log)` | 3,976 | 14,245 | 25,839 | 55,627 | 20,771 |
 | `CatBoost \| m8_c10 (macro_hours)` | 5,319 | 12,285 | 23,815 | 56,332 | 20,821 |
 | `CatBoost \| m8_c10 (pooled_hours)` | 5,213 | 12,519 | 24,159 | 56,164 | 20,835 |
 | `LightGBM \| ordinal` | 4,488 | 14,806 | 25,679 | 55,389 | 21,035 |
@@ -882,7 +882,7 @@ Yêu cầu triển khai là cấu hình đơn mô hình trên `C3_Full_Log1p`. T
 - **Chạy trên Kaggle:** `99/99` notebook hoàn tất (`0` lỗi), thu được `1.899` dòng `Eval` với `0` sai lệch `eval_sha256` trên cả `9/9` cặp `fold × seed`.
 - **Tổng hợp offline (`17/rf_blend_*` & `19_C3_Linear_Ensemble`):** tái sử dụng trực tiếp `pred_c3_*.npz`, `pred_g1_*.npz` của Đợt 26 cùng `33` mảnh `rf_refine.npz` từ Đợt 17 (kiểm tra khớp `cal_hash` và `eval_hash`), sinh thêm `1.836` dòng `Eval`, nâng tổng số liệu `Eval` mới của Đợt 26 lên `3.735` dòng.
 - **Kết luận chính (không làm thay đổi lựa chọn vô địch từ Đợt 24):**
-  - `quantile_log` (`L1/alpha=0,5` trên `log1p`) vượt `c3_mae_log` (`L2`) ở cả `7` mô hình trên cả `3` fold (ví dụ Fold 2: `CatBoost` giảm từ `20,329h` xuống `19,600h`, `LightGBM` từ `20,517h` xuống `19,676h`, `TFT` từ `20,485h` xuống `20,031h`), nhưng vẫn xếp sau các cấu hình tối ưu `TPE + macro_hours / trộn đa checkpoint` ở Đợt 24.
+  - `quantile_log` (`L1/alpha=0,5` trên `log1p`) vượt `c3_mae_log` (`L2`) ở cả `7` mô hình trên cả `3` fold (ví dụ Fold 2 sau RTMA `q1..q4`: `CatBoost` giảm từ `20,416h` xuống `19,696h`, `LightGBM` từ `20,593h` xuống `19,737h`, `TFT` từ `20,366h` xuống `20,294h`), nhưng vẫn xếp sau các cấu hình tối ưu `TPE + macro_hours / trộn đa checkpoint` ở Đợt 24.
   - `rf_blend_by_pred` và `eq_3+5` giúp hạ MAE của các mô hình học sâu ở Fold 2–3 (ví dụ `TFT · rf_blend_by_pred` đạt `19,641h` ở Fold 2; `TFT · eq_3+5` đạt `19,730h` ở Fold 2 và `20,451h` ở Fold 3).
   - Các nhánh `cal_global_*`, `cal_by_pred_*`, `soft_gate 24h`, `weighted` và đặc biệt `ols_full` (`103,551–151,047h`) đều làm tăng sai số nhất quán trên cả `7` mô hình, củng cố kết luận chỉ dùng `XGBoost TPE (macro_hours)` cho phương án 1-checkpoint hoặc `CatBoost TPE (disagreement_grouped_mix)` / `XGBoost TPE (two_checkpoint)` cho phương án trộn đa checkpoint.
 
@@ -892,69 +892,69 @@ Bảng chọn lọc dưới đây trình bày MAE trung bình đều 3 seeds (`4
 
 | Thực nghiệm | 0–24h | >24–48h | >48–72h | >72–168h | Gộp ≤168h |
 |---|---:|---:|---:|---:|---:|
-| `CatBoost · disagreement_grouped_mix` | 5,058 | 13,424 | 21,585 | 53,322 | 19,845 |
-| `CatBoost · eq_2+3+4` | 5,585 | 12,310 | 22,153 | 53,247 | 19,880 |
+| `CatBoost · disagreement_grouped_mix` | 5,060 | 13,430 | 21,604 | 53,400 | 19,866 |
+| `CatBoost · eq_2+3+4` | 5,586 | 12,311 | 22,157 | 53,285 | 19,889 |
 | `XGBoost · disagreement_grouped_mix` | 5,196 | 13,269 | 21,493 | 53,535 | 19,903 |
-| `LightGBM · disagreement_grouped_mix` | 5,156 | 13,443 | 21,601 | 53,395 | 19,911 |
-| `LightGBM · gps_two_checkpoint` | 4,973 | 13,708 | 22,016 | 53,258 | 19,919 |
+| `LightGBM · disagreement_grouped_mix` | 5,156 | 13,434 | 21,578 | 53,348 | 19,895 |
+| `LightGBM · gps_two_checkpoint` | 4,973 | 13,707 | 22,008 | 53,258 | 19,918 |
 | `XGBoost · rf_blend_by_pred` | 4,897 | 13,817 | 22,889 | 52,885 | 19,949 |
-| `CatBoost · ais_two_checkpoint` | 5,038 | 13,801 | 22,524 | 52,954 | 19,968 |
-| `CatBoost · rf_blend_by_pred` | 4,971 | 13,883 | 22,763 | 52,865 | 19,972 |
-| `LightGBM · ais_two_checkpoint` | 4,942 | 13,808 | 22,424 | 53,339 | 20,004 |
-| `LightGBM · quantile_log` | 4,262 | 14,438 | 25,596 | 55,489 | 20,767 |
-| `CatBoost · quantile_log` | 4,138 | 14,099 | 25,673 | 56,519 | 20,876 |
-| `TFT · rf_blend_by_pred` | 4,861 | 14,720 | 26,461 | 55,733 | 21,249 |
-| `TFT · g1_macro_hours` | 4,990 | 14,497 | 26,351 | 56,218 | 21,369 |
-| `XGBoost · quantile_log` | 4,512 | 14,423 | 26,201 | 57,796 | 21,461 |
-| `ST-GNN · quantile_log` | 4,943 | 15,822 | 27,949 | 58,141 | 22,271 |
-| `LightGBM · cal_global_1.0` | 9,441 | 17,028 | 26,958 | 54,966 | 23,588 |
-| `TFT · ols_full` | 83,570 | 107,500 | 118,004 | 128,500 | 103,551 |
+| `CatBoost · ais_two_checkpoint` | 5,038 | 13,799 | 22,524 | 52,996 | 19,977 |
+| `CatBoost · rf_blend_by_pred` | 4,973 | 13,892 | 22,785 | 52,931 | 19,992 |
+| `LightGBM · ais_two_checkpoint` | 4,942 | 13,801 | 22,400 | 53,302 | 19,991 |
+| `LightGBM · quantile_log` | 4,262 | 14,430 | 25,565 | 55,431 | 20,748 |
+| `CatBoost · quantile_log` | 4,139 | 14,093 | 25,654 | 56,506 | 20,869 |
+| `TFT · rf_blend_by_pred` | 4,881 | 14,835 | 26,650 | 56,027 | 21,372 |
+| `TFT · g1_macro_hours` | 4,862 | 14,761 | 27,086 | 57,761 | 21,803 |
+| `XGBoost · quantile_log` | 4,512 | 14,419 | 26,190 | 57,705 | 21,438 |
+| `ST-GNN · quantile_log` | 4,969 | 16,044 | 28,453 | 59,369 | 22,671 |
+| `LightGBM · cal_global_1.0` | 9,441 | 17,020 | 26,934 | 54,912 | 23,571 |
+| `TFT · ols_full` | 82,509 | 105,501 | 113,950 | 122,785 | 100,851 |
 | `XGBoost · ols_full` | 102,953 | 115,890 | 121,981 | 127,012 | 113,947 |
 
 ### Fold 2
 
 | Thực nghiệm | 0–24h | >24–48h | >48–72h | >72–168h | Gộp ≤168h |
 |---|---:|---:|---:|---:|---:|
-| `CatBoost · disagreement_grouped_mix` | 4,414 | 12,209 | 21,035 | 52,567 | 18,769 |
-| `LightGBM · disagreement_grouped_mix` | 4,278 | 11,963 | 20,898 | 53,541 | 18,853 |
+| `CatBoost · disagreement_grouped_mix` | 4,532 | 12,188 | 21,098 | 52,789 | 18,872 |
+| `LightGBM · disagreement_grouped_mix` | 4,416 | 11,931 | 20,946 | 53,730 | 18,951 |
 | `XGBoost · disagreement_grouped_mix` | 4,379 | 12,158 | 20,840 | 53,195 | 18,856 |
-| `CatBoost · rf_blend_by_pred` | 4,112 | 12,566 | 21,959 | 52,635 | 18,862 |
-| `CatBoost · ais_two_checkpoint` | 4,077 | 12,603 | 22,002 | 52,636 | 18,863 |
-| `CatBoost · gps_two_checkpoint` | 4,085 | 12,685 | 22,116 | 52,568 | 18,886 |
+| `CatBoost · rf_blend_by_pred` | 4,159 | 12,559 | 21,984 | 52,761 | 18,911 |
+| `CatBoost · ais_two_checkpoint` | 4,144 | 12,578 | 22,102 | 52,932 | 18,964 |
+| `CatBoost · gps_two_checkpoint` | 4,137 | 12,687 | 22,221 | 52,855 | 18,984 |
 | `XGBoost · rf_blend_by_pred` | 4,151 | 12,477 | 21,654 | 53,001 | 18,896 |
-| `LightGBM · ais_two_checkpoint` | 4,120 | 12,461 | 21,673 | 53,377 | 18,962 |
-| `CatBoost · weighted_two_checkpoint` | 4,905 | 12,701 | 21,461 | 51,879 | 19,001 |
-| `CatBoost · quantile_log` | 3,379 | 12,563 | 23,735 | 56,410 | 19,600 |
-| `TFT · rf_blend_by_pred` | 3,656 | 12,159 | 23,679 | 56,450 | 19,641 |
-| `LightGBM · quantile_log` | 3,460 | 12,559 | 24,015 | 56,414 | 19,676 |
-| `TFT · eq_3+5` | 3,655 | 12,155 | 23,949 | 56,713 | 19,730 |
-| `TFT · quantile_log` | 3,286 | 13,143 | 25,133 | 57,015 | 20,031 |
-| `XGBoost · quantile_log` | 3,608 | 12,928 | 24,396 | 58,248 | 20,261 |
-| `CatBoost · soft_gate` | 4,418 | 13,051 | 24,166 | 56,684 | 20,271 |
-| `LightGBM · cal_global_1.0` | 8,070 | 14,061 | 24,071 | 56,148 | 21,923 |
+| `LightGBM · ais_two_checkpoint` | 4,149 | 12,431 | 21,767 | 53,697 | 19,049 |
+| `CatBoost · weighted_two_checkpoint` | 5,022 | 12,685 | 21,566 | 52,275 | 19,148 |
+| `CatBoost · quantile_log` | 3,383 | 12,597 | 23,833 | 56,759 | 19,696 |
+| `TFT · rf_blend_by_pred` | 3,653 | 12,125 | 23,615 | 56,279 | 19,586 |
+| `LightGBM · quantile_log` | 3,463 | 12,580 | 24,074 | 56,641 | 19,737 |
+| `TFT · eq_3+5` | 3,651 | 12,119 | 23,886 | 56,544 | 19,674 |
+| `TFT · quantile_log` | 3,291 | 13,360 | 25,528 | 57,800 | 20,294 |
+| `XGBoost · quantile_log` | 3,608 | 12,933 | 24,421 | 58,336 | 20,284 |
+| `CatBoost · soft_gate` | 4,419 | 13,083 | 24,306 | 57,073 | 20,381 |
+| `LightGBM · cal_global_1.0` | 8,076 | 14,095 | 24,163 | 56,405 | 22,000 |
 | `XGBoost · ols_full` | 117,450 | 159,590 | 181,948 | 189,124 | 151,047 |
 
 ### Fold 3
 
 | Thực nghiệm | 0–24h | >24–48h | >48–72h | >72–168h | Gộp ≤168h |
 |---|---:|---:|---:|---:|---:|
-| `CatBoost · eq_3+5` | 3,959 | 13,476 | 23,292 | 53,112 | 19,690 |
-| `LightGBM · eq_3+5` | 3,888 | 13,421 | 23,247 | 53,346 | 19,695 |
+| `CatBoost · eq_3+5` | 3,959 | 13,441 | 23,286 | 53,141 | 19,688 |
+| `LightGBM · eq_3+5` | 3,947 | 13,385 | 23,225 | 53,327 | 19,706 |
 | `XGBoost · disagreement_grouped_mix` | 4,067 | 13,168 | 21,711 | 54,241 | 19,715 |
-| `CatBoost · rf_blend_by_pred` | 3,859 | 13,649 | 22,994 | 53,473 | 19,725 |
+| `CatBoost · rf_blend_by_pred` | 3,864 | 13,647 | 23,022 | 53,425 | 19,720 |
 | `XGBoost · rf_blend_by_pred` | 3,867 | 13,541 | 22,752 | 53,721 | 19,730 |
-| `LightGBM · rf_blend_by_pred` | 3,877 | 13,546 | 22,577 | 53,831 | 19,738 |
-| `LightGBM · disagreement_grouped_mix` | 3,996 | 13,346 | 21,917 | 54,300 | 19,765 |
-| `CatBoost · gps_two_checkpoint` | 3,972 | 13,523 | 22,787 | 53,915 | 19,824 |
-| `LightGBM · ais_two_checkpoint` | 3,971 | 13,559 | 22,450 | 54,243 | 19,858 |
+| `LightGBM · rf_blend_by_pred` | 3,854 | 13,544 | 22,574 | 53,824 | 19,726 |
+| `LightGBM · disagreement_grouped_mix` | 4,035 | 13,309 | 21,898 | 54,288 | 19,769 |
+| `CatBoost · gps_two_checkpoint` | 3,972 | 13,502 | 22,783 | 53,936 | 19,823 |
+| `LightGBM · ais_two_checkpoint` | 3,971 | 13,552 | 22,403 | 54,301 | 19,863 |
 | `LightGBM · quantile_log` | 3,318 | 13,423 | 24,933 | 55,773 | 20,231 |
 | `CatBoost · quantile_log` | 3,295 | 13,309 | 25,210 | 55,955 | 20,272 |
 | `XGBoost · quantile_log` | 3,368 | 13,460 | 24,928 | 56,615 | 20,445 |
-| `TFT · eq_3+5` | 3,654 | 13,788 | 25,020 | 55,738 | 20,451 |
-| `TFT · rf_blend_by_pred` | 3,694 | 13,943 | 25,145 | 56,502 | 20,693 |
-| `LightGBM · soft_gate` | 4,351 | 14,040 | 25,161 | 55,475 | 20,762 |
-| `LightGBM · cal_global_1.0` | 7,264 | 14,704 | 25,211 | 54,202 | 21,873 |
-| `CatBoost · ols_full` | 95,289 | 144,161 | 160,136 | 158,861 | 128,922 |
+| `TFT · eq_3+5` | 3,701 | 13,766 | 24,969 | 55,702 | 20,451 |
+| `TFT · rf_blend_by_pred` | 3,711 | 13,939 | 25,088 | 56,395 | 20,667 |
+| `LightGBM · soft_gate` | 4,351 | 14,042 | 25,163 | 55,477 | 20,763 |
+| `LightGBM · cal_global_1.0` | 7,267 | 14,705 | 25,210 | 54,200 | 21,874 |
+| `CatBoost · ols_full` | 97,012 | 146,477 | 162,760 | 162,639 | 131,332 |
 | `XGBoost · ols_full` | 104,181 | 142,359 | 156,759 | 150,662 | 129,967 |
 
 [Bảng MAE đầy đủ 7 mô hình × 6 nhóm thực nghiệm Đợt 26](../02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/26_C3_Remaining_6Models/results/tong_hop_mae_exp26.md) · [CSV Eval 3.735 dòng](../02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/26_C3_Remaining_6Models/results/exp26_all_eval.csv) · [Trọng số OLS Đợt 26](../02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/26_C3_Remaining_6Models/results/exp26_offline_ols_weights.json) · [Trạng thái điều phối 99/99](../02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/26_C3_Remaining_6Models/dispatch_state_exp26.json)

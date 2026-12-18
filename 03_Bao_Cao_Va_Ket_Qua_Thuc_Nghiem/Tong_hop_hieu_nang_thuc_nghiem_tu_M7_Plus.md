@@ -172,7 +172,7 @@ Các biến thể có thể dùng chung dự báo điểm. PICP, MPIW và Winkle
 
 ## Benchmark đối chứng · Baseline, module và pipeline kết hợp
 
-Bổ sung các đối chứng có trong bảng benchmark trên bốn khoảng. [Dữ liệu gốc](../DS317_R11_Nhom03_HoSoNopDoAn/06_Results/Engine_v2_1_3Seeds/11_Phan_Tich_Bo_Sung_3Seeds/benchmark_5horizons/benchmark_5horizons_all_runs.csv)
+Bổ sung các đối chứng có trong bảng benchmark trên bốn khoảng (các dòng `M4_RTMA`, `C2_Plus_M4_M8`, `C3_Full_Log1p` đã đồng bộ từ `detailed_predictions/` sau RTMA `q1..q4`; các mô hình đơn lẻ không dùng RTMA giữ nguyên từ `benchmark_5horizons`). [Dữ liệu gốc](../DS317_R11_Nhom03_HoSoNopDoAn/06_Results/Engine_v2_1_3Seeds/11_Phan_Tich_Bo_Sung_3Seeds/benchmark_5horizons/benchmark_5horizons_all_runs.csv)
 
 ### Fold 1
 
@@ -192,20 +192,20 @@ Bổ sung các đối chứng có trong bảng benchmark trên bốn khoảng. [
 | Combined_Modules · C1_M1_M2_M3_M7 · ST-GNN | 7,859 | 20,346 | 32,523 | 60,469 | 25,650 |
 | Combined_Modules · C1_M1_M2_M3_M7 · TFT | 7,000 | 18,422 | 31,332 | 61,944 | 25,017 |
 | Combined_Modules · C1_M1_M2_M3_M7 · XGBoost | 6,696 | 18,217 | 30,058 | 59,167 | 24,048 |
-| Combined_Modules · C2_Plus_M4_M8 · Bi-LSTM | 6,979 | 18,791 | 30,861 | 59,924 | 24,583 |
-| Combined_Modules · C2_Plus_M4_M8 · CatBoost | 7,113 | 18,374 | 30,688 | 59,072 | 24,329 |
-| Combined_Modules · C2_Plus_M4_M8 · LightGBM | 6,960 | 18,007 | 29,768 | 59,213 | 24,085 |
-| Combined_Modules · C2_Plus_M4_M8 · PatchTST | 6,858 | 18,411 | 30,961 | 60,173 | 24,504 |
-| Combined_Modules · C2_Plus_M4_M8 · ST-GNN | 8,265 | 19,047 | 29,897 | 59,431 | 24,929 |
-| Combined_Modules · C2_Plus_M4_M8 · TFT | 8,574 | 22,991 | 36,894 | 63,884 | 27,879 |
-| Combined_Modules · C2_Plus_M4_M8 · XGBoost | 7,019 | 18,198 | 29,782 | 58,094 | 23,904 |
-| Combined_Modules · C3_Full_Log1p · Bi-LSTM | 5,546 | 16,202 | 29,546 | 60,702 | 23,387 |
-| Combined_Modules · C3_Full_Log1p · CatBoost | 5,038 | 15,178 | 27,019 | 56,489 | 21,672 |
-| Combined_Modules · C3_Full_Log1p · LightGBM | 5,037 | 15,419 | 27,277 | 56,860 | 21,841 |
-| Combined_Modules · C3_Full_Log1p · PatchTST | 5,301 | 15,388 | 28,632 | 59,864 | 22,794 |
-| Combined_Modules · C3_Full_Log1p · ST-GNN | 5,189 | 16,044 | 29,205 | 59,117 | 22,810 |
-| Combined_Modules · C3_Full_Log1p · TFT | 5,051 | 16,086 | 28,997 | 59,257 | 22,773 |
-| Combined_Modules · C3_Full_Log1p · XGBoost | 4,870 | 15,149 | 26,962 | 56,495 | 21,587 |
+| Combined_Modules · C2_Plus_M4_M8 · Bi-LSTM | 7,028 | 19,043 | 31,304 | 60,762 | 24,903 |
+| Combined_Modules · C2_Plus_M4_M8 · CatBoost | 7,112 | 18,409 | 30,764 | 59,252 | 24,386 |
+| Combined_Modules · C2_Plus_M4_M8 · LightGBM | 6,954 | 17,995 | 29,754 | 59,307 | 24,097 |
+| Combined_Modules · C2_Plus_M4_M8 · PatchTST | 6,871 | 18,397 | 31,098 | 61,159 | 24,734 |
+| Combined_Modules · C2_Plus_M4_M8 · ST-GNN | 8,275 | 19,367 | 30,762 | 61,122 | 25,490 |
+| Combined_Modules · C2_Plus_M4_M8 · TFT | 8,470 | 22,474 | 35,833 | 63,120 | 27,410 |
+| Combined_Modules · C2_Plus_M4_M8 · XGBoost | 7,011 | 18,239 | 29,939 | 58,380 | 23,993 |
+| Combined_Modules · C3_Full_Log1p · Bi-LSTM | 5,525 | 16,071 | 29,182 | 60,001 | 23,143 |
+| Combined_Modules · C3_Full_Log1p · CatBoost | 5,040 | 15,184 | 27,039 | 56,595 | 21,700 |
+| Combined_Modules · C3_Full_Log1p · LightGBM | 5,037 | 15,411 | 27,253 | 56,806 | 21,825 |
+| Combined_Modules · C3_Full_Log1p · PatchTST | 5,303 | 15,364 | 28,606 | 60,048 | 22,824 |
+| Combined_Modules · C3_Full_Log1p · ST-GNN | 5,212 | 16,213 | 29,540 | 59,686 | 23,026 |
+| Combined_Modules · C3_Full_Log1p · TFT | 5,052 | 16,126 | 29,068 | 59,510 | 22,845 |
+| Combined_Modules · C3_Full_Log1p · XGBoost | 4,869 | 15,134 | 26,928 | 56,473 | 21,573 |
 | M1_Outlier · m1_a · Bi-LSTM | 6,893 | 19,393 | 32,327 | 63,130 | 25,585 |
 | M1_Outlier · m1_a · CatBoost | 7,582 | 18,500 | 31,901 | 62,467 | 25,463 |
 | M1_Outlier · m1_a · LightGBM | 7,464 | 18,229 | 30,939 | 62,309 | 25,185 |
@@ -297,13 +297,13 @@ Bổ sung các đối chứng có trong bảng benchmark trên bốn khoảng. [
 | M3_Features · EXP6_ALL_Combined · ST-GNN | 7,795 | 18,775 | 30,221 | 60,645 | 24,996 |
 | M3_Features · EXP6_ALL_Combined · TFT | 7,004 | 19,542 | 33,307 | 62,428 | 25,657 |
 | M3_Features · EXP6_ALL_Combined · XGBoost | 6,810 | 18,287 | 30,033 | 58,777 | 24,028 |
-| M4_RTMA · RTMA_32 · Bi-LSTM | 7,732 | 18,391 | 33,066 | 65,027 | 26,233 |
-| M4_RTMA · RTMA_32 · CatBoost | 7,942 | 18,059 | 31,019 | 61,858 | 25,266 |
-| M4_RTMA · RTMA_32 · LightGBM | 7,943 | 18,355 | 30,693 | 61,331 | 25,170 |
-| M4_RTMA · RTMA_32 · PatchTST | 6,855 | 17,568 | 30,933 | 63,017 | 24,944 |
-| M4_RTMA · RTMA_32 · ST-GNN | 11,244 | 20,777 | 31,168 | 56,914 | 26,202 |
-| M4_RTMA · RTMA_32 · TFT | 13,912 | 20,849 | 32,056 | 57,581 | 27,580 |
-| M4_RTMA · RTMA_32 · XGBoost | 7,914 | 18,616 | 31,194 | 60,588 | 25,117 |
+| M4_RTMA · RTMA_32 · Bi-LSTM | 7,645 | 18,198 | 32,325 | 63,208 | 25,647 |
+| M4_RTMA · RTMA_32 · CatBoost | 7,936 | 18,019 | 30,945 | 61,773 | 25,224 |
+| M4_RTMA · RTMA_32 · LightGBM | 7,928 | 18,490 | 30,958 | 61,854 | 25,347 |
+| M4_RTMA · RTMA_32 · PatchTST | 6,708 | 17,678 | 31,048 | 63,141 | 24,948 |
+| M4_RTMA · RTMA_32 · ST-GNN | 9,805 | 20,570 | 33,147 | 63,260 | 27,218 |
+| M4_RTMA · RTMA_32 · TFT | 11,601 | 19,365 | 32,074 | 63,746 | 27,646 |
+| M4_RTMA · RTMA_32 · XGBoost | 7,892 | 18,533 | 30,925 | 60,240 | 24,976 |
 | M5_Selection · S1_mi16_raw · Bi-LSTM | 6,237 | 18,725 | 31,693 | 62,426 | 24,928 |
 | M5_Selection · S1_mi16_raw · CatBoost | 7,602 | 18,615 | 31,426 | 61,941 | 25,324 |
 | M5_Selection · S1_mi16_raw · LightGBM | 7,577 | 18,389 | 30,683 | 62,284 | 25,236 |
@@ -498,20 +498,20 @@ Bổ sung các đối chứng có trong bảng benchmark trên bốn khoảng. [
 | Combined_Modules · C1_M1_M2_M3_M7 · ST-GNN | 6,547 | 17,419 | 29,481 | 62,650 | 24,135 |
 | Combined_Modules · C1_M1_M2_M3_M7 · TFT | 6,585 | 16,888 | 28,269 | 61,100 | 23,556 |
 | Combined_Modules · C1_M1_M2_M3_M7 · XGBoost | 6,164 | 16,188 | 27,919 | 61,276 | 23,209 |
-| Combined_Modules · C2_Plus_M4_M8 · Bi-LSTM | 5,351 | 15,380 | 27,867 | 61,112 | 22,611 |
-| Combined_Modules · C2_Plus_M4_M8 · CatBoost | 6,131 | 15,811 | 28,101 | 59,231 | 22,704 |
-| Combined_Modules · C2_Plus_M4_M8 · LightGBM | 6,098 | 15,697 | 27,088 | 60,708 | 22,834 |
-| Combined_Modules · C2_Plus_M4_M8 · PatchTST | 4,796 | 13,998 | 26,806 | 60,607 | 21,842 |
-| Combined_Modules · C2_Plus_M4_M8 · ST-GNN | 6,269 | 16,299 | 27,586 | 58,020 | 22,536 |
-| Combined_Modules · C2_Plus_M4_M8 · TFT | 5,085 | 14,541 | 27,499 | 61,552 | 22,366 |
-| Combined_Modules · C2_Plus_M4_M8 · XGBoost | 5,943 | 15,382 | 26,843 | 59,438 | 22,407 |
-| Combined_Modules · C3_Full_Log1p · Bi-LSTM | 3,750 | 13,287 | 26,617 | 58,988 | 20,880 |
-| Combined_Modules · C3_Full_Log1p · CatBoost | 4,107 | 13,179 | 24,887 | 56,970 | 20,329 |
-| Combined_Modules · C3_Full_Log1p · LightGBM | 4,069 | 13,101 | 24,780 | 58,109 | 20,517 |
-| Combined_Modules · C3_Full_Log1p · PatchTST | 4,099 | 13,790 | 26,697 | 59,586 | 21,263 |
-| Combined_Modules · C3_Full_Log1p · ST-GNN | 4,065 | 14,471 | 27,290 | 60,065 | 21,576 |
-| Combined_Modules · C3_Full_Log1p · TFT | 3,383 | 12,872 | 25,370 | 59,022 | 20,463 |
-| Combined_Modules · C3_Full_Log1p · XGBoost | 4,065 | 13,228 | 24,822 | 57,287 | 20,380 |
+| Combined_Modules · C2_Plus_M4_M8 · Bi-LSTM | 5,356 | 15,420 | 27,808 | 61,075 | 22,612 |
+| Combined_Modules · C2_Plus_M4_M8 · CatBoost | 6,147 | 16,118 | 28,652 | 60,321 | 23,079 |
+| Combined_Modules · C2_Plus_M4_M8 · LightGBM | 6,100 | 15,810 | 27,355 | 61,145 | 22,988 |
+| Combined_Modules · C2_Plus_M4_M8 · PatchTST | 4,834 | 14,191 | 27,166 | 61,519 | 22,144 |
+| Combined_Modules · C2_Plus_M4_M8 · ST-GNN | 6,281 | 16,737 | 28,481 | 60,658 | 23,319 |
+| Combined_Modules · C2_Plus_M4_M8 · TFT | 5,078 | 14,545 | 27,638 | 61,917 | 22,463 |
+| Combined_Modules · C2_Plus_M4_M8 · XGBoost | 5,924 | 15,539 | 27,165 | 60,046 | 22,604 |
+| Combined_Modules · C3_Full_Log1p · Bi-LSTM | 3,729 | 13,107 | 26,240 | 57,989 | 20,555 |
+| Combined_Modules · C3_Full_Log1p · CatBoost | 4,111 | 13,217 | 24,993 | 57,260 | 20,416 |
+| Combined_Modules · C3_Full_Log1p · LightGBM | 4,073 | 13,134 | 24,871 | 58,366 | 20,593 |
+| Combined_Modules · C3_Full_Log1p · PatchTST | 4,108 | 13,833 | 26,790 | 59,808 | 21,334 |
+| Combined_Modules · C3_Full_Log1p · ST-GNN | 4,058 | 14,395 | 27,157 | 59,348 | 21,391 |
+| Combined_Modules · C3_Full_Log1p · TFT | 3,381 | 12,831 | 25,283 | 58,688 | 20,366 |
+| Combined_Modules · C3_Full_Log1p · XGBoost | 4,069 | 13,266 | 24,934 | 57,571 | 20,465 |
 | M1_Outlier · m1_a · Bi-LSTM | 6,047 | 17,334 | 30,518 | 65,689 | 24,692 |
 | M1_Outlier · m1_a · CatBoost | 7,024 | 17,141 | 30,258 | 64,059 | 24,700 |
 | M1_Outlier · m1_a · LightGBM | 6,807 | 16,930 | 29,610 | 64,243 | 24,510 |
@@ -603,13 +603,13 @@ Bổ sung các đối chứng có trong bảng benchmark trên bốn khoảng. [
 | M3_Features · EXP6_ALL_Combined · ST-GNN | 6,219 | 17,574 | 30,050 | 62,879 | 24,140 |
 | M3_Features · EXP6_ALL_Combined · TFT | 5,559 | 17,046 | 30,204 | 63,272 | 23,882 |
 | M3_Features · EXP6_ALL_Combined · XGBoost | 6,181 | 16,257 | 28,432 | 61,675 | 23,386 |
-| M4_RTMA · RTMA_32 · Bi-LSTM | 5,786 | 14,850 | 28,566 | 64,369 | 23,508 |
-| M4_RTMA · RTMA_32 · CatBoost | 6,806 | 16,141 | 28,210 | 61,351 | 23,536 |
-| M4_RTMA · RTMA_32 · LightGBM | 6,707 | 15,893 | 27,785 | 61,197 | 23,337 |
-| M4_RTMA · RTMA_32 · PatchTST | 5,181 | 15,484 | 29,368 | 63,980 | 23,391 |
-| M4_RTMA · RTMA_32 · ST-GNN | 7,475 | 16,015 | 27,728 | 59,977 | 23,420 |
-| M4_RTMA · RTMA_32 · TFT | 9,319 | 16,178 | 27,659 | 55,278 | 23,239 |
-| M4_RTMA · RTMA_32 · XGBoost | 6,548 | 15,943 | 27,928 | 62,144 | 23,513 |
+| M4_RTMA · RTMA_32 · Bi-LSTM | 5,615 | 15,351 | 29,143 | 64,885 | 23,734 |
+| M4_RTMA · RTMA_32 · CatBoost | 6,720 | 16,393 | 28,585 | 62,310 | 23,805 |
+| M4_RTMA · RTMA_32 · LightGBM | 6,656 | 16,280 | 28,453 | 62,485 | 23,778 |
+| M4_RTMA · RTMA_32 · PatchTST | 5,185 | 15,374 | 29,012 | 63,075 | 23,119 |
+| M4_RTMA · RTMA_32 · ST-GNN | 7,117 | 16,432 | 28,849 | 62,413 | 24,030 |
+| M4_RTMA · RTMA_32 · TFT | 7,549 | 15,406 | 28,845 | 61,457 | 23,794 |
+| M4_RTMA · RTMA_32 · XGBoost | 6,469 | 16,279 | 28,427 | 63,188 | 23,845 |
 | M5_Selection · S1_mi16_raw · Bi-LSTM | 6,389 | 16,258 | 28,623 | 63,335 | 23,848 |
 | M5_Selection · S1_mi16_raw · CatBoost | 7,159 | 17,113 | 29,828 | 64,218 | 24,726 |
 | M5_Selection · S1_mi16_raw · LightGBM | 6,822 | 16,963 | 29,764 | 64,613 | 24,624 |
@@ -806,14 +806,14 @@ Bổ sung các đối chứng có trong bảng benchmark trên bốn khoảng. [
 | Combined_Modules · C1_M1_M2_M3_M7 · XGBoost | 5,695 | 15,866 | 27,512 | 56,881 | 22,362 |
 | Combined_Modules · C2_Plus_M4_M8 · Bi-LSTM | 5,366 | 17,344 | 29,881 | 58,538 | 23,202 |
 | Combined_Modules · C2_Plus_M4_M8 · CatBoost | 6,092 | 16,381 | 28,407 | 56,732 | 22,727 |
-| Combined_Modules · C2_Plus_M4_M8 · LightGBM | 5,731 | 16,351 | 28,294 | 57,534 | 22,727 |
+| Combined_Modules · C2_Plus_M4_M8 · LightGBM | 5,731 | 16,351 | 28,290 | 57,533 | 22,726 |
 | Combined_Modules · C2_Plus_M4_M8 · PatchTST | 5,258 | 17,261 | 30,696 | 61,952 | 24,033 |
 | Combined_Modules · C2_Plus_M4_M8 · ST-GNN | 6,518 | 18,064 | 30,089 | 60,318 | 24,300 |
 | Combined_Modules · C2_Plus_M4_M8 · TFT | 5,625 | 17,070 | 29,110 | 60,075 | 23,502 |
 | Combined_Modules · C2_Plus_M4_M8 · XGBoost | 5,805 | 16,036 | 27,716 | 56,992 | 22,494 |
 | Combined_Modules · C3_Full_Log1p · Bi-LSTM | 3,920 | 15,241 | 27,615 | 58,537 | 21,858 |
 | Combined_Modules · C3_Full_Log1p · CatBoost | 4,023 | 14,396 | 26,411 | 56,064 | 20,998 |
-| Combined_Modules · C3_Full_Log1p · LightGBM | 3,989 | 14,299 | 26,010 | 56,111 | 20,921 |
+| Combined_Modules · C3_Full_Log1p · LightGBM | 3,989 | 14,298 | 26,009 | 56,110 | 20,921 |
 | Combined_Modules · C3_Full_Log1p · PatchTST | 4,325 | 16,388 | 28,459 | 59,242 | 22,534 |
 | Combined_Modules · C3_Full_Log1p · ST-GNN | 4,233 | 15,204 | 27,433 | 58,177 | 21,885 |
 | Combined_Modules · C3_Full_Log1p · TFT | 3,748 | 14,335 | 26,215 | 58,178 | 21,321 |
@@ -911,11 +911,11 @@ Bổ sung các đối chứng có trong bảng benchmark trên bốn khoảng. [
 | M3_Features · EXP6_ALL_Combined · XGBoost | 5,728 | 15,912 | 27,689 | 56,980 | 22,440 |
 | M4_RTMA · RTMA_32 · Bi-LSTM | 5,961 | 15,870 | 28,651 | 60,866 | 23,530 |
 | M4_RTMA · RTMA_32 · CatBoost | 6,477 | 16,633 | 29,836 | 59,204 | 23,700 |
-| M4_RTMA · RTMA_32 · LightGBM | 6,180 | 16,439 | 28,941 | 58,950 | 23,355 |
+| M4_RTMA · RTMA_32 · LightGBM | 6,180 | 16,438 | 28,935 | 58,950 | 23,354 |
 | M4_RTMA · RTMA_32 · PatchTST | 5,581 | 17,551 | 30,558 | 61,827 | 24,201 |
 | M4_RTMA · RTMA_32 · ST-GNN | 6,714 | 17,843 | 31,046 | 61,137 | 24,666 |
 | M4_RTMA · RTMA_32 · TFT | 6,416 | 16,649 | 30,533 | 61,811 | 24,367 |
-| M4_RTMA · RTMA_32 · XGBoost | 5,977 | 16,654 | 29,434 | 59,616 | 23,529 |
+| M4_RTMA · RTMA_32 · XGBoost | 5,976 | 16,654 | 29,434 | 59,616 | 23,529 |
 | M5_Selection · S1_mi16_raw · Bi-LSTM | 5,304 | 16,317 | 28,963 | 59,911 | 23,174 |
 | M5_Selection · S1_mi16_raw · CatBoost | 6,335 | 16,571 | 29,257 | 58,801 | 23,457 |
 | M5_Selection · S1_mi16_raw · LightGBM | 5,977 | 16,433 | 28,742 | 58,805 | 23,204 |
@@ -1409,7 +1409,7 @@ Giao thức Q4. Các ô thiếu seed được ghi theo mẫu báo cáo. [Dữ li
 | VATP_CNN_Attn_LSTM | 4,196 | 14,642 | 26,440 | 57,574 | 21,481 |
 | XGBoost | 5,244 | 15,733 | 26,732 | 56,936 | 22,052 |
 
-## 16 · Mô hình bài báo trên C3
+## 16 · Mô hình bài báo trên C3 *(đã chạy lại 54/54 thư mục trên RTMA `q1..q4`)*
 
 [Notebook và kết quả gốc](../02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/16_C3_Paper_Models)
 
@@ -1417,29 +1417,29 @@ Giao thức Q4. Các ô thiếu seed được ghi theo mẫu báo cáo. [Dữ li
 
 | Thực nghiệm | 0–24h | >24–48h | >48–72h | >72–168h | Gộp ≤168h |
 |---|---:|---:|---:|---:|---:|
-| BiLSTM_Attention | 6,281 | 17,972 | 28,573 | 57,991 | 23,370 |
-| CatBoost | 5,122 | 15,277 | 26,928 | 56,194 | 21,651 |
-| GRU | 6,917 | 19,582 | 32,205 | 61,984 | 25,366 |
-| LightGBM | 4,992 | 15,108 | 26,572 | 56,339 | 21,541 |
-| RandomForest | 4,985 | 14,690 | 27,066 | 56,921 | 21,636 |
-| Stacked_Ensemble_GBDT | 95,272 | 119,000 | 126,088 | 131,252 | 112,781 |
-| TCN | 6,346 | 19,588 | 33,153 | 64,672 | 25,865 |
-| VATP_CNN_Attn_LSTM | 6,738 | 18,215 | 29,786 | 58,863 | 23,966 |
-| XGBoost | 5,010 | 14,858 | 26,542 | 56,316 | 21,481 |
+| BiLSTM_Attention | 6,293 | 18,032 | 28,476 | 57,739 | 23,319 |
+| CatBoost | 5,122 | 15,270 | 26,900 | 56,195 | 21,645 |
+| GRU | 6,911 | 19,501 | 32,100 | 62,149 | 25,369 |
+| LightGBM | 4,991 | 15,093 | 26,523 | 56,234 | 21,508 |
+| RandomForest | 4,982 | 14,648 | 26,968 | 56,753 | 21,574 |
+| Stacked_Ensemble_GBDT | 95,267 | 118,966 | 126,072 | 131,153 | 112,748 |
+| TCN | 6,477 | 20,084 | 33,597 | 64,494 | 26,053 |
+| VATP_CNN_Attn_LSTM | 6,747 | 18,231 | 29,764 | 58,925 | 23,981 |
+| XGBoost | 5,008 | 14,823 | 26,445 | 56,107 | 21,413 |
 
 ### Fold 2
 
 | Thực nghiệm | 0–24h | >24–48h | >48–72h | >72–168h | Gộp ≤168h |
 |---|---:|---:|---:|---:|---:|
-| BiLSTM_Attention | 5,293 | 13,564 | 25,703 | 58,208 | 21,281 |
-| CatBoost | 4,066 | 13,056 | 24,526 | 56,612 | 20,156 |
-| GRU | 4,682 | 15,256 | 27,835 | 61,593 | 22,435 |
-| LightGBM | 4,091 | 12,947 | 24,446 | 57,541 | 20,332 |
-| RandomForest | 4,157 | 12,930 | 24,785 | 58,346 | 20,574 |
-| Stacked_Ensemble_GBDT | 142,175 | 157,254 | 163,676 | 159,051 | 152,220 |
-| TCN | 4,075 | 14,764 | 27,337 | 61,009 | 21,864 |
-| VATP_CNN_Attn_LSTM | 4,324 | 14,171 | 26,999 | 60,670 | 21,719 |
-| XGBoost | 4,075 | 12,764 | 24,233 | 57,662 | 20,281 |
+| BiLSTM_Attention | 5,305 | 13,612 | 25,796 | 58,047 | 21,278 |
+| CatBoost | 4,072 | 13,104 | 24,660 | 56,976 | 20,264 |
+| GRU | 4,685 | 15,216 | 27,721 | 61,190 | 22,331 |
+| LightGBM | 4,092 | 12,962 | 24,501 | 57,746 | 20,387 |
+| RandomForest | 4,155 | 12,912 | 24,759 | 58,306 | 20,557 |
+| Stacked_Ensemble_GBDT | 143,865 | 158,931 | 165,153 | 159,840 | 153,682 |
+| TCN | 4,197 | 14,758 | 27,152 | 60,236 | 21,742 |
+| VATP_CNN_Attn_LSTM | 4,325 | 14,095 | 26,720 | 59,852 | 21,493 |
+| XGBoost | 4,077 | 12,785 | 24,268 | 57,766 | 20,314 |
 
 ### Fold 3
 
@@ -1448,10 +1448,10 @@ Giao thức Q4. Các ô thiếu seed được ghi theo mẫu báo cáo. [Dữ li
 | BiLSTM_Attention | 6,142 | 15,141 | 25,913 | 55,781 | 21,914 |
 | CatBoost | 3,981 | 14,258 | 25,748 | 55,893 | 20,823 |
 | GRU | 4,614 | 16,746 | 28,787 | 59,645 | 22,870 |
-| LightGBM | 3,927 | 14,209 | 25,706 | 55,814 | 20,766 |
+| LightGBM | 3,927 | 14,209 | 25,706 | 55,815 | 20,766 |
 | RandomForest | 3,780 | 13,812 | 25,105 | 55,184 | 20,394 |
-| Stacked_Ensemble_GBDT | 124,718 | 137,516 | 142,149 | 133,667 | 131,793 |
-| TCN | 4,200 | 16,133 | 28,067 | 59,101 | 22,346 |
+| Stacked_Ensemble_GBDT | 126,949 | 139,214 | 143,296 | 134,063 | 133,367 |
+| TCN | 4,500 | 16,141 | 28,295 | 60,200 | 22,758 |
 | VATP_CNN_Attn_LSTM | 4,836 | 15,860 | 27,121 | 58,640 | 22,351 |
 | XGBoost | 3,837 | 13,972 | 25,095 | 55,141 | 20,443 |
 
