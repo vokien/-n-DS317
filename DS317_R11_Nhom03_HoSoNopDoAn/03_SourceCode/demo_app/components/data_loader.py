@@ -91,7 +91,7 @@ def safe_col_scalar(df: pd.DataFrame, col: str, default: float) -> float:
 
 def prepare_ais_dataframe(df: pd.DataFrame) -> pd.DataFrame:
     """Chuan hoa kieu du lieu va bo sung cot hien thi cho giao dien dieu do."""
-    out = df.copy()
+    out = df.copy().reset_index(drop=True)
     for col in ("base_date_time", "ata_time"):
         if col in out.columns:
             out[col] = pd.to_datetime(out[col], errors="coerce", utc=False)

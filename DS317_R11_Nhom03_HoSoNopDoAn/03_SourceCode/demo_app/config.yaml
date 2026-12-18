@@ -2,7 +2,7 @@
 
 app:
   title: "Trung Tâm Điều Độ Cầu Bến & Dự Báo ETA (3 Seeds)"
-  subtitle: "Hệ thống Hỗ trợ Lập lịch Cầu bến Just-In-Time (C3_Full_Log1p + CatBoost Quantile:alpha=0.5 | 5 Khoảng Rời | Conformal M7+)"
+  subtitle: "Hệ thống Hỗ trợ Lập lịch Cầu bến Just-In-Time - Điều độ Cầu bến & Cảnh báo Xung đột"
   layout: "wide"
 
 paths:
