@@ -1,9 +1,9 @@
 # So sánh C3 và các mô hình bài báo trên ba fold
 
 CSV đã lưu gồm 9/9 từ đợt nâng cấp C3, 27/27 từ tái lập SOTA trên 20 đặc trưng nền và 54/54 từ các mô hình bài báo trên C3.
-Mã băm tập Eval khớp giữa cả ba đợt ở 9/9 cặp fold và seed.
+Mã băm tập Eval khớp giữa cả ba đợt ở 9/9 cặp fold và seed (toàn bộ 54/54 thư mục `C3 · *` của `16_C3_Paper_Models` đã chạy lại trên RTMA `q1..q4` với 100.00% khớp hợp lệ).
 Mỗi ô là MAE theo giờ trên tất cả dòng thuộc khoảng ETA thực tế trong từng seed, sau đó lấy trung bình đều qua 42, 100 và 999. Gộp ≤168h tính trực tiếp trên các dòng có ETA thực tế từ 0 đến 168 giờ.
-SOTA dùng bộ tham số Optuna Q1 và mục tiêu ETA gốc. Nhóm mô hình bài báo trên C3 giữ bộ tham số Optuna Q1, thêm các bước tiền xử lý C3 và dùng mục tiêu log1p cho mô hình cơ sở. Các hàng in đậm đạt điểm thấp nhất từng cột.
+SOTA dùng bộ tham số Optuna Q1 và mục tiêu ETA gốc (`15_SOTA_Expanding`, không dùng RTMA). Nhóm mô hình bài báo trên C3 (`C3 · *`) giữ bộ tham số Optuna Q1, thêm các bước tiền xử lý C3 (kèm RTMA `q1..q4`) và dùng mục tiêu `log1p` cho mô hình cơ sở; 9 hàng tham chiếu `C3 + XGBoost/GPS/chỉ G1` giữ nguyên từ `14_C3_Four_Horizons` (pre-RTMA single-model XGBoost). Các ô in đậm đạt điểm thấp nhất từng cột.
 
 ## Fold_1
 
@@ -27,15 +27,15 @@ SOTA dùng bộ tham số Optuna Q1 và mục tiêu ETA gốc. Nhóm mô hình b
 | SOTA · GRU | 5,643 | 18,299 | 31,659 | 64,056 | 24,934 |
 | SOTA · TCN | 5,450 | 17,194 | 30,808 | 61,917 | 24,011 |
 | SOTA · BiLSTM_Attention | 5,627 | 17,061 | 30,906 | 63,572 | 24,441 |
-| C3 · LightGBM | 4,992 | 15,108 | 26,572 | 56,339 | 21,541 |
-| C3 · XGBoost | 5,010 | 14,858 | 26,542 | 56,316 | 21,481 |
-| C3 · CatBoost | 5,122 | 15,277 | 26,928 | 56,194 | 21,651 |
-| C3 · RandomForest | 4,985 | 14,690 | 27,066 | 56,921 | 21,636 |
-| C3 · Stacked_Ensemble_GBDT | 95,272 | 119,000 | 126,088 | 131,252 | 112,781 |
-| C3 · VATP_CNN_Attn_LSTM | 6,738 | 18,215 | 29,786 | 58,863 | 23,966 |
-| C3 · GRU | 6,917 | 19,582 | 32,205 | 61,984 | 25,366 |
-| C3 · TCN | 6,346 | 19,588 | 33,153 | 64,672 | 25,865 |
-| C3 · BiLSTM_Attention | 6,281 | 17,972 | 28,573 | 57,991 | 23,370 |
+| C3 · LightGBM | 4,991 | 15,093 | 26,523 | 56,234 | 21,508 |
+| C3 · XGBoost | 5,008 | 14,823 | 26,445 | 56,107 | 21,413 |
+| C3 · CatBoost | 5,122 | 15,270 | 26,900 | 56,195 | 21,645 |
+| C3 · RandomForest | 4,982 | 14,648 | 26,968 | 56,753 | 21,574 |
+| C3 · Stacked_Ensemble_GBDT | 95,267 | 118,966 | 126,072 | 131,153 | 112,748 |
+| C3 · VATP_CNN_Attn_LSTM | 6,747 | 18,231 | 29,764 | 58,925 | 23,981 |
+| C3 · GRU | 6,911 | 19,501 | 32,100 | 62,149 | 25,369 |
+| C3 · TCN | 6,477 | 20,084 | 33,597 | 64,494 | 26,053 |
+| C3 · BiLSTM_Attention | 6,293 | 18,032 | 28,476 | 57,739 | 23,319 |
 
 ## Fold_2
 
@@ -59,15 +59,15 @@ SOTA dùng bộ tham số Optuna Q1 và mục tiêu ETA gốc. Nhóm mô hình b
 | SOTA · GRU | 5,230 | 16,647 | 30,383 | 65,120 | 24,069 |
 | SOTA · TCN | 4,737 | 15,308 | 27,631 | 60,735 | 22,249 |
 | SOTA · BiLSTM_Attention | 4,820 | 15,283 | 27,932 | 62,956 | 22,798 |
-| C3 · LightGBM | 4,091 | 12,947 | 24,446 | 57,541 | 20,332 |
-| C3 · XGBoost | 4,075 | 12,764 | 24,233 | 57,662 | 20,281 |
-| C3 · CatBoost | 4,066 | 13,056 | 24,526 | 56,612 | 20,156 |
-| C3 · RandomForest | 4,157 | 12,930 | 24,785 | 58,346 | 20,574 |
-| C3 · Stacked_Ensemble_GBDT | 142,175 | 157,254 | 163,676 | 159,051 | 152,220 |
-| C3 · VATP_CNN_Attn_LSTM | 4,324 | 14,171 | 26,999 | 60,670 | 21,719 |
-| C3 · GRU | 4,682 | 15,256 | 27,835 | 61,593 | 22,435 |
-| C3 · TCN | 4,075 | 14,764 | 27,337 | 61,009 | 21,864 |
-| C3 · BiLSTM_Attention | 5,293 | 13,564 | 25,703 | 58,208 | 21,281 |
+| C3 · LightGBM | 4,092 | 12,962 | 24,501 | 57,746 | 20,387 |
+| C3 · XGBoost | 4,077 | 12,785 | 24,268 | 57,766 | 20,314 |
+| C3 · CatBoost | 4,072 | 13,104 | 24,660 | 56,976 | 20,264 |
+| C3 · RandomForest | 4,155 | 12,912 | 24,759 | 58,306 | 20,557 |
+| C3 · Stacked_Ensemble_GBDT | 143,865 | 158,931 | 165,153 | 159,840 | 153,682 |
+| C3 · VATP_CNN_Attn_LSTM | 4,325 | 14,095 | 26,720 | 59,852 | 21,493 |
+| C3 · GRU | 4,685 | 15,216 | 27,721 | 61,190 | 22,331 |
+| C3 · TCN | 4,197 | 14,758 | 27,152 | 60,236 | 21,742 |
+| C3 · BiLSTM_Attention | 5,305 | 13,612 | 25,796 | 58,047 | 21,278 |
 
 ## Fold_3
 
@@ -91,12 +91,12 @@ SOTA dùng bộ tham số Optuna Q1 và mục tiêu ETA gốc. Nhóm mô hình b
 | SOTA · GRU | 4,428 | 16,667 | 27,985 | 60,346 | 22,828 |
 | SOTA · TCN | 3,989 | 15,171 | 26,953 | 58,325 | 21,731 |
 | SOTA · BiLSTM_Attention | 5,047 | 14,899 | 27,831 | 59,467 | 22,508 |
-| C3 · LightGBM | 3,927 | 14,209 | 25,706 | 55,814 | 20,766 |
+| C3 · LightGBM | 3,927 | 14,209 | 25,706 | 55,815 | 20,766 |
 | C3 · XGBoost | 3,837 | 13,972 | 25,095 | 55,141 | 20,443 |
 | C3 · CatBoost | 3,981 | 14,258 | 25,748 | 55,893 | 20,823 |
 | C3 · RandomForest | **3,780** | 13,812 | 25,105 | 55,184 | 20,394 |
-| C3 · Stacked_Ensemble_GBDT | 124,718 | 137,516 | 142,149 | 133,667 | 131,793 |
+| C3 · Stacked_Ensemble_GBDT | 126,949 | 139,214 | 143,296 | 134,063 | 133,367 |
 | C3 · VATP_CNN_Attn_LSTM | 4,836 | 15,860 | 27,121 | 58,640 | 22,351 |
 | C3 · GRU | 4,614 | 16,746 | 28,787 | 59,645 | 22,870 |
-| C3 · TCN | 4,200 | 16,133 | 28,067 | 59,101 | 22,346 |
+| C3 · TCN | 4,500 | 16,141 | 28,295 | 60,200 | 22,758 |
 | C3 · BiLSTM_Attention | 6,142 | 15,141 | 25,913 | 55,781 | 21,914 |

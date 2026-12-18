@@ -234,3 +234,264 @@
 
 - `drift_monitoring_psi_jsd_3seeds.csv`: Không thay đổi trước và sau cập nhật (`sog` `PSI=0.0113`, `Dist_To_Berth_NM` `PSI=0.0075`, `Target_Hours Q1 vs Q2` `PSI=0.1496`).
 - Suy luận trực tiếp trên [demo_sample_3000.parquet](../DS317_R11_Nhom03_HoSoNopDoAn/04_Data/demo_sample_3000.parquet) đạt `real_weights`, `0` NaN, `100.00%` điểm dự báo nằm trong biên Conformal; riêng `c3_full_catboost_quantile` đạt `H1 <= 24h MAE = 0.26h`, `<= 168h MAE = 22.27h`, với `M7+ E4_Asym_Norm` phủ `99.33%` (`MPIW = 330.63h`).
+## 5. Đợt Ưu Tiên 2: Phụ Lục & Đối Chứng SOTA (`16_C3_Paper_Models`, Đợt 25, Đợt 26)
+
+- **Phạm vi thực hiện:** `254` job Kaggle (`68` job Đợt 16 gồm `53` job chính + `15` RF CPU shards ghép thành `54` thư mục; `87` job Đợt 25; `99` job Đợt 26 kèm `1,836` dòng tính offline từ `.npz` và `33` shard `rf_refine.npz`).
+- **Chuẩn kiểm chứng:** `254/254` job thu thập đủ với `min_elig_pct = 100.00%` (miễn trừ kiểm soát nhóm Q1 `implied_spd < 1.62` từ `01_ban_tho`), `0` lỗi `eval_sha256` ở cả `9/9` cặp `(fold, seed)` trên Đợt 16 (`81` dòng Eval), Đợt 25 (`594` dòng Eval) và Đợt 26 (`3,735` dòng Eval).
+- **Lưu ý nguồn tham chiếu lịch sử:** Trong các bảng tổng hợp chi tiết [tong_hop_C3_va_cac_mo_hinh_bai_bao.md](../02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/16_C3_Paper_Models/results/tong_hop_C3_va_cac_mo_hinh_bai_bao.md), [tong_hop_mae_exp25.md](../02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/25_C3_Exp10_12_13_6Models/results/tong_hop_mae_exp25.md) và [tong_hop_mae_exp26.md](../02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/26_C3_Remaining_6Models/results/tong_hop_mae_exp26.md), các hàng tham chiếu đơn mô hình `XGBoost` (ngoài `XGBoost | quantile_log` chạy mới ở Đợt 26), `CatBoost | approach`, `15_SOTA_Expanding` (không dùng RTMA), và `33` shard `rf_refine.npz` của `17_C3_ETA_Refinement` giữ nguyên từ các đợt gốc trước Đợt 24.
+
+### 5.1. Đợt 16 (`16_C3_Paper_Models`, `9` mô hình SOTA trên C3) - Trước vs Sau RTMA `q1..q4`
+
+#### Fold 1
+
+| Thực nghiệm | 0–24h | >24–48h | >48–72h | >72–168h | Gộp ≤168h |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `C3 · LightGBM` (Trước) | 4.992 | 15.108 | 26.572 | 56.339 | 21.541 |
+| `C3 · LightGBM` (Sau q1..q4) | 4.991 | 15.093 | 26.523 | 56.234 | 21.508 |
+| `C3 · XGBoost` (Trước) | 5.010 | 14.858 | 26.542 | 56.316 | 21.481 |
+| `C3 · XGBoost` (Sau q1..q4) | 5.008 | 14.823 | 26.445 | 56.107 | 21.413 |
+| `C3 · CatBoost` (Trước) | 5.122 | 15.277 | 26.928 | 56.194 | 21.651 |
+| `C3 · CatBoost` (Sau q1..q4) | 5.122 | 15.270 | 26.900 | 56.195 | 21.645 |
+| `C3 · RandomForest` (Trước) | 4.985 | 14.690 | 27.066 | 56.921 | 21.636 |
+| `C3 · RandomForest` (Sau q1..q4) | 4.982 | 14.648 | 26.968 | 56.753 | 21.574 |
+| `C3 · Stacked_Ensemble_GBDT` (Trước) | 95.272 | 119.000 | 126.088 | 131.252 | 112.781 |
+| `C3 · Stacked_Ensemble_GBDT` (Sau q1..q4) | 95.267 | 118.966 | 126.072 | 131.153 | 112.748 |
+| `C3 · VATP_CNN_Attn_LSTM` (Trước) | 6.738 | 18.215 | 29.786 | 58.863 | 23.966 |
+| `C3 · VATP_CNN_Attn_LSTM` (Sau q1..q4) | 6.747 | 18.231 | 29.764 | 58.925 | 23.981 |
+| `C3 · GRU` (Trước) | 6.917 | 19.582 | 32.205 | 61.984 | 25.366 |
+| `C3 · GRU` (Sau q1..q4) | 6.911 | 19.501 | 32.100 | 62.149 | 25.369 |
+| `C3 · TCN` (Trước) | 6.346 | 19.588 | 33.153 | 64.672 | 25.865 |
+| `C3 · TCN` (Sau q1..q4) | 6.477 | 20.084 | 33.597 | 64.494 | 26.053 |
+| `C3 · BiLSTM_Attention` (Trước) | 6.281 | 17.972 | 28.573 | 57.991 | 23.370 |
+| `C3 · BiLSTM_Attention` (Sau q1..q4) | 6.293 | 18.032 | 28.476 | 57.739 | 23.319 |
+
+#### Fold 2
+
+| Thực nghiệm | 0–24h | >24–48h | >48–72h | >72–168h | Gộp ≤168h |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `C3 · LightGBM` (Trước) | 4.091 | 12.947 | 24.446 | 57.541 | 20.332 |
+| `C3 · LightGBM` (Sau q1..q4) | 4.092 | 12.962 | 24.501 | 57.746 | 20.387 |
+| `C3 · XGBoost` (Trước) | 4.075 | 12.764 | 24.233 | 57.662 | 20.281 |
+| `C3 · XGBoost` (Sau q1..q4) | 4.077 | 12.785 | 24.268 | 57.766 | 20.314 |
+| `C3 · CatBoost` (Trước) | 4.066 | 13.056 | 24.526 | 56.612 | 20.156 |
+| `C3 · CatBoost` (Sau q1..q4) | 4.072 | 13.104 | 24.660 | 56.976 | 20.264 |
+| `C3 · RandomForest` (Trước) | 4.157 | 12.930 | 24.785 | 58.346 | 20.574 |
+| `C3 · RandomForest` (Sau q1..q4) | 4.155 | 12.912 | 24.759 | 58.306 | 20.557 |
+| `C3 · Stacked_Ensemble_GBDT` (Trước) | 142.175 | 157.254 | 163.676 | 159.051 | 152.220 |
+| `C3 · Stacked_Ensemble_GBDT` (Sau q1..q4) | 143.865 | 158.931 | 165.153 | 159.840 | 153.682 |
+| `C3 · VATP_CNN_Attn_LSTM` (Trước) | 4.324 | 14.171 | 26.999 | 60.670 | 21.719 |
+| `C3 · VATP_CNN_Attn_LSTM` (Sau q1..q4) | 4.325 | 14.095 | 26.720 | 59.852 | 21.493 |
+| `C3 · GRU` (Trước) | 4.682 | 15.256 | 27.835 | 61.593 | 22.435 |
+| `C3 · GRU` (Sau q1..q4) | 4.685 | 15.216 | 27.721 | 61.190 | 22.331 |
+| `C3 · TCN` (Trước) | 4.075 | 14.764 | 27.337 | 61.009 | 21.864 |
+| `C3 · TCN` (Sau q1..q4) | 4.197 | 14.758 | 27.152 | 60.236 | 21.742 |
+| `C3 · BiLSTM_Attention` (Trước) | 5.293 | 13.564 | 25.703 | 58.208 | 21.281 |
+| `C3 · BiLSTM_Attention` (Sau q1..q4) | 5.305 | 13.612 | 25.796 | 58.047 | 21.278 |
+
+#### Fold 3
+
+| Thực nghiệm | 0–24h | >24–48h | >48–72h | >72–168h | Gộp ≤168h |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `C3 · LightGBM` (Trước) | 3.927 | 14.209 | 25.706 | 55.814 | 20.766 |
+| `C3 · LightGBM` (Sau q1..q4) | 3.927 | 14.209 | 25.706 | 55.815 | 20.766 |
+| `C3 · XGBoost` (Trước) | 3.837 | 13.972 | 25.095 | 55.141 | 20.443 |
+| `C3 · XGBoost` (Sau q1..q4) | 3.837 | 13.972 | 25.095 | 55.141 | 20.443 |
+| `C3 · CatBoost` (Trước) | 3.981 | 14.258 | 25.748 | 55.893 | 20.823 |
+| `C3 · CatBoost` (Sau q1..q4) | 3.981 | 14.258 | 25.748 | 55.893 | 20.823 |
+| `C3 · RandomForest` (Trước) | 3.780 | 13.812 | 25.105 | 55.184 | 20.394 |
+| `C3 · RandomForest` (Sau q1..q4) | 3.780 | 13.812 | 25.105 | 55.184 | 20.394 |
+| `C3 · Stacked_Ensemble_GBDT` (Trước) | 124.718 | 137.516 | 142.149 | 133.667 | 131.793 |
+| `C3 · Stacked_Ensemble_GBDT` (Sau q1..q4) | 126.949 | 139.214 | 143.296 | 134.063 | 133.367 |
+| `C3 · VATP_CNN_Attn_LSTM` (Trước) | 4.836 | 15.860 | 27.121 | 58.640 | 22.351 |
+| `C3 · VATP_CNN_Attn_LSTM` (Sau q1..q4) | 4.836 | 15.860 | 27.121 | 58.640 | 22.351 |
+| `C3 · GRU` (Trước) | 4.614 | 16.746 | 28.787 | 59.645 | 22.870 |
+| `C3 · GRU` (Sau q1..q4) | 4.614 | 16.746 | 28.787 | 59.645 | 22.870 |
+| `C3 · TCN` (Trước) | 4.200 | 16.133 | 28.067 | 59.101 | 22.346 |
+| `C3 · TCN` (Sau q1..q4) | 4.500 | 16.141 | 28.295 | 60.200 | 22.758 |
+| `C3 · BiLSTM_Attention` (Trước) | 6.142 | 15.141 | 25.913 | 55.781 | 21.914 |
+| `C3 · BiLSTM_Attention` (Sau q1..q4) | 6.142 | 15.141 | 25.913 | 55.781 | 21.914 |
+
+### 5.2. Đợt 25 (`25_C3_Exp10_12_13_6Models`, `66` cấu hình chạy lại) - Trước vs Sau RTMA `q1..q4`
+
+Bảng đầy đủ tất cả biến thể xem tại [tong_hop_mae_exp25.md](../02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/25_C3_Exp10_12_13_6Models/results/tong_hop_mae_exp25.md). Dưới đây là trung bình cộng 66 cấu hình chạy lại cùng cấu hình đại diện tốt nhất mỗi mô hình và các biến thể biến động lớn nhất (`physical`, `hist12h`, `ordinal`):
+
+#### Fold 1
+
+| Thực nghiệm | 0–24h | >24–48h | >48–72h | >72–168h | Gộp ≤168h |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Trung bình 66 cấu hình Đợt 25 (Trước RTMA) | 5.829 | 16.112 | 28.818 | 59.381 | 23.097 |
+| Trung bình 66 cấu hình Đợt 25 (Sau RTMA q1..q4) | 5.809 | 16.101 | 28.798 | 59.519 | 23.112 |
+| `LightGBM|m8_c10|macro_hours` (Trước) | 5.346 | 12.337 | 22.976 | 54.958 | 20.276 |
+| `LightGBM|m8_c10|macro_hours` (Sau) | 5.346 | 12.337 | 22.978 | 54.962 | 20.278 |
+| `CatBoost|m8_c10|macro_hours` (Trước) | 5.687 | 11.847 | 23.230 | 55.232 | 20.402 |
+| `CatBoost|m8_c10|macro_hours` (Sau) | 5.687 | 11.847 | 23.230 | 55.232 | 20.402 |
+| `TFT|m8_c10|macro_hours` (Trước) | 4.650 | 14.930 | 28.091 | 58.305 | 22.008 |
+| `TFT|m8_c10|macro_hours` (Sau) | 4.638 | 14.919 | 28.011 | 58.189 | 21.959 |
+| `Bi-LSTM|m8_c10|macro_hours` (Trước) | 5.405 | 15.868 | 28.706 | 60.415 | 23.076 |
+| `Bi-LSTM|m8_c10|macro_hours` (Sau) | 5.379 | 15.708 | 28.267 | 59.499 | 22.766 |
+| `PatchTST|m8_c10|mae_log` (Trước) | 5.301 | 15.388 | 28.632 | 59.864 | 22.794 |
+| `PatchTST|m8_c10|mae_log` (Sau) | 5.303 | 15.364 | 28.606 | 60.048 | 22.824 |
+| `ST-GNN|m8_c10|mae_log` (Trước) | 5.189 | 16.044 | 29.205 | 59.117 | 22.810 |
+| `ST-GNN|m8_c10|mae_log` (Sau) | 5.212 | 16.213 | 29.540 | 59.686 | 23.026 |
+| `CatBoost|hist3h|mae_log` (Trước) | 5.040 | 15.243 | 26.966 | 56.409 | 21.663 |
+| `CatBoost|hist3h|mae_log` (Sau) | 5.040 | 15.242 | 26.966 | 56.465 | 21.675 |
+| `TFT|hist12h|mae_log` (Trước) | 4.644 | 15.639 | 29.396 | 58.161 | 22.308 |
+| `TFT|hist12h|mae_log` (Sau) | 4.644 | 15.803 | 30.082 | 60.928 | 23.051 |
+| `Bi-LSTM|physical|mae_log` (Trước) | 11.016 | 21.338 | 36.466 | 68.550 | 29.504 |
+| `Bi-LSTM|physical|mae_log` (Sau) | 10.732 | 20.991 | 35.708 | 67.633 | 29.000 |
+| `PatchTST|physical|mae_log` (Trước) | 11.861 | 21.326 | 36.658 | 70.397 | 30.286 |
+| `PatchTST|physical|mae_log` (Sau) | 11.114 | 21.109 | 36.214 | 69.849 | 29.739 |
+
+#### Fold 2
+
+| Thực nghiệm | 0–24h | >24–48h | >48–72h | >72–168h | Gộp ≤168h |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Trung bình 66 cấu hình Đợt 25 (Trước RTMA) | 4.521 | 13.914 | 26.375 | 59.038 | 21.314 |
+| Trung bình 66 cấu hình Đợt 25 (Sau RTMA q1..q4) | 4.507 | 13.905 | 26.374 | 59.047 | 21.307 |
+| `LightGBM|m8_c10|macro_hours` (Trước) | 5.269 | 11.806 | 22.110 | 55.166 | 19.754 |
+| `LightGBM|m8_c10|macro_hours` (Sau) | 5.269 | 11.806 | 22.110 | 55.165 | 19.754 |
+| `CatBoost|m8_c10|macro_hours` (Trước) | 5.577 | 11.833 | 22.641 | 54.630 | 19.848 |
+| `CatBoost|m8_c10|macro_hours` (Sau) | 5.577 | 11.833 | 22.641 | 54.630 | 19.848 |
+| `TFT|m8_c10|macro_hours` (Trước) | 3.382 | 12.599 | 25.121 | 58.739 | 20.312 |
+| `TFT|m8_c10|macro_hours` (Sau) | 3.376 | 12.529 | 24.990 | 58.378 | 20.195 |
+| `Bi-LSTM|m8_c10|macro_hours` (Trước) | 3.775 | 13.141 | 26.087 | 57.880 | 20.534 |
+| `Bi-LSTM|m8_c10|macro_hours` (Sau) | 3.769 | 13.032 | 25.843 | 57.218 | 20.326 |
+| `PatchTST|m8_c10|mae_log` (Trước) | 4.099 | 13.790 | 26.697 | 59.586 | 21.263 |
+| `PatchTST|m8_c10|mae_log` (Sau) | 4.108 | 13.833 | 26.790 | 59.808 | 21.334 |
+| `ST-GNN|m8_c10|mae_log` (Trước) | 4.065 | 14.471 | 27.290 | 60.065 | 21.576 |
+| `ST-GNN|m8_c10|mae_log` (Sau) | 4.058 | 14.395 | 27.157 | 59.348 | 21.391 |
+| `CatBoost|hist3h|mae_log` (Trước) | 4.057 | 13.089 | 24.612 | 56.457 | 20.137 |
+| `CatBoost|hist3h|mae_log` (Sau) | 4.063 | 13.134 | 24.736 | 56.835 | 20.246 |
+| `TFT|hist12h|mae_log` (Trước) | 3.502 | 13.276 | 26.464 | 58.557 | 20.620 |
+| `TFT|hist12h|mae_log` (Sau) | 3.517 | 13.442 | 26.923 | 60.117 | 21.087 |
+| `Bi-LSTM|physical|mae_log` (Trước) | 8.375 | 17.983 | 32.508 | 67.659 | 26.572 |
+| `Bi-LSTM|physical|mae_log` (Sau) | 8.066 | 17.622 | 31.844 | 66.449 | 26.002 |
+| `PatchTST|physical|mae_log` (Trước) | 8.213 | 17.692 | 32.864 | 67.159 | 26.356 |
+| `PatchTST|physical|mae_log` (Sau) | 7.847 | 17.497 | 32.680 | 66.924 | 26.076 |
+
+#### Fold 3
+
+| Thực nghiệm | 0–24h | >24–48h | >48–72h | >72–168h | Gộp ≤168h |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Trung bình 66 cấu hình Đợt 25 (Trước RTMA) | 4.616 | 15.329 | 27.462 | 58.406 | 22.121 |
+| Trung bình 66 cấu hình Đợt 25 (Sau RTMA q1..q4) | 4.616 | 15.329 | 27.462 | 58.406 | 22.121 |
+| `LightGBM|m8_c10|macro_hours` (Trước) | 5.025 | 12.393 | 23.391 | 56.214 | 20.633 |
+| `LightGBM|m8_c10|macro_hours` (Sau) | 5.025 | 12.393 | 23.391 | 56.214 | 20.633 |
+| `CatBoost|m8_c10|macro_hours` (Trước) | 5.319 | 12.285 | 23.815 | 56.332 | 20.821 |
+| `CatBoost|m8_c10|macro_hours` (Sau) | 5.319 | 12.285 | 23.815 | 56.332 | 20.821 |
+| `TFT|m8_c10|macro_hours` (Trước) | 3.808 | 14.315 | 26.171 | 58.054 | 21.307 |
+| `TFT|m8_c10|macro_hours` (Sau) | 3.808 | 14.315 | 26.171 | 58.054 | 21.307 |
+| `Bi-LSTM|m8_c10|macro_hours` (Trước) | 3.976 | 14.943 | 26.811 | 57.505 | 21.474 |
+| `Bi-LSTM|m8_c10|macro_hours` (Sau) | 3.976 | 14.943 | 26.811 | 57.505 | 21.474 |
+| `PatchTST|m8_c10|mae_log` (Trước) | 4.325 | 16.388 | 28.459 | 59.242 | 22.534 |
+| `PatchTST|m8_c10|mae_log` (Sau) | 4.325 | 16.388 | 28.459 | 59.242 | 22.534 |
+| `ST-GNN|m8_c10|mae_log` (Trước) | 4.233 | 15.204 | 27.433 | 58.177 | 21.885 |
+| `ST-GNN|m8_c10|mae_log` (Sau) | 4.233 | 15.204 | 27.433 | 58.177 | 21.885 |
+| `CatBoost|hist3h|mae_log` (Trước) | 3.974 | 14.233 | 25.857 | 55.537 | 20.749 |
+| `CatBoost|hist3h|mae_log` (Sau) | 3.974 | 14.233 | 25.857 | 55.537 | 20.749 |
+| `TFT|hist12h|mae_log` (Trước) | 3.819 | 15.182 | 27.422 | 58.886 | 21.850 |
+| `TFT|hist12h|mae_log` (Sau) | 3.819 | 15.182 | 27.422 | 58.886 | 21.850 |
+| `Bi-LSTM|physical|mae_log` (Trước) | 8.455 | 18.968 | 32.186 | 65.238 | 26.708 |
+| `Bi-LSTM|physical|mae_log` (Sau) | 8.455 | 18.968 | 32.186 | 65.238 | 26.708 |
+| `PatchTST|physical|mae_log` (Trước) | 8.966 | 19.454 | 32.708 | 66.285 | 27.338 |
+| `PatchTST|physical|mae_log` (Sau) | 8.966 | 19.454 | 32.708 | 66.285 | 27.338 |
+
+### 5.3. Đợt 26 (`26_C3_Remaining_6Models`, `415` cấu hình `09, 11, 14, 17, 18, 19`) - Trước vs Sau RTMA `q1..q4`
+
+Bảng đầy đủ `3,735` dòng Eval xem tại [tong_hop_mae_exp26.md](../02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/26_C3_Remaining_6Models/results/tong_hop_mae_exp26.md). Dưới đây là trung bình 415 cấu hình tính lại cùng các cấu hình dẫn đầu theo `pooled_mae` và `0–24h` (`quantile_log`):
+
+#### Fold 1
+
+| Thực nghiệm | 0–24h | >24–48h | >48–72h | >72–168h | Gộp ≤168h |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Trung bình 415 cấu hình Đợt 26 (Trước RTMA) | 13.233 | 23.446 | 34.922 | 63.479 | 29.584 |
+| Trung bình 415 cấu hình Đợt 26 (Sau RTMA q1..q4) | 13.217 | 23.428 | 34.875 | 63.446 | 29.558 |
+| `CatBoost|disagreement_grouped_mix` (Trước) | 5.058 | 13.424 | 21.585 | 53.322 | 19.845 |
+| `CatBoost|disagreement_grouped_mix` (Sau) | 5.060 | 13.430 | 21.604 | 53.400 | 19.866 |
+| `LightGBM|disagreement_grouped_mix` (Trước) | 5.156 | 13.443 | 21.601 | 53.395 | 19.911 |
+| `LightGBM|disagreement_grouped_mix` (Sau) | 5.156 | 13.434 | 21.578 | 53.348 | 19.895 |
+| `CatBoost|rf_blend_by_pred` (Trước) | 4.971 | 13.883 | 22.763 | 52.865 | 19.972 |
+| `CatBoost|rf_blend_by_pred` (Sau) | 4.973 | 13.892 | 22.785 | 52.931 | 19.992 |
+| `LightGBM|rf_blend_by_pred` (Trước) | 4.995 | 14.010 | 23.068 | 52.859 | 20.053 |
+| `LightGBM|rf_blend_by_pred` (Sau) | 4.995 | 14.005 | 23.051 | 52.829 | 20.043 |
+| `CatBoost|eq_2+3+5` (Trước) | 5.541 | 12.008 | 22.094 | 53.853 | 19.917 |
+| `CatBoost|eq_2+3+5` (Sau) | 5.542 | 12.010 | 22.100 | 53.878 | 19.924 |
+| `CatBoost|ais_two_checkpoint` (Trước) | 5.038 | 13.801 | 22.524 | 52.954 | 19.968 |
+| `CatBoost|ais_two_checkpoint` (Sau) | 5.038 | 13.799 | 22.524 | 52.996 | 19.977 |
+| `CatBoost|quantile_log` (Trước) | 4.138 | 14.099 | 25.673 | 56.519 | 20.876 |
+| `CatBoost|quantile_log` (Sau) | 4.139 | 14.093 | 25.654 | 56.506 | 20.869 |
+| `LightGBM|quantile_log` (Trước) | 4.262 | 14.438 | 25.596 | 55.489 | 20.767 |
+| `LightGBM|quantile_log` (Sau) | 4.262 | 14.430 | 25.565 | 55.431 | 20.748 |
+| `XGBoost|quantile_log` (Trước) | 4.512 | 14.423 | 26.201 | 57.796 | 21.461 |
+| `XGBoost|quantile_log` (Sau) | 4.512 | 14.419 | 26.190 | 57.705 | 21.438 |
+| `TFT|without_g2` (Trước) | 4.800 | 15.719 | 29.885 | 61.641 | 23.213 |
+| `TFT|without_g2` (Sau) | 4.783 | 15.708 | 30.155 | 63.239 | 23.589 |
+| `ST-GNN|disagreement_grouped_mix` (Trước) | 5.196 | 15.806 | 28.217 | 59.358 | 22.678 |
+| `ST-GNN|disagreement_grouped_mix` (Sau) | 5.219 | 15.980 | 28.571 | 59.899 | 22.891 |
+| `PatchTST|g1_g4` (Trước) | 5.687 | 16.179 | 30.857 | 64.723 | 24.506 |
+| `PatchTST|g1_g4` (Sau) | 5.663 | 15.878 | 29.936 | 62.832 | 23.884 |
+
+#### Fold 2
+
+| Thực nghiệm | 0–24h | >24–48h | >48–72h | >72–168h | Gộp ≤168h |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Trung bình 415 cấu hình Đợt 26 (Trước RTMA) | 15.451 | 25.095 | 36.918 | 66.683 | 31.554 |
+| Trung bình 415 cấu hình Đợt 26 (Sau RTMA q1..q4) | 15.729 | 25.530 | 37.414 | 67.032 | 31.912 |
+| `CatBoost|disagreement_grouped_mix` (Trước) | 4.414 | 12.209 | 21.035 | 52.567 | 18.769 |
+| `CatBoost|disagreement_grouped_mix` (Sau) | 4.532 | 12.188 | 21.098 | 52.789 | 18.872 |
+| `LightGBM|disagreement_grouped_mix` (Trước) | 4.278 | 11.963 | 20.898 | 53.541 | 18.853 |
+| `LightGBM|disagreement_grouped_mix` (Sau) | 4.416 | 11.931 | 20.946 | 53.730 | 18.951 |
+| `CatBoost|rf_blend_by_pred` (Trước) | 4.112 | 12.566 | 21.959 | 52.635 | 18.862 |
+| `CatBoost|rf_blend_by_pred` (Sau) | 4.159 | 12.559 | 21.984 | 52.761 | 18.911 |
+| `LightGBM|rf_blend_by_pred` (Trước) | 4.105 | 12.380 | 21.667 | 53.606 | 18.986 |
+| `LightGBM|rf_blend_by_pred` (Sau) | 4.136 | 12.343 | 21.700 | 53.757 | 19.028 |
+| `CatBoost|eq_2+3+5` (Trước) | 5.031 | 11.269 | 21.184 | 53.291 | 19.002 |
+| `CatBoost|eq_2+3+5` (Sau) | 5.066 | 11.269 | 21.208 | 53.363 | 19.036 |
+| `CatBoost|ais_two_checkpoint` (Trước) | 4.077 | 12.603 | 22.002 | 52.636 | 18.863 |
+| `CatBoost|ais_two_checkpoint` (Sau) | 4.144 | 12.578 | 22.102 | 52.932 | 18.964 |
+| `CatBoost|quantile_log` (Trước) | 3.379 | 12.563 | 23.735 | 56.410 | 19.600 |
+| `CatBoost|quantile_log` (Sau) | 3.383 | 12.597 | 23.833 | 56.759 | 19.696 |
+| `LightGBM|quantile_log` (Trước) | 3.460 | 12.559 | 24.015 | 56.414 | 19.676 |
+| `LightGBM|quantile_log` (Sau) | 3.463 | 12.580 | 24.074 | 56.641 | 19.737 |
+| `XGBoost|quantile_log` (Trước) | 3.608 | 12.928 | 24.396 | 58.248 | 20.261 |
+| `XGBoost|quantile_log` (Sau) | 3.608 | 12.933 | 24.421 | 58.336 | 20.284 |
+| `TFT|without_g2` (Trước) | 3.562 | 12.990 | 26.221 | 59.941 | 20.856 |
+| `TFT|without_g2` (Sau) | 3.559 | 12.981 | 26.232 | 59.710 | 20.808 |
+| `ST-GNN|disagreement_grouped_mix` (Trước) | 4.139 | 13.662 | 25.350 | 57.767 | 20.678 |
+| `ST-GNN|disagreement_grouped_mix` (Sau) | 4.148 | 13.672 | 25.334 | 57.276 | 20.582 |
+| `PatchTST|g1_g4` (Trước) | 4.129 | 13.954 | 27.649 | 60.720 | 21.697 |
+| `PatchTST|g1_g4` (Sau) | 4.136 | 13.882 | 27.407 | 60.072 | 21.509 |
+
+#### Fold 3
+
+| Thực nghiệm | 0–24h | >24–48h | >48–72h | >72–168h | Gộp ≤168h |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Trung bình 415 cấu hình Đợt 26 (Trước RTMA) | 14.013 | 25.067 | 36.147 | 64.056 | 30.654 |
+| Trung bình 415 cấu hình Đợt 26 (Sau RTMA q1..q4) | 14.404 | 25.444 | 36.491 | 64.256 | 30.990 |
+| `CatBoost|disagreement_grouped_mix` (Trước) | 4.078 | 13.499 | 22.104 | 54.196 | 19.834 |
+| `CatBoost|disagreement_grouped_mix` (Sau) | 4.101 | 13.414 | 22.088 | 54.253 | 19.836 |
+| `LightGBM|disagreement_grouped_mix` (Trước) | 3.996 | 13.346 | 21.917 | 54.300 | 19.765 |
+| `LightGBM|disagreement_grouped_mix` (Sau) | 4.035 | 13.309 | 21.898 | 54.288 | 19.769 |
+| `CatBoost|rf_blend_by_pred` (Trước) | 3.859 | 13.649 | 22.994 | 53.473 | 19.725 |
+| `CatBoost|rf_blend_by_pred` (Sau) | 3.864 | 13.647 | 23.022 | 53.425 | 19.720 |
+| `LightGBM|rf_blend_by_pred` (Trước) | 3.877 | 13.546 | 22.577 | 53.831 | 19.738 |
+| `LightGBM|rf_blend_by_pred` (Sau) | 3.854 | 13.544 | 22.574 | 53.824 | 19.726 |
+| `CatBoost|eq_2+3+5` (Trước) | 4.686 | 12.275 | 22.270 | 54.118 | 19.838 |
+| `CatBoost|eq_2+3+5` (Sau) | 4.686 | 12.252 | 22.279 | 54.138 | 19.839 |
+| `CatBoost|ais_two_checkpoint` (Trước) | 3.986 | 13.632 | 22.938 | 53.938 | 19.877 |
+| `CatBoost|ais_two_checkpoint` (Sau) | 3.986 | 13.632 | 22.938 | 53.938 | 19.877 |
+| `CatBoost|quantile_log` (Trước) | 3.295 | 13.309 | 25.210 | 55.955 | 20.272 |
+| `CatBoost|quantile_log` (Sau) | 3.295 | 13.309 | 25.210 | 55.955 | 20.272 |
+| `LightGBM|quantile_log` (Trước) | 3.318 | 13.423 | 24.933 | 55.773 | 20.231 |
+| `LightGBM|quantile_log` (Sau) | 3.318 | 13.423 | 24.933 | 55.773 | 20.231 |
+| `XGBoost|quantile_log` (Trước) | 3.368 | 13.460 | 24.928 | 56.615 | 20.445 |
+| `XGBoost|quantile_log` (Sau) | 3.368 | 13.460 | 24.928 | 56.615 | 20.445 |
+| `TFT|without_g2` (Trước) | 3.929 | 15.618 | 28.137 | 59.048 | 22.133 |
+| `TFT|without_g2` (Sau) | 3.929 | 15.618 | 28.137 | 59.048 | 22.133 |
+| `ST-GNN|disagreement_grouped_mix` (Trước) | 4.231 | 15.107 | 26.964 | 57.468 | 21.634 |
+| `ST-GNN|disagreement_grouped_mix` (Sau) | 4.346 | 15.100 | 26.877 | 57.415 | 21.657 |
+| `PatchTST|g1_g4` (Trước) | 4.396 | 15.464 | 27.771 | 58.946 | 22.206 |
+| `PatchTST|g1_g4` (Sau) | 4.396 | 15.464 | 27.771 | 58.946 | 22.206 |
+
+- **Nhận xét khách quan Đợt 2 (`16/25/26`):** Phần lớn chênh lệch lớn nhất trên toàn Đợt 26 (`+7.15h` đến `+9.97h`) chỉ xuất hiện ở nhánh tuyến tính không ràng buộc `ols_full`/`ols_drop_*` (vốn đã phân kỳ ở mức `140–151h` MAE); trong khi nhóm cấu hình dẫn đầu (`CatBoost|disagreement_grouped_mix`, `LightGBM|disagreement_grouped_mix`, `CatBoost|rf_blend_by_pred`, `CatBoost|quantile_log`) giữ `pooled_mae` ổn định và chỉ dịch chuyển tối đa `0.098h–0.103h` tại Fold 2.
+
