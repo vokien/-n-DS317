@@ -31,7 +31,7 @@
 - **Hình thức:** Họp trực tuyến (Google Meet / Discord)
 - **Thành viên tham dự:** 7/7 thành viên (Võ Đình Kiên, Đỗ Văn Lộc, Quách Tuấn Kiệt, Huỳnh Chí Kiên, Nguyễn Hữu Bảo Lộc, Lê Sỹ Liêm, Trần Hồng Lĩnh)
 - **Nội dung chính:**
-  - Rà soát kết quả `C2_Plus_M4_M8` (`CatBoost MAE_All = 106.1229 +/- 4.2787h`) và `C3_Full_Log1p` (`XGBoost LE_168h MAE = 20.8892 +/- 0.3608h`, `R2 = 0.2237`, bảng 5 khoảng rời `20.9209h`).
+  - Rà soát kết quả sau RTMA `q1..q4` cho `C2_Plus_M4_M8` (`XGBoost MAE_All = 106.5993 +/- 3.3704h`, `CatBoost = 106.6108 +/- 3.4547h`) và `C3_Full_Log1p` (`XGBoost LE_168h MAE = 20.9445 +/- 0.3513h`, `R2 = 0.2211`; bảng 5 khoảng rời pre-RTMA `2026-12-10` `20.9209h`).
   - Nghiệm thu 24 lượt giải thích SHAP (~3.48M dòng Eval Fold 3), `21,924` dòng kiểm định Wilcoxon (`35` cặp x `7` mô hình x `9` lượt x `6` tầng, Holm-Bonferroni), và mở rộng hệ chuẩn đánh giá lên **5 khoảng thời gian rời** (`[0,24]h`, `(24,48]h`, `(48,72]h`, `(72,168]h`, `>168h`) kèm bộ hiệu chuẩn `M7+ E4_Asym_Norm_0.030_0.070`.
   - Chốt lộ trình 2 đợt đồng bộ: Đợt 1 (13/12) chuẩn hóa số liệu 5 khoảng rời, bút danh hóa `demo_sample_3000` (`Trip_Hash_ID`), đồng bộ BTVN BT1-BT5 và bản khai báo AI; Đợt 2 (15/12) tinh gọn Web Demo `app.py` (2 tab, zoom cụm cảng, `C3_Full_Log1p - XGBoost`), hoàn tất Báo cáo 7 Chương, Slide 10 phần, Video Demo và hồ sơ `08_QuanLyNhom/`.
 - **Kết luận / Giao việc:** Chốt mốc bàn giao Đợt 1 trước `23:59 ngày 13/12/2026` và tổng hợp đóng gói Đợt 2 trước `23:59 ngày 15/12/2026`.
