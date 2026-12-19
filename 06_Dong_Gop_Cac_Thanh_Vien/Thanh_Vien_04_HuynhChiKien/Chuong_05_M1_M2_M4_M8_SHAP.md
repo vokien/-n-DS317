@@ -20,7 +20,7 @@ M1-B giữ trung bình khoảng 3,481 triệu dòng mỗi lượt, trong khi B0 
 
 Kết quả còn phụ thuộc thuật toán. Với CatBoost, M1-B làm MAE toàn tập tăng từ 109,375 lên 109,569 giờ. Do đó, khi đánh giá một quy tắc lọc, nhóm cần theo dõi đồng thời số bản ghi giữ lại và sai số trên cùng tập quan sát.
 
-*Nguồn: benchmark_5horizons_mean_std.csv và benchmark_5horizons_wilcoxon_holm.csv, chế độ MAE_abs_err.*
+*Nguồn: benchmark_5horizons_mean_std.csv và benchmark_5horizons_wilcoxon_holm.csv (mốc nguồn pre-RTMA 2026-12-10; M1 không dùng RTMA), chế độ MAE_abs_err.*
 
 ### 5.2.2. M2 và lựa chọn phương án điền khuyết
 
@@ -44,7 +44,7 @@ V4 đạt MAE toàn tập thấp nhất trong năm phương án. Tại H4, sai s
 
 Nếu giới hạn bài toán trong 168 giờ, V2 đạt 24,230 giờ, thấp hơn V0 (24,267 giờ) và V4 (24,476 giờ). Chênh lệch V2 và V0 chỉ khoảng 2,2 phút. Với V4, kiểm định ghép cặp trên All đạt ý nghĩa trong 5/9 lượt sau Holm. Khi ưu tiên H1, V0 vẫn có MAE thấp nhất trong nhóm phương án M2 của Bi-LSTM.
 
-*Nguồn: benchmark_5horizons_mean_std.csv và benchmark_5horizons_wilcoxon_holm.csv. Giá trị âm trên hình biểu thị MAE giảm.*
+*Nguồn: benchmark_5horizons_mean_std.csv và benchmark_5horizons_wilcoxon_holm.csv (mốc nguồn pre-RTMA 2026-12-10; M2 không dùng RTMA). Giá trị âm trên hình biểu thị MAE giảm.*
 
 ## 5.4. M4 và giá trị của dữ liệu khí tượng RTMA
 
@@ -52,7 +52,7 @@ Nhóm đánh giá lại M4 với dữ liệu khí tượng RTMA tách theo quý 
 
 **Bảng 5.4. MAE toàn tập của M4 trước và sau cập nhật RTMA (giờ)**
 
-| Mô hình | Trước | Sau | Sau − trước |
+| Mô hình | Trước | Sau | Sau - trước |
 | --- | --- | --- | --- |
 | XGBoost | 109,250 | 109,496 | +0,246 |
 | CatBoost | 109,220 | 109,375 | +0,154 |
@@ -77,7 +77,7 @@ Ba cột đầu sau tên cấu hình là MAE theo giờ. WAPE và MASE dùng to�
 
 Trong cả bảy mô hình, C2 XGBoost có MAE toàn tập thấp nhất trong nhóm C2 (106,599 giờ). Ở nhóm C3, XGBoost đạt MAE thấp nhất trong 168 giờ cuối (20,945 giờ). Chênh lệch giữa các cấu hình kết hợp phản ánh nhiều thay đổi cùng lúc, nên không thể quy riêng cho thời tiết.
 
-Nguồn dữ liệu gồm So_Sanh_Truoc_Sau_RTMA_q1_q4.md, mục 3.1 và wape_mase_summary_3seeds.csv tại 0d54634. Nhóm tính chênh lệch trước khi làm tròn.
+Nguồn dữ liệu gồm So_Sanh_Truoc_Sau_RTMA_q1_q4.md (mục 3.1, đã đồng bộ sau RTMA q1-q4 tại PR #40 / 0d54634 và PR #42 / 5bf548d) và wape_mase_summary_3seeds.csv. Nhóm tính chênh lệch trước khi làm tròn.
 
 ## 5.8. M8 và đóng góp của đặc trưng làm giàu
 
@@ -110,7 +110,7 @@ Bảng 5.7 so sánh CatBoost trên các bản ghi chung của B0 và EXP2. Trên
 
 Kiểm định Wilcoxon hai phía cho biết hai cấu hình có khác biệt. Để xác định chiều thay đổi, nhóm tính Delta_Mean bằng giá trị trung bình của EXP2 trừ B0. Trên All, 5/7 mô hình có MAE khác biệt có ý nghĩa cả 9 lượt và cả 5 đều giảm trung bình. Với Winkler_90 tại H4, 5/7 mô hình đạt ý nghĩa cả 9 lượt nhưng chỉ 3 trong số đó có điểm trung bình thấp hơn. Để đếm lượt giảm, nhóm xét dấu Delta của từng lượt.
 
-*Nguồn: Bảng 5.6 dùng enrichment_3seed_mean_std.csv của nhánh 10. Bảng 5.7 dùng benchmark_5horizons_wilcoxon_runs.csv và benchmark_5horizons_wilcoxon_holm.csv. Cột Holm đếm số lượt có p hiệu chỉnh dưới 0,05 ở cấp chuyến.*
+*Nguồn: Bảng 5.6 dùng enrichment_3seed_mean_std.csv của nhánh 10. Bảng 5.7 dùng benchmark_5horizons_wilcoxon_runs.csv và benchmark_5horizons_wilcoxon_holm.csv (mốc nguồn pre-RTMA 2026-12-10; M8 không dùng RTMA). Cột Holm đếm số lượt có p hiệu chỉnh dưới 0,05 ở cấp chuyến.*
 
 ## 5.9. Giải thích dự báo bằng Tree SHAP
 

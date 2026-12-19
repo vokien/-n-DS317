@@ -83,18 +83,26 @@ m=read('eda06')
 grouped('eda06','Bản ghi thiếu ít nhất một trường theo quý','Năm 2025 | Tỷ lệ thiếu = 100% trừ độ đầy đủ cấp bản ghi theo DAMA.',m.Scope,{'RAW_18':m.RAW_18,'PREP_27':m.PREP_27},'Tỷ lệ (%)')
 d=read('fig3_delta')
 c=read('fig3_C0_C3_All')
-fig,(ax,)=start('CatBoost | Thay đổi MAE so với cấu hình đối chứng','Giờ. Số âm cho biết MAE giảm. M2 so với V0, M6 so với V0c, các dòng khác so với B0.',height=8.6,width=12)
-fig.subplots_adjust(left=.24,bottom=.23)
+fig,(ax,)=start(
+    'CatBoost | Thay đổi MAE theo 5 khoảng so với cấu hình đối chứng',
+    'Bảng nhiệt: nguồn benchmark_5horizons_mean_std.csv (pre-RTMA 2026-12-10; không trộn bảng 09_/10_ mới).',
+    height=9.4,width=12.4
+)
+fig.text(.04,1-1.08/9.4,'Đơn vị: giờ (số âm = MAE giảm). M2 so với V0, M6 so với V0c, các dòng khác so với B0 cùng nguồn. (*) Cấu hình có RTMA.',fontsize=10.5,color='#42637a')
+fig.subplots_adjust(left=.24,right=.96,top=1-1.45/9.4,bottom=.24)
 ax.grid(False)
 v=d[H].to_numpy()
 ax.imshow(v,cmap='RdBu_r',vmin=-14,vmax=14,aspect='auto')
 ax.set_xticks(range(5),labels)
-ax.set_yticks(range(11),[f'M{i+1}  {x}' if i<8 else x for i,x in enumerate(d.Variant)])
+rtma_rows={'RTMA_32','C2_Plus_M4_M8','C3_Full_Log1p'}
+ylabels=[(f'M{i+1}  {x}' if i<8 else x)+(' *' if x in rtma_rows else '') for i,x in enumerate(d.Variant)]
+ax.set_yticks(range(11),ylabels)
 for (i,j),z in np.ndenumerate(v):
     ax.text(j,i,f'{z:+.2f}' if abs(z)>.005 else '0.00',ha='center',va='center',color='white' if abs(z)>7 else '#112940')
-fig.text(.04,.115,'C0-C3 | Toàn bộ tập đánh giá, đối chứng C0, nguồn combined_3seed_mean_std.csv',weight='bold')
+fig.text(.04,.145,'Đối chiếu sau RTMA q1-q4 (tách nguồn riêng, bảng 09_/10_ & combined_3seed_mean_std.csv, PR #40 / 0d54634):',weight='bold',fontsize=11)
 for i,r in c.iterrows():
-    fig.text(.04+i*.24,.055,f'{r.Variant[:2]}    {r.Delta_C0:+.2f} giờ',fontsize=14,color=teal)
+    fig.text(.04+i*.235,.095,f'{r.Variant[:2]} vs C0 (All): {r.Delta_C0:+.2f} h',fontsize=12.5,color=teal,weight='bold')
+fig.text(.04,.045,'(*) Delta vs B0 cùng nguồn 09_/10_ sau RTMA q1-q4:  M4 (All +0.16, <=168h -0.19, >168h +1.57 h)  |  C2 (-2.60, -1.04, -8.34 h)  |  C3 (-2.21, -3.40, +2.42 h)',fontsize=10.2,color='#42637a')
 save(fig,'fig3')
 from generate_buoc4_fig5_fig6 import draw_fig6
 draw_fig6()

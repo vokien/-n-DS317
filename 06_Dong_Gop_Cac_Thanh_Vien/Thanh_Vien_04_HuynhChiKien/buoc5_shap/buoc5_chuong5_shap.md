@@ -1,3 +1,6 @@
+> **[TRẠNG THÁI LƯU TRỮ - BẢN LẺ CŨ, KHÔNG DÙNG ĐỂ GHÉP BÁO CÁO CHÍNH]**
+> Tệp này là bản thảo lẻ cũ từ Bước 5 (chưa bổ sung phân rã SHAP theo 5 khoảng rời H1-H4). Khi tổng biên tập Chương 5, TV05 vui lòng sử dụng bản gộp mới nhất đã bổ sung đầy đủ 5 khoảng rời và xác minh sau RTMA q1-q4 tại [../Chuong_05_M1_M2_M4_M8_SHAP.md](../Chuong_05_M1_M2_M4_M8_SHAP.md) / `Chuong_05_M1_M2_M4_M8_SHAP.docx`.
+
 # CHƯƠNG 5 (PHẦN ĐÓNG GÓP): GIẢI THÍCH MÔ HÌNH BẰNG TREE SHAP TOÀN TẬP EVAL (~3.48M DÒNG, FOLD 3 / Q4)
 
 - **Thành viên thực hiện:** Huỳnh Chí Kiên (MSSV: `24520880`, nhóm `DS317.R11` - Nhóm 03)
