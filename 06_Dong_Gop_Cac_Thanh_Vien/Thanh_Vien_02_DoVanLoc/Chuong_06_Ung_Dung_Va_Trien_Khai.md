@@ -46,6 +46,15 @@ Theo mô hình hóa đa chiều Kimball tại `Kien_Truc_Du_Lieu_Lon_Va_BI.md`, 
    - **Tổng quan đội tàu & Lưu lượng 5 khung giờ:** Đếm theo từng tàu duy nhất (`Vessel_Hash_ID`, bản tin mới nhất) và chuyển đổi nhanh giữa **`Dự báo cập bến`** và **`Thực tế hành trình`** qua thanh phân đoạn, hiển thị 5 thẻ mức độ khẩn cấp, biểu đồ phân tầng 5 khoảng rời đóng bên phải (`<= 24h`, `24-48h`, `48-72h`, `72-168h`, `> 168h`) và cơ cấu Tàu hàng/Tàu dầu.
    - **Bản đồ cụm cảng đích & Yếu tố ảnh hưởng mạnh nhất:** Bản đồ toàn chiều rộng (`height = 500px`) tự động đặt tâm và zoom quanh cụm cảng đích (Tàu hàng `70-79` / Tàu dầu `80-89`), kèm biểu đồ yếu tố ảnh hưởng nhóm theo ngôn ngữ nghiệp vụ và tương quan Cự ly - Thời gian còn lại (`24h`, `48h`, `168h`). Khi bật `Chế độ Kỹ thuật`, tab mở khóa bảng `experiment_log.csv` (đã cập nhật sau RTMA `q1..q4`), kiểm định Wilcoxon Holm-Bonferroni, xếp hạng SHAP Fold 3, đối chuẩn `M7+`, `AccTEMPO` (`V2 = 0.8188`) và `WAPE/MASE`.
 
+![Hình 6.1. Giao diện Tab 1 - Điều độ & Lịch cầu bến](demo1.png)
+*Hình 6.1. Giao diện Tab 1 – Điều độ & Lịch cầu bến của ứng dụng Web Demo (đã cắt bỏ thanh công cụ và thanh bên trình duyệt).*
+
+![Hình 6.2. Giao diện Tab 2 - Hiệu quả điều phối & Rủi ro](demo2.png)
+*Hình 6.2. Giao diện Tab 2 – Hiệu quả điều phối & Rủi ro cầu bến.*
+
+![Hình 6.3. Giao diện Tab 3 - Thống kê Đội tàu & Lưu lượng](demo3.png)
+*Hình 6.3. Giao diện Tab 3 – Thống kê đội tàu & Lưu lượng 5 khung giờ.*
+
 ### 6.2.2. Đặc tả Use Case và Luồng sử dụng (`Demo_User_Flow.drawio`)
 Toàn bộ tương tác được đặc tả đầy đủ theo chuẩn phân tích nghiệp vụ 13 trường trong `Dac_Ta_Use_Case_Web_Demo.md` (`.docx`) và mô hình hóa bằng sơ đồ UML Use Case + User Flow trong `Demo_User_Flow.drawio`:
 - `UC-1.1`: Nạp dữ liệu tàu, chọn tàu (`VSL-...`) và cấu hình khu bến (`2` hoặc `4` bến).
@@ -53,6 +62,12 @@ Toàn bộ tương tác được đặc tả đầy đủ theo chuẩn phân tí
 - `UC-1.3`: Theo dõi cảnh báo trùng cầu bến (`< 4h`), tổng hợp thiệt hại USD, xuất danh sách khuyến nghị `.csv` (Tab 2).
 - `UC-1.4`: Đối chiếu 4 chỉ số hiệu quả điều phối thực tế song song với tổng hợp rủi ro (Tab 2).
 - `UC-2.1`: Thống kê đội tàu duy nhất theo 5 khung giờ (chuyển đổi `Dự báo cập bến` vs `Thực tế hành trình`) và quan sát bản đồ cảng tự động zoom + đối soát `Chế độ Kỹ thuật` (Tab 3).
+
+![Hình 6.4. Sơ đồ UML Use Case của Web Demo Điều độ Cầu bến](Demo_Use_Case.png)
+*Hình 6.4. Sơ đồ UML Use Case của hệ thống Điều độ Cầu bến & Dự báo Cập bến (xuất từ `Demo_User_Flow.drawio`).*
+
+![Hình 6.5. Sơ đồ luồng thao tác người dùng qua 3 tab tác nghiệp](Demo_User_Flow.png)
+*Hình 6.5. Sơ đồ luồng thao tác người dùng qua 3 tab tác nghiệp (xuất từ `Demo_User_Flow.drawio`).*
 
 ### 6.2.3. Kiến trúc luồng xử lý suy luận trực tuyến (`Inference Flow`)
 Khi người dùng chọn nguồn dữ liệu ở `app.py`, luồng xử lý bên dưới thực hiện tuần tự 4 bước chuẩn xác định (`deterministic`):
