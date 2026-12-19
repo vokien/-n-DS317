@@ -2,8 +2,8 @@
 
 **Người thực hiện bàn giao:** Quách Tuấn Kiệt (MSSV: 24520911) - Data Engineer  
 **Người tiếp nhận:** Trần Hồng Lĩnh (Phụ trách Tổng hợp Slide & Báo cáo Thuyết trình)  
-**Tài liệu tham chiếu chuẩn hóa:** Chương 3 Báo cáo đồ án, Notebook DAMA `02_DS317_02_Kham_Pha_DAMA_26_Dac_Trung` (`DAMA/dama_comparison_raw_vs_prep27.csv`), `Lab3_DS317.R11_Nhom03_DataInventory.xlsx`  
-**Thời lượng dự kiến trình bày:** ~2 phút (4 slides)
+**Tài liệu tham chiếu chuẩn hóa:** Chương 3 Báo cáo đồ án, Notebook DAMA `02_DS317_02_Kham_Pha_DAMA_26_Dac_Trung` (`DAMA/dama_comparison_raw_vs_prep27.csv`), `11_Phan_Tich_Bo_Sung_3Seeds/` (`acctempo_diagnostic_summary.csv`, `drift_monitoring_psi_jsd_3seeds.csv` sau RTMA `q1..q4` commit `0d54634`), `Lab3_DS317.R11_Nhom03_DataInventory.xlsx`  
+**Thời lượng dự kiến trình bày:** ~2 - 2.5 phút (4 slides, bổ sung AccTEMPO & 5 khoảng rời)
 
 ---
 
@@ -11,10 +11,10 @@
 
 | Slide | Tiêu đề Slide | Mục tiêu truyền tải | Hình ảnh đính kèm đề xuất |
 | :--- | :--- | :--- | :--- |
-| **Slide 3.1** | **Tổng quan Tài sản Dữ liệu AIS & Quy mô 4 Quý** | Chứng minh quy mô Big Data (`208.62M` bản ghi `RAW_18` -> `97.00M` bản ghi `PREP_27`), tính pháp lý chuẩn NOAA và phân rã 4 Quý năm 2025. | `CHARTS/04_target_distribution_full_and_horizons.png` |
+| **Slide 3.1** | **Tổng quan Tài sản Dữ liệu AIS, 5 Khoảng rời & Quy mô 4 Quý** | Chứng minh quy mô Big Data (`208.62M` `RAW_18` -> `97.00M` `PREP_27`, RTMA `q1..q4.parquet`), bút danh hóa `Vessel_Hash_ID`/`Trip_Hash_ID` và phân bổ **5 khoảng rời (`H1..H4`)**. | `CHARTS/04_target_distribution_full_and_horizons.png` |
 | **Slide 3.2** | **Kiểm toán Chất lượng Dữ liệu Chuẩn DAMA (6 Chiều)** | Chứng minh tiền xử lý cải thiện vượt bậc chất lượng dữ liệu: Consistency (`51.14% -> 99.99%`, `+48.84%`), Validity (`49.66% -> 97.39%`, `+47.73%`), Accuracy (`50.32% -> 77.29%`, `+26.96%`). | `CHARTS/01_dama_6_dimensions_raw_vs_prep27.png` |
-| **Slide 3.3** | **Bóc tách Dữ liệu Khuyết & Phân tích Động học Neo đậu** | Chỉ ra hai hiện tượng gốc trong `RAW_18`: nhiễu neo/buộc bến (`status = 1, 5` chiếm `39.20%`, `sog = 0` chiếm `35.29%`) và khuyết thuộc tính (`heading 2.58%`, `draft 1.87%`, `width 1.13%`). | `CHARTS/02_missing_and_imputation_flag.png` & `CHARTS/03_sog_vessel_status_raw_vs_prep27.png` |
-| **Slide 3.4** | **Kiểm soát Data Drift qua 4 Quý & Tính Ổn định Mô hình** | Chỉ ra phân bố ổn định (`PSI = 0.01752 < 0.1`) và lý do chuyển sang `Expanding Window 3 Folds` giữa `Q1` (Accuracy `100%`) và `Q2-Q4` (Accuracy `70.9% - 72.4%`). | `CHARTS/05_correlation_heatmap_and_target_ranking.png` |
+| **Slide 3.3** | **Bóc tách Dữ liệu Khuyết, Neo đậu & Chẩn đoán AccTEMPO** | Chỉ ra nhiễu neo/buộc bến (`status 1, 5`: `39.20%`) và khẳng định bằng **AccTEMPO (sau RTMA `q1..q4`)**: `V2_Enriched_M3_M4` đạt `M1 = 0.8188` (`S_san = 0.7659`), đối chứng rò rỉ `V3` tụt `S_san = 0.3923`. | `CHARTS/02_missing_and_imputation_flag.png` & `11_Phan_Tich_Bo_Sung_3Seeds/charts/fig8_acctempo_diagnostic_plane.png` |
+| **Slide 3.4** | **Giám sát Data Drift (PSI/JSD 97M) & Expanding Window 3 Folds** | 6/6 biến đầu vào `Stable (PSI < 0.10)` toàn tập `97.00M` dòng; `Target_Hours` ở mức `Watch (PSI 0.119-0.150)` do khác biệt Q1 vs Q2-Q4 -> cơ sở dùng `Expanding Window 3 Folds`. | `CHARTS/05_correlation_heatmap_and_target_ranking.png` |
 
 ---
 
@@ -34,8 +34,11 @@
   - **RAW_18 (Dữ liệu thô sau chia quý):** `208,622,888` bản ghi | 18 thuộc tính (`161.30M` Train Q1-Q3 + `47.32M` Test Q4).
   - **PREP_27 (Sau tiền xử lý & đặc trưng):** `96,998,859` bản ghi | 27 thuộc tính (`72.81M` Train Q1-Q3 + `24.19M` Test Q4).
   - **Cấu trúc 4 Quý `PREP_27`:** Q1: `18,486,710` | Q2: `27,906,228` | Q3: `26,413,447` | Q4: `24,192,474` bản ghi.
+* **Phân bổ 5 khoảng rời chuẩn trên `PREP_27` (`96,998,859` dòng) & Bộ Demo bút danh hóa:**
+  - `H1_LE_24h` (`[0, 24]h`): **35.93%** | `H2a_24_48h` (`(24, 48]h`): **17.58%** | `H2b_48_72h` (`(48, 72]h`): **10.62%** | `H3_72_168h` (`(72, 168]h`): **17.08%** | `H4_GT_168h` (`> 168h`): **18.79%** (tổng `<= 168h` = **81.21%**).
+  - Bộ `demo_sample_3000` (Q4 + RTMA): chia đều **600 dòng (`20.00%`) mỗi khoảng `H1..H4`**, bút danh hóa 100% (`Vessel_Hash_ID`, `Trip_Hash_ID`, 0 cột MMSI/trip_id gốc).
 * **Phân loại Dữ liệu & Nhãn khách quan (Không dùng $\kappa$):**
-  - **Structured:** 100% đầu vào mô hình (`RAW_18`, `PREP_27`, `RTMA`) lưu chuẩn Apache Parquet (`schema-on-write`).
+  - **Structured:** 100% đầu vào mô hình (`RAW_18`, `PREP_27`, và sidecar `weather_rtma_2025_sidecar/q1..q4.parquet` + `rtma_sidecar_manifest.json`) lưu chuẩn Apache Parquet (`schema-on-write`).
   - **Semi-structured & Thô chuyên biệt:** Tệp CSV thô NOAA (`.csv.zst`), `556` tệp JSON metadata/log (`05_Model/`, `06_Results/`), và lưới thời tiết `RTMA` (`GRIB2 + .idx` trước khi bảng hóa). **Khẳng định KHÔNG dùng `Unstructured`.**
   - **Ground Truth `Target_Hours` (hồi quy liên tục):** Tự sinh 100% tất định từ cảm biến AIS (`status == 5.0` & `sog < 0.5` kn, không dùng ETA tự khai báo); vì không gán nhãn thủ công bởi $\ge 2$ người đánh giá nên **không áp dụng hệ số đồng thuận `kappa`**, thay bằng kiểm chứng vật lý (`Consistency = 99.99%`, Spearman $\rho = +0.6229$).
 
@@ -73,24 +76,26 @@
 
 ---
 
-### SLIDE 3.3: BÓC TÁCH DỮ LIỆU KHUYẾT & PHÂN TÍCH ĐỘNG HỌC NEO ĐẬU
+### SLIDE 3.3: BÓC TÁCH DỮ LIỆU KHUYẾT, NEO ĐẬU & CHẨN ĐOÁN ACCTEMPO
 
 #### A. Gợi ý Layout & Thiết kế
-- **Bố cục 2 cột:** Trái là ma trận khuyết thiếu `RAW_18` -> `PREP_27`; phải là biểu đồ phân bố vận tốc `SOG` và trạng thái hành hải `status`.
+- **Bố cục 2 cột:** Trái là tóm tắt khuyết thiếu / nhiễu neo đậu + bảng **AccTEMPO (sau RTMA `q1..q4`)**; phải là biểu đồ mặt phẳng chẩn đoán **`fig8_acctempo_diagnostic_plane.png`**.
 
 #### B. Nội dung hiển thị trên Slide
-* **Các trường khuyết chính trong `RAW_18` và mức giảm ở `PREP_27`:**
-  - `heading`: **2.58%** (`5.38M` dòng) -> giảm còn **0.83%** (`0.80M` dòng).
-  - `draft`: **1.87%** (`3.90M` dòng) -> giảm còn **0.83%** (`0.80M` dòng).
-  - `width`: **1.13%** (`2.35M`) -> **1.07%**; `cog`: **0.59%** (`1.22M`) -> **0.0017%**; `sog`: **0.05%** (`94k`) -> **0.00%**.
-* **Hiện tượng Nhiễu Tàu Neo Đậu (`status_raw_vs_prep27.csv`):**
-  - Trong `RAW_18`, trạng thái buộc bến (`status = 5`: **23.63%**) và neo đậu (`status = 1`: **15.57%**) chiếm tới **39.20%** dữ liệu; `35.29%` bản ghi có `sog = 0.0` kn.
-  - Ở `PREP_27`, bộ lọc loại sạch `status 1, 5` về **0.0%**, đưa `status = 0` (đang chạy máy) từ `58.98%` lên **98.67%**.
+* **Nhiễu Neo đậu & Khuyết thiếu (`RAW_18` -> `PREP_27`):**
+  - `RAW_18`: trạng thái buộc bến (`status = 5`: **23.63%**) + neo đậu (`status = 1`: **15.57%**) chiếm **39.20%**; `sog = 0` chiếm **35.29%**. `PREP_27` loại sạch về **0.0%**, đưa `status = 0` lên **98.67%**.
+  - Giảm khuyết: `heading` (`2.58% -> 0.83%`), `draft` (`1.87% -> 0.83%`), `sog` (`0.05% -> 0.00%`).
+* **Chẩn đoán Chất lượng Định hướng Tác vụ AccTEMPO (`acctempo_diagnostic_summary.csv`, sau RTMA `q1..q4`):**
+  - `V0_Raw18`: `M1 = 0.7948` (`S_perf = 0.9304`, `S_san = 0.6459` - dưới ngưỡng khỏe `0.75`).
+  - `V1_Prep27_Clean`: `M1 = 0.8144` (`S_perf = 0.8490`, **`S_san = 0.7702`** - đạt khỏe).
+  - **`V2_Enriched_M3_M4`**: **`M1 = 0.8188 +/- 0.0011`** (`S_perf = 0.8612`, **`S_san = 0.7659`**) - **cao nhất toàn hệ thống** sau khi hoàn thiện RTMA `q1..q4`.
+  - `V3_Leak_Control` (đối chứng rò rỉ): `M1 = 0.6320` (`S_perf = 0.9891` nhưng **`S_san = 0.3923`** - phát hiện ngay rò rỉ dữ liệu).
 
-#### C. Speaker Notes (Lời thoại - ~35 giây)
-> *"Phân tích sâu tập RAW_18 cho thấy gần 39.2% bản tin xuất phát từ tàu đang neo hoặc buộc bến và 35.3% có vận tốc bằng 0, đồng thời nhiều trường thân vỏ như mớn nước và hướng mũi tàu bị khuyết do lỗi truyền nhận AIS. Sau bước tiền xử lý PREP_27, các bản tin neo đậu được loại bỏ hoàn toàn, đưa trạng thái tàu đang hành trình lên 98.67% và làm sạch phần lớn các trường động học."*
+#### C. Speaker Notes (Lời thoại - ~40 giây)
+> *"Phân tích sâu RAW_18 cho thấy 39.2% bản tin xuất phát từ tàu neo hoặc buộc bến; PREP_27 loại sạch nhiễu này và đưa trạng thái hành trình lên 98.67%. Để chứng minh chất lượng dữ liệu không đến từ rò rỉ, nhóm áp dụng chẩn đoán AccTEMPO sau đồng bộ RTMA q1 đến q4: V1_Prep27 nâng độ lành mạnh S_san lên 0.7702, và V2_Enriched_M3_M4 đạt điểm tổng hợp M1 cao nhất là 0.8188 trong khi vẫn giữ S_san trên ngưỡng 0.75. Ngược lại, nhánh đối chứng rò rỉ V3 có S_perf ảo 0.9891 nhưng S_san lập tức tụt xuống 0.3923."*
 
 #### D. Đường dẫn tệp hình ảnh minh họa
+- `05_Output_Cac_Notebook/11_Phan_Tich_Bo_Sung_3Seeds/charts/fig8_acctempo_diagnostic_plane.png`
 - `05_Output_Cac_Notebook/02_DS317_02_Kham_Pha_DAMA_26_Dac_Trung/CHARTS/02_missing_and_imputation_flag.png`
 - `05_Output_Cac_Notebook/02_DS317_02_Kham_Pha_DAMA_26_Dac_Trung/CHARTS/03_sog_vessel_status_raw_vs_prep27.png`
 
@@ -102,15 +107,15 @@
 - **Bố cục:** Biểu đồ tương quan đặc trưng kết hợp bảng biến động chất lượng qua 4 Quý và sơ đồ `Expanding Window 3 Folds`.
 
 #### B. Nội dung hiển thị trên Slide
-* **Kiểm tra ổn định phân phối & Biến động mùa vụ Q1-Q4:**
-  - Chỉ số trôi dạt phân phối đo tại BT5: `PSI = 0.01752 < 0.1` (phân phối tổng thể ổn định).
-  - Sự khác biệt giữa Quý 1 (tập huấn luyện nền lọc nhãn chuẩn: `Accuracy = 100.0%`, `Pearson r = +0.75603`) và Q2-Q4 (`Accuracy = 70.90% - 72.41%`, ~`20%` hành trình `> 168h`) tạo thách thức thực tế cho tổng quát hóa.
+* **Giám sát Data Drift (PSI/JSD) toàn tập `96,998,859` dòng (`drift_monitoring_psi_jsd_3seeds.csv`):**
+  - **6/6 biến đặc trưng đầu vào** (`sog`, `Dist_To_Berth_NM`, `length`, `width`, `draft`, `Is_Tanker`) đều ở trạng thái **`Stable (PSI < 0.10)`** qua cả 3 cặp `Q1 vs Q2/Q3/Q4` (`sog PSI = 0.0107 - 0.0142`, `Dist PSI = 0.0075 - 0.0251`).
+  - Riêng biến mục tiêu **`Target_Hours`** ở mức **`Watch (PSI = 0.1188 - 0.1496, JSD = 0.0146 - 0.0183)`** do sự khác biệt có chủ đích giữa Q1 (`Accuracy = 100.0%`, `Pearson r = +0.75603`) và Q2-Q4 (`Accuracy = 70.90% - 72.41%`, giữ đầy đủ đuôi dài `H4_GT_168h`).
 * **Chiến lược Đánh giá Chuỗi thời gian Nghiêm ngặt (`Expanding Window 3 Folds`):**
   - Fold 1: Train `Q1` -> Eval `Q2` | Fold 2: Train `Q1+Q2` -> Eval `Q3` | Fold 3: Train `Q1+Q2+Q3` -> Eval `Q4`.
-  - Lấy mẫu quy chuẩn `2,500` chuyến/quý (`Fit_Rows ≈ 4.05M` ở Fold trung bình, `Eval_Rows ≈ 3.55M`), không rò rỉ tương lai.
+  - Đánh giá phân tầng trên **5 khoảng rời (`H1..H4`)** + 3 tầng tổng (`All`, `LE_168h`, `GT_168h`) qua 3 seeds (`42, 100, 999`), không rò rỉ tương lai.
 
 #### C. Speaker Notes (Lời thoại - ~30 giây)
-> *"Chỉ số trôi dạt phân phối PSI đạt 0.0175, cho thấy dữ liệu năm 2025 ổn định ở mức tổng thể. Tuy nhiên do đặc thù lọc sạch Q1 khác với tập kiểm thử thực tế Q2 đến Q4, nhóm bắt buộc sử dụng giao thức Expanding Window 3 Fold theo trình tự thời gian để đánh giá công bằng năng lực ngoại suy của 7 mô hình Engine v2 mà không xảy ra rò rỉ dữ liệu."*
+> *"Kiểm định trôi phân phối trên toàn bộ 97 triệu bản ghi cho thấy cả 6 biến đầu vào đều ổn định với PSI dưới 0.10. Chỉ riêng biến mục tiêu Target_Hours ở mức Watch 0.12 đến 0.15 do đặc thù Q1 lọc sạch khác với Q2 đến Q4 giữ đầy đủ nhóm hành trình trên 168 giờ; vì vậy nhóm áp dụng giao thức Expanding Window 3 Fold theo trình tự thời gian và đánh giá chi tiết trên 5 khoảng rời để đảm bảo tính khách quan."*
 
 #### D. Đường dẫn tệp hình ảnh minh họa
 - `05_Output_Cac_Notebook/02_DS317_02_Kham_Pha_DAMA_26_Dac_Trung/CHARTS/05_correlation_heatmap_and_target_ranking.png`

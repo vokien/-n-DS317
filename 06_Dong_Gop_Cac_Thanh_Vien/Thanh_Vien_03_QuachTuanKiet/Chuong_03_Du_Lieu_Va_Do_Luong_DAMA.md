@@ -4,7 +4,7 @@
 - **Học phần:** DS317 - Khai phá dữ liệu trong doanh nghiệp (UIT - ĐHQG-HCM)
 - **Đề tài:** Dự báo thời điểm cập cảng của tàu biển thay thế ETA tự khai báo (*Prediction of Vessel Port Arrival Time Replacing Self-Reported ETA*)
 - **Thành viên phụ trách:** **Quách Tuấn Kiệt** (MSSV: **24520911**) - Kỹ sư Dữ liệu & Quản trị Chất lượng DAMA
-- **Nguồn số liệu thực chứng chuẩn hóa:** `05_Output_Cac_Notebook/02_DS317_02_Kham_Pha_DAMA_26_Dac_Trung/` (`DAMA/dama_comparison_raw_vs_prep27.csv`, `DICTIONARY/`, `CORRELATION/`, `EDA/`) và `Lab3_DS317.R11_Nhom03_DataInventory.xlsx`
+- **Nguồn số liệu thực chứng chuẩn hóa:** `05_Output_Cac_Notebook/02_DS317_02_Kham_Pha_DAMA_26_Dac_Trung/` (`DAMA/dama_comparison_raw_vs_prep27.csv`, `DICTIONARY/`, `CORRELATION/`, `EDA/`), `05_Output_Cac_Notebook/11_Phan_Tich_Bo_Sung_3Seeds/` (`acctempo_diagnostic_summary.csv`, `drift_monitoring_psi_jsd_3seeds.csv`, `charts/fig8_acctempo_diagnostic_plane.png` sau RTMA `q1..q4` commit `0d54634`) và `Lab3_DS317.R11_Nhom03_DataInventory.xlsx`
 
 ---
 
@@ -12,11 +12,12 @@
 
 Trong kỷ nguyên khai phá dữ liệu lớn và học máy doanh nghiệp, nguyên lý *"Garbage In, Garbage Out"* khẳng định rằng độ tin cậy và giá trị kinh tế của một hệ thống dự báo phụ thuộc mang tính quyết định vào chất lượng của dữ liệu đầu vào. Đối với bài toán dự báo thời gian hành trình còn lại (`Target_Hours`) và thời điểm cập cảng thực tế (`ata_time`) của tàu biển thương mại, dữ liệu AIS (Automatic Identification System) thu nhận từ sóng vô tuyến VHF có đặc tính dòng dữ liệu thời gian thực quy mô cực lớn nhưng đồng thời ẩn chứa rất nhiều dị thường, nhiễu neo đậu, trùng lặp trạm thu và khuyết thiếu thuộc tính.
 
-Chương 3 này cung cấp báo cáo kiểm toán thực chứng trên **bộ số liệu chuẩn hợp nhất `DS317_02` (`DAMA_26_Dac_Trung`)** cho tài sản dữ liệu NOAA AIS năm 2025 của đề tài, tập trung vào 4 trọng tâm:
+Chương 3 này cung cấp báo cáo kiểm toán thực chứng trên **bộ số liệu chuẩn hợp nhất `DS317_02` (`DAMA_26_Dac_Trung`)** và **bộ chẩn đoán `11_Phan_Tich_Bo_Sung_3Seeds` (sau RTMA `q1..q4`)** cho tài sản dữ liệu NOAA AIS năm 2025 của đề tài, tập trung vào 5 trọng tâm:
 1. **Kiểm kê tài sản dữ liệu toàn diện** theo 7 tiêu chí chuẩn mực của học phần DS317.
-2. **Từ điển và hồ sơ thống kê chi tiết** cho phiên bản thô sau chia quý (`RAW_18`, `208,622,888` bản ghi) và phiên bản tiền xử lý hoàn chỉnh (`PREP_27`, `96,998,859` bản ghi).
+2. **Từ điển và hồ sơ thống kê chi tiết** cho phiên bản thô sau chia quý (`RAW_18`, `208,622,888` bản ghi) và phiên bản tiền xử lý hoàn chỉnh (`PREP_27`, `96,998,859` bản ghi) kèm cột `Time of Availability (as-of)`.
 3. **Đo lường chất lượng dữ liệu 6 chiều** theo tiêu chuẩn DAMA-DMBOK / ISO 8000 đối chứng trực tiếp `RAW_18` vs `PREP_27`.
-4. **Phân tích biến động chất lượng qua 4 Quý (Data Drift)** năm 2025, làm cơ sở khoa học thiết kế các module lọc dữ liệu (M1), điền khuyết (M2) và tạo đặc trưng (M3).
+4. **Chẩn đoán chất lượng dữ liệu định hướng tác vụ AccTEMPO** (`V0..V3`, sau đồng bộ RTMA `q1..q4`) để tách biệt hiệu năng thật với rủi ro rò rỉ dữ liệu.
+5. **Phân tích biến động chất lượng và Data Drift (PSI/JSD) qua 4 Quý** năm 2025 trên toàn tập `96,998,859` bản ghi, làm cơ sở khoa học thiết kế các module lọc dữ liệu (M1), điền khuyết (M2) và tạo đặc trưng (M3).
 
 ---
 
@@ -34,7 +35,7 @@ Tập dữ liệu nền tảng của đề tài được trích xuất từ Hệ
 | **4** | **Nhãn dữ liệu**<br>*(Ground Truth)* | Biến mục tiêu là gì? Cơ chế gán nhãn có khách quan không? | Nhãn khách quan, không dùng ETA tự khai báo để huấn luyện. | - Biến mục tiêu hồi quy liên tục: `Target_Hours = (ata_time - base_date_time) / 3600` (giờ).<br>- Nhãn `ata_time` tự sinh 100% tất định từ cảm biến AIS khi buộc bến thực tế (`status == 5.0` & `sog < 0.5` kn); không gán nhãn thủ công nên không dùng hệ số `kappa` (Mục 3.1.2). | **ĐẠT** |
 | **5** | **Mức hạt dữ liệu**<br>*(Granularity)* | Tần suất lấy mẫu thời gian và không gian? | Phù hợp bài toán hồi quy chuỗi thời gian. | • Tần suất phát sóng AIS động học: 2 - 10 giây/bản ghi khi hành trình.<br>• Dòng dữ liệu được gom nhóm theo từng chuyến đi `trip_id` độc lập theo thời gian. | **ĐẠT** |
 | **6** | **Chất lượng vệ sinh**<br>*(Cleanliness)* | Dữ liệu có được kiểm tra và lọc nhiễu/trùng lặp không? | Quy trình tiền xử lý rõ ràng, bảo toàn tính toàn vẹn vật lý. | • Khử trùng lặp 100% (`718,171` dòng trùng đa trạm bờ ở `RAW_18` về `0` ở `PREP_27`).<br>• Loại bỏ hoàn toàn trạng thái neo đậu tĩnh (`status = 1`: 15.57%, `status = 5`: 23.63%) ở `PREP_27`. | **ĐẠT** |
-| **7** | **Pháp lý & Đạo đức**<br>*(Privacy / Ethics)* | Dữ liệu có tuân thủ quy định bảo vệ dữ liệu không? | Tuân thủ pháp luật, ẩn danh định danh tàu. | • Dữ liệu AIS công khai theo công ước SOLAS (IMO).<br>• Demo & báo cáo áp dụng cơ chế băm `MMSI` -> `Vessel_Hash_ID`, tuân thủ Luật BV dữ liệu cá nhân 91/2025/QH15 và Luật Dữ liệu 60/2024/QH15. | **ĐẠT** |
+| **7** | **Pháp lý & Đạo đức**<br>*(Privacy / Ethics)* | Dữ liệu có tuân thủ quy định bảo vệ dữ liệu không? | Tuân thủ pháp luật, bút danh hóa định danh tàu. | • Dữ liệu AIS công khai theo công ước SOLAS (IMO).<br>• Demo & báo cáo áp dụng cơ chế bút danh hóa (pseudonymization) `MMSI` -> `Vessel_Hash_ID` và `trip_id` -> `Trip_Hash_ID`, tuân thủ Luật BV dữ liệu cá nhân 91/2025/QH15 và Luật Dữ liệu 60/2024/QH15. | **ĐẠT** |
 
 ---
 
@@ -44,7 +45,7 @@ Theo chuẩn phân loại dữ liệu của giáo trình Chương 3 (*Có cấu 
 
 | Nhóm dữ liệu | Định nghĩa & Đặc trưng | Đại diện thực tế trong đồ án | Vai trò trong pipeline & Ghi chú chuyển hóa |
 | :--- | :--- | :--- | :--- |
-| **1. Có cấu trúc**<br>*(Structured)* | Dữ liệu dạng bảng hàng-cột cố định, tuân theo lược đồ xác định trước (*schema-on-write*). | - Dữ liệu AIS chuẩn hóa tại **3 phiên bản** (`RAW_18`, `BASE_22`, `PREP_27`) lưu định dạng **Apache Parquet** với PyArrow schema cố định.<br>- Các bảng dữ liệu thời tiết sau khi nội suy không-thời gian (`RTMA_32` / sidecar Parquet). | **100% dữ liệu đầu vào huấn luyện và suy luận của 7 mô hình Engine v2 đều ở dạng Structured (Parquet).** |
+| **1. Có cấu trúc**<br>*(Structured)* | Dữ liệu dạng bảng hàng-cột cố định, tuân theo lược đồ xác định trước (*schema-on-write*). | - Dữ liệu AIS chuẩn hóa tại **3 phiên bản** (`RAW_18`, `BASE_22`, `PREP_27`) lưu định dạng **Apache Parquet** với PyArrow schema cố định.<br>- Các bảng dữ liệu thời tiết sau khi nội suy không-thời gian (`weather_rtma_2025_sidecar/q1..q4.parquet` kèm `rtma_sidecar_manifest.json`, khớp 1-1 với `PREP_27`). | **100% dữ liệu đầu vào huấn luyện và suy luận của 7 mô hình Engine v2 đều ở dạng Structured (Parquet).** |
 | **2. Bán cấu trúc**<br>*(Semi-structured)* | Dữ liệu tự mô tả bằng khóa-giá trị, thẻ/metadata hoặc phân tách bản ghi chưa ép kiểu bảng quan hệ cứng. | - **Tệp nguồn thô ban đầu:** Nhật ký CSV nén NOAA `ais-YYYY-MM-DD.csv.zst` (tệp phân tách trường) và tệp mẫu `demo_sample_3000.csv`.<br>- **Artifact JSON/log/metadata thực nghiệm:** `2,331` tệp `.json` cấu hình/tham số/manifest trong `05_Model/`, `10` tệp `.json` trong `06_Results/`, cùng `config.yaml` của Demo.<br>- **Dữ liệu lưới thời tiết thô `RTMA 2025`:** Định dạng nhị phân chuyên biệt `GRIB2` kèm chỉ mục văn bản `.idx` (mang cấu trúc Section 3/4 tự mô tả theo tag WMO **trước khi bảng hóa**). | - `CSV.zst` thô được giải nén, chuẩn hóa kiểu dữ liệu và đóng gói thành bảng `Structured` Parquet ngay tại `DS317_01`.<br>- Lưới thời tiết thô `RTMA (GRIB2 + .idx)` được giải mã theo Byte-Range, chiếu tọa độ và nội suy thành các cột `Structured` trong bảng sidecar Parquet.<br>- Các tệp `.json`/`.yaml` phục vụ nhật ký thực nghiệm, tái lập mô hình và cấu hình Demo. |
 | **3. Phi cấu trúc**<br>*(Unstructured)* | Văn bản tự do, hình ảnh, âm thanh, video không có lược đồ tiền định. | **Không sử dụng.** *(Các tệp `.png`/`.pdf` trong `CHARTS/` chỉ là đầu ra trực quan hóa để báo cáo, không phải dữ liệu đầu vào).* | **Khẳng định tuyệt đối không sử dụng dữ liệu `Unstructured`** trong quá trình huấn luyện hay suy luận dự báo ETA. |
 
@@ -171,7 +172,24 @@ Bảng đối chứng chuẩn xác trích xuất từ `DAMA/dama_comparison_raw_
 ### Phân tích cơ chế cải thiện qua dữ liệu thực tế (`status_raw_vs_prep27.csv`, `missing_comparison_raw_vs_prep27.csv`)
 1. **Nhiễu tàu neo/buộc bến trong `RAW_18`:** Theo `status_raw_vs_prep27.csv`, trong `208,622,888` dòng thô, tàu đang buộc bến (`status = 5`: `49,290,248` dòng, **23.6265%**) và neo đậu (`status = 1`: `32,482,022` dòng, **15.5697%**) chiếm tổng cộng **39.1962%**, đồng thời có **35.2912%** bản ghi có `sog = 0.0`. Sau lọc ở `PREP_27`, `status = 5` và `status = 1` giảm về `0.0%`, tỷ lệ `status = 0` tăng từ `58.9782%` lên `98.6749%`, giúp `Consistency (Kinematic)` tăng vọt từ `51.1433%` lên `99.9870%`.
 2. **Giảm khuyết thiếu ở các cột động học & thân vỏ:** `sog` giảm khuyết từ `94,212` (`0.0452%`) xuống `0`; `cog` giảm từ `1,221,045` (`0.5853%`) xuống `1,601` (`0.0017%`); `heading` giảm từ `5,378,291` (`2.5780%`) xuống `800,981` (`0.8258%`); `draft` giảm từ `3,901,970` (`1.8703%`) xuống `803,451` (`0.8283%`).
-3. **Phân rã chân trời `Target_Hours` (`target_horizon_breakdown_raw_vs_prep27.csv`):** Tỷ lệ bản ghi trong khung `<= 168h` (H1-H4) ở `PREP_27` đạt **81.2076%** (`0-24h`: 35.93%, `24-48h`: 17.58%, `48-72h`: 10.62%, `72-168h`: 17.08%), còn nhóm tầm xa `> 168h` chiếm **18.7924%**.
+3. **Phân rã 5 khoảng rời chân trời `Target_Hours` (`target_horizon_breakdown_raw_vs_prep27.csv`):** Trên toàn tập `PREP_27` (`96,998,859` dòng), khung điều độ `<= 168h` chiếm **81.2076%** chia thành 4 khoảng rời: `H1_LE_24h` (`[0, 24]h`: `34,852,864` dòng, **35.9312%**), `H2a_24_48h` (`(24, 48]h`: `17,047,789` dòng, **17.5752%**), `H2b_48_72h` (`(48, 72]h`: `10,300,314` dòng, **10.6190%**), `H3_72_168h` (`(72, 168]h`: `16,569,459` dòng, **17.0821%**); khoảng tầm xa `H4_GT_168h` (`> 168h`) chiếm `18,228,432` dòng (**18.7924%**).
+
+---
+
+### 3.3.2. Chẩn đoán chất lượng dữ liệu định hướng tác vụ AccTEMPO (sau RTMA `q1..q4`)
+
+Bên cạnh 6 chiều DAMA mang tính thống kê mô tả, nhóm bổ sung khung chẩn đoán **AccTEMPO** (`05_Output_Cac_Notebook/11_Phan_Tich_Bo_Sung_3Seeds/acctempo_diagnostic_summary.csv`, cập nhật sau đồng bộ RTMA `q1..q4` commit `0d54634`) trên 3 seeds x 4 pha thời gian (`25% - 90%`) nhằm đánh giá đồng thời **hiệu năng dự báo (`S_perf`)** và **độ lành mạnh/không rò rỉ (`S_san`)**, tổng hợp thành chỉ số `M1` (ngưỡng khỏe: `S_san >= 0.75`, `S_perf >= 0.70`):
+
+#### Bảng 3.4b: Kết quả chẩn đoán AccTEMPO cho 4 phiên bản dữ liệu (`acctempo_diagnostic_summary.csv` sau RTMA `q1..q4`)
+
+| Phiên bản dữ liệu | `M1_mean +/- std` | `S_perf_mean +/- std` | `S_san_mean +/- std` | `S_perf_P4` | `S_san_P4` | Nhận xét chẩn đoán |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| `V0_Raw18` | `0.7948 +/- 0.0030` | `0.9304 +/- 0.0001` | `0.6459 +/- 0.0037` | `0.9510` | `0.6091` | Hiệu năng cao ảo do nhiễu neo đậu; `S_san` thấp dưới ngưỡng `0.75` |
+| `V1_Prep27_Clean` | `0.8144 +/- 0.0022` | `0.8490 +/- 0.0031` | **`0.7702 +/- 0.0106`** | `0.8867` | **`0.7280`** | Vượt ngưỡng lành mạnh (`S_san > 0.75`), cải thiện mạnh so với `V0` |
+| **`V2_Enriched_M3_M4`** | **`0.8188 +/- 0.0011`** | `0.8612 +/- 0.0031` | **`0.7659 +/- 0.0044`** | `0.8956` | `0.7202` | **Đạt `M1` cao nhất (`0.8188`)** sau khi hoàn thiện sidecar RTMA `q1..q4`, giữ `S_san > 0.75` |
+| `V3_Leak_Control` | `0.6320 +/- 0.0014` | `0.9891 +/- 0.0010` | **`0.3923 +/- 0.0031`** | `0.9896` | `0.3872` | Đối chứng rò rỉ: `S_perf` vọt gần `1.0` nhưng `S_san` tụt mạnh xuống `0.3923`, bắt bài rò rỉ |
+
+*Hình minh họa mặt phẳng chẩn đoán AccTEMPO:* `05_Output_Cac_Notebook/11_Phan_Tich_Bo_Sung_3Seeds/charts/fig8_acctempo_diagnostic_plane.png` (bản cập nhật sau RTMA `q1..q4`).
 
 ---
 
@@ -205,9 +223,22 @@ Bảng đối chứng chuẩn xác trích xuất từ `DAMA/dama_comparison_raw_
 
 > [!TIP]
 > **Ý nghĩa thiết kế Expanding Window từ Q1 đến Q4:**
-> 1. Quý 1 (`Q1_PURE`) được lọc chặt theo nhãn huấn luyện (`Accuracy = 100.0%`, `Pearson r = +0.75603`), trong khi các quý Q2, Q3, Q4 giữ lại toàn dải quan trắc hành hải (`Accuracy = 70.90% - 72.41%`, ~20% bản ghi có `Target_Hours > 168h`).
-> 2. Sự khác biệt có chủ đích giữa Q1 và Q2-Q4 giải thích lý do phải dùng chiến lược **Expanding Window 3 Folds** (`Q1 -> Q2`, `Q1+Q2 -> Q3`, `Q1+Q2+Q3 -> Q4`) cùng thiết kế **Dual InnerVal (`ValClean` vs `ValCal`)** và đánh giá phân tầng (`All` / `LE_168h` / `GT_168h`) trong Engine v2.
-> 3. Chỉ số trôi dạt phân phối đo tại BT5 (`bang_chi_so_troi_du_lieu_psi.csv`) đạt `PSI = 0.01752 < 0.1` (trạng thái ổn định).
+> 1. Quý 1 (`Q1_PURE`) được lọc chặt theo nhãn huấn luyện (`Accuracy = 100.0%`, `Pearson r = +0.75603`), trong khi các quý Q2, Q3, Q4 giữ lại toàn dải quan trắc hành hải (`Accuracy = 70.90% - 72.41%`, ~`18.8% - 20.2%` bản ghi có `Target_Hours > 168h`).
+> 2. Sự khác biệt có chủ đích giữa Q1 và Q2-Q4 giải thích lý do phải dùng chiến lược **Expanding Window 3 Folds** (`Q1 -> Q2`, `Q1+Q2 -> Q3`, `Q1+Q2+Q3 -> Q4`) cùng thiết kế **Dual InnerVal (`ValClean` vs `ValCal`)** và đánh giá phân tầng theo **5 khoảng rời (`H1..H4`)** trong Engine v2.1.
+
+### Bảng 3.7: Giám sát Data Drift (PSI & JSD) toàn tập `96,998,859` dòng qua 4 Quý (`drift_monitoring_psi_jsd_3seeds.csv`)
+
+| Thuộc tính | `Q1 vs Q2` (PSI / JSD) | `Q1 vs Q3` (PSI / JSD) | `Q1 vs Q4` (PSI / JSD) | Trạng thái giám sát |
+| :--- | :---: | :---: | :---: | :---: |
+| `sog` | `0.0113` / `0.0014` | `0.0142` / `0.0018` | `0.0107` / `0.0013` | `Stable (<0.10)` |
+| `Dist_To_Berth_NM` | `0.0075` / `0.0009` | `0.0085` / `0.0011` | `0.0251` / `0.0031` | `Stable (<0.10)` |
+| `length` | `0.0192` / `0.0024` | `0.0194` / `0.0024` | `0.0229` / `0.0029` | `Stable (<0.10)` |
+| `width` | `0.0521` / `0.0065` | `0.0554` / `0.0069` | `0.0589` / `0.0073` | `Stable (<0.10)` |
+| `draft` | `0.0399` / `0.0050` | `0.0372` / `0.0046` | `0.0419` / `0.0052` | `Stable (<0.10)` |
+| `Is_Tanker` | `0.0006` / `0.0001` | `0.0018` / `0.0002` | `0.0002` / `0.0000` | `Stable (<0.10)` |
+| **`Target_Hours` (Label)** | **`0.1496` / `0.0183`** | **`0.1380` / `0.0169`** | **`0.1188` / `0.0146`** | **`Watch (0.10-0.25)`** |
+
+**Nhận định Data Drift:** Toàn bộ `6/6` biến đặc trưng đầu vào cốt lõi giữ trạng thái `Stable (PSI < 0.10, JSD < 0.008)` xuyên suốt 4 quý năm 2025. Duy nhất biến mục tiêu `Target_Hours` nằm ở ngưỡng `Watch (PSI = 0.1188 - 0.1496)` phản ánh đúng sự dịch chuyển có chủ đích giữa `Q1` (Mean `63.80h`, Median `29.38h`) và `Q2-Q4` (Mean `145.22 - 153.99h`, Median `45.18 - 47.31h`) khi giữ đầy đủ nhóm hành trình dài `H4_GT_168h`.
 
 ---
 
