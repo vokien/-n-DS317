@@ -1,16 +1,97 @@
-"""Tab 1: Man hinh tac nghiep chinh cho Dieu do vien Cau ben (Khong lan phan gia lap)."""
+"""Tab 1: Man hinh Dieu do & Lich cau ben cho Dieu do vien."""
 
 from __future__ import annotations
 
-from typing import Any, Dict, List
+import html
+import zlib
+from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
+from plotly.subplots import make_subplots
 import streamlit as st
 
-from components.data_loader import safe_col_scalar
+from components.data_loader import HORIZON_LABELS, safe_col_scalar
 from components.model_inference import predict_eta_hours
+
+HORIZON_FILTER_ALL: str = "Tất cả trong 7 ngày"
+HORIZON_FILTER_OPTIONS: List[str] = [HORIZON_FILTER_ALL, *HORIZON_LABELS]
+
+_CLEAN_HORIZON_DISPLAY: Dict[str, str] = {
+    HORIZON_FILTER_ALL: "Tất cả 7 ngày tới",
+    HORIZON_LABELS[0]: "Trong 24 giờ",
+    HORIZON_LABELS[1]: "24 - 48 giờ",
+    HORIZON_LABELS[2]: "48 - 72 giờ",
+    HORIZON_LABELS[3]: "3 - 7 ngày",
+    HORIZON_LABELS[4]: "Trên 7 ngày",
+}
+
+
+def format_horizon_option(opt: str, tech_mode: bool = False) -> str:
+    """Dinh dang ten khung gio gon gang cho dieu do vien."""
+    if tech_mode:
+        return opt
+    return _CLEAN_HORIZON_DISPLAY.get(opt, opt)
+
+
+def clean_vessel_group(grp: str, tech_mode: bool = False) -> str:
+    """An ma nhom tau (70-79)/(80-89) o che do dieu do mac dinh."""
+    if tech_mode:
+        return grp
+    if "Tàu dầu" in grp:
+        return "Tàu dầu"
+    if "Tàu hàng" in grp:
+        return "Tàu hàng"
+    return grp
+
+
+def clean_berth_name(berth: str, tech_mode: bool = False) -> str:
+    """Rut gon ten ben tren giao dien dieu do mac dinh."""
+    if tech_mode:
+        return berth
+    return berth.split("(")[0].strip()
+
+
+def short_vessel_id(vessel_id: str) -> str:
+    """Rut gon ma tau dai xuong 12 ky tu dau cho truc Y bieu do Gantt."""
+    s = str(vessel_id).strip()
+    return s[:12] if len(s) > 12 else s
+
+
+def short_berth_label(berth: str) -> str:
+    """Rut gon ten ben kem loai hang gon gang cho bang hanh dong."""
+    b_name = berth.split("(")[0].strip()
+    if "Tàu dầu" in berth:
+        return f"{b_name} - Dầu"
+    if "Tàu hàng" in berth:
+        return f"{b_name} - Hàng"
+    return b_name
+
+
+def init_shared_dispatch_state(cfg: Dict[str, Any]) -> None:
+    """Khoi tao va dong bo bo loc khung gio + tham so chi phi giua Tab 1 va Tab 2."""
+    biz = cfg["business"]
+    if st.session_state.get("shared_horizon_filter") not in HORIZON_FILTER_OPTIONS:
+        st.session_state["shared_horizon_filter"] = HORIZON_FILTER_ALL
+    for wkey in ("tab1_horizon_filter", "tab2_horizon_filter"):
+        if st.session_state.get(wkey) not in HORIZON_FILTER_OPTIONS:
+            st.session_state[wkey] = st.session_state["shared_horizon_filter"]
+
+    st.session_state.setdefault("shared_demurrage_rate", int(biz["demurrage_usd_per_day_default"]))
+    st.session_state.setdefault("tab2_demurrage_rate", int(st.session_state["shared_demurrage_rate"]))
+    st.session_state.setdefault("shared_ilwu_rate", float(biz["ilwu_labor_usd_per_hour"]))
+    st.session_state.setdefault("tab2_ilwu_rate", float(st.session_state["shared_ilwu_rate"]))
+    st.session_state.setdefault("shared_gang_size", int(biz["default_gang_size"]))
+    st.session_state.setdefault("tab2_gang_size", int(st.session_state["shared_gang_size"]))
+
+
+def sync_widget_state(src_key: str, shared_key: str, peer_key: Optional[str] = None) -> None:
+    """Dong bo gia tri widget giua cac tab qua st.session_state."""
+    val = st.session_state[src_key]
+    st.session_state[shared_key] = val
+    if peer_key is not None:
+        st.session_state[peer_key] = val
 
 
 @st.cache_data(show_spinner=False)
@@ -26,7 +107,9 @@ def _cached_fleet_predict(
 
     bundle = load_model_bundle(model_key)
     return predict_eta_hours(
-        df_active, bundle, operational_mode=operational_mode,
+        df_active,
+        bundle,
+        operational_mode=operational_mode,
         interval_method=interval_method,
     )
 
@@ -44,10 +127,11 @@ def _assign_berths_and_conflicts(
     df_pred: pd.DataFrame,
     berth_cfg: Dict[str, List[str]],
     turnaround_buf_h: float,
-    horizon_filter: str = "Tất cả (trong 7 ngày)",
+    horizon_filter: str = HORIZON_FILTER_ALL,
     max_vessels: int = 12,
+    selected_vessel_id: Optional[str] = None,
 ) -> pd.DataFrame:
-    """Lap hang doi cap ben JIT theo 3 khung thoi gian va phat hien trung lich tren cung ben."""
+    """Lap hang doi cap ben JIT theo 4 khung thoi gian trong 7 ngay va phat hien trung lich tren cung ben."""
     if "base_date_time" in df_pred.columns:
         latest = (
             df_pred.sort_values(["Vessel_Hash_ID", "base_date_time"])
@@ -57,21 +141,48 @@ def _assign_berths_and_conflicts(
     else:
         latest = df_pred.drop_duplicates(subset=["Vessel_Hash_ID"]).copy()
 
-    if horizon_filter == "Tất cả (trong 7 ngày)":
+    if horizon_filter == HORIZON_FILTER_ALL:
+        within_7d_groups = HORIZON_LABELS[:4]
+        per_group = max(2, max_vessels // len(within_7d_groups))
         buckets: List[pd.DataFrame] = []
-        per_group = max(3, max_vessels // 3)
-        for h_grp in (
-            "Dưới 24 giờ (Sắp cập bến)",
-            "24 - 72 giờ (Vùng duyên hải)",
-            "3 - 7 ngày (Ngoài khơi)",
-        ):
+        chosen_ids: set[str] = set()
+        for h_grp in within_7d_groups:
             sub_g = latest[latest["Pred_Horizon_Group"] == h_grp].sort_values("Pred_Hours").head(per_group)
             if not sub_g.empty:
                 buckets.append(sub_g)
-        work = pd.concat(buckets, ignore_index=True) if buckets else latest.sort_values("Pred_Hours").head(max_vessels).copy()
-        work = work.sort_values("Pred_Hours").head(max_vessels).copy()
+                chosen_ids.update(sub_g["Vessel_Hash_ID"].astype(str).tolist())
+        work = pd.concat(buckets, ignore_index=True) if buckets else pd.DataFrame()
+        if len(work) < max_vessels:
+            rem_7d = latest[
+                latest["Pred_Horizon_Group"].isin(within_7d_groups)
+                & (~latest["Vessel_Hash_ID"].astype(str).isin(chosen_ids))
+            ].sort_values("Pred_Hours")
+            if not rem_7d.empty:
+                work = pd.concat([work, rem_7d.head(max_vessels - len(work))], ignore_index=True)
+        if work.empty:
+            work = latest.sort_values("Pred_Hours").head(max_vessels).copy()
+        else:
+            work = work.sort_values("Pred_Hours").head(max_vessels).copy()
+        if selected_vessel_id:
+            sel_row = latest[
+                (latest["Vessel_Hash_ID"].astype(str) == str(selected_vessel_id))
+                & (pd.to_numeric(latest["Pred_Hours"], errors="coerce") <= 168.0)
+            ]
+            if not sel_row.empty and str(selected_vessel_id) not in set(work["Vessel_Hash_ID"].astype(str)):
+                if len(work) >= max_vessels:
+                    work = work.iloc[:-1].copy()
+                work = pd.concat([work, sel_row.head(1)], ignore_index=True).sort_values("Pred_Hours")
     else:
         work = latest[latest["Pred_Horizon_Group"] == horizon_filter].sort_values("Pred_Hours").head(max_vessels).copy()
+        if selected_vessel_id:
+            sel_row = latest[
+                (latest["Vessel_Hash_ID"].astype(str) == str(selected_vessel_id))
+                & (latest["Pred_Horizon_Group"] == horizon_filter)
+            ]
+            if not sel_row.empty and str(selected_vessel_id) not in set(work["Vessel_Hash_ID"].astype(str)):
+                if len(work) >= max_vessels:
+                    work = work.iloc[:-1].copy()
+                work = pd.concat([work, sel_row.head(1)], ignore_index=True).sort_values("Pred_Hours")
 
     if work.empty:
         return work
@@ -125,12 +236,12 @@ def _assign_berths_and_conflicts(
             (work["Risk_Level"] == "VÀNG") & (work["Self_Reported_Offset_h"] < 0),
         ],
         [
-            "⚠️ Trùng bến: Chuyển bến / Giảm tốc",
-            "🔴 Dời khung bến & lùi ca bốc xếp",
-            "🟡 Lùi giờ đón hoa tiêu & lai dắt",
-            "🟡 Đến sớm: Giảm tốc tiết kiệm dầu",
+            "⚠️ Chuyển bến / Giảm tốc",
+            "🔴 Dời khung & lùi ca",
+            "🟡 Lùi đón hoa tiêu",
+            "🟡 Giảm tốc tiết kiệm dầu",
         ],
-        default="✅ Giữ nguyên lịch cập bến",
+        default="✅ Giữ nguyên lịch",
     )
     return work
 
@@ -144,9 +255,10 @@ def render_tab1_dispatch(
     operational_mode: bool,
     tech_mode: bool = False,
     interval_method: str = "e0",
+    df_pred: Optional[pd.DataFrame] = None,
 ) -> pd.DataFrame:
-    """Hien thi thong tin cap ben that cua tau dang chon, bieu do Gantt va bang dieu do JIT."""
-    st.subheader("Điều độ Cầu Bến & Dự báo Giờ Cập Bến")
+    """Hien thi Tab 1: Dieu do & Lich cau ben toan chieu rong."""
+    init_shared_dispatch_state(cfg)
 
     if tech_mode:
         if bundle["mode"] == "real_weights":
@@ -156,28 +268,49 @@ def render_tab1_dispatch(
     elif bundle["mode"] != "real_weights":
         st.info("ℹ️ Đang dùng chế độ ước lượng hành trình tiêu chuẩn cho tàu này.")
 
-    # Chay suy luan tren du lieu that (khong lan simulation o Tab 1)
-    fleet_df = _cached_fleet_predict(
-        df_active, str(bundle["key"]), str(bundle["mode"]),
-        operational_mode, interval_method,
+    if tech_mode:
+        notice_html = (
+            '<div class="z-notice-strip">'
+            'ℹ️ <strong>Minh bạch số liệu:</strong> <code>Pred_Hours</code> và khoảng an toàn 90% được tính từ '
+            '<strong>mô hình AI thật</strong> trên dữ liệu AIS; <em>Lịch tàu đã đăng ký</em> là tham số mô phỏng minh họa '
+            '(<code>Self_Reported_Offset_h</code>, <code>rng(42)</code>).'
+            "</div>"
+        )
+    else:
+        notice_html = (
+            '<div class="z-notice-strip">'
+            'ℹ️ <strong>Minh bạch số liệu:</strong> Giờ dự kiến cập bến và biên an toàn được tính từ dữ liệu hành hải; '
+            '<em>Lịch tàu đã đăng ký</em> là mốc giả định minh họa do dữ liệu công khai không kèm lịch tàu tự báo.'
+            "</div>"
+        )
+    st.markdown(notice_html, unsafe_allow_html=True)
+
+    fleet_df = (
+        df_pred
+        if (df_pred is not None and not df_pred.empty)
+        else _cached_fleet_predict(
+            df_active,
+            str(bundle["key"]),
+            str(bundle["mode"]),
+            operational_mode,
+            interval_method,
+        )
     )
     pred_one = fleet_df.iloc[selected_idx]
 
     v_id = str(pred_one["Vessel_Hash_ID"])
-    v_grp = str(pred_one["Vessel_Group"])
+    st.session_state["selected_vessel_id"] = v_id
+    v_grp = clean_vessel_group(str(pred_one["Vessel_Group"]), tech_mode=tech_mode)
     dist_val = safe_col_scalar(fleet_df.iloc[[selected_idx]], "Dist_To_Berth_NM", 0.0)
     sog_val = safe_col_scalar(fleet_df.iloc[[selected_idx]], "sog", 0.0)
     pred_h = float(pred_one["Pred_Hours"])
     conf_mode = str(pred_one["Conformal_Mode"])
-    interval_label = (
-        "Biên tác nghiệp" if conf_mode == "operational_heuristic"
-        else "Khoảng dự báo"
-    )
+    interval_label = "Biên an toàn" if conf_mode == "operational_heuristic" else "Khoảng dự báo"
     low_h = float(pred_one["Conformal_Lower_h"])
     high_h = float(pred_one["Conformal_Upper_h"])
+    half_w = float(pred_one.get("Conformal_HalfWidth_h", (high_h - low_h) / 2.0))
 
-    # Do lech gia dinh de minh hoa so sanh voi gio tau tu khai bao (co the thu thay doi ben Tab Mo phong)
-    rng_v = np.random.default_rng(abs(hash(v_id)) % (2**31))
+    rng_v = np.random.default_rng(zlib.crc32(v_id.encode("utf-8")))
     sched_offset = float(rng_v.choice([0.8, 1.5, 3.8, 7.2, -2.5]))
 
     bdt_str = "-"
@@ -207,365 +340,501 @@ def render_tab1_dispatch(
     risk_badge = {"ĐỎ": "🔴 TRỄ NHIỀU", "VÀNG": "🟡 LƯU Ý", "XANH": "🟢 ĐÚNG LỊCH"}.get(risk, risk)
     berth_cfg = cfg["berth_profiles"][berth_profile_name]
     is_t = int(pd.to_numeric(pred_one.get("Is_Tanker", 0), errors="coerce") or 0) > 0
-    berth_name = berth_cfg["tanker_berths"][0] if is_t else berth_cfg["cargo_berths"][0]
+    berth_raw = berth_cfg["tanker_berths"][0] if is_t else berth_cfg["cargo_berths"][0]
+    berth_disp = clean_berth_name(berth_raw, tech_mode=tech_mode)
 
-    # BUOC 1: TINH TRANG TAU DANG THEO DOI
+    # =========================================================================
+    # Z-TOP: TINH TRANG TAU DANG CHON & QUYET DINH DIEU DO
+    # =========================================================================
     with st.container(border=True):
-        st.markdown("#### 📌 Bước 1: Kiểm tra tàu đang chọn")
-        st.caption(
-            f"🚢 **{v_id}** ({v_grp})  |  ⏱️ Vận tốc: **{sog_val:.1f} hải lý/giờ**  |  "
-            f"📍 Cách bến: **{dist_val:,.0f} hải lý**  |  🕒 Cập nhật: `{bdt_str}`"
+        st.markdown("#### 📌 Tình trạng tàu đang chọn & Quyết định điều độ")
+        v_disp_bar = v_id if tech_mode else short_vessel_id(v_id)
+        telemetry_html = "".join(
+            [
+                '<div class="z-telemetry-bar">',
+                f'<span class="z-telemetry-item">🚢 Mã tàu: <strong title="{html.escape(v_id)}">{html.escape(v_disp_bar)}</strong></span>',
+                f'<span class="z-telemetry-item">🏷️ Loại tàu: <strong>{html.escape(v_grp)}</strong></span>',
+                f'<span class="z-telemetry-item">⏱️ Vận tốc: <strong>{sog_val:.1f} hải lý/giờ</strong></span>',
+                f'<span class="z-telemetry-item">📍 Cách bến: <strong>{dist_val:,.0f} hải lý</strong></span>',
+                f'<span class="z-telemetry-item">🕒 Cập nhật: <strong>{html.escape(bdt_str)}</strong></span>',
+                "</div>",
+            ]
         )
+        st.markdown(telemetry_html, unsafe_allow_html=True)
 
         k1, k2, k3, k4 = st.columns(4)
         k1.metric("🕒 Dự kiến cập bến", ata_str, f"còn {pred_h:.1f} giờ")
-        k2.metric(f"🛡️ {interval_label}", conf_range_str)
-        if tech_mode:
-            st.caption(f"Phương pháp tính biên: {conf_mode}")
-        k3.metric("📋 Lịch tàu đã đăng ký", sched_str, berth_name)
+        bound_delta = (
+            f"Biên +/- {half_w:.1f} giờ"
+            if conf_mode == "operational_heuristic"
+            else f"Độ rộng {max(0.0, high_h - low_h):.1f} giờ"
+        )
+        k2.metric(f"🛡️ {interval_label}", conf_range_str, bound_delta, delta_color="off")
+        k3.metric("📋 Lịch tàu đã đăng ký", sched_str, berth_disp, delta_color="off")
         k4.metric("🚦 Trạng thái lịch", risk_badge, f"Lệch {sched_offset:+.1f} giờ")
+
+        if tech_mode:
+            st.caption(f"Phương pháp tính biên: `{conf_mode}` | Tổ hợp: `{bundle.get('key', '')}`")
 
         if risk == "ĐỎ":
             st.error(
-                f"🔴 **Hành động ngay:** Dời khung **{berth_name}**{shift_str} (trễ **{sched_offset:.1f}h**); "
+                f"🔴 **Hành động ngay:** Dời khung **{berth_disp}**{shift_str} do trễ **{sched_offset:.1f} giờ**; "
                 f"xếp tàu khác vào khung `{sched_str}`."
             )
         elif risk == "VÀNG":
             st.warning(
-                f"🟡 **Cần lưu ý:** Báo hoa tiêu & tổ bốc xếp tại **{berth_name}** điều chỉnh lệch **{sched_offset:+.1f}h**."
+                f"🟡 **Cần lưu ý:** Báo hoa tiêu & tổ bốc xếp tại **{berth_disp}** điều chỉnh lệch **{sched_offset:+.1f} giờ**."
             )
         else:
-            st.success(f"🟢 **Đúng kế hoạch:** Giữ nguyên lịch tại **{berth_name}**.")
+            st.success(f"🟢 **Đúng kế hoạch:** Giữ nguyên lịch tại **{berth_disp}**.")
 
-    # BUOC 2: LICH CAU BEN & PHAT HIEN TRUNG GIO
-    with st.container(border=True):
-        st.markdown("#### 📅 Bước 2: Xem lịch cầu bến & phát hiện trùng giờ")
-        c_filt, c_hint = st.columns([1.2, 2.0], vertical_alignment="bottom")
-        h_filter = c_filt.selectbox(
-            "Lọc theo khung thời gian đến",
-            options=[
-                "Tất cả (trong 7 ngày)",
-                "Dưới 24 giờ (Sắp cập bến)",
-                "24 - 72 giờ (Vùng duyên hải)",
-                "3 - 7 ngày (Ngoài khơi)",
-            ],
+    # =========================================================================
+    # Z-MIDDLE (2 COLUMNS): HO SO THONG SO & BAN DO TAU DANG CHON
+    # =========================================================================
+    c_left, c_right = st.columns([1.1, 1.2], gap="medium")
+    with c_left:
+        _render_selected_vessel_profile(
+            fleet_df=fleet_df,
+            pred_one=pred_one,
+            selected_idx=selected_idx,
+            v_id=v_id,
         )
-        c_hint.caption(f"💡 **Cách đọc biểu đồ:** Thanh màu là {interval_label.lower()}; vạch đứng đen là giờ dự kiến; hình thoi trắng là giờ tàu tự báo; nhãn **⚠️** là tàu bị trùng giờ bến.")
-
-        with st.expander("⚙️ Tham số tính phí lưu tàu & bốc xếp (Bấm để chỉnh)", expanded=False):
-            c_p1, c_p2, c_p3 = st.columns(3)
-            demurrage_rate = c_p1.number_input(
-                "Phí lưu tàu (USD/ngày)",
-                min_value=5000,
-                max_value=120000,
-                value=int(cfg["business"]["demurrage_usd_per_day_default"]),
-                step=500,
-                help="Chi phí thuê/lưu tàu chậm bến trung bình 15,800 - 90,500 USD/ngày",
-            )
-            ilwu_rate = c_p2.number_input(
-                "Giá bốc xếp (USD/giờ)",
-                min_value=20.0,
-                max_value=150.0,
-                value=float(cfg["business"]["ilwu_labor_usd_per_hour"]),
-                step=1.0,
-                help="Đơn giá nhân công bốc xếp tham chiếu ILWU (56.85 USD/giờ/người)",
-            )
-            gang_size = c_p3.number_input(
-                "Số công nhân / tổ",
-                4,
-                40,
-                int(cfg["business"]["default_gang_size"]),
-                2,
-                help="Số công nhân trong một tổ bốc xếp cầu tàu",
-            )
-
-        view_df = _assign_berths_and_conflicts(
-            fleet_df,
-            berth_cfg=berth_cfg,
-            turnaround_buf_h=float(cfg["business"]["berth_turnaround_buffer_hours"]),
-            horizon_filter=h_filter,
-            max_vessels=12,
+    with c_right:
+        _render_selected_vessel_map(
+            fleet_df=fleet_df,
+            pred_one=pred_one,
+            v_id=v_id,
+            tech_mode=tech_mode,
         )
-        if view_df.empty:
-            st.info("Không có tàu nào thuộc khung thời gian đã chọn.")
-            return fleet_df
-
-        view_df = view_df.copy()
-        view_df["Est_Idle_Cost_USD"] = (
-            np.abs(view_df["Self_Reported_Offset_h"])
-            * ((demurrage_rate / 24.0) * 0.35 + ilwu_rate * gang_size)
-        ).round(0)
-
-        gantt_df = view_df.head(9).iloc[::-1].copy()
-        fig_g = go.Figure()
-        cmap = {"XANH": "#22c55e", "VÀNG": "#f59e0b", "ĐỎ": "#ef4444"}
-        name_map = {"XANH": "🟢 Đúng lịch", "VÀNG": "🟡 Lưu ý", "ĐỎ": "🔴 Trễ nhiều"}
-        seen_legend = set()
-        y_labels: List[str] = []
-
-        for _, r in gantt_df.iterrows():
-            conf_tag = "⚠️ " if bool(r["Berth_Conflict"]) else ""
-            lbl = f"{conf_tag}{r['Vessel_Hash_ID']} - {r['Berth_Assigned']}"
-            y_labels.append(lbl)
-            r_lvl = str(r["Risk_Level"])
-            show_leg = r_lvl not in seen_legend
-            seen_legend.add(r_lvl)
-            fig_g.add_trace(
-                go.Scatter(
-                    x=[r["Conformal_Lower_h"], r["Conformal_Upper_h"]],
-                    y=[lbl, lbl],
-                    mode="lines",
-                    name=name_map.get(r_lvl, r_lvl),
-                    legendgroup=r_lvl,
-                    line=dict(color=cmap.get(r_lvl, "#64748b"), width=14),
-                    opacity=0.7,
-                    showlegend=show_leg,
-                    hovertemplate=f"{lbl}<br>{interval_label}: [{r['Conformal_Lower_h']:.1f}h - {r['Conformal_Upper_h']:.1f}h]<extra></extra>",
-                )
-            )
-        fig_g.add_trace(
-            go.Scatter(
-                x=gantt_df["Pred_Hours"],
-                y=y_labels,
-                mode="markers",
-                name="Giờ dự kiến",
-                marker=dict(symbol="line-ns-open", size=14, line=dict(width=3, color="#0f172a")),
-            )
-        )
-        fig_g.add_trace(
-            go.Scatter(
-                x=gantt_df["Pred_Hours"] - gantt_df["Self_Reported_Offset_h"],
-                y=y_labels,
-                mode="markers",
-                name="Giờ tàu tự báo",
-                marker=dict(symbol="diamond", size=10, color="#ffffff", line=dict(width=2, color="#0f172a")),
-            )
-        )
-        fig_g.add_vline(x=0.0, line_dash="solid", line_color="#0f172a", line_width=1.5, annotation_text="Hiện tại")
-        fig_g.add_vline(x=24.0, line_dash="dot", line_color="#64748b", annotation_text="24 giờ")
-        fig_g.add_vline(x=72.0, line_dash="dot", line_color="#64748b", annotation_text="72 giờ")
-        fig_g.update_layout(
-            xaxis_title="Thời gian còn lại cho đến khi cập bến (giờ)",
-            yaxis_title="",
-            height=360,
-            margin=dict(l=20, r=20, t=30, b=20),
-            legend=dict(orientation="h", yanchor="bottom", y=1.02, x=0.0),
-        )
-        st.plotly_chart(fig_g, width="stretch")
-
-    # BUOC 3: TONG HOP RUI RO & BANG HANH DONG
-    with st.container(border=True):
-        st.markdown("#### 📊 Bước 3: Tổng hợp thiệt hại & Danh sách hành động")
-        n_conf = int(view_df["Berth_Conflict"].sum())
-        c_donut, c_kpi = st.columns([1.0, 2.0], vertical_alignment="center")
-        with c_donut:
-            risk_counts = view_df["Risk_Level"].value_counts().reindex(["XANH", "VÀNG", "ĐỎ"], fill_value=0)
-            fig_pie = go.Figure(
-                data=[
-                    go.Pie(
-                        labels=["🟢 Đúng lịch", "🟡 Lưu ý", "🔴 Trễ nhiều"],
-                        values=[int(risk_counts["XANH"]), int(risk_counts["VÀNG"]), int(risk_counts["ĐỎ"])],
-                        hole=0.58,
-                        marker=dict(colors=["#22c55e", "#f59e0b", "#ef4444"]),
-                        textinfo="value+percent",
-                    )
-                ]
-            )
-            fig_pie.update_layout(
-                height=210,
-                margin=dict(l=5, r=5, t=10, b=5),
-                showlegend=True,
-                legend=dict(orientation="h", yanchor="top", y=-0.05, x=0.05),
-            )
-            st.plotly_chart(fig_pie, width="stretch")
-
-        with c_kpi:
-            b1, b2, b3 = st.columns(3)
-            b1.metric("🚢 Tàu sắp cập bến", f"{len(view_df)} tàu", f"{int((view_df['Risk_Level'] == 'ĐỎ').sum())} trễ nhiều | {n_conf} trùng bến")
-            b2.metric("💸 Chi phí rủi ro", f"${view_df['Est_Idle_Cost_USD'].sum():,.0f}", "Nếu dùng giờ tàu tự báo")
-            b3.metric("💰 Tiết kiệm dự kiến", f"${view_df['Est_Idle_Cost_USD'].sum() * 0.42:,.0f}", "Nhờ điều phối sớm 24-72h")
-
-        view_disp = view_df.copy()
-        view_disp["Risk_Badge"] = view_disp["Risk_Level"].map({"XANH": "🟢 ĐÚNG", "VÀNG": "🟡 LƯU Ý", "ĐỎ": "🔴 TRỄ"})
-        show_cols = [
-            "Vessel_Hash_ID",
-            "Vessel_Group",
-            "Berth_Assigned",
-            "Pred_Hours",
-            "Conformal_HalfWidth_h",
-            "Self_Reported_Offset_h",
-            "Risk_Badge",
-            "Est_Idle_Cost_USD",
-            "Dispatch_Action",
-        ]
-        rename_map = {
-            "Vessel_Hash_ID": "Mã tàu",
-            "Vessel_Group": "Loại tàu",
-            "Berth_Assigned": "Bến phân bổ",
-            "Pred_Hours": "Còn lại (giờ)",
-            "Conformal_HalfWidth_h": "Nửa độ rộng biên (h)",
-            "Self_Reported_Offset_h": "Lệch lịch (h)",
-            "Risk_Badge": "Cảnh báo",
-            "Est_Idle_Cost_USD": "Chi phí rủi ro (USD)",
-            "Dispatch_Action": "Hành động đề xuất",
-        }
-        export_df = view_disp[[c for c in show_cols if c in view_disp.columns]].rename(columns=rename_map)
-        max_h = max(24.0, float(export_df["Còn lại (giờ)"].max()) if "Còn lại (giờ)" in export_df else 168.0)
-        max_cost = max(1000.0, float(export_df["Chi phí rủi ro (USD)"].max()) if "Chi phí rủi ro (USD)" in export_df else 10000.0)
-        st.dataframe(
-            export_df,
-            width="stretch",
-            hide_index=True,
-            column_config={
-                "Còn lại (giờ)": st.column_config.ProgressColumn(
-                    "Còn lại (giờ)", format="%.1f h", min_value=0.0, max_value=max_h
-                ),
-                "Chi phí rủi ro (USD)": st.column_config.ProgressColumn(
-                    "Chi phí rủi ro (USD)", format="$%,.0f", min_value=0.0, max_value=max_cost
-                ),
-            },
-        )
-
-        csv_bytes = export_df.to_csv(index=False).encode("utf-8-sig")
-        st.download_button(
-            label="📥 Tải xuống kế hoạch điều độ cầu bến (.csv)",
-            data=csv_bytes,
-            file_name="ke_hoach_dieu_do_cau_ben.csv",
-            mime="text/csv",
-        )
-
-    # BUOC 4: 4 CHI SO HIEU QUA DIEU DO THUC TE (KHOI NGHIEP VU CANG BIEN)
-    with st.container(border=True):
-        st.markdown("#### 🎯 Bước 4: Đánh giá hiệu quả điều độ thực tế (4 chỉ số vận hành cảng)")
-        st.caption("So sánh **giờ hệ thống dự báo** với **giờ tàu cập bến thực tế** trong dữ liệu kiểm chứng (khác với Bước 1–3 đang so với giờ tàu tự khai báo).")
-        if {"Target_Hours", "Pred_Hours"}.issubset(fleet_df.columns):
-            eval_df = fleet_df.dropna(subset=["Target_Hours", "Pred_Hours"]).copy()
-            if eval_df.empty:
-                st.info("Chưa có dữ liệu giờ cập bến thực tế để tính 4 chỉ số điều độ.")
-                return fleet_df
-
-            c_o0, c_o1, c_o2, c_o3 = st.columns(4)
-            scope_4 = c_o0.selectbox(
-                "Nhóm tàu đánh giá (Chỉ số 1, 2, 4)",
-                options=["Tàu sắp vào (< 24 giờ - Lúc gọi ca)", "Tất cả tàu (0 - 7 ngày)"],
-                index=0,
-                help="Thực tế cảng chỉ gọi tổ bốc xếp khi tàu còn dưới 24 giờ.",
-            )
-            delta_jit = float(c_o1.selectbox("Sai số cho phép của lịch bến", options=[1.0, 2.0, 3.0], index=1, format_func=lambda v: f"±{v:.0f} giờ"))
-            h_sub = float(c_o2.selectbox("Tầm gần bờ gọi hoa tiêu / tàu kéo", options=[6.0, 12.0], index=1, format_func=lambda v: f"Còn ≤ {v:.0f} giờ"))
-            delta_srv = float(c_o3.selectbox("Sai số cho phép đón hoa tiêu", options=[0.5, 1.0], index=1, format_func=lambda v: f"±{v:.1f} giờ"))
-
-            yt_all = pd.to_numeric(eval_df["Target_Hours"], errors="coerce").to_numpy(dtype=np.float64)
-            yp_all = pd.to_numeric(eval_df["Pred_Hours"], errors="coerce").to_numpy(dtype=np.float64)
-            valid = np.isfinite(yt_all) & np.isfinite(yp_all)
-            yt_all, yp_all = yt_all[valid], yp_all[valid]
-
-            if "< 24 giờ" in scope_4 and np.any(yt_all < 24.0):
-                m_sc = yt_all < 24.0
-                yt, yp = yt_all[m_sc], yp_all[m_sc]
-                scope_lbl = "< 24h"
-            else:
-                yt, yp = yt_all, yp_all
-                scope_lbl = "0-7 ngày"
-
-            idle_arr = np.maximum(0.0, yt - yp)
-            wait_arr = np.maximum(0.0, yp - yt)
-            abs_err = np.abs(yt - yp)
-            abs_err_all = np.abs(yt_all - yp_all)
-
-            mean_idle = float(np.mean(idle_arr))
-            mean_wait = float(np.mean(wait_arr))
-            jit_rate = float(np.mean(abs_err <= delta_jit) * 100.0)
-
-            sub_mask = yt_all <= h_sub
-            if np.any(sub_mask):
-                service_rate = float(np.mean(abs_err_all[sub_mask] <= delta_srv) * 100.0)
-                n_sub = int(np.sum(sub_mask))
-            else:
-                service_rate = 0.0
-                n_sub = 0
-
-            m1, m2, m3, m4 = st.columns(4)
-            with m1:
-                with st.container(border=True):
-                    st.metric(f"👷 1. Cảng chờ tàu ({scope_lbl})", f"{mean_idle:.2f} giờ")
-                    st.caption("Tàu đến **muộn hơn** dự báo → công nhân, cẩu bờ & tàu kéo phải chờ rỗng.")
-            with m2:
-                with st.container(border=True):
-                    st.metric(f"✅ 2. Cập bến đúng lịch (±{delta_jit:.0f}h)", f"{jit_rate:.1f}%")
-                    st.caption(f"Tính trên **{len(yt):,} lượt** ({scope_lbl}) — tàu vào đúng khung giờ hẹn để xoay vòng bến.")
-            with m3:
-                with st.container(border=True):
-                    st.metric(f"🚤 3. Đúng giờ đón hoa tiêu (±{delta_srv:.1f}h)", f"{service_rate:.1f}%")
-                    st.caption(f"Tính trên **{n_sub:,} lượt** gần bờ (≤{h_sub:.0f}h) — không phải hủy hay điều lại tàu kéo.")
-            with m4:
-                with st.container(border=True):
-                    st.metric(f"⚓ 4. Tàu neo chờ bến ({scope_lbl})", f"{mean_wait:.2f} giờ")
-                    st.caption("Tàu đến **sớm hơn** dự báo → phải neo ngoài luồng chờ bến trống.")
-
-            # Bieu do truc quan so sanh Thoi gian cho vs Ty le dung hen
-            ch_l, ch_r = st.columns(2)
-            with ch_l:
-                fig_t = go.Figure(
-                    data=[
-                        go.Bar(
-                            x=["👷 Cảng chờ tàu (Tàu muộn)", "⚓ Tàu chờ bến (Tàu sớm)"],
-                            y=[mean_idle, mean_wait],
-                            marker_color=["#ef4444", "#f59e0b"],
-                            text=[f"{mean_idle:.2f} giờ", f"{mean_wait:.2f} giờ"],
-                            textposition="auto",
-                        )
-                    ]
-                )
-                fig_t.update_layout(
-                    title="Thời gian chờ lãng phí trung bình (giờ/lượt)",
-                    yaxis_title="Số giờ trung bình",
-                    height=250,
-                    margin=dict(l=15, r=15, t=40, b=20),
-                )
-                st.plotly_chart(fig_t, width="stretch")
-
-            with ch_r:
-                lo_all = pd.to_numeric(eval_df["Conformal_Lower_h"], errors="coerce").to_numpy(dtype=np.float64)[valid]
-                hi_all = pd.to_numeric(eval_df["Conformal_Upper_h"], errors="coerce").to_numpy(dtype=np.float64)[valid]
-                if "< 24 giờ" in scope_4 and np.any(yt_all < 24.0):
-                    lo_sc, hi_sc = lo_all[yt_all < 24.0], hi_all[yt_all < 24.0]
-                else:
-                    lo_sc, hi_sc = lo_all, hi_all
-                cov90 = float(np.mean((yt >= lo_sc) & (yt <= hi_sc)) * 100.0)
-                fig_r = go.Figure(
-                    data=[
-                        go.Bar(
-                            x=[f"✅ Đúng lịch bến (±{delta_jit:.0f}h)", f"🚤 Đón hoa tiêu (±{delta_srv:.1f}h)", f"🛡️ Trong khung an toàn ({scope_lbl})"],
-                            y=[jit_rate, service_rate, cov90],
-                            marker_color=["#0284c7", "#14b8a6", "#22c55e"],
-                            text=[f"{jit_rate:.1f}%", f"{service_rate:.1f}%", f"{cov90:.1f}%"],
-                            textposition="auto",
-                        )
-                    ]
-                )
-                fig_r.update_layout(
-                    title="Tỷ lệ điều độ đúng hẹn (%)",
-                    yaxis=dict(title="Tỷ lệ (%)", range=[0, 108]),
-                    height=250,
-                    margin=dict(l=15, r=15, t=40, b=20),
-                )
-                st.plotly_chart(fig_r, width="stretch")
-
-            with st.expander("📐 Công thức quy đổi từ MAE, RMSE, R² (Dành cho đối soát)", expanded=tech_mode):
-                mae_val = float(np.mean(abs_err))
-                rmse_val = float(np.sqrt(np.mean((yt - yp) ** 2)))
-                ss_tot = float(np.sum((yt - np.mean(yt)) ** 2))
-                r2_val = 1.0 - float(np.sum((yt - yp) ** 2)) / ss_tot if ss_tot > 1e-12 else 0.0
-                st.caption(f"Đo trực tiếp trên tập đang nạp: **MAE = {mae_val:.2f} giờ** | **RMSE = {rmse_val:.2f} giờ** | **R² = {r2_val:.4f}**")
-                conv_df = pd.DataFrame([
-                    {"Độ đo nghiệp vụ": "1. Chờ không tải (Idle_Time)", "Công thức": "max(0, y_i - y_hat_i)", "Quy đổi xấp xỉ": f"~ 1/2 MAE ({0.5 * mae_val:.2f}h); thực đo = {mean_idle:.2f}h"},
-                    {"Độ đo nghiệp vụ": "2. Tuân thủ lịch bến (JIT_Rate)", "Công thức": f"mean(|y_i - y_hat_i| <= {delta_jit:.0f}h) x 100%", "Quy đổi xấp xỉ": f"[2*Phi(dt/RMSE)-1]; thực đo = {jit_rate:.1f}%"},
-                    {"Độ đo nghiệp vụ": "3. Dịch vụ Hoa tiêu/Tàu kéo", "Công thức": f"mean(|y_i - y_hat_i| <= {delta_srv:.1f}h | y_i <= {h_sub:.0f}h)", "Quy đổi xấp xỉ": f"Tiệm cận 100% khi MAE_short <= {delta_srv:.1f}h; thực đo = {service_rate:.1f}%"},
-                    {"Độ đo nghiệp vụ": "4. Neo chờ tàu biển (Wait_Time)", "Công thức": "max(0, y_hat_i - y_i)", "Quy đổi xấp xỉ": f"MAE - Idle_Time (~{0.5 * mae_val:.2f}h); thực đo = {mean_wait:.2f}h"},
-                ])
-                st.dataframe(conv_df, width="stretch", hide_index=True)
-        else:
-            st.info("Tệp vừa tải lên chưa có cột giờ cập bến thực tế (`Target_Hours`) để tính 4 chỉ số đối chiếu.")
 
     return fleet_df
+
+
+def _row_float(row: pd.Series, col: str) -> Optional[float]:
+    """Doc gia tri so huu han an toan tu 1 dong Series."""
+    if col not in row.index:
+        return None
+    val = pd.to_numeric(row[col], errors="coerce")
+    if pd.isna(val):
+        return None
+    fval = float(val)
+    return fval if np.isfinite(fval) else None
+
+
+def _sorted_vessel_history(
+    fleet_df: pd.DataFrame,
+    pred_one: pd.Series,
+    v_id: str,
+) -> pd.DataFrame:
+    """Loc theo cung chuyen (Trip_Hash_ID) neu co >= 2 diem, fallback ve Vessel_Hash_ID va sap xep tang dan theo thoi gian."""
+    if (
+        "Trip_Hash_ID" in pred_one.index
+        and "Trip_Hash_ID" in fleet_df.columns
+        and pd.notna(pred_one["Trip_Hash_ID"])
+    ):
+        trip_id = str(pred_one["Trip_Hash_ID"])
+        trip_rows = fleet_df[fleet_df["Trip_Hash_ID"].astype(str) == trip_id].copy()
+        vh = trip_rows if len(trip_rows) >= 2 else fleet_df[fleet_df["Vessel_Hash_ID"].astype(str) == str(v_id)].copy()
+    else:
+        vh = fleet_df[fleet_df["Vessel_Hash_ID"].astype(str) == str(v_id)].copy()
+
+    if vh.empty or "base_date_time" not in vh.columns:
+        return vh
+    bdt = pd.to_datetime(vh["base_date_time"], errors="coerce")
+    if bdt.notna().sum() >= 2:
+        vh["_sort_bdt"] = bdt
+        vh = vh.sort_values("_sort_bdt", kind="mergesort").drop(columns=["_sort_bdt"])
+    return vh
+
+
+def _render_selected_vessel_profile(
+    fleet_df: pd.DataFrame,
+    pred_one: pd.Series,
+    selected_idx: int,
+    v_id: str,
+) -> None:
+    """Hien thi ho so thong so ky thuat, thoi tiet va bieu do hanh trinh cua tau dang chon."""
+    with st.container(border=True):
+        st.markdown("#### 📊 Hồ sơ thông số & Hành trình tàu đang chọn")
+
+        wind_v = _row_float(pred_one, "rtma_WIND_knots")
+        gust_v = _row_float(pred_one, "rtma_GUST_knots")
+        if wind_v is not None and gust_v is not None:
+            wind_txt = f"{wind_v:.1f} kn · giật {gust_v:.1f}"
+        elif wind_v is not None:
+            wind_txt = f"{wind_v:.1f} kn"
+        elif gust_v is not None:
+            wind_txt = f"giật {gust_v:.1f} kn"
+        else:
+            wind_txt = "-"
+
+        len_v = _row_float(pred_one, "length")
+        wid_v = _row_float(pred_one, "width")
+        drf_v = _row_float(pred_one, "draft")
+        vis_v = _row_float(pred_one, "rtma_VIS_nm")
+        tmp_v = _row_float(pred_one, "rtma_TMP_C")
+
+        spec_cards = [
+            ("📏 Chiều dài", f"{len_v:.0f} m" if len_v is not None else "-"),
+            ("↔️ Chiều rộng", f"{wid_v:.0f} m" if wid_v is not None else "-"),
+            ("⚓ Mớn nước", f"{drf_v:.1f} m" if drf_v is not None else "-"),
+            ("💨 Gió & Gió giật", wind_txt),
+            ("👁️ Tầm nhìn", f"{vis_v:.1f} hải lý" if vis_v is not None else "-"),
+            ("🌡️ Nhiệt độ", f"{tmp_v:.1f} °C" if tmp_v is not None else "-"),
+        ]
+        cards_html: List[str] = ['<div class="vessel-spec-grid">']
+        for lbl, val_txt in spec_cards:
+            cards_html.append(
+                f'<div class="vessel-spec-card">'
+                f'<div class="vessel-spec-lbl">{html.escape(lbl)}</div>'
+                f'<div class="vessel-spec-val">{html.escape(val_txt)}</div>'
+                f"</div>"
+            )
+        cards_html.append("</div>")
+        st.markdown("".join(cards_html), unsafe_allow_html=True)
+
+        vessel_history = _sorted_vessel_history(fleet_df, pred_one, v_id)
+        if len(vessel_history) >= 2:
+            bdt_vals = (
+                pd.to_datetime(vessel_history["base_date_time"], errors="coerce")
+                if "base_date_time" in vessel_history.columns
+                else pd.Series(pd.NaT, index=vessel_history.index)
+            )
+            has_ts = bool(bdt_vals.notna().all())
+            x_vals = bdt_vals if has_ts else list(range(1, len(vessel_history) + 1))
+            x_fmt = "%{x|%d/%m %H:%M}" if has_ts else "Điểm #%{x}"
+            sog_vals = pd.to_numeric(vessel_history.get("sog"), errors="coerce")
+            dist_vals = pd.to_numeric(vessel_history.get("Dist_To_Berth_NM"), errors="coerce")
+            sel_mask = vessel_history.index == selected_idx
+
+            fig = make_subplots(
+                rows=2,
+                cols=1,
+                shared_xaxes=True,
+                vertical_spacing=0.14,
+                subplot_titles=("Vận tốc hành trình - hải lý/giờ", "Cự ly còn lại tới bến - hải lý"),
+            )
+            fig.add_trace(
+                go.Scatter(
+                    x=x_vals,
+                    y=sog_vals,
+                    mode="lines+markers",
+                    name="Vận tốc",
+                    line=dict(color="#0284c7", width=2.5),
+                    marker=dict(size=7, color="#0284c7"),
+                    hovertemplate=f"<b>{x_fmt}</b><br>Vận tốc: %{{y:.1f}} hải lý/giờ<extra></extra>",
+                ),
+                row=1,
+                col=1,
+            )
+            fig.add_trace(
+                go.Scatter(
+                    x=x_vals,
+                    y=dist_vals,
+                    mode="lines+markers",
+                    name="Cự ly tới bến",
+                    line=dict(color="#0d9488", width=2.5),
+                    marker=dict(size=7, color="#0d9488"),
+                    fill="tozeroy",
+                    fillcolor="rgba(13, 148, 136, 0.12)",
+                    hovertemplate=f"<b>{x_fmt}</b><br>Cự ly: %{{y:,.1f}} hải lý<extra></extra>",
+                ),
+                row=2,
+                col=1,
+            )
+            if bool(sel_mask.any()):
+                sel_x = x_vals[sel_mask] if has_ts else [x_vals[i] for i, m in enumerate(sel_mask) if m]
+                fig.add_trace(
+                    go.Scatter(
+                        x=sel_x,
+                        y=sog_vals[sel_mask],
+                        mode="markers",
+                        name="★ Điểm đang chọn",
+                        legendgroup="selected_pt",
+                        marker=dict(symbol="star", size=14, color="#f59e0b", line=dict(width=1.5, color="#0f172a")),
+                        hovertemplate=f"<b>★ Đang chọn - {x_fmt}</b><br>Vận tốc: %{{y:.1f}} hải lý/giờ<extra></extra>",
+                    ),
+                    row=1,
+                    col=1,
+                )
+                fig.add_trace(
+                    go.Scatter(
+                        x=sel_x,
+                        y=dist_vals[sel_mask],
+                        mode="markers",
+                        name="★ Điểm đang chọn",
+                        legendgroup="selected_pt",
+                        showlegend=False,
+                        marker=dict(symbol="star", size=14, color="#f59e0b", line=dict(width=1.5, color="#0f172a")),
+                        hovertemplate=f"<b>★ Đang chọn - {x_fmt}</b><br>Cự ly: %{{y:,.1f}} hải lý<extra></extra>",
+                    ),
+                    row=2,
+                    col=1,
+                )
+            fig.update_yaxes(title_text="hải lý/giờ", row=1, col=1)
+            fig.update_yaxes(title_text="hải lý", row=2, col=1)
+            if not has_ts:
+                fig.update_xaxes(title_text="Thứ tự bản tin quan sát", row=2, col=1)
+            fig.update_layout(
+                height=355,
+                margin=dict(l=12, r=14, t=58, b=22),
+                legend=dict(orientation="h", yanchor="bottom", y=1.11, x=0.0),
+                hovermode="x unified",
+            )
+            st.plotly_chart(fig, width="stretch")
+            st.caption(
+                f"Đang hiển thị {len(vessel_history)} bản tin hành trình của tàu - ngôi sao vàng là điểm đang chọn."
+            )
+        else:
+            bench_specs = [
+                ("Vận tốc", "sog", "hải lý/giờ", ".1f"),
+                ("Mớn nước", "draft", "m", ".1f"),
+                ("Chiều dài", "length", "m", ".0f"),
+                ("Tốc độ gió", "rtma_WIND_knots", "kn", ".1f"),
+                ("Gió giật", "rtma_GUST_knots", "kn", ".1f"),
+                ("Tầm nhìn", "rtma_VIS_nm", "hải lý", ".1f"),
+            ]
+            labels: List[str] = []
+            ratios: List[float] = []
+            bar_texts: List[str] = []
+            hovers: List[str] = []
+            colors: List[str] = []
+            for lbl, col, unit, fmt in bench_specs:
+                v_num = _row_float(pred_one, col)
+                med_series = (
+                    pd.to_numeric(fleet_df[col], errors="coerce").dropna()
+                    if col in fleet_df.columns
+                    else pd.Series(dtype=float)
+                )
+                med_val = float(med_series.median()) if not med_series.empty else None
+                if v_num is None or med_val is None:
+                    continue
+                ratio = (v_num / med_val) * 100.0 if med_val > 1e-6 else 100.0
+                labels.append(lbl)
+                ratios.append(ratio)
+                bar_texts.append(f"{format(v_num, fmt)} {unit} | TV: {format(med_val, fmt)}")
+                colors.append("#f59e0b" if ratio > 125.0 else "#0284c7")
+                hovers.append(
+                    f"<b>{lbl}</b><br>"
+                    f"Tàu đang chọn: <b>{format(v_num, fmt)} {unit}</b><br>"
+                    f"Trung vị đội tàu: <b>{format(med_val, fmt)} {unit}</b><br>"
+                    f"So với trung vị: <b>{ratio:.1f}%</b><extra></extra>"
+                )
+
+            if ratios:
+                max_x = max(165.0, float(max(ratios)) * 1.42)
+                fig_b = go.Figure(
+                    data=[
+                        go.Bar(
+                            x=ratios[::-1],
+                            y=labels[::-1],
+                            orientation="h",
+                            marker_color=colors[::-1],
+                            text=bar_texts[::-1],
+                            textposition="outside",
+                            cliponaxis=False,
+                            hovertemplate=hovers[::-1],
+                        )
+                    ]
+                )
+                fig_b.add_vline(
+                    x=100.0,
+                    line_dash="dash",
+                    line_color="#64748b",
+                    line_width=1.5,
+                    annotation_text="Trung vị = 100%",
+                    annotation_position="top",
+                )
+                fig_b.update_layout(
+                    title="So sánh thông số tàu với trung vị đội tàu",
+                    xaxis=dict(title="Tỷ lệ so với trung vị đội tàu - %", range=[0, max_x], zeroline=False),
+                    yaxis=dict(title="", automargin=True),
+                    height=355,
+                    margin=dict(l=10, r=24, t=46, b=26),
+                    showlegend=False,
+                )
+                st.plotly_chart(fig_b, width="stretch")
+                st.caption("Tàu hiện có 1 bản tin AIS - đối chiếu 6 thông số chính với trung vị toàn đội tàu.")
+            else:
+                st.info("Chưa đủ thông số kỹ thuật để so sánh với trung vị đội tàu.")
+
+
+def _compute_single_vessel_viewport(
+    lats: List[float],
+    lons: List[float],
+) -> Tuple[Dict[str, float], float]:
+    """Tinh tam ban do va muc zoom tu dong de bao tron tau, hai trinh va cang dich."""
+    min_lat, max_lat = float(min(lats)), float(max(lats))
+    min_lon, max_lon = float(min(lons)), float(max(lons))
+    c_lat = 0.5 * (min_lat + max_lat)
+    c_lon = 0.5 * (min_lon + max_lon)
+    lat_span = max(0.06, max_lat - min_lat)
+    lon_span = max(0.06, (max_lon - min_lon) * max(0.25, float(np.cos(np.radians(c_lat)))))
+    span = max(lat_span, lon_span) * 1.48
+    zoom = float(np.clip(np.log2(360.0 / max(span, 0.04)) - 0.35, 2.6, 11.8))
+    return {"lat": c_lat, "lon": c_lon}, round(zoom, 2)
+
+
+def _render_selected_vessel_map(
+    fleet_df: pd.DataFrame,
+    pred_one: pd.Series,
+    v_id: str,
+    tech_mode: bool = False,
+) -> None:
+    """Hien thi ban do Scattermap cho tau dang chon, hai trinh va huong ve cang dich."""
+    with st.container(border=True):
+        st.markdown("#### 🗺️ Vị trí tàu đang chọn & Hướng về cảng đích")
+
+        v_lat = _row_float(pred_one, "latitude")
+        v_lon = _row_float(pred_one, "longitude")
+        b_lat = _row_float(pred_one, "berth_lat")
+        b_lon = _row_float(pred_one, "berth_lon")
+        sog_val = _row_float(pred_one, "sog")
+        dist_val = _row_float(pred_one, "Dist_To_Berth_NM")
+        wind_val = _row_float(pred_one, "rtma_WIND_knots")
+        vis_val = _row_float(pred_one, "rtma_VIS_nm")
+
+        if v_lat is None or v_lon is None:
+            st.info("Tàu đang chọn chưa có tọa độ vị trí hợp lệ để hiển thị bản đồ.")
+            return
+
+        fig_m = go.Figure()
+        all_lats: List[float] = [v_lat]
+        all_lons: List[float] = [v_lon]
+
+        vessel_history = _sorted_vessel_history(fleet_df, pred_one, v_id)
+        if len(vessel_history) >= 2 and {"latitude", "longitude"}.issubset(vessel_history.columns):
+            hist_geo = vessel_history.dropna(subset=["latitude", "longitude"]).copy()
+            hist_lats = pd.to_numeric(hist_geo["latitude"], errors="coerce")
+            hist_lons = pd.to_numeric(hist_geo["longitude"], errors="coerce")
+            valid_h = hist_lats.notna() & hist_lons.notna()
+            hist_geo = hist_geo[valid_h]
+            if len(hist_geo) >= 2:
+                h_lats = hist_lats[valid_h].astype(float).tolist()
+                h_lons = hist_lons[valid_h].astype(float).tolist()
+                all_lats.extend(h_lats)
+                all_lons.extend(h_lons)
+                hist_hovers: List[str] = []
+                for _, hr in hist_geo.iterrows():
+                    t_s = (
+                        pd.to_datetime(hr["base_date_time"]).strftime("%d/%m %H:%M")
+                        if "base_date_time" in hr.index and pd.notna(hr["base_date_time"])
+                        else "Bản tin AIS"
+                    )
+                    s_v = pd.to_numeric(hr.get("sog"), errors="coerce")
+                    d_v = pd.to_numeric(hr.get("Dist_To_Berth_NM"), errors="coerce")
+                    hist_hovers.append(
+                        f"<b>Hải trình ghi nhận - {t_s}</b><br>"
+                        f"Vận tốc: {s_v:.1f} hải lý/giờ<br>"
+                        f"Cách bến: {d_v:,.1f} hải lý"
+                        if pd.notna(s_v) and pd.notna(d_v)
+                        else f"<b>Hải trình ghi nhận - {t_s}</b>"
+                    )
+                fig_m.add_trace(
+                    go.Scattermap(
+                        lat=h_lats,
+                        lon=h_lons,
+                        mode="lines+markers",
+                        line=dict(width=3, color="#38bdf8"),
+                        marker=dict(size=6, color="#0ea5e9"),
+                        hovertext=hist_hovers,
+                        hoverinfo="text",
+                        name="Hải trình ghi nhận",
+                    )
+                )
+
+        has_berth = b_lat is not None and b_lon is not None
+        if has_berth:
+            assert b_lat is not None and b_lon is not None
+            all_lats.append(b_lat)
+            all_lons.append(b_lon)
+            ts = np.linspace(0.0, 1.0, 24)
+            dash_lats: List[Optional[float]] = []
+            dash_lons: List[Optional[float]] = []
+            for idx in range(0, len(ts) - 1, 2):
+                t0, t1 = float(ts[idx]), float(ts[idx + 1])
+                dash_lats.extend([v_lat + (b_lat - v_lat) * t0, v_lat + (b_lat - v_lat) * t1, None])
+                dash_lons.extend([v_lon + (b_lon - v_lon) * t0, v_lon + (b_lon - v_lon) * t1, None])
+
+            fig_m.add_trace(
+                go.Scattermap(
+                    lat=dash_lats,
+                    lon=dash_lons,
+                    mode="lines",
+                    line=dict(width=2.5, color="#f59e0b"),
+                    hoverinfo="skip",
+                    name="Tuyến hướng về bến",
+                )
+            )
+            b_hover = (
+                f"<b>⚓ Cảng đích</b><br>"
+                + (f"Cự ly còn lại: <b>{dist_val:,.1f} hải lý</b>" if dist_val is not None else "")
+                + (f"<br>Tọa độ: {b_lat:.4f}, {b_lon:.4f}" if tech_mode else "")
+            )
+            fig_m.add_trace(
+                go.Scattermap(
+                    lat=[b_lat],
+                    lon=[b_lon],
+                    mode="markers",
+                    marker=dict(size=16, color="#dc2626"),
+                    hovertext=[b_hover],
+                    hoverinfo="text",
+                    name="Cảng đích",
+                )
+            )
+
+        v_hover_parts = [f"<b>🚢 Tàu đang chọn: {html.escape(short_vessel_id(v_id))}</b>"]
+        if sog_val is not None:
+            v_hover_parts.append(f"Vận tốc: <b>{sog_val:.1f} hải lý/giờ</b>")
+        if dist_val is not None:
+            v_hover_parts.append(f"Cách cảng đích: <b>{dist_val:,.1f} hải lý</b>")
+        if wind_val is not None:
+            v_hover_parts.append(f"Gió: <b>{wind_val:.1f} kn</b>")
+        if tech_mode:
+            v_hover_parts.append(f"Tọa độ: {v_lat:.4f}, {v_lon:.4f}")
+
+        fig_m.add_trace(
+            go.Scattermap(
+                lat=[v_lat],
+                lon=[v_lon],
+                mode="markers",
+                marker=dict(size=24, color="rgba(2, 132, 199, 0.28)"),
+                hoverinfo="skip",
+                showlegend=False,
+            )
+        )
+        fig_m.add_trace(
+            go.Scattermap(
+                lat=[v_lat],
+                lon=[v_lon],
+                mode="markers",
+                marker=dict(size=14, color="#0284c7"),
+                hovertext=["<br>".join(v_hover_parts)],
+                hoverinfo="text",
+                name="Tàu đang chọn",
+            )
+        )
+
+        center, zoom = _compute_single_vessel_viewport(all_lats, all_lons)
+        fig_m.update_layout(
+            map=dict(style="open-street-map", center=center, zoom=zoom),
+            height=440,
+            margin=dict(l=0, r=0, t=34, b=0),
+            legend=dict(orientation="h", yanchor="bottom", y=1.01, x=0.0),
+        )
+        st.plotly_chart(fig_m, width="stretch")
+
+        status_parts: List[str] = []
+        if dist_val is not None:
+            status_parts.append(f"📍 Cách cảng đích **{dist_val:,.1f} hải lý**")
+        if sog_val is not None:
+            status_parts.append(f"Vận tốc **{sog_val:.1f} hải lý/giờ**")
+        if wind_val is not None and vis_val is not None:
+            status_parts.append(f"Gió **{wind_val:.1f} kn**, tầm nhìn **{vis_val:.1f} hải lý**")
+        elif wind_val is not None:
+            status_parts.append(f"Gió **{wind_val:.1f} kn**")
+        if tech_mode:
+            status_parts.append(f"Tọa độ tàu `{v_lat:.4f}, {v_lon:.4f}`")
+            if has_berth:
+                status_parts.append(f"Cảng `{b_lat:.4f}, {b_lon:.4f}`")
+        st.caption(" | ".join(status_parts) if status_parts else "Vị trí tàu đang chọn trên tuyến hải trình.")

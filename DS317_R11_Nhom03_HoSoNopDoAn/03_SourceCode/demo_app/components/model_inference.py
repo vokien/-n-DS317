@@ -12,16 +12,11 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
-from components.data_loader import load_config, resolve_repo_path
+from components.data_loader import classify_horizon_hours, load_config, resolve_repo_path
 
-RIDGE_FEATURES: List[str] = [
-    "Dist_To_Berth_NM",
-    "sog",
-    "length",
-    "width",
-    "draft",
-    "vessel_type",
-]
+ACTIVE_MODEL_KEY: str = "c3_full_catboost_quantile"
+ACTIVE_MODEL_NAME: str = "CatBoost"
+ACTIVE_PIPELINE_NAME: str = "C3_Full_Log1p + CatBoostRegressor (Quantile:alpha=0.5, target=log1p) + M7+ Conformal"
 
 M8_CLUSTER_INPUT_COLS: List[str] = [
     "sog",
@@ -34,30 +29,21 @@ M8_CLUSTER_INPUT_COLS: List[str] = [
     "sog_roll_mean_5",
 ]
 
-FORMAT_TO_CAL_MODEL: Dict[str, str] = {
-    "catboost_cbm": "CatBoost",
-    "xgboost_json": "XGBoost",
-    "lightgbm_txt": "LightGBM",
-    "sklearn_joblib": "CatBoost",
-}
-
 
 def _resolve_meta_path(cfg: Dict[str, Any], candidate: Dict[str, Any]) -> Optional[Path]:
-    """Tim tep metadata JSON trong 05_Model/Engine_v2_1_3Seeds/ hoac 04_Baseline_Ridge/."""
-    base_key = "ridge_dir" if candidate["format"] == "sklearn_joblib" else "model_dir"
-    base_rel = cfg["paths"][base_key]
+    """Tim tep metadata JSON trong 05_Model/Engine_v2_1_3Seeds/ hoac saved_models/ cuc bo."""
+    base_rel = cfg["paths"]["model_dir"]
     p = resolve_repo_path(f"{base_rel}/{candidate['meta_rel']}")
-    return p if p.is_file() else None
+    if p.is_file():
+        return p
+    meta_name = candidate.get("meta_name") or Path(candidate["meta_rel"]).name
+    p_local = Path(__file__).resolve().parent.parent / "saved_models" / meta_name
+    return p_local if p_local.is_file() else None
 
 
 def _resolve_weight_path(cfg: Dict[str, Any], candidate: Dict[str, Any]) -> Optional[Path]:
-    """Tim tep trong so 3-seed trong 05_Model/Engine_v2_1_3Seeds/ hoac saved_models/ cuc bo."""
+    """Tim tep trong so CatBoost Quantile 3-seed trong 05_Model/Engine_v2_1_3Seeds/ hoac saved_models/ cuc bo."""
     wname = candidate["weight_name"]
-    if candidate["format"] == "sklearn_joblib":
-        ridge_base = cfg["paths"]["ridge_dir"]
-        p = resolve_repo_path(f"{ridge_base}/{candidate['weight_rel']}")
-        return p if p.is_file() else None
-
     model_base = cfg["paths"]["model_dir"]
     p1 = resolve_repo_path(f"{model_base}/{candidate['weight_rel']}")
     if p1.is_file():
@@ -88,15 +74,16 @@ def load_m7_plus_calibrator(
     cal_rel: Optional[str] = None,
     cal_name: Optional[str] = None,
 ) -> Optional[Dict[str, Any]]:
-    """Nap bo hieu chuan M7+ 3-Seed (Aux regime p_dwell, scale sigma & E4_Asym_Norm)."""
+    """Nap bo hieu chuan M7+ 3-Seed rieng cho CatBoost Quantile (Aux regime p_dwell, scale sigma & E4_Asym_Norm)."""
     cfg = load_config()
     model_base = cfg["paths"]["model_dir"]
     resolved_rel = cal_rel or cfg["paths"].get(
         "calibrator_rel",
-        "09_Modules/M7_Plus_Conformal_3Seeds/parameters/m7_plus_demo_calibrator_seed42_fold3.joblib",
+        "09_Modules/M7_Plus_Conformal_3Seeds/parameters/m7_plus_catboost_quantile_calibrator_seed42_fold3.joblib",
     )
     resolved_name = cal_name or cfg["paths"].get(
-        "calibrator_name", "m7_plus_demo_calibrator_seed42_fold3.joblib"
+        "calibrator_name",
+        "m7_plus_catboost_quantile_calibrator_seed42_fold3.joblib",
     )
 
     candidates = [
@@ -116,10 +103,11 @@ def load_m7_plus_calibrator(
 
 
 @st.cache_resource(show_spinner=False)
-def load_model_bundle(model_key: str) -> Dict[str, Any]:
-    """Nap metadata JSON, preprocessor state va trong so mo hinh 3-seed."""
+def load_model_bundle(model_key: str = ACTIVE_MODEL_KEY) -> Dict[str, Any]:
+    """Nap duy nhat to hop khoa cung: C3_Full_Log1p + CatBoostRegressor (Quantile:alpha=0.5, target=log1p)."""
     cfg = load_config()
-    candidate = cfg["models"]["candidates"][model_key]
+    locked_key = str(cfg["models"]["default_key"])
+    candidate = cfg["models"]["candidates"][locked_key]
     meta_path = _resolve_meta_path(cfg, candidate)
     meta: Dict[str, Any] = {}
     if meta_path is not None:
@@ -138,51 +126,28 @@ def load_model_bundle(model_key: str) -> Dict[str, Any]:
 
     wpath = _resolve_weight_path(cfg, candidate)
     model_obj: Any = None
-    scaler_obj: Any = None
     load_error: Optional[str] = None
     mode = "fallback_kinematic"
 
     if wpath is not None and wpath.is_file():
-        fmt = candidate["format"]
         try:
-            if fmt == "catboost_cbm":
-                import catboost as cb
+            from catboost import CatBoostRegressor
 
-                m = cb.CatBoostRegressor()
-                m.load_model(str(wpath))
-                model_obj = m
-                mode = "real_weights"
-            elif fmt == "lightgbm_txt":
-                import lightgbm as lgb
-
-                model_str = Path(wpath).read_text(encoding="utf-8")
-                model_obj = lgb.Booster(model_str=model_str)
-                mode = "real_weights"
-            elif fmt == "xgboost_json":
-                import xgboost as xgb
-
-                b = xgb.Booster()
-                b.load_model(str(wpath))
-                model_obj = b
-                mode = "real_weights"
-            elif fmt == "sklearn_joblib":
-                with warnings.catch_warnings():
-                    warnings.simplefilter("ignore")
-                    model_obj = joblib.load(wpath)
-                    sp = wpath.parent / candidate["scaler_name"]
-                    if sp.is_file():
-                        scaler_obj = joblib.load(sp)
-                mode = "real_weights"
+            m = CatBoostRegressor()
+            m.load_model(str(wpath))
+            model_obj = m
+            mode = "real_weights"
         except Exception as exc:
             load_error = str(exc)
 
     return {
-        "key": model_key,
+        "key": locked_key,
         "label": candidate["label"],
-        "format": candidate["format"],
+        "pipeline": candidate.get("pipeline_summary", ACTIVE_PIPELINE_NAME),
+        "format": "catboost_cbm",
         "meta": meta,
         "model": model_obj,
-        "scaler": scaler_obj,
+        "scaler": None,
         "preproc_state": preproc_state,
         "calibrator_rel": candidate.get("calibrator_rel"),
         "calibrator_name": candidate.get("calibrator_name"),
@@ -193,8 +158,8 @@ def load_model_bundle(model_key: str) -> Dict[str, Any]:
 
 
 def list_available_model_keys() -> List[str]:
-    """Tra ve danh sach key mo hinh trong config."""
-    return list(load_config()["models"]["candidates"].keys())
+    """Tra ve duy nhat key to hop mo hinh khoa cung theo Nguyen tac so 5."""
+    return [str(load_config()["models"]["default_key"])]
 
 
 def _num_array(df: pd.DataFrame, col: str, default: float = np.nan) -> np.ndarray:
@@ -237,8 +202,16 @@ def _fill_m2_hull_and_angles(out: pd.DataFrame, m2_state: Optional[Dict[str, Any
             out["heading_cos"] = np.where(valid_hdg, np.cos(hdg_rad), np.nan).astype(np.float32)
 
 
+def _resolve_trip_col(out: pd.DataFrame) -> Optional[str]:
+    """Chon cot dinh danh chuyen di (ho tro ca trip_id cu va Trip_Hash_ID moi)."""
+    for cand in ("trip_id", "Trip_Hash_ID"):
+        if cand in out.columns:
+            return cand
+    return None
+
+
 def _compute_m3_features(out: pd.DataFrame) -> None:
-    """Tinh 20 dac trung Module M3 (Nhom 1..5 nhan qua theo trip_id)."""
+    """Tinh 20 dac trung Module M3 (Nhom 1..5 nhan qua theo trip_id hoac Trip_Hash_ID)."""
     n_rows = len(out)
     lat_s = np.radians(_num_array(out, "latitude", 0.0))
     lon_s = np.radians(_num_array(out, "longitude", 0.0))
@@ -285,12 +258,13 @@ def _compute_m3_features(out: pd.DataFrame) -> None:
     out["eta_closing_hours"] = np.clip(dist / np.maximum(sog * app_cos, 0.5), 0.0, 1000.0).astype(np.float32)
     out["log_dist_to_berth"] = np.log1p(dist).astype(np.float32)
 
-    # Nhom 4 & 5: Vi phan & Rolling 3 buoc nhan qua theo trip_id
-    if n_rows > 1 and {"trip_id", "base_date_time"}.issubset(out.columns):
+    # Nhom 4 & 5: Vi phan & Rolling 3 buoc nhan qua theo ma chuyen di
+    trip_col = _resolve_trip_col(out)
+    if n_rows > 1 and trip_col is not None and "base_date_time" in out.columns:
         orig_order = np.arange(n_rows)
         bdt_s = pd.to_datetime(out["base_date_time"], errors="coerce")
         sort_df = pd.DataFrame({
-            "trip_id": out["trip_id"].astype(str).values,
+            "trip_id": out[trip_col].astype(str).values,
             "base_date_time": bdt_s.values,
             "orig_order": orig_order,
         }).sort_values(["trip_id", "base_date_time"], kind="mergesort")
@@ -358,9 +332,10 @@ def _compute_m8_c10_features(out: pd.DataFrame, m8_state: Optional[Dict[str, Any
     sog = np.maximum(0.0, _num_array(out, "sog", 10.0))
     dist = np.maximum(0.0, _num_array(out, "Dist_To_Berth_NM", 120.0))
 
-    if n_rows > 1 and {"trip_id", "base_date_time"}.issubset(out.columns):
+    trip_col = _resolve_trip_col(out)
+    if n_rows > 1 and trip_col is not None and "base_date_time" in out.columns:
         tmp = pd.DataFrame({
-            "trip_id": out["trip_id"].astype(str).to_numpy(),
+            "trip_id": out[trip_col].astype(str).to_numpy(),
             "bdt": pd.to_datetime(out["base_date_time"], errors="coerce").to_numpy(),
             "sog": sog,
             "dist": dist,
@@ -466,7 +441,7 @@ def compute_conformal_bounds(
     calibrator_rel: Optional[str] = None,
     calibrator_name: Optional[str] = None,
 ) -> Tuple[np.ndarray, np.ndarray, np.ndarray, str]:
-    """Return operational bounds or the selected conformal interval."""
+    """Return operational bounds or the selected conformal interval for locked CatBoost Quantile pipeline."""
     yp = np.maximum(0.0, np.asarray(y_pred, dtype=np.float64))
     if operational_mode:
         distance = _num_array(df, "Dist_To_Berth_NM", 100.0)
@@ -479,7 +454,7 @@ def compute_conformal_bounds(
     stages = np.clip(np.digitize(dist, bins=[25.0, 75.0, 250.0]), 0, 3).astype(np.int64)
 
     if cal is not None:
-        cal_model_name = FORMAT_TO_CAL_MODEL.get(model_format, "CatBoost")
+        cal_model_name = ACTIVE_MODEL_NAME
         states = (cal.get("conformal_states") or {}).get(cal_model_name)
         aux = cal.get("aux_bundle")
         fcols = cal.get("feature_cols") or []
@@ -555,23 +530,13 @@ def predict_eta_hours(
     fmt = bundle["format"]
 
     if mode == "real_weights" and bundle["model"] is not None:
-        if fmt == "sklearn_joblib":
-            x_arr = np.column_stack([_num_array(enriched, c, 0.0) for c in RIDGE_FEATURES])
-            x_scaled = bundle["scaler"].transform(x_arr) if bundle["scaler"] is not None else x_arr
-            y_pred = np.asarray(bundle["model"].predict(x_scaled), dtype=np.float64)
-        else:
-            fcols = meta.get("feature_cols") or (
-                (bundle.get("preproc_state") or {}).get("feature_cols") or []
-            )
-            x_df = pd.DataFrame(index=enriched.index)
-            for col in fcols:
-                x_df[col] = pd.to_numeric(enriched[col], errors="coerce") if col in enriched.columns else np.nan
-            if fmt == "xgboost_json":
-                import xgboost as xgb
-
-                y_pred = np.asarray(bundle["model"].predict(xgb.DMatrix(x_df)), dtype=np.float64)
-            else:
-                y_pred = np.asarray(bundle["model"].predict(x_df), dtype=np.float64)
+        fcols = meta.get("feature_cols") or (
+            (bundle.get("preproc_state") or {}).get("feature_cols") or []
+        )
+        x_df = pd.DataFrame(index=enriched.index)
+        for col in fcols:
+            x_df[col] = pd.to_numeric(enriched[col], errors="coerce") if col in enriched.columns else np.nan
+        y_pred = np.asarray(bundle["model"].predict(x_df), dtype=np.float64)
 
         if meta.get("is_custom_objective"):
             y_pred = y_pred + float(meta.get("init_score_base") or 0.0)
@@ -608,13 +573,5 @@ def predict_eta_hours(
         res["Conformal_Start"] = bdt + pd.to_timedelta(res["Conformal_Lower_h"], unit="h")
         res["Conformal_End"] = bdt + pd.to_timedelta(res["Conformal_Upper_h"], unit="h")
 
-    res["Pred_Horizon_Group"] = np.select(
-        [
-            res["Pred_Hours"] < 24.0,
-            (res["Pred_Hours"] >= 24.0) & (res["Pred_Hours"] < 72.0),
-            (res["Pred_Hours"] >= 72.0) & (res["Pred_Hours"] <= 168.0),
-        ],
-        ["Dưới 24 giờ (Sắp cập bến)", "24 - 72 giờ (Vùng duyên hải)", "3 - 7 ngày (Ngoài khơi)"],
-        default="Trên 7 ngày (Hành trình dài)",
-    )
+    res["Pred_Horizon_Group"] = classify_horizon_hours(res["Pred_Hours"])
     return res
