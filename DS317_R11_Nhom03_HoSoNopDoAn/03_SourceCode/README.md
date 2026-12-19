@@ -51,7 +51,7 @@ Mã nguồn gốc được duy trì tập trung tại [`02_Ma_Nguon_Tien_Xu_Ly_V
 6. **Giai đoạn 6 - Tái lập & Tinh chỉnh Optuna bài báo nền tảng trên Q1 ([`07_Tai_Lap_Bai_Bao_Nen_Tang_Optuna_Q1/`](../../02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/07_Tai_Lap_Bai_Bao_Nen_Tang_Optuna_Q1/README.md)):**
    - `run-kichbang.ipynb`: Tái lập và tinh chỉnh Optuna (`25` trials/mô hình) cho 9 mô hình SOTA từ bài báo nền tảng (`LightGBM`, `XGBoost`, `CatBoost`, `RandomForest`, `Stacked_Ensemble_GBDT`, `VATP_CNN_Attn_LSTM`, `BiLSTM_Attention`, `TCN`, `GRU`) trên Q1 (`2,500` trips, tách `70/15/15` theo `trip_id`).
 7. **Giai đoạn 7 - Ứng dụng Demo (`demo_app/`) & Kiểm định Thống kê (`kiem_dinh_thong_ke_wilcoxon_dm.py`):**
-   - `demo_app/app.py`: Dashboard Streamlit 4 tab chạy trọng số 3-seed thật trong `05_Model/Engine_v2_1_3Seeds/`, kèm `tech_mode` tra cứu `experiment_log.csv`, Wilcoxon `35` cặp và SHAP `~3.48M` dòng.
+   - `demo_app/app.py`: Dashboard Streamlit 3 tab chạy trọng số 3-seed thật trong `05_Model/Engine_v2_1_3Seeds/`, kèm `tech_mode` tra cứu `experiment_log.csv`, Wilcoxon `35` cặp và SHAP `~3.48M` dòng.
    - `kiem_dinh_thong_ke_wilcoxon_dm.py`: Kiểm định **Wilcoxon signed-rank test** và **Diebold-Mariano test** trên `detailed_predictions/`.
 
 ---

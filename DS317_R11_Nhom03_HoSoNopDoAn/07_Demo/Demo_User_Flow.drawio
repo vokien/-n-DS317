@@ -135,48 +135,54 @@
     </mxGraphModel>
   </diagram>
   <diagram id="tab2_simple_flow" name="User Flow Đơn giản">
-    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1040" pageHeight="870" math="0" shadow="0" background="#ffffff">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="800" math="0" shadow="0" background="#ffffff">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="sf_title" value="&lt;b&gt;LUỒNG THAO TÁC NGƯỜI DÙNG ĐƠN GIẢN - HỆ THỐNG ĐIỀU ĐỘ CẦU BẾN (2 MÀN HÌNH)&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#000000;" vertex="1" parent="1">
-          <mxGeometry x="100" y="20" width="840" height="35" as="geometry" />
+        <mxCell id="sf_title" value="&lt;b&gt;LUỒNG THAO TÁC NGƯỜI DÙNG ĐƠN GIẢN - HỆ THỐNG ĐIỀU ĐỘ CẦU BẾN (3 TAB TÁC NGHIỆP)&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="140" y="20" width="1000" height="35" as="geometry" />
         </mxCell>
         <mxCell id="sf_1" value="1. Vào màn hình chính" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontStyle=1;fontSize=12;strokeWidth=1.3;spacing=6;" vertex="1" parent="1">
-          <mxGeometry x="370" y="75" width="300" height="50" as="geometry" />
+          <mxGeometry x="490" y="75" width="300" height="50" as="geometry" />
         </mxCell>
         <mxCell id="sf_2" value="2. Chọn dữ liệu mẫu hoặc tải file" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;strokeWidth=1.2;spacing=6;" vertex="1" parent="1">
-          <mxGeometry x="340" y="155" width="360" height="52" as="geometry" />
+          <mxGeometry x="460" y="155" width="360" height="52" as="geometry" />
         </mxCell>
         <mxCell id="sf_3" value="3. Chọn tàu cần theo dõi &amp; khu bến (2 hoặc 4 bến)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;strokeWidth=1.2;spacing=6;" vertex="1" parent="1">
-          <mxGeometry x="330" y="237" width="380" height="56" as="geometry" />
+          <mxGeometry x="450" y="237" width="380" height="56" as="geometry" />
         </mxCell>
-        <mxCell id="sf_4" value="4. Chọn màn hình làm việc" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;strokeWidth=1.2;spacing=6;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="370" y="323" width="300" height="50" as="geometry" />
+        <mxCell id="sf_4" value="4. Chọn Tab tác nghiệp (3 Tab)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;strokeWidth=1.2;spacing=6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="490" y="323" width="300" height="50" as="geometry" />
         </mxCell>
-        <mxCell id="sf_b1_hdr" value="Nhánh 1: Điều độ Cầu Bến" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;strokeWidth=1.2;spacing=6;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="70" y="430" width="380" height="48" as="geometry" />
+        <mxCell id="sf_b1_hdr" value="Tab 1: 1. Điều độ &amp; Lịch cầu bến" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;strokeWidth=1.2;spacing=6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="430" width="360" height="48" as="geometry" />
         </mxCell>
-        <mxCell id="sf_b1_1" value="Xem dự báo &amp; cảnh báo 1 tàu" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;strokeWidth=1.2;spacing=6;" vertex="1" parent="1">
-          <mxGeometry x="70" y="508" width="380" height="52" as="geometry" />
+        <mxCell id="sf_b1_1" value="Xem dự báo, biên an toàn &amp; cảnh báo lệch lịch" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;strokeWidth=1.2;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="508" width="360" height="52" as="geometry" />
         </mxCell>
-        <mxCell id="sf_b1_2" value="Lọc khung giờ, xem trùng bến &amp; chỉnh chi phí" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;strokeWidth=1.2;spacing=6;" vertex="1" parent="1">
-          <mxGeometry x="70" y="590" width="380" height="56" as="geometry" />
+        <mxCell id="sf_b1_2" value="Xem hồ sơ thông số &amp; quỹ đạo tàu tới cảng" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;strokeWidth=1.2;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="590" width="360" height="56" as="geometry" />
         </mxCell>
-        <mxCell id="sf_b1_3" value="Xem 4 chỉ số hiệu quả cảng" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;strokeWidth=1.2;spacing=6;" vertex="1" parent="1">
-          <mxGeometry x="70" y="676" width="380" height="52" as="geometry" />
+        <mxCell id="sf_b2_hdr" value="Tab 2: 2. Hiệu quả điều phối &amp; Rủi ro" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;strokeWidth=1.2;spacing=6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="460" y="430" width="360" height="48" as="geometry" />
         </mxCell>
-        <mxCell id="sf_b1_4" value="Tải xuống kế hoạch điều độ" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontStyle=1;fontSize=12;strokeWidth=1.3;spacing=6;" vertex="1" parent="1">
-          <mxGeometry x="70" y="758" width="380" height="50" as="geometry" />
+        <mxCell id="sf_b2_1" value="Lọc 5 khung giờ, cảnh báo trùng bến &amp; chỉnh chi phí" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;strokeWidth=1.2;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="460" y="508" width="360" height="52" as="geometry" />
         </mxCell>
-        <mxCell id="sf_b2_hdr" value="Nhánh 2: Thống kê Đội tàu" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;strokeWidth=1.2;spacing=6;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="590" y="430" width="380" height="48" as="geometry" />
+        <mxCell id="sf_b2_2" value="Xem 4 chỉ số hiệu quả điều phối thực tế" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;strokeWidth=1.2;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="460" y="590" width="360" height="52" as="geometry" />
         </mxCell>
-        <mxCell id="sf_b2_1" value="Xem số tàu 5 khung giờ (chọn Dự báo / Thực tế)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;strokeWidth=1.2;spacing=6;" vertex="1" parent="1">
-          <mxGeometry x="590" y="508" width="380" height="56" as="geometry" />
+        <mxCell id="sf_b2_3" value="Tải xuống danh sách hành động (.csv)" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontStyle=1;fontSize=12;strokeWidth=1.3;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="460" y="672" width="360" height="50" as="geometry" />
         </mxCell>
-        <mxCell id="sf_b2_2" value="Xem bản đồ zoom vào cảng &amp; yếu tố ảnh hưởng" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;strokeWidth=1.2;spacing=6;" vertex="1" parent="1">
-          <mxGeometry x="590" y="594" width="380" height="56" as="geometry" />
+        <mxCell id="sf_b3_hdr" value="Tab 3: 3. Thống kê Đội tàu &amp; Lưu lượng" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;strokeWidth=1.2;spacing=6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="880" y="430" width="360" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="sf_b3_1" value="Xem số tàu 5 khung giờ (Dự báo / Thực tế)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;strokeWidth=1.2;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="880" y="508" width="360" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="sf_b3_2" value="Xem bản đồ zoom cụm cảng &amp; yếu tố ảnh hưởng" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;strokeWidth=1.2;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="880" y="590" width="360" height="56" as="geometry" />
         </mxCell>
         <mxCell id="tab2_simple_flow_e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="sf_1" target="sf_2">
           <mxGeometry relative="1" as="geometry" />
@@ -187,28 +193,34 @@
         <mxCell id="tab2_simple_flow_e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="sf_3" target="sf_4">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="tab2_simple_flow_e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sf_4" target="sf_b1_hdr">
+        <mxCell id="tab2_simple_flow_e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.2;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sf_4" target="sf_b1_hdr">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="tab2_simple_flow_e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sf_4" target="sf_b2_hdr">
+        <mxCell id="tab2_simple_flow_e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sf_4" target="sf_b2_hdr">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="tab2_simple_flow_e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="sf_b1_hdr" target="sf_b1_1">
+        <mxCell id="tab2_simple_flow_e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.8;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sf_4" target="sf_b3_hdr">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="tab2_simple_flow_e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="sf_b1_1" target="sf_b1_2">
+        <mxCell id="tab2_simple_flow_e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="sf_b1_hdr" target="sf_b1_1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="tab2_simple_flow_e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="sf_b1_2" target="sf_b1_3">
+        <mxCell id="tab2_simple_flow_e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="sf_b1_1" target="sf_b1_2">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="tab2_simple_flow_e9" value="Tùy chọn tải về" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeColor=#000000;strokeWidth=1.1;fontColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="sf_b1_3" target="sf_b1_4">
+        <mxCell id="tab2_simple_flow_e9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="sf_b2_hdr" target="sf_b2_1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="tab2_simple_flow_e10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="sf_b2_hdr" target="sf_b2_1">
+        <mxCell id="tab2_simple_flow_e10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="sf_b2_1" target="sf_b2_2">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="tab2_simple_flow_e11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="sf_b2_1" target="sf_b2_2">
+        <mxCell id="tab2_simple_flow_e11" value="Tùy chọn tải về" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeColor=#000000;strokeWidth=1.1;fontColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="sf_b2_2" target="sf_b2_3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tab2_simple_flow_e12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="sf_b3_hdr" target="sf_b3_1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tab2_simple_flow_e13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="sf_b3_1" target="sf_b3_2">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
       </root>
