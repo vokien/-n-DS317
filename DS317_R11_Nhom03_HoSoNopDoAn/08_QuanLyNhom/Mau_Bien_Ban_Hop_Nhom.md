@@ -27,7 +27,7 @@
 - **Hình thức:** `[Online / Trực tiếp]`
 - **Thành viên tham dự:** `[Cần ĐẠI CA xác nhận]`
 - **Nội dung chính:**
-  - Tổng hợp kết quả `C2_Plus_M4_M8` (`CatBoost MAE_All = 106.1229 ± 4.2787h`) và `C3_Full_Log1p` (`XGBoost LE_168h MAE = 20.8892 ± 0.3608h`, `R2 = 0.2237`).
+  - Tổng hợp kết quả sau RTMA `q1..q4` cho `C2_Plus_M4_M8` (`XGBoost MAE_All = 106.5993 ± 3.3704h`, `CatBoost = 106.6108 ± 3.4548h`) và `C3_Full_Log1p` (`XGBoost LE_168h MAE = 20.9445 ± 0.3513h`, `R2 = 0.2211`).
   - Hoàn tất 24 lượt SHAP trên ~3.48M dòng Eval Fold 3 và 21,924 dòng kiểm định Wilcoxon (35 cặp x 7 mô hình x 9 lượt x 6 tầng, Holm-Bonferroni).
   - Rà soát đồng bộ toàn kho 3-seed, cập nhật Web Demo Streamlit (`demo_app/`) và chuẩn bị Báo cáo (`01_BaoCao/`), Slide (`02_Slides/`), Video Demo (`07_Demo/`).
 - **Kết luận / Giao việc:** `[Cần ĐẠI CA điền mốc hạn nộp bài]`

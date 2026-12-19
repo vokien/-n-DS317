@@ -1,0 +1,1431 @@
+"""Experiment 25 runner helpers: Exp 10, 12, 13 across 6 Baseline models."""
+
+try:
+    from catboost import CatBoostClassifier
+except ImportError:
+    CatBoostClassifier = None
+
+APPROACH_COLUMNS = [
+    "approach_closing_nm_per_hour_5",
+    "approach_slow_time_fraction_5",
+    "approach_hours_since_deceleration",
+    "approach_heading_concentration_5",
+]
+CURVE_ORDER_EXP25 = ("mae_log", "macro_hours", "pooled_hours")
+ORDINAL_THRESHOLDS = np.array([24, 48, 72, 168])
+
+
+def add_approach_history(frame, mode="5msg", history_hours=1):
+    """Compute causal approach-history features without future leakage."""
+    order = frame[["trip_id", "base_date_time"]].copy()
+    order["_position"] = np.arange(len(frame))
+    if order.duplicated(["trip_id", "base_date_time"]).any():
+        unique = order.drop_duplicates(["trip_id", "base_date_time"])
+    else:
+        unique = order
+    unique = unique.sort_values(["trip_id", "base_date_time"], kind="stable")
+    rows = frame.iloc[unique["_position"]].reset_index(drop=True)
+    trip = rows["trip_id"]
+    timestamp = pd.to_datetime(rows["base_date_time"], utc=True)
+    distance = pd.to_numeric(rows["Dist_To_Berth_NM"], errors="coerce")
+    speed = pd.to_numeric(rows["sog"], errors="coerce")
+    elapsed = timestamp.groupby(trip, sort=False).diff().dt.total_seconds()
+    elapsed = elapsed.div(3600).where(elapsed.gt(0))
+    distance_change = -distance.groupby(trip, sort=False).diff()
+    previous_speed = speed.groupby(trip, sort=False).shift()
+
+    if mode == "5msg":
+        valid = elapsed.notna() & distance_change.notna()
+        speed_hours = elapsed.where(previous_speed.notna())
+        deceleration = (previous_speed - speed).ge(2) & elapsed.notna()
+
+        def rolling(series, operation):
+            window = series.groupby(trip, sort=False).rolling(
+                5, min_periods=1
+            )
+            return getattr(window, operation)().droplevel(0).sort_index()
+    elif mode == "timed":
+        win_str = f"{int(history_hours) * 60}min"
+        valid = elapsed.le(1) & distance_change.notna()
+        speed_hours = elapsed.where(
+            previous_speed.notna() & elapsed.le(1)
+        )
+        deceleration = (previous_speed - speed).ge(2) & elapsed.le(1)
+
+        def rolling(series, operation):
+            timed = pd.Series(series.to_numpy(), index=timestamp)
+            window = timed.groupby(trip.to_numpy(), sort=False).rolling(
+                win_str, min_periods=1, closed="right"
+            )
+            return pd.Series(
+                getattr(window, operation)().to_numpy(), index=rows.index
+            )
+    else:
+        raise ValueError(f"Unsupported approach mode: {mode}")
+
+    observed_hours = rolling(elapsed.where(valid), "sum")
+    closing = rolling(distance_change.where(valid), "sum").div(
+        observed_hours.where(observed_hours.gt(0))
+    )
+    slow_hours = speed_hours.where(previous_speed.le(3), 0).where(
+        speed_hours.notna()
+    )
+    total_hours = rolling(speed_hours, "sum")
+    slow_fraction = rolling(slow_hours, "sum").div(
+        total_hours.where(total_hours.gt(0))
+    )
+    last_event = timestamp.where(deceleration).groupby(
+        trip, sort=False
+    ).ffill()
+    since = (timestamp - last_event).dt.total_seconds().div(3600)
+    if mode == "timed":
+        since = since.where(since.le(float(history_hours)))
+    direction = np.hypot(
+        rolling(rows["approach_cos"], "mean"),
+        rolling(rows["approach_sin"], "mean"),
+    )
+    values = rows[["trip_id", "base_date_time"]].copy()
+    for name, series in zip(
+        APPROACH_COLUMNS, (closing, slow_fraction, since, direction)
+    ):
+        values[name] = series.to_numpy(dtype=np.float32)
+    aligned = order.merge(
+        values,
+        on=["trip_id", "base_date_time"],
+        sort=False,
+        validate="many_to_one",
+    ).sort_values("_position")
+    out = frame.copy()
+    out[APPROACH_COLUMNS] = aligned[APPROACH_COLUMNS].to_numpy()
+    return out
+
+
+class M3WithApproach5Msg(Module3_AllCombined):
+    """M3 + 5-message causal approach history features."""
+
+    def transform(self, df):
+        return add_approach_history(super().transform(df), mode="5msg")
+
+
+class M3WithApproachTimed(Module3_AllCombined):
+    """M3 + time-window causal approach history features."""
+
+    def transform(self, df):
+        return add_approach_history(
+            super().transform(df),
+            mode="timed",
+            history_hours=int(APPROACH_HISTORY_HOURS),
+        )
+
+
+def build_val_masks_exp25(y_log_valid):
+    """Precompute hour targets and masks for Exp 25 stopping curves."""
+    y_log = np.asarray(y_log_valid, dtype=np.float64)
+    y_hrs_round = np.rint(np.expm1(y_log) * 1e5) / 1e5
+    y_hrs_raw = np.expm1(y_log)
+    masks = (
+        (y_hrs_round >= 0) & (y_hrs_round <= 24),
+        (y_hrs_round > 24) & (y_hrs_round <= 48),
+        (y_hrs_round > 48) & (y_hrs_round <= 72),
+        (y_hrs_round > 72) & (y_hrs_round <= 168),
+    )
+    if not all(mask.any() for mask in masks):
+        raise ValueError("Val_ES is missing at least one ETA horizon band")
+    pooled_mask = (y_hrs_raw >= 0) & (y_hrs_raw <= 168.0001)
+    if not pooled_mask.any():
+        raise ValueError("Val_ES has empty pooled <=168h mask")
+    return y_hrs_round, masks, y_hrs_raw, pooled_mask
+
+
+def eval_curves_exp25(
+    y_log_valid, y_hrs_round, masks, y_hrs_raw, pooled_mask, pred_log
+):
+    """Return (mae_log, macro_hours, pooled_hours) matching Exp 10."""
+    y_log = np.asarray(y_log_valid, dtype=np.float64)
+    p_log = np.asarray(pred_log, dtype=np.float64)
+    pred_hrs = np.maximum(0.0, np.expm1(np.clip(p_log, -20.0, 10.0)))
+    err_round = np.abs(y_hrs_round - pred_hrs)
+    err_raw = np.abs(y_hrs_raw - pred_hrs)
+    mae_log = float(np.abs(y_log - p_log).mean())
+    macro_h = float(np.mean([err_round[m].mean() for m in masks]))
+    pooled_h = float(err_raw[pooled_mask].mean())
+    return mae_log, macro_h, pooled_h
+
+
+def first_stop_at(values, patience=50):
+    """Return 0-based index of minimum value before patience runs out."""
+    best = 0
+    for idx, value in enumerate(values):
+        if value < values[best]:
+            best = idx
+        if idx - best >= patience:
+            break
+    return best
+
+
+def inv_hours_from_log(pred_log):
+    """Invert log1p predictions to non-negative hours with Exp 10/12 clip."""
+    return np.maximum(
+        0.0, np.expm1(np.clip(np.asarray(pred_log, dtype=np.float64), -20.0, 10.0))
+    )
+
+
+def record_exp25(
+    split,
+    model_name,
+    variant,
+    stop_metric,
+    target,
+    pred,
+    seed,
+    fold,
+    df_ev_4=None,
+    extra=None,
+):
+    """Score MAE over 4 disjoint bands + pooled <=168h matching AGENTS.md."""
+    candidate = (
+        f"{model_name}|{variant}|{stop_metric}"
+        if stop_metric
+        else f"{model_name}|{variant}"
+    )
+    record(split, candidate, target, pred, seed, fold)
+    row = SCORE_ROWS[-1]
+    row["model"] = model_name
+    row["variant"] = variant
+    row["stop_metric"] = stop_metric or "mae_log"
+    if df_ev_4 is not None and split == "Eval":
+        row["eval_sha256"] = eval_fingerprint(df_ev_4)
+    if extra:
+        row.update(extra)
+
+
+def build_dl_model_exp25(model_name, in_dim, dl_params=None, seq_len=12):
+    """Instantiate one of the 4 Baseline DL architectures in FP32."""
+    p = dict(dl_params or {})
+    if model_name == "Bi-LSTM":
+        hidden_dim = int(p.get("hidden_dim", 64))
+        num_layers = int(p.get("num_layers", 2))
+        dropout = float(p.get("dropout", 0.1))
+
+        class ExpBiLSTM(torch.nn.Module):
+            def __init__(self):
+                super().__init__()
+                self.lstm = torch.nn.LSTM(
+                    in_dim,
+                    hidden_dim,
+                    num_layers=num_layers,
+                    batch_first=True,
+                    bidirectional=True,
+                    dropout=dropout if num_layers > 1 else 0.0,
+                )
+                self.head = torch.nn.Sequential(
+                    torch.nn.Linear(hidden_dim * 2, 32),
+                    torch.nn.ReLU(),
+                    torch.nn.Linear(32, 1),
+                )
+
+            def forward(self, x):
+                out, _ = self.lstm(x)
+                return self.head(out[:, -1, :]).squeeze(-1)
+
+        return ExpBiLSTM()
+
+    if model_name == "PatchTST":
+        patch_len = int(p.get("patch_len", 4))
+        d_model = int(p.get("d_model", 64))
+        nhead = int(p.get("nhead", 4))
+        num_layers = int(p.get("num_layers", 2))
+        dropout = float(p.get("dropout", 0.1))
+
+        class ExpPatchTST(torch.nn.Module):
+            def __init__(self):
+                super().__init__()
+                self.num_patches = seq_len // patch_len
+                self.proj = torch.nn.Linear(patch_len * in_dim, d_model)
+                self.pos_emb = torch.nn.Parameter(
+                    torch.zeros(1, self.num_patches, d_model)
+                )
+                enc = torch.nn.TransformerEncoderLayer(
+                    d_model=d_model,
+                    nhead=nhead,
+                    dim_feedforward=d_model * 2,
+                    dropout=dropout,
+                    batch_first=True,
+                )
+                self.encoder = torch.nn.TransformerEncoder(
+                    enc, num_layers=num_layers
+                )
+                self.head = torch.nn.Linear(d_model, 1)
+
+            def forward(self, x):
+                bsz = x.shape[0]
+                x_p = x.reshape(bsz, self.num_patches, -1)
+                z = self.encoder(self.proj(x_p) + self.pos_emb)
+                return self.head(z.mean(dim=1)).squeeze(-1)
+
+        return ExpPatchTST()
+
+    if model_name == "TFT":
+        hidden_dim = int(p.get("hidden_dim", 64))
+        nhead = int(p.get("nhead", 4))
+        dropout = float(p.get("dropout", 0.1))
+
+        class ExpTFT(torch.nn.Module):
+            def __init__(self):
+                super().__init__()
+                self.vsn = torch.nn.Sequential(
+                    torch.nn.Linear(in_dim, in_dim), torch.nn.Softmax(dim=-1)
+                )
+                self.lstm = torch.nn.LSTM(in_dim, hidden_dim, batch_first=True)
+                self.attn = torch.nn.MultiheadAttention(
+                    hidden_dim, nhead, dropout=dropout, batch_first=True
+                )
+                self.norm = torch.nn.LayerNorm(hidden_dim)
+                self.head = torch.nn.Linear(hidden_dim, 1)
+
+            def forward(self, x):
+                x_sel = x * self.vsn(x)
+                h, _ = self.lstm(x_sel)
+                attn_out, _ = self.attn(h, h, h)
+                z = self.norm(h[:, -1, :] + attn_out[:, -1, :])
+                return self.head(z).squeeze(-1)
+
+        return ExpTFT()
+
+    if model_name == "ST-GNN":
+        hidden_dim = int(p.get("hidden_dim", 64))
+        dropout = float(p.get("dropout", 0.1))
+
+        class ExpSTGNN(torch.nn.Module):
+            def __init__(self):
+                super().__init__()
+                self.gru = torch.nn.GRU(in_dim, hidden_dim, batch_first=True)
+                self.gnn_proj = torch.nn.Linear(hidden_dim, hidden_dim)
+                self.gnn_drop = torch.nn.Dropout(dropout)
+                self.norm_node = torch.nn.LayerNorm(hidden_dim)
+                self.graph_scale = torch.nn.Parameter(torch.tensor(2.0))
+                self.head = torch.nn.Sequential(
+                    torch.nn.Linear(hidden_dim * 2, 32),
+                    torch.nn.ReLU(),
+                    torch.nn.Linear(32, 1),
+                )
+
+            def forward(self, x):
+                h_seq, _ = self.gru(x)
+                h_norm = torch.nn.functional.normalize(h_seq, p=2, dim=-1)
+                scores = (
+                    torch.matmul(h_norm, h_norm.transpose(-1, -2))
+                    * self.graph_scale
+                )
+                t_len = h_seq.shape[1]
+                causal_mask = torch.triu(
+                    torch.ones(
+                        t_len, t_len, device=h_seq.device, dtype=torch.bool
+                    ),
+                    diagonal=1,
+                )
+                scores = scores.masked_fill(
+                    causal_mask.unsqueeze(0), float("-inf")
+                )
+                adj = torch.softmax(scores, dim=-1)
+                agg_msg = torch.matmul(adj, self.gnn_proj(h_seq))
+                h_out = self.norm_node(h_seq + self.gnn_drop(agg_msg))
+                combined = torch.cat(
+                    [h_seq[:, -1, :], h_out[:, -1, :]], dim=-1
+                )
+                return self.head(combined).squeeze(-1)
+
+        return ExpSTGNN()
+
+    raise ValueError(f"Unsupported DL model: {model_name}")
+
+
+def _dl_device_and_seed(seed_val):
+    if not torch.cuda.is_available() and IS_KAGGLE:
+        raise RuntimeError("GPU expected on Kaggle for DL notebook")
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    torch.manual_seed(seed_val)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(seed_val)
+    return device
+
+
+def _cleanup_dl(*objs):
+    for obj in objs:
+        del obj
+    if torch is not None and torch.cuda.is_available():
+        torch.cuda.empty_cache()
+    gc.collect()
+
+
+def _predict_lazy_safe(model, ds_obj, batch_size, device):
+    try:
+        return _predict_lazy_dl(
+            model, ds_obj, batch_size * 8, device, is_stgnn=False
+        )
+    except RuntimeError:
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+        return _predict_lazy_dl(
+            model, ds_obj, max(64, batch_size * 2), device, is_stgnn=False
+        )
+
+
+def _train_single_dl_network(
+    model_name,
+    in_dim,
+    x_fit_sorted,
+    ts_f,
+    fit_positions,
+    y_fit_sorted,
+    x_vc_sorted,
+    ts_vc,
+    vc_positions,
+    y_vc_sorted,
+    predict_datasets,
+    loss_mode,
+    m6_loss_mod,
+    seed_val,
+    epochs=15,
+    patience=3,
+    batch_size=512,
+    lr=1e-3,
+    weight_decay=1e-4,
+    seq_len=12,
+):
+    """Train one DL network (regression or binary logit) and infer outputs."""
+    device = _dl_device_and_seed(seed_val)
+    rng = np.random.default_rng(seed_val)
+
+    fit_positions = np.asarray(fit_positions, dtype=np.int32)
+    vc_positions = np.asarray(vc_positions, dtype=np.int32)
+    n_pos = len(fit_positions)
+    if n_pos == 0:
+        raise ValueError(f"Empty fit_positions for {model_name}")
+    ep_size = min(n_pos, int(MAX_DL_WINDOWS_PER_SPLIT))
+    all_perm = rng.permutation(fit_positions).astype(np.int32)
+    cursor = 0
+
+    ds_fit = LazyCausalTripDataset(
+        x_fit_sorted, ts_f, fit_positions, y_sorted=y_fit_sorted, seq_len=seq_len
+    )
+    ds_val_c = LazyCausalTripDataset(
+        x_vc_sorted, ts_vc, vc_positions, y_sorted=y_vc_sorted, seq_len=seq_len
+    )
+
+    model = build_dl_model_exp25(model_name, in_dim, seq_len=seq_len).to(device)
+    optimizer = torch.optim.AdamW(
+        model.parameters(), lr=lr, weight_decay=weight_decay
+    )
+    bce_loss = torch.nn.BCEWithLogitsLoss() if loss_mode == "bce" else None
+    y_vc_target = y_vc_sorted[vc_positions] if len(vc_positions) > 0 else None
+
+    best_val = float("inf")
+    best_ep = 0
+    no_imp = 0
+    best_state = None
+    last_state = None
+
+    try:
+        ds_fit.stage_to_device(device)
+        if len(vc_positions) > 0:
+            ds_val_c.stage_to_device(device)
+        for ep in range(epochs):
+            model.train()
+            if ep_size >= n_pos:
+                shuffled = rng.permutation(fit_positions).astype(np.int32)
+            else:
+                end_c = cursor + ep_size
+                if end_c <= n_pos:
+                    ep_pos = all_perm[cursor:end_c]
+                    cursor = end_c if end_c < n_pos else 0
+                    if cursor == 0:
+                        all_perm = rng.permutation(fit_positions).astype(
+                            np.int32
+                        )
+                else:
+                    tail = all_perm[cursor:]
+                    need = ep_size - len(tail)
+                    all_perm = rng.permutation(fit_positions).astype(np.int32)
+                    ep_pos = np.concatenate((tail, all_perm[:need]))
+                    cursor = need
+                shuffled = rng.permutation(ep_pos)
+
+            for s_i in range(0, len(shuffled), batch_size):
+                b_pos = shuffled[s_i : s_i + batch_size]
+                bx, by = ds_fit.fetch_batch_tensors(b_pos, device)
+                optimizer.zero_grad(set_to_none=True)
+                logits = model(bx)
+                if loss_mode == "bce":
+                    loss = bce_loss(logits, by)
+                else:
+                    loss = m6_loss_mod.torch_loss(logits - by)
+                loss.backward()
+                torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
+                optimizer.step()
+
+            if len(vc_positions) > 0:
+                vp = _predict_lazy_safe(model, ds_val_c, batch_size, device)
+                if loss_mode == "bce":
+                    vp_clip = np.clip(vp.astype(np.float64), -30.0, 30.0)
+                    p_prob = 1.0 / (1.0 + np.exp(-vp_clip))
+                    p_prob = np.clip(p_prob, 1e-7, 1.0 - 1e-7)
+                    yt = y_vc_target.astype(np.float64)
+                    val_score = float(
+                        -(
+                            yt * np.log(p_prob)
+                            + (1.0 - yt) * np.log(1.0 - p_prob)
+                        ).mean()
+                    )
+                else:
+                    val_score = float(
+                        np.abs(
+                            y_vc_target.astype(np.float64)
+                            - vp.astype(np.float64)
+                        ).mean()
+                    )
+                if np.isfinite(val_score) and val_score < best_val:
+                    best_val = val_score
+                    best_ep = ep
+                    no_imp = 0
+                    best_state = {
+                        n: param.detach().cpu().clone()
+                        for n, param in model.state_dict().items()
+                    }
+                else:
+                    no_imp += 1
+                if no_imp >= patience:
+                    break
+            else:
+                best_ep = ep
+                last_state = {
+                    n: param.detach().cpu().clone()
+                    for n, param in model.state_dict().items()
+                }
+
+        ds_fit.release_device()
+        ds_val_c.release_device()
+
+        chosen_state = best_state if best_state is not None else last_state
+        if chosen_state is None:
+            raise RuntimeError(f"Non-finite DL validation for {model_name}")
+        model.load_state_dict(chosen_state)
+        model.eval()
+        outputs = []
+        for ds_obj, inv_idx in predict_datasets:
+            ds_obj.stage_to_device(device)
+            raw_pred = _predict_lazy_safe(model, ds_obj, batch_size, device)
+            ds_obj.release_device()
+            outputs.append(raw_pred[inv_idx] if inv_idx is not None else raw_pred)
+    finally:
+        ds_fit.release_device()
+        ds_val_c.release_device()
+        for ds_obj, _ in predict_datasets:
+            ds_obj.release_device()
+        _cleanup_dl(model, optimizer, best_state, last_state, ds_fit, ds_val_c)
+
+    return outputs, {
+        "best_iteration": int(best_ep),
+        "val_es_mae_log": float(best_val) if np.isfinite(best_val) else np.nan,
+    }
+
+
+def _fit_gbdt_single(
+    model_name, x_fit, y_fit, x_val_clean, y_vc_tr, x_eval, seed_val
+):
+    """Fit single default LightGBM or CatBoost regressor on log1p target."""
+    if model_name == "LightGBM":
+        model = lgb.LGBMRegressor(
+            n_estimators=1000,
+            learning_rate=0.05,
+            num_leaves=31,
+            subsample_for_bin=50000,
+            metric="None",
+            random_state=seed_val,
+            n_jobs=-1,
+            verbosity=-1,
+        )
+        model.fit(
+            x_fit,
+            y_fit,
+            eval_set=[(x_val_clean, y_vc_tr)],
+            eval_metric="l1",
+            callbacks=[lgb.early_stopping(50, verbose=False)],
+        )
+        best_it = getattr(model, "best_iteration_", None)
+        rounds = int(best_it) if best_it and int(best_it) > 0 else 1000
+        vp_log = model.predict(x_val_clean)
+        ep_log = model.predict(x_eval)
+        return vp_log, ep_log, rounds, rounds - 1
+
+    if model_name == "CatBoost":
+        model = CatBoostRegressor(
+            iterations=1000,
+            learning_rate=0.05,
+            depth=6,
+            loss_function="RMSE",
+            eval_metric="MAE",
+            random_seed=seed_val,
+            task_type="CPU",
+            thread_count=-1,
+            verbose=0,
+        )
+        model.fit(
+            x_fit,
+            y_fit,
+            eval_set=(x_val_clean, y_vc_tr),
+            early_stopping_rounds=50,
+            verbose=False,
+        )
+        best_it = model.get_best_iteration()
+        rounds = int(best_it) + 1 if best_it is not None and best_it >= 0 else 1000
+        vp_log = model.predict(x_val_clean)
+        ep_log = model.predict(x_eval)
+        return vp_log, ep_log, rounds, rounds - 1
+
+    raise ValueError(f"Expected GBDT model, got {model_name}")
+
+
+def _run_m8_c10_curves(
+    m_name,
+    x_fit,
+    y_fit_tr,
+    x_val_clean,
+    y_vc_tr,
+    val_y,
+    x_eval,
+    y_eval_true,
+    df_ev_4,
+    dl_fold_cache,
+    m6_loss_mod,
+    seed_val,
+    f_name,
+    variant,
+):
+    """Run M8 C10 tracking mae_log, macro_hours, and pooled_hours curves."""
+    t0 = time.time()
+    if m_name in ("LightGBM", "CatBoost"):
+        y_round, masks, y_raw, pooled_mask = build_val_masks_exp25(y_vc_tr)
+        if m_name == "LightGBM":
+            dtrain = lgb.Dataset(x_fit, label=y_fit_tr, free_raw_data=False)
+            dval = lgb.Dataset(
+                x_val_clean, label=y_vc_tr, reference=dtrain, free_raw_data=False
+            )
+
+            def feval_exp25(pred, _dataset):
+                m_l, m_m, m_p = eval_curves_exp25(
+                    y_vc_tr, y_round, masks, y_raw, pooled_mask, pred
+                )
+                return [
+                    ("mae_log", m_l, False),
+                    ("macro_hours", m_m, False),
+                    ("pooled_hours", m_p, False),
+                ]
+
+            tracker = {k: [float("inf"), -1] for k in CURVE_ORDER_EXP25}
+
+            def multi_stop(env):
+                all_stale = True
+                seen = set()
+                for _, name, val, _ in env.evaluation_result_list:
+                    if name in tracker:
+                        seen.add(name)
+                        if val < tracker[name][0]:
+                            tracker[name] = [val, env.iteration]
+                        if env.iteration - tracker[name][1] < 50:
+                            all_stale = False
+                if len(seen) == len(CURVE_ORDER_EXP25) and all_stale:
+                    raise lgb.callback.EarlyStopException(
+                        env.iteration, env.evaluation_result_list
+                    )
+
+            multi_stop.order = 30
+            multi_stop.before_iteration = False
+            params = {
+                "objective": "regression",
+                "metric": "None",
+                "learning_rate": 0.05,
+                "num_leaves": 31,
+                "subsample_for_bin": 50000,
+                "random_state": seed_val,
+                "n_jobs": -1,
+                "verbosity": -1,
+            }
+            history = {}
+            booster = lgb.train(
+                params,
+                dtrain,
+                num_boost_round=1000,
+                valid_sets=[dval],
+                valid_names=["validation_0"],
+                feval=feval_exp25,
+                callbacks=[lgb.record_evaluation(history), multi_stop],
+            )
+            curves = history["validation_0"]
+            best = {k: first_stop_at(curves[k], patience=50) for k in CURVE_ORDER_EXP25}
+
+            def pred_at(frame, idx):
+                return inv_hours_from_log(
+                    booster.predict(frame, num_iteration=idx + 1)
+                )
+        else:
+            model = CatBoostRegressor(
+                iterations=1000,
+                learning_rate=0.05,
+                depth=6,
+                loss_function="RMSE",
+                task_type="CPU",
+                thread_count=-1,
+                random_seed=seed_val,
+                verbose=0,
+            )
+            model.fit(x_fit, y_fit_tr)
+            curves = {k: [] for k in CURVE_ORDER_EXP25}
+            for pred_log in model.staged_predict(x_val_clean, eval_period=1):
+                m_l, m_m, m_p = eval_curves_exp25(
+                    y_vc_tr, y_round, masks, y_raw, pooled_mask, pred_log
+                )
+                curves["mae_log"].append(m_l)
+                curves["macro_hours"].append(m_m)
+                curves["pooled_hours"].append(m_p)
+            best = {k: first_stop_at(curves[k], patience=50) for k in CURVE_ORDER_EXP25}
+
+            def pred_at(frame, idx):
+                return inv_hours_from_log(
+                    model.predict(frame, ntree_end=idx + 1)
+                )
+
+        elapsed = round(time.time() - t0, 2)
+        for metric in CURVE_ORDER_EXP25:
+            b_idx = int(best[metric])
+            extra = {
+                "best_iteration": b_idx,
+                "val_es_curve_value": float(curves[metric][b_idx]),
+                "train_sec": elapsed,
+            }
+            for split, mat, target, ev_df in (
+                ("Val_ES", x_val_clean, val_y, None),
+                ("Eval", x_eval, y_eval_true, df_ev_4),
+            ):
+                record_exp25(
+                    split,
+                    m_name,
+                    variant,
+                    metric,
+                    target,
+                    pred_at(mat, b_idx),
+                    seed_val,
+                    f_name,
+                    df_ev_4=ev_df,
+                    extra=extra,
+                )
+        return
+
+    # Deep Learning path for m8_c10 (3 stopping curves in 1 training run)
+    device = _dl_device_and_seed(seed_val)
+    rng = np.random.default_rng(seed_val)
+    fc = dl_fold_cache
+    n_fit = int(fc["n_fit"])
+    ep_size = min(n_fit, int(MAX_DL_WINDOWS_PER_SPLIT))
+    all_perm = rng.permutation(n_fit).astype(np.int32)
+    cursor = 0
+
+    ds_fit = LazyCausalTripDataset(
+        fc["xf_sorted"],
+        fc["ts_f"],
+        np.arange(n_fit, dtype=np.int32),
+        y_sorted=fc["y_fit_sorted"],
+        seq_len=12,
+    )
+    ds_val_c = LazyCausalTripDataset(
+        fc["xvc_sorted"],
+        fc["ts_vc"],
+        np.arange(fc["n_val_clean"], dtype=np.int32),
+        y_sorted=fc["y_vc_sorted"],
+        seq_len=12,
+    )
+    ds_eval = LazyCausalTripDataset(
+        fc["xe_sorted"],
+        fc["ts_e"],
+        np.arange(fc["n_eval"], dtype=np.int32),
+        y_sorted=None,
+        seq_len=12,
+    )
+
+    y_vc_sorted = fc["y_vc_sorted"]
+    y_round, masks, y_raw, pooled_mask = build_val_masks_exp25(y_vc_sorted)
+    inv_vc, inv_e = fc["inv_vc"], fc["inv_e"]
+    batch_size = 512
+    epochs, patience = 15, 3
+    model = build_dl_model_exp25(m_name, fc["in_dim"], seq_len=12).to(device)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=1e-4)
+
+    best_vals = {k: float("inf") for k in CURVE_ORDER_EXP25}
+    best_eps = {k: 0 for k in CURVE_ORDER_EXP25}
+    no_imp = {k: 0 for k in CURVE_ORDER_EXP25}
+    best_states = {k: None for k in CURVE_ORDER_EXP25}
+
+    try:
+        ds_fit.stage_to_device(device)
+        ds_val_c.stage_to_device(device)
+        for ep in range(epochs):
+            model.train()
+            if ep_size >= n_fit:
+                shuffled = rng.permutation(n_fit).astype(np.int32)
+            else:
+                end_c = cursor + ep_size
+                if end_c <= n_fit:
+                    ep_pos = all_perm[cursor:end_c]
+                    cursor = end_c if end_c < n_fit else 0
+                    if cursor == 0:
+                        all_perm = rng.permutation(n_fit).astype(np.int32)
+                else:
+                    tail = all_perm[cursor:]
+                    need = ep_size - len(tail)
+                    all_perm = rng.permutation(n_fit).astype(np.int32)
+                    ep_pos = np.concatenate((tail, all_perm[:need]))
+                    cursor = need
+                shuffled = rng.permutation(ep_pos)
+
+            for s_i in range(0, len(shuffled), batch_size):
+                b_pos = shuffled[s_i : s_i + batch_size]
+                bx, by = ds_fit.fetch_batch_tensors(b_pos, device)
+                optimizer.zero_grad(set_to_none=True)
+                loss = m6_loss_mod.torch_loss(model(bx) - by)
+                loss.backward()
+                torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
+                optimizer.step()
+
+            vp_sorted = _predict_lazy_safe(model, ds_val_c, batch_size, device)
+            vals = eval_curves_exp25(
+                y_vc_sorted, y_round, masks, y_raw, pooled_mask, vp_sorted
+            )
+            for k, val in zip(CURVE_ORDER_EXP25, vals):
+                if np.isfinite(val) and val < best_vals[k]:
+                    best_vals[k] = val
+                    best_eps[k] = ep
+                    no_imp[k] = 0
+                    best_states[k] = {
+                        n: p.detach().cpu().clone()
+                        for n, p in model.state_dict().items()
+                    }
+                else:
+                    no_imp[k] += 1
+            if all(no_imp[k] >= patience for k in CURVE_ORDER_EXP25):
+                break
+
+        ds_fit.release_device()
+        ds_eval.stage_to_device(device)
+        elapsed = round(time.time() - t0, 2)
+        for metric in CURVE_ORDER_EXP25:
+            if best_states[metric] is None:
+                raise RuntimeError(
+                    f"Non-finite DL validation for {m_name} ({metric})"
+                )
+            model.load_state_dict(best_states[metric])
+            model.eval()
+            vp_hrs = inv_hours_from_log(
+                _predict_lazy_safe(model, ds_val_c, batch_size, device)[inv_vc]
+            )
+            ep_hrs = inv_hours_from_log(
+                _predict_lazy_safe(model, ds_eval, batch_size, device)[inv_e]
+            )
+            extra = {
+                "best_iteration": int(best_eps[metric]),
+                "val_es_curve_value": float(best_vals[metric]),
+                "train_sec": elapsed,
+            }
+            record_exp25(
+                "Val_ES",
+                m_name,
+                variant,
+                metric,
+                val_y,
+                vp_hrs,
+                seed_val,
+                f_name,
+                extra=extra,
+            )
+            record_exp25(
+                "Eval",
+                m_name,
+                variant,
+                metric,
+                y_eval_true,
+                ep_hrs,
+                seed_val,
+                f_name,
+                df_ev_4=df_ev_4,
+                extra=extra,
+            )
+    finally:
+        ds_fit.release_device()
+        ds_val_c.release_device()
+        ds_eval.release_device()
+        _cleanup_dl(model, optimizer, best_states, ds_fit, ds_val_c, ds_eval)
+
+
+def _physical_reference(frame):
+    distance = pd.to_numeric(
+        frame["Dist_To_Berth_NM"], errors="coerce"
+    ).to_numpy(dtype=np.float64)
+    closing = pd.to_numeric(
+        frame[APPROACH_COLUMNS[0]], errors="coerce"
+    ).to_numpy(dtype=np.float64)
+    valid = (
+        np.isfinite(distance)
+        & (distance >= 0.0)
+        & np.isfinite(closing)
+        & (closing > 0.0)
+    )
+    reference = np.zeros(len(frame), dtype=np.float64)
+    reference[valid] = np.log1p(distance[valid] / closing[valid])
+    return reference, valid
+
+
+def _run_physical_exp25(
+    m_name,
+    df_fit_4,
+    x_fit,
+    y_fit_tr,
+    df_val_clean_4,
+    x_val_clean,
+    y_vc_tr,
+    val_y,
+    df_ev_4,
+    x_eval,
+    y_eval_true,
+    dl_fold_cache,
+    m6_loss_mod,
+    seed_val,
+    f_name,
+    variant,
+):
+    """Run physical residual model with baseline fallback on invalid closing."""
+    t0 = time.time()
+    y_fit_hrs = pd.to_numeric(
+        df_fit_4["Target_Hours"], errors="coerce"
+    ).to_numpy(dtype=np.float64)
+    ref_fit, valid_fit = _physical_reference(df_fit_4)
+    ref_vc, valid_vc = _physical_reference(df_val_clean_4)
+    ref_ev, valid_ev = _physical_reference(df_ev_4)
+    if not valid_fit.any():
+        raise ValueError("No valid physical reference rows in Fit")
+
+    if m_name in ("LightGBM", "CatBoost"):
+        vp_log, ep_log, rounds, base_best = _fit_gbdt_single(
+            m_name, x_fit, y_fit_tr, x_val_clean, y_vc_tr, x_eval, seed_val
+        )
+        base_vp = inv_hours_from_log(vp_log)
+        base_ep = inv_hours_from_log(ep_log)
+
+        res_target = np.log1p(y_fit_hrs[valid_fit]) - ref_fit[valid_fit]
+        if m_name == "LightGBM":
+            res_model = lgb.LGBMRegressor(
+                n_estimators=rounds,
+                learning_rate=0.05,
+                num_leaves=31,
+                subsample_for_bin=50000,
+                random_state=seed_val,
+                n_jobs=-1,
+                verbosity=-1,
+            )
+            res_model.fit(x_fit.iloc[valid_fit], res_target)
+        else:
+            res_model = CatBoostRegressor(
+                iterations=rounds,
+                learning_rate=0.05,
+                depth=6,
+                loss_function="RMSE",
+                random_seed=seed_val,
+                task_type="CPU",
+                thread_count=-1,
+                verbose=0,
+            )
+            res_model.fit(x_fit.iloc[valid_fit], res_target)
+
+        vp_out = base_vp.copy()
+        if valid_vc.any():
+            vp_out[valid_vc] = inv_hours_from_log(
+                ref_vc[valid_vc] + res_model.predict(x_val_clean.iloc[valid_vc])
+            )
+        ep_out = base_ep.copy()
+        if valid_ev.any():
+            ep_out[valid_ev] = inv_hours_from_log(
+                ref_ev[valid_ev] + res_model.predict(x_eval.iloc[valid_ev])
+            )
+        best_it = base_best
+    else:
+        fc = dl_fold_cache
+        ds_vc_all = LazyCausalTripDataset(
+            fc["xvc_sorted"],
+            fc["ts_vc"],
+            np.arange(fc["n_val_clean"], dtype=np.int32),
+            y_sorted=None,
+            seq_len=12,
+        )
+        ds_ev_all = LazyCausalTripDataset(
+            fc["xe_sorted"],
+            fc["ts_e"],
+            np.arange(fc["n_eval"], dtype=np.int32),
+            y_sorted=None,
+            seq_len=12,
+        )
+        base_outs, _ = _train_single_dl_network(
+            model_name=m_name,
+            in_dim=fc["in_dim"],
+            x_fit_sorted=fc["xf_sorted"],
+            ts_f=fc["ts_f"],
+            fit_positions=np.arange(fc["n_fit"], dtype=np.int32),
+            y_fit_sorted=fc["y_fit_sorted"],
+            x_vc_sorted=fc["xvc_sorted"],
+            ts_vc=fc["ts_vc"],
+            vc_positions=np.arange(fc["n_val_clean"], dtype=np.int32),
+            y_vc_sorted=fc["y_vc_sorted"],
+            predict_datasets=[
+                (ds_vc_all, fc["inv_vc"]),
+                (ds_ev_all, fc["inv_e"]),
+            ],
+            loss_mode="reg",
+            m6_loss_mod=m6_loss_mod,
+            seed_val=seed_val,
+        )
+        base_vp = inv_hours_from_log(base_outs[0])
+        base_ep = inv_hours_from_log(base_outs[1])
+
+        ord_f, _, _ = build_causal_window_indices(df_fit_4)
+        ord_vc, _, _ = build_causal_window_indices(df_val_clean_4)
+        res_fit_full = (np.log1p(y_fit_hrs) - ref_fit).astype(np.float32)
+        res_vc_full = (y_vc_tr.astype(np.float64) - ref_vc).astype(np.float32)
+        valid_fit_sorted = valid_fit[ord_f]
+        valid_vc_sorted = valid_vc[ord_vc]
+
+        res_outs, res_info = _train_single_dl_network(
+            model_name=m_name,
+            in_dim=fc["in_dim"],
+            x_fit_sorted=fc["xf_sorted"],
+            ts_f=fc["ts_f"],
+            fit_positions=np.flatnonzero(valid_fit_sorted).astype(np.int32),
+            y_fit_sorted=res_fit_full[ord_f],
+            x_vc_sorted=fc["xvc_sorted"],
+            ts_vc=fc["ts_vc"],
+            vc_positions=np.flatnonzero(valid_vc_sorted).astype(np.int32),
+            y_vc_sorted=res_vc_full[ord_vc],
+            predict_datasets=[
+                (ds_vc_all, fc["inv_vc"]),
+                (ds_ev_all, fc["inv_e"]),
+            ],
+            loss_mode="reg",
+            m6_loss_mod=m6_loss_mod,
+            seed_val=seed_val,
+        )
+        vp_out = base_vp.copy()
+        if valid_vc.any():
+            vp_out[valid_vc] = inv_hours_from_log(
+                ref_vc[valid_vc] + res_outs[0][valid_vc]
+            )
+        ep_out = base_ep.copy()
+        if valid_ev.any():
+            ep_out[valid_ev] = inv_hours_from_log(
+                ref_ev[valid_ev] + res_outs[1][valid_ev]
+            )
+        best_it = int(res_info["best_iteration"])
+
+    elapsed = round(time.time() - t0, 2)
+    for split, target, pred, vmask, ev_df in (
+        ("Val_ES", val_y, vp_out, valid_vc, None),
+        ("Eval", y_eval_true, ep_out, valid_ev, df_ev_4),
+    ):
+        record_exp25(
+            split,
+            m_name,
+            variant,
+            "mae_log",
+            target,
+            pred,
+            seed_val,
+            f_name,
+            df_ev_4=ev_df,
+            extra={
+                "best_iteration": best_it,
+                "reference_rows": int(vmask.sum()),
+                "fallback_rows": int((~vmask).sum()),
+                "train_sec": elapsed,
+            },
+        )
+
+
+def _run_ordinal_exp25(
+    m_name,
+    df_fit_4,
+    x_fit,
+    y_fit_tr,
+    df_val_clean_4,
+    x_val_clean,
+    y_vc_tr,
+    val_y,
+    df_ev_4,
+    x_eval,
+    y_eval_true,
+    dl_fold_cache,
+    m6_loss_mod,
+    seed_val,
+    f_name,
+    variant,
+):
+    """Run 4 threshold gates + 5 horizon regressors ordinal soft-gate."""
+    t0 = time.time()
+    thresholds = ORDINAL_THRESHOLDS
+    y_fit_hrs = pd.to_numeric(
+        df_fit_4["Target_Hours"], errors="coerce"
+    ).to_numpy(dtype=np.float64)
+    y_vc_hrs = pd.to_numeric(
+        df_val_clean_4["Target_Hours"], errors="coerce"
+    ).to_numpy(dtype=np.float64)
+    groups_fit = np.searchsorted(thresholds, y_fit_hrs, side="left")
+
+    if m_name in ("LightGBM", "CatBoost"):
+        _, _, rounds, best_it = _fit_gbdt_single(
+            m_name, x_fit, y_fit_tr, x_val_clean, y_vc_tr, x_eval, seed_val
+        )
+        gates = []
+        for threshold in thresholds:
+            labels = (y_fit_hrs <= threshold).astype(np.int8)
+            if len(np.unique(labels)) != 2:
+                raise ValueError(f"Missing gate class at {threshold}h")
+            if m_name == "LightGBM":
+                gate = lgb.LGBMClassifier(
+                    n_estimators=rounds,
+                    learning_rate=0.05,
+                    num_leaves=31,
+                    subsample_for_bin=50000,
+                    random_state=seed_val,
+                    n_jobs=-1,
+                    verbosity=-1,
+                )
+            else:
+                gate = CatBoostClassifier(
+                    iterations=rounds,
+                    learning_rate=0.05,
+                    depth=6,
+                    loss_function="Logloss",
+                    random_seed=seed_val,
+                    task_type="CPU",
+                    thread_count=-1,
+                    verbose=0,
+                )
+            gate.fit(x_fit, labels)
+            gates.append(gate)
+
+        experts = []
+        for grp in range(5):
+            mask = groups_fit == grp
+            if not mask.any():
+                raise ValueError(f"Missing expert class {grp}")
+            if m_name == "LightGBM":
+                expert = lgb.LGBMRegressor(
+                    n_estimators=rounds,
+                    learning_rate=0.05,
+                    num_leaves=31,
+                    subsample_for_bin=50000,
+                    random_state=seed_val,
+                    n_jobs=-1,
+                    verbosity=-1,
+                )
+            else:
+                expert = CatBoostRegressor(
+                    iterations=rounds,
+                    learning_rate=0.05,
+                    depth=6,
+                    loss_function="RMSE",
+                    random_seed=seed_val,
+                    task_type="CPU",
+                    thread_count=-1,
+                    verbose=0,
+                )
+            expert.fit(x_fit.iloc[mask], np.log1p(y_fit_hrs[mask]))
+            experts.append(expert)
+
+        split_preds = {}
+        for split, mat in (("Val_ES", x_val_clean), ("Eval", x_eval)):
+            cdf = np.column_stack(
+                [g.predict_proba(mat)[:, 1] for g in gates]
+            )
+            est = np.column_stack(
+                [inv_hours_from_log(m.predict(mat)) for m in experts]
+            )
+            split_preds[split] = (cdf, est)
+    else:
+        fc = dl_fold_cache
+        ord_f, _, _ = build_causal_window_indices(df_fit_4)
+        ord_vc, _, _ = build_causal_window_indices(df_val_clean_4)
+        y_fit_hrs_sorted = y_fit_hrs[ord_f]
+        groups_fit_sorted = np.searchsorted(
+            thresholds, y_fit_hrs_sorted, side="left"
+        )
+        groups_vc_sorted = np.searchsorted(
+            thresholds, y_vc_hrs[ord_vc], side="left"
+        )
+        all_fit_pos = np.arange(fc["n_fit"], dtype=np.int32)
+        all_vc_pos = np.arange(fc["n_val_clean"], dtype=np.int32)
+        ds_vc_all = LazyCausalTripDataset(
+            fc["xvc_sorted"], fc["ts_vc"], all_vc_pos, y_sorted=None, seq_len=12
+        )
+        ds_ev_all = LazyCausalTripDataset(
+            fc["xe_sorted"],
+            fc["ts_e"],
+            np.arange(fc["n_eval"], dtype=np.int32),
+            y_sorted=None,
+            seq_len=12,
+        )
+
+        gate_probs = {"Val_ES": [], "Eval": []}
+        for threshold in thresholds:
+            lbl_f = (y_fit_hrs_sorted <= threshold).astype(np.float32)
+            lbl_vc = (y_vc_hrs[ord_vc] <= threshold).astype(np.float32)
+            if len(np.unique(lbl_f)) != 2:
+                raise ValueError(f"Missing gate class at {threshold}h")
+            outs, _ = _train_single_dl_network(
+                model_name=m_name,
+                in_dim=fc["in_dim"],
+                x_fit_sorted=fc["xf_sorted"],
+                ts_f=fc["ts_f"],
+                fit_positions=all_fit_pos,
+                y_fit_sorted=lbl_f,
+                x_vc_sorted=fc["xvc_sorted"],
+                ts_vc=fc["ts_vc"],
+                vc_positions=all_vc_pos,
+                y_vc_sorted=lbl_vc,
+                predict_datasets=[
+                    (ds_vc_all, fc["inv_vc"]),
+                    (ds_ev_all, fc["inv_e"]),
+                ],
+                loss_mode="bce",
+                m6_loss_mod=m6_loss_mod,
+                seed_val=seed_val,
+            )
+            for sname, raw_logit in (("Val_ES", outs[0]), ("Eval", outs[1])):
+                clipped = np.clip(raw_logit.astype(np.float64), -30.0, 30.0)
+                gate_probs[sname].append(1.0 / (1.0 + np.exp(-clipped)))
+
+        expert_ests = {"Val_ES": [], "Eval": []}
+        best_epochs = []
+        for grp in range(5):
+            fit_g_pos = np.flatnonzero(groups_fit_sorted == grp).astype(np.int32)
+            vc_g_pos = np.flatnonzero(groups_vc_sorted == grp).astype(np.int32)
+            if len(fit_g_pos) == 0:
+                raise ValueError(f"Missing DL expert class {grp}")
+            outs, g_info = _train_single_dl_network(
+                model_name=m_name,
+                in_dim=fc["in_dim"],
+                x_fit_sorted=fc["xf_sorted"],
+                ts_f=fc["ts_f"],
+                fit_positions=fit_g_pos,
+                y_fit_sorted=fc["y_fit_sorted"],
+                x_vc_sorted=fc["xvc_sorted"],
+                ts_vc=fc["ts_vc"],
+                vc_positions=vc_g_pos,
+                y_vc_sorted=fc["y_vc_sorted"],
+                predict_datasets=[
+                    (ds_vc_all, fc["inv_vc"]),
+                    (ds_ev_all, fc["inv_e"]),
+                ],
+                loss_mode="reg",
+                m6_loss_mod=m6_loss_mod,
+                seed_val=seed_val,
+            )
+            best_epochs.append(int(g_info["best_iteration"]))
+            for sname, pred_log in (("Val_ES", outs[0]), ("Eval", outs[1])):
+                expert_ests[sname].append(inv_hours_from_log(pred_log))
+
+        split_preds = {
+            sname: (
+                np.column_stack(gate_probs[sname]),
+                np.column_stack(expert_ests[sname]),
+            )
+            for sname in ("Val_ES", "Eval")
+        }
+        best_it = int(round(float(np.mean(best_epochs))))
+
+    elapsed = round(time.time() - t0, 2)
+    for split, target, ev_df in (
+        ("Val_ES", val_y, None),
+        ("Eval", y_eval_true, df_ev_4),
+    ):
+        cdf, estimates = split_preds[split]
+        crossed = (np.diff(cdf, axis=1) < 0).any(axis=1)
+        ordered = np.maximum.accumulate(cdf, axis=1)
+        weights = np.diff(ordered, axis=1, prepend=0.0, append=1.0)
+        combined = (weights * estimates).sum(axis=1)
+        extra = {
+            "best_iteration": best_it,
+            "cdf_crossing_pct": float(100.0 * crossed.mean()),
+            "train_sec": elapsed,
+        }
+        for idx, threshold in enumerate(thresholds):
+            extra[f"brier_{threshold}h"] = float(
+                np.square(ordered[:, idx] - (target <= threshold)).mean()
+            )
+        record_exp25(
+            split,
+            m_name,
+            variant,
+            "mae_log",
+            target,
+            combined,
+            seed_val,
+            f_name,
+            df_ev_4=ev_df,
+            extra=extra,
+        )
+
+
+def run_exp25_model(
+    m_name,
+    variant,
+    df_fit_4,
+    x_fit,
+    y_fit_tr,
+    df_val_clean_4,
+    x_val_clean,
+    y_vc_tr,
+    val_y,
+    df_ev_4,
+    x_eval,
+    y_eval_true,
+    dl_fold_cache,
+    m6_loss_mod,
+    seed_val,
+    f_name,
+):
+    """Dispatch Exp 25 variant for one Baseline model on one fold."""
+    if variant == "m8_c10":
+        _run_m8_c10_curves(
+            m_name,
+            x_fit,
+            y_fit_tr,
+            x_val_clean,
+            y_vc_tr,
+            val_y,
+            x_eval,
+            y_eval_true,
+            df_ev_4,
+            dl_fold_cache,
+            m6_loss_mod,
+            seed_val,
+            f_name,
+            variant,
+        )
+        return
+
+    if variant == "physical":
+        _run_physical_exp25(
+            m_name,
+            df_fit_4,
+            x_fit,
+            y_fit_tr,
+            df_val_clean_4,
+            x_val_clean,
+            y_vc_tr,
+            val_y,
+            df_ev_4,
+            x_eval,
+            y_eval_true,
+            dl_fold_cache,
+            m6_loss_mod,
+            seed_val,
+            f_name,
+            variant,
+        )
+        return
+
+    if variant == "ordinal":
+        _run_ordinal_exp25(
+            m_name,
+            df_fit_4,
+            x_fit,
+            y_fit_tr,
+            df_val_clean_4,
+            x_val_clean,
+            y_vc_tr,
+            val_y,
+            df_ev_4,
+            x_eval,
+            y_eval_true,
+            dl_fold_cache,
+            m6_loss_mod,
+            seed_val,
+            f_name,
+            variant,
+        )
+        return
+
+    # Standard mae_log variants: m8_full, m8_off, hist1h, hist3h, hist6h, hist12h
+    t0 = time.time()
+    if m_name in ("LightGBM", "CatBoost"):
+        vp_log, ep_log, _, best_it = _fit_gbdt_single(
+            m_name, x_fit, y_fit_tr, x_val_clean, y_vc_tr, x_eval, seed_val
+        )
+    else:
+        fc = dl_fold_cache
+        ds_vc_all = LazyCausalTripDataset(
+            fc["xvc_sorted"],
+            fc["ts_vc"],
+            np.arange(fc["n_val_clean"], dtype=np.int32),
+            y_sorted=None,
+            seq_len=12,
+        )
+        ds_ev_all = LazyCausalTripDataset(
+            fc["xe_sorted"],
+            fc["ts_e"],
+            np.arange(fc["n_eval"], dtype=np.int32),
+            y_sorted=None,
+            seq_len=12,
+        )
+        outs, info = _train_single_dl_network(
+            model_name=m_name,
+            in_dim=fc["in_dim"],
+            x_fit_sorted=fc["xf_sorted"],
+            ts_f=fc["ts_f"],
+            fit_positions=np.arange(fc["n_fit"], dtype=np.int32),
+            y_fit_sorted=fc["y_fit_sorted"],
+            x_vc_sorted=fc["xvc_sorted"],
+            ts_vc=fc["ts_vc"],
+            vc_positions=np.arange(fc["n_val_clean"], dtype=np.int32),
+            y_vc_sorted=fc["y_vc_sorted"],
+            predict_datasets=[
+                (ds_vc_all, fc["inv_vc"]),
+                (ds_ev_all, fc["inv_e"]),
+            ],
+            loss_mode="reg",
+            m6_loss_mod=m6_loss_mod,
+            seed_val=seed_val,
+        )
+        vp_log, ep_log = outs[0], outs[1]
+        best_it = int(info["best_iteration"])
+
+    elapsed = round(time.time() - t0, 2)
+    extra = {"best_iteration": int(best_it), "train_sec": elapsed}
+    record_exp25(
+        "Val_ES",
+        m_name,
+        variant,
+        "mae_log",
+        val_y,
+        inv_hours_from_log(vp_log),
+        seed_val,
+        f_name,
+        extra=extra,
+    )
+    record_exp25(
+        "Eval",
+        m_name,
+        variant,
+        "mae_log",
+        y_eval_true,
+        inv_hours_from_log(ep_log),
+        seed_val,
+        f_name,
+        df_ev_4=df_ev_4,
+        extra=extra,
+    )

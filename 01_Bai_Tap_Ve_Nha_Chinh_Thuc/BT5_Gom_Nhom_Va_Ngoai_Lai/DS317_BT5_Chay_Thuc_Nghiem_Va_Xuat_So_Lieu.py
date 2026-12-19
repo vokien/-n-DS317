@@ -158,6 +158,25 @@ def distance_wgs84_np(
         return (r_eff * central_angle).astype(np.float32)
 
 
+def pseudonymize_sample(df):
+    """Release only pseudonymous identifiers; key must be supplied outside source control."""
+    import hashlib, hmac
+    df = df.copy()
+    if 'mmsi' in df:
+        key = os.environ.get('DS317_PSEUDONYM_KEY')
+        if not key or len(key) < 32:
+            raise RuntimeError('Set DS317_PSEUDONYM_KEY (>=32 characters); never commit this key.')
+        if df['mmsi'].isna().any():
+            raise ValueError('Missing MMSI cannot be assigned a verified vessel identity')
+        raw = df['mmsi'].astype('Int64').astype(str)
+        df['Vessel_Hash_ID'] = raw.map(lambda v: 'VSL-'+hmac.new(key.encode(),v.encode(),hashlib.sha256).hexdigest()[:24])
+        if df['Vessel_Hash_ID'].nunique() != raw.nunique():
+            raise ValueError('Identifier hash collision')
+    if 'Vessel_Hash_ID' not in df:
+        raise ValueError('No vessel identifier available')
+    return df.drop(columns=['mmsi','vessel_name','imo','call_sign'],errors='ignore')
+
+
 def load_or_extract_dataset(n_samples: int = 25000) -> pd.DataFrame:
     """Nap dataset tu Parquet hoac trich xuat streaming tu file zst."""
     # 1. Kiem tra neu tren Kaggle co san Parquet
@@ -168,12 +187,12 @@ def load_or_extract_dataset(n_samples: int = 25000) -> pd.DataFrame:
             df = df.sample(n=n_samples, random_state=SEED).reset_index(
                 drop=True
             )
-        return df
+        return pseudonymize_sample(df)
 
     # 2. Kiem tra neu co sample parquet cuc bo da tao
     if os.path.exists(LOCAL_SAMPLE_PARQUET):
         log_step(f'Nap du lieu tu cache cuc bo: {LOCAL_SAMPLE_PARQUET}')
-        return pd.read_parquet(LOCAL_SAMPLE_PARQUET)
+        return pseudonymize_sample(pd.read_parquet(LOCAL_SAMPLE_PARQUET))
 
     # 3. Trich xuat streaming tu file .csv.zst ma khong giai nen ca tep
     log_step(f'Trich xuat streaming mau chuan tu: {LOCAL_ZST_RAW}')
@@ -252,6 +271,7 @@ def load_or_extract_dataset(n_samples: int = 25000) -> pd.DataFrame:
     )
 
     # Luu parquet de tai su dung sieu toc
+    df = pseudonymize_sample(df)
     df.to_parquet(LOCAL_SAMPLE_PARQUET, index=False)
     log_step(f'Da luu dataset chuan hoa tai: {LOCAL_SAMPLE_PARQUET}')
     return df
@@ -1206,7 +1226,7 @@ def detect_outliers_and_explain(
 
         alert_reasons.append(
             {
-                'MMSI': row.get('mmsi', idx),
+                'Vessel_Hash_ID': row['Vessel_Hash_ID'],
                 'Loai_Tau': row.get('vessel_group', 'Unknown'),
                 'SOG_kn': round(row['sog'], 1),
                 'Cu_Ly_NM': round(row['Dist_To_Berth_NM'], 1),

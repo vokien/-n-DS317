@@ -1,0 +1,1912 @@
+[
+  {
+    "folder": "stage1/dl4-c3-f3-s42",
+    "slug": "kienvo134/ds317-b7-s1-dl4-c3-f3-s42",
+    "account": "kienvo134",
+    "device": "gpu",
+    "kind": "eval",
+    "fold": 3,
+    "seed": 42,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 3750,
+    "version": 1,
+    "pushed_at": 1797333529.1762068,
+    "check_at": 1797337076.3635862,
+    "issue": null,
+    "last_api_check": 1797337145.5322587,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage1/dl4-c3-f3-s100",
+    "slug": "locdovan211/ds317-b7-s1-dl4-c3-f3-s100",
+    "account": "locdovan211",
+    "device": "gpu",
+    "kind": "eval",
+    "fold": 3,
+    "seed": 100,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 3750,
+    "version": 1,
+    "pushed_at": 1797333528.2617366,
+    "check_at": 1797336462.2941694,
+    "issue": null,
+    "last_api_check": 1797336560.0867574,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage1/dl4-c3-f3-s999",
+    "slug": "tuankietquach/ds317-b7-s1-dl4-c3-f3-s999",
+    "account": "tuankietquach",
+    "device": "gpu",
+    "kind": "eval",
+    "fold": 3,
+    "seed": 999,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 3750,
+    "version": 1,
+    "pushed_at": 1797333528.1390345,
+    "check_at": 1797336214.808696,
+    "issue": null,
+    "last_api_check": 1797336224.3679726,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage1/dl4-c3-f2-s42",
+    "slug": "trnhnglnh/ds317-b7-s1-dl4-c3-f2-s42",
+    "account": "trnhnglnh",
+    "device": "gpu",
+    "kind": "eval",
+    "fold": 2,
+    "seed": 42,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 3300,
+    "version": 1,
+    "pushed_at": 1797333528.2597654,
+    "check_at": 1797336218.755435,
+    "issue": null,
+    "last_api_check": 1797336271.47681,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage1/dl4-c3-f2-s100",
+    "slug": "liem2006/ds317-b7-s1-dl4-c3-f2-s100",
+    "account": "liem2006",
+    "device": "gpu",
+    "kind": "eval",
+    "fold": 2,
+    "seed": 100,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 3300,
+    "version": 1,
+    "pushed_at": 1797333533.8433604,
+    "check_at": 1797336529.517836,
+    "issue": null,
+    "last_api_check": 1797336581.8033166,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage1/dl4-c3-f2-s999",
+    "slug": "lcnguynhubo/ds317-b7-s1-dl4-c3-f2-s999",
+    "account": "lcnguynhubo",
+    "device": "gpu",
+    "kind": "eval",
+    "fold": 2,
+    "seed": 999,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 3300,
+    "version": 1,
+    "pushed_at": 1797334087.201322,
+    "check_at": 1797336937.6440942,
+    "issue": null,
+    "last_api_check": 1797337012.1508808,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage1/dl4-c3-f1-s42",
+    "slug": "tuankietquach/ds317-b7-s1-dl4-c3-f1-s42",
+    "account": "tuankietquach",
+    "device": "gpu",
+    "kind": "eval",
+    "fold": 1,
+    "seed": 42,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 2850,
+    "version": 1,
+    "pushed_at": 1797336269.415659,
+    "check_at": 1797338722.9554608,
+    "issue": null,
+    "last_api_check": 1797338746.5674183,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage1/dl4-c3-f1-s100",
+    "slug": "trnhnglnh/ds317-b7-s1-dl4-c3-f1-s100",
+    "account": "trnhnglnh",
+    "device": "gpu",
+    "kind": "eval",
+    "fold": 1,
+    "seed": 100,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 2850,
+    "version": 1,
+    "pushed_at": 1797336327.0469437,
+    "check_at": 1797338566.9957614,
+    "issue": null,
+    "last_api_check": 1797338634.7701185,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage1/dl4-c3-f1-s999",
+    "slug": "locdovan211/ds317-b7-s1-dl4-c3-f1-s999",
+    "account": "locdovan211",
+    "device": "gpu",
+    "kind": "eval",
+    "fold": 1,
+    "seed": 999,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 2850,
+    "version": 1,
+    "pushed_at": 1797336694.2898018,
+    "check_at": 1797338892.5601947,
+    "issue": null,
+    "last_api_check": 1797338923.063392,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage1/xgb-tpe-eval-f3-s42",
+    "slug": "kienvo134/ds317-b7-s1-xgb-tpe-f3-s42",
+    "account": "kienvo134",
+    "device": "cpu",
+    "kind": "eval",
+    "fold": 3,
+    "seed": 42,
+    "models": [
+      "XGBoost"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 3200,
+    "version": 1,
+    "pushed_at": 1797333533.4202511,
+    "check_at": 1797336532.4606357,
+    "issue": null,
+    "last_api_check": 1797336611.7323685,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage1/lgb-c3-f3-s42",
+    "slug": "locdovan211/ds317-b7-s1-lgb-c3-f3-s42",
+    "account": "locdovan211",
+    "device": "cpu",
+    "kind": "eval",
+    "fold": 3,
+    "seed": 42,
+    "models": [
+      "LightGBM"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 2800,
+    "version": 1,
+    "pushed_at": 1797333533.202891,
+    "check_at": 1797336535.399528,
+    "issue": null,
+    "last_api_check": 1797336634.2551763,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage1/cat-c3-f3-s42",
+    "slug": "tuankietquach/ds317-b7-s1-cat-c3-f3-s42",
+    "account": "tuankietquach",
+    "device": "cpu",
+    "kind": "eval",
+    "fold": 3,
+    "seed": 42,
+    "models": [
+      "CatBoost"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 3450,
+    "version": 1,
+    "pushed_at": 1797333534.648441,
+    "check_at": 1797336891.9230075,
+    "issue": null,
+    "last_api_check": 1797336911.1322927,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage1/xgb-tpe-eval-f3-s100",
+    "slug": "trnhnglnh/ds317-b7-s1-xgb-tpe-f3-s100",
+    "account": "trnhnglnh",
+    "device": "cpu",
+    "kind": "eval",
+    "fold": 3,
+    "seed": 100,
+    "models": [
+      "XGBoost"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 3200,
+    "version": 1,
+    "pushed_at": 1797333546.081186,
+    "check_at": 1797336895.8139305,
+    "issue": null,
+    "last_api_check": 1797336933.4134202,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage1/lgb-c3-f3-s100",
+    "slug": "liem2006/ds317-b7-s1-lgb-c3-f3-s100",
+    "account": "liem2006",
+    "device": "cpu",
+    "kind": "eval",
+    "fold": 3,
+    "seed": 100,
+    "models": [
+      "LightGBM"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 2800,
+    "version": 1,
+    "pushed_at": 1797333545.5941696,
+    "check_at": 1797336573.2307503,
+    "issue": null,
+    "last_api_check": 1797336704.7282903,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage1/cat-c3-f3-s100",
+    "slug": "kien1344/ds317-b7-s1-cat-c3-f3-s100",
+    "account": "kien1344",
+    "device": "cpu",
+    "kind": "eval",
+    "fold": 3,
+    "seed": 100,
+    "models": [
+      "CatBoost"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 3450,
+    "version": 1,
+    "pushed_at": 1797333545.5471964,
+    "check_at": 1797337593.5901594,
+    "issue": null,
+    "last_api_check": 1797337611.857357,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage1/xgb-tpe-eval-f3-s999",
+    "slug": "locdovan/ds317-b7-s1-xgb-tpe-f3-s999",
+    "account": "locdovan",
+    "device": "cpu",
+    "kind": "eval",
+    "fold": 3,
+    "seed": 999,
+    "models": [
+      "XGBoost"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 3200,
+    "version": 1,
+    "pushed_at": 1797333546.673447,
+    "check_at": 1797336578.5903273,
+    "issue": null,
+    "last_api_check": 1797336726.43057,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage1/lgb-c3-f3-s999",
+    "slug": "locdovan211/ds317-b7-s1-lgb-c3-f3-s999",
+    "account": "locdovan211",
+    "device": "cpu",
+    "kind": "eval",
+    "fold": 3,
+    "seed": 999,
+    "models": [
+      "LightGBM"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 2800,
+    "version": 1,
+    "pushed_at": 1797333551.7647865,
+    "check_at": 1797336328.6648214,
+    "issue": null,
+    "last_api_check": 1797336404.3482952,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage1/cat-c3-f3-s999",
+    "slug": "liem2006/ds317-b7-s1-cat-c3-f3-s999",
+    "account": "liem2006",
+    "device": "cpu",
+    "kind": "eval",
+    "fold": 3,
+    "seed": 999,
+    "models": [
+      "CatBoost"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 3450,
+    "version": 1,
+    "pushed_at": 1797333552.4439,
+    "check_at": 1797337292.2998312,
+    "issue": null,
+    "last_api_check": 1797337357.3905537,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage1/xgb-tpe-eval-f2-s42",
+    "slug": "kienvo134/ds317-b7-s1-xgb-tpe-f2-s42",
+    "account": "kienvo134",
+    "device": "cpu",
+    "kind": "eval",
+    "fold": 2,
+    "seed": 42,
+    "models": [
+      "XGBoost"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 2800,
+    "version": 1,
+    "pushed_at": 1797333552.3037882,
+    "check_at": 1797336334.9017198,
+    "issue": null,
+    "last_api_check": 1797336422.474001,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage1/lgb-c3-f2-s42",
+    "slug": "trnhnglnh/ds317-b7-s1-lgb-c3-f2-s42",
+    "account": "trnhnglnh",
+    "device": "cpu",
+    "kind": "eval",
+    "fold": 2,
+    "seed": 42,
+    "models": [
+      "LightGBM"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 2500,
+    "version": 1,
+    "pushed_at": 1797333553.0251114,
+    "check_at": 1797335989.7186468,
+    "issue": null,
+    "last_api_check": 1797336097.5128994,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage1/cat-c3-f2-s42",
+    "slug": "locdovan/ds317-b7-s1-cat-c3-f2-s42",
+    "account": "locdovan",
+    "device": "cpu",
+    "kind": "eval",
+    "fold": 2,
+    "seed": 42,
+    "models": [
+      "CatBoost"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 3000,
+    "version": 1,
+    "pushed_at": 1797333564.7245052,
+    "check_at": 1797336678.8957696,
+    "issue": null,
+    "last_api_check": 1797336743.877708,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage1/xgb-tpe-eval-f2-s100",
+    "slug": "tuankietquach/ds317-b7-s1-xgb-tpe-f2-s100",
+    "account": "tuankietquach",
+    "device": "cpu",
+    "kind": "eval",
+    "fold": 2,
+    "seed": 100,
+    "models": [
+      "XGBoost"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 2800,
+    "version": 1,
+    "pushed_at": 1797333563.3744957,
+    "check_at": 1797335996.3354614,
+    "issue": null,
+    "last_api_check": 1797336116.507079,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage1/lgb-c3-f2-s100",
+    "slug": "kien1344/ds317-b7-s1-lgb-c3-f2-s100",
+    "account": "kien1344",
+    "device": "cpu",
+    "kind": "eval",
+    "fold": 2,
+    "seed": 100,
+    "models": [
+      "LightGBM"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 2500,
+    "version": 1,
+    "pushed_at": 1797333564.8976722,
+    "check_at": 1797335999.1809285,
+    "issue": null,
+    "last_api_check": 1797336134.2187605,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage1/cat-c3-f2-s100",
+    "slug": "locdovan211/ds317-b7-s1-cat-c3-f2-s100",
+    "account": "locdovan211",
+    "device": "cpu",
+    "kind": "eval",
+    "fold": 2,
+    "seed": 100,
+    "models": [
+      "CatBoost"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 3000,
+    "version": 1,
+    "pushed_at": 1797333564.7938364,
+    "check_at": 1797336392.5267622,
+    "issue": null,
+    "last_api_check": 1797336440.966824,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage1/xgb-tpe-eval-f2-s999",
+    "slug": "trnhnglnh/ds317-b7-s1-xgb-tpe-f2-s999",
+    "account": "trnhnglnh",
+    "device": "cpu",
+    "kind": "eval",
+    "fold": 2,
+    "seed": 999,
+    "models": [
+      "XGBoost"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 2800,
+    "version": 1,
+    "pushed_at": 1797333569.760858,
+    "check_at": 1797336395.3372123,
+    "issue": null,
+    "last_api_check": 1797336461.485005,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage1/lgb-c3-f2-s999",
+    "slug": "kien1344/ds317-b7-s1-lgb-c3-f2-s999",
+    "account": "kien1344",
+    "device": "cpu",
+    "kind": "eval",
+    "fold": 2,
+    "seed": 999,
+    "models": [
+      "LightGBM"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 2500,
+    "version": 1,
+    "pushed_at": 1797333570.93873,
+    "check_at": 1797336397.7503223,
+    "issue": null,
+    "last_api_check": 1797336476.8557343,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage1/cat-c3-f2-s999",
+    "slug": "kienvo134/ds317-b7-s1-cat-c3-f2-s999",
+    "account": "kienvo134",
+    "device": "cpu",
+    "kind": "eval",
+    "fold": 2,
+    "seed": 999,
+    "models": [
+      "CatBoost"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 3000,
+    "version": 1,
+    "pushed_at": 1797333570.6888647,
+    "check_at": 1797336482.2640133,
+    "issue": null,
+    "last_api_check": 1797336658.7611153,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage1/xgb-tpe-eval-f1-s42",
+    "slug": "locdovan/ds317-b7-s1-xgb-tpe-f1-s42",
+    "account": "locdovan",
+    "device": "cpu",
+    "kind": "eval",
+    "fold": 1,
+    "seed": 42,
+    "models": [
+      "XGBoost"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 2400,
+    "version": 1,
+    "pushed_at": 1797333570.397056,
+    "check_at": 1797335457.8017886,
+    "issue": null,
+    "last_api_check": 1797335523.0034087,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage1/lgb-c3-f1-s42",
+    "slug": "tuankietquach/ds317-b7-s1-lgb-c3-f1-s42",
+    "account": "tuankietquach",
+    "device": "cpu",
+    "kind": "eval",
+    "fold": 1,
+    "seed": 42,
+    "models": [
+      "LightGBM"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 2200,
+    "version": 1,
+    "pushed_at": 1797333582.1604452,
+    "check_at": 1797335779.9963634,
+    "issue": null,
+    "last_api_check": 1797335835.4790347,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage1/cat-c3-f1-s42",
+    "slug": "liem2006/ds317-b7-s1-cat-c3-f1-s42",
+    "account": "liem2006",
+    "device": "cpu",
+    "kind": "eval",
+    "fold": 1,
+    "seed": 42,
+    "models": [
+      "CatBoost"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 2550,
+    "version": 1,
+    "pushed_at": 1797333582.939622,
+    "check_at": 1797335784.1107028,
+    "issue": null,
+    "last_api_check": 1797335852.472737,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage1/xgb-tpe-eval-f1-s100",
+    "slug": "tuankietquach/ds317-b7-s1-xgb-tpe-f1-s100",
+    "account": "tuankietquach",
+    "device": "cpu",
+    "kind": "eval",
+    "fold": 1,
+    "seed": 100,
+    "models": [
+      "XGBoost"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 2400,
+    "version": 1,
+    "pushed_at": 1797333583.5496924,
+    "check_at": 1797335786.98139,
+    "issue": null,
+    "last_api_check": 1797335872.122475,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage1/lgb-c3-f1-s100",
+    "slug": "kien1344/ds317-b7-s1-lgb-c3-f1-s100",
+    "account": "kien1344",
+    "device": "cpu",
+    "kind": "eval",
+    "fold": 1,
+    "seed": 100,
+    "models": [
+      "LightGBM"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 2200,
+    "version": 1,
+    "pushed_at": 1797333582.3850636,
+    "check_at": 1797336128.8787136,
+    "issue": null,
+    "last_api_check": 1797336245.1290839,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage1/cat-c3-f1-s100",
+    "slug": "trnhnglnh/ds317-b7-s1-cat-c3-f1-s100",
+    "account": "trnhnglnh",
+    "device": "cpu",
+    "kind": "eval",
+    "fold": 1,
+    "seed": 100,
+    "models": [
+      "CatBoost"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 2550,
+    "version": 1,
+    "pushed_at": 1797333588.3346548,
+    "check_at": 1797335793.3269546,
+    "issue": null,
+    "last_api_check": 1797335891.8999765,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage1/xgb-tpe-eval-f1-s999",
+    "slug": "locdovan211/ds317-b7-s1-xgb-tpe-f1-s999",
+    "account": "locdovan211",
+    "device": "cpu",
+    "kind": "eval",
+    "fold": 1,
+    "seed": 999,
+    "models": [
+      "XGBoost"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 2400,
+    "version": 1,
+    "pushed_at": 1797333588.1434355,
+    "check_at": 1797335476.8814862,
+    "issue": null,
+    "last_api_check": 1797335556.4654884,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage1/lgb-c3-f1-s999",
+    "slug": "locdovan/ds317-b7-s1-lgb-c3-f1-s999",
+    "account": "locdovan",
+    "device": "cpu",
+    "kind": "eval",
+    "fold": 1,
+    "seed": 999,
+    "models": [
+      "LightGBM"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 2200,
+    "version": 1,
+    "pushed_at": 1797333588.7400522,
+    "check_at": 1797335480.5450954,
+    "issue": null,
+    "last_api_check": 1797335573.5498357,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage1/cat-c3-f1-s999",
+    "slug": "liem2006/ds317-b7-s1-cat-c3-f1-s999",
+    "account": "liem2006",
+    "device": "cpu",
+    "kind": "eval",
+    "fold": 1,
+    "seed": 999,
+    "models": [
+      "CatBoost"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 2550,
+    "version": 1,
+    "pushed_at": 1797333589.0316691,
+    "check_at": 1797335484.258986,
+    "issue": null,
+    "last_api_check": 1797335590.795274,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage2_tpe/bilstm-tpe-f3",
+    "slug": "liem2006/ds317-b7-s2-bilstm-tpe-fold-3",
+    "account": "liem2006",
+    "device": "gpu",
+    "kind": "tpe",
+    "fold": 3,
+    "seed": 42,
+    "models": [
+      "Bi-LSTM"
+    ],
+    "study_name": "c3-bilstm-fold3-tpe",
+    "status": "collected",
+    "predicted_runtime_sec": 4700,
+    "version": 1,
+    "pushed_at": 1797336693.6227243,
+    "check_at": 1797341482.5634964,
+    "issue": null,
+    "last_api_check": 1797341530.415856,
+    "artifact_info": {
+      "sqlite_ok": true,
+      "trial_counts": {
+        "COMPLETE": 30
+      }
+    }
+  },
+  {
+    "folder": "stage2_tpe/patchtst-tpe-f3",
+    "slug": "lcnguynhubo/ds317-b7-s2-patchtst-tpe-fold-3",
+    "account": "lcnguynhubo",
+    "device": "gpu",
+    "kind": "tpe",
+    "fold": 3,
+    "seed": 42,
+    "models": [
+      "PatchTST"
+    ],
+    "study_name": "c3-patchtst-fold3-tpe",
+    "status": "collected",
+    "predicted_runtime_sec": 4700,
+    "version": 1,
+    "pushed_at": 1797337131.9128973,
+    "check_at": 1797340950.8523297,
+    "issue": null,
+    "last_api_check": 1797340966.6611638,
+    "artifact_info": {
+      "sqlite_ok": true,
+      "trial_counts": {
+        "COMPLETE": 30
+      }
+    }
+  },
+  {
+    "folder": "stage2_tpe/tft-tpe-f3",
+    "slug": "kienvo134/ds317-b7-s2-tft-tpe-fold-3",
+    "account": "kienvo134",
+    "device": "gpu",
+    "kind": "tpe",
+    "fold": 3,
+    "seed": 42,
+    "models": [
+      "TFT"
+    ],
+    "study_name": "c3-tft-fold3-tpe",
+    "status": "collected",
+    "predicted_runtime_sec": 4700,
+    "version": 1,
+    "pushed_at": 1797337200.8906684,
+    "check_at": 1797341924.0181277,
+    "issue": null,
+    "last_api_check": 1797341969.1602197,
+    "artifact_info": {
+      "sqlite_ok": true,
+      "trial_counts": {
+        "COMPLETE": 30
+      }
+    }
+  },
+  {
+    "folder": "stage2_tpe/stgnn-tpe-f3",
+    "slug": "trnhnglnh/ds317-b7-s2-stgnn-tpe-fold-3",
+    "account": "trnhnglnh",
+    "device": "gpu",
+    "kind": "tpe",
+    "fold": 3,
+    "seed": 42,
+    "models": [
+      "ST-GNN"
+    ],
+    "study_name": "c3-stgnn-fold3-tpe",
+    "status": "collected",
+    "predicted_runtime_sec": 4700,
+    "version": 1,
+    "pushed_at": 1797338669.7840738,
+    "check_at": 1797342638.569174,
+    "issue": null,
+    "last_api_check": 1797342656.9906914,
+    "artifact_info": {
+      "sqlite_ok": true,
+      "trial_counts": {
+        "COMPLETE": 30
+      }
+    }
+  },
+  {
+    "folder": "stage2_tpe/bilstm-tpe-f2",
+    "slug": "tuankietquach/ds317-b7-s2-bilstm-tpe-fold-2",
+    "account": "tuankietquach",
+    "device": "gpu",
+    "kind": "tpe",
+    "fold": 2,
+    "seed": 42,
+    "models": [
+      "Bi-LSTM"
+    ],
+    "study_name": "c3-bilstm-fold2-tpe",
+    "status": "collected",
+    "predicted_runtime_sec": 4200,
+    "version": 1,
+    "pushed_at": 1797338782.4749951,
+    "check_at": 1797342071.9577606,
+    "issue": null,
+    "last_api_check": 1797342143.5361688,
+    "artifact_info": {
+      "sqlite_ok": true,
+      "trial_counts": {
+        "COMPLETE": 30
+      }
+    }
+  },
+  {
+    "folder": "stage2_tpe/patchtst-tpe-f2",
+    "slug": "locdovan211/ds317-b7-s2-patchtst-tpe-fold-2",
+    "account": "locdovan211",
+    "device": "gpu",
+    "kind": "tpe",
+    "fold": 2,
+    "seed": 42,
+    "models": [
+      "PatchTST"
+    ],
+    "study_name": "c3-patchtst-fold2-tpe",
+    "status": "collected",
+    "predicted_runtime_sec": 4200,
+    "version": 1,
+    "pushed_at": 1797338982.4509063,
+    "check_at": 1797342405.48954,
+    "issue": null,
+    "last_api_check": 1797342461.6702244,
+    "artifact_info": {
+      "sqlite_ok": true,
+      "trial_counts": {
+        "COMPLETE": 30
+      }
+    }
+  },
+  {
+    "folder": "stage2_tpe/tft-tpe-f2",
+    "slug": "lcnguynhubo/ds317-b7-s2-tft-tpe-fold-2",
+    "account": "lcnguynhubo",
+    "device": "gpu",
+    "kind": "tpe",
+    "fold": 2,
+    "seed": 42,
+    "models": [
+      "TFT"
+    ],
+    "study_name": "c3-tft-fold2-tpe",
+    "status": "collected",
+    "predicted_runtime_sec": 4200,
+    "version": 1,
+    "pushed_at": 1797341011.6822808,
+    "check_at": 1797345495.025567,
+    "issue": null,
+    "last_api_check": 1797345501.1751544,
+    "artifact_info": {
+      "sqlite_ok": true,
+      "trial_counts": {
+        "COMPLETE": 30
+      }
+    }
+  },
+  {
+    "folder": "stage2_tpe/stgnn-tpe-f2",
+    "slug": "liem2006/ds317-b7-s2-stgnn-tpe-fold-2",
+    "account": "liem2006",
+    "device": "gpu",
+    "kind": "tpe",
+    "fold": 2,
+    "seed": 42,
+    "models": [
+      "ST-GNN"
+    ],
+    "study_name": "c3-stgnn-fold2-tpe",
+    "status": "collected",
+    "predicted_runtime_sec": 4200,
+    "version": 1,
+    "pushed_at": 1797341568.2210734,
+    "check_at": 1797344944.561196,
+    "issue": null,
+    "last_api_check": 1797344980.7446883,
+    "artifact_info": {
+      "sqlite_ok": true,
+      "trial_counts": {
+        "COMPLETE": 30
+      }
+    }
+  },
+  {
+    "folder": "stage2_tpe/bilstm-tpe-f1",
+    "slug": "kienvo134/ds317-b7-s2-bilstm-tpe-fold-1",
+    "account": "kienvo134",
+    "device": "gpu",
+    "kind": "tpe",
+    "fold": 1,
+    "seed": 42,
+    "models": [
+      "Bi-LSTM"
+    ],
+    "study_name": "c3-bilstm-fold1-tpe",
+    "status": "collected",
+    "predicted_runtime_sec": 3700,
+    "version": 1,
+    "pushed_at": 1797341996.913989,
+    "check_at": 1797345558.8726146,
+    "issue": null,
+    "last_api_check": 1797345604.745792,
+    "artifact_info": {
+      "sqlite_ok": true,
+      "trial_counts": {
+        "COMPLETE": 30
+      }
+    }
+  },
+  {
+    "folder": "stage2_tpe/patchtst-tpe-f1",
+    "slug": "tuankietquach/ds317-b7-s2-patchtst-tpe-fold-1",
+    "account": "tuankietquach",
+    "device": "gpu",
+    "kind": "tpe",
+    "fold": 1,
+    "seed": 42,
+    "models": [
+      "PatchTST"
+    ],
+    "study_name": "c3-patchtst-fold1-tpe",
+    "status": "collected",
+    "predicted_runtime_sec": 3700,
+    "version": 1,
+    "pushed_at": 1797342188.272835,
+    "check_at": 1797345279.603323,
+    "issue": null,
+    "last_api_check": 1797345322.1602335,
+    "artifact_info": {
+      "sqlite_ok": true,
+      "trial_counts": {
+        "COMPLETE": 30
+      }
+    }
+  },
+  {
+    "folder": "stage2_tpe/tft-tpe-f1",
+    "slug": "locdovan211/ds317-b7-s2-tft-tpe-fold-1",
+    "account": "locdovan211",
+    "device": "gpu",
+    "kind": "tpe",
+    "fold": 1,
+    "seed": 42,
+    "models": [
+      "TFT"
+    ],
+    "study_name": "c3-tft-fold1-tpe",
+    "status": "collected",
+    "predicted_runtime_sec": 3700,
+    "version": 1,
+    "pushed_at": 1797342511.5740707,
+    "check_at": 1797345281.7014382,
+    "issue": null,
+    "last_api_check": 1797345344.2437363,
+    "artifact_info": {
+      "sqlite_ok": true,
+      "trial_counts": {
+        "COMPLETE": 30
+      }
+    }
+  },
+  {
+    "folder": "stage2_tpe/stgnn-tpe-f1",
+    "slug": "trnhnglnh/ds317-b7-s2-stgnn-tpe-fold-1",
+    "account": "trnhnglnh",
+    "device": "gpu",
+    "kind": "tpe",
+    "fold": 1,
+    "seed": 42,
+    "models": [
+      "ST-GNN"
+    ],
+    "study_name": "c3-stgnn-fold1-tpe",
+    "status": "collected",
+    "predicted_runtime_sec": 3700,
+    "version": 1,
+    "pushed_at": 1797342696.3957582,
+    "check_at": 1797345926.3849971,
+    "issue": null,
+    "last_api_check": 1797345964.476005,
+    "artifact_info": {
+      "sqlite_ok": true,
+      "trial_counts": {
+        "COMPLETE": 30
+      }
+    }
+  },
+  {
+    "folder": "stage2_tpe/lgb-tpe-f3",
+    "slug": "kienvo134/ds317-b7-s2-lgb-tpe-fold-3",
+    "account": "kienvo134",
+    "device": "cpu",
+    "kind": "tpe",
+    "fold": 3,
+    "seed": 42,
+    "models": [
+      "LightGBM"
+    ],
+    "study_name": "c3-lgb-fold3-tpe",
+    "status": "collected",
+    "predicted_runtime_sec": 4100,
+    "version": 1,
+    "pushed_at": 1797334472.4004815,
+    "check_at": 1797339388.138351,
+    "issue": null,
+    "last_api_check": 1797339468.4529512,
+    "artifact_info": {
+      "sqlite_ok": true,
+      "trial_counts": {
+        "COMPLETE": 30
+      }
+    }
+  },
+  {
+    "folder": "stage2_tpe/cat-tpe-f3",
+    "slug": "locdovan211/ds317-b7-s2-cat-tpe-fold-3",
+    "account": "locdovan211",
+    "device": "cpu",
+    "kind": "tpe",
+    "fold": 3,
+    "seed": 42,
+    "models": [
+      "CatBoost"
+    ],
+    "study_name": "c3-cat-fold3-tpe",
+    "status": "collected",
+    "predicted_runtime_sec": 4700,
+    "version": 1,
+    "pushed_at": 1797334472.7750213,
+    "check_at": 1797352440.9146373,
+    "issue": null,
+    "last_api_check": 1797352445.6552925,
+    "artifact_info": {
+      "sqlite_ok": true,
+      "trial_counts": {
+        "COMPLETE": 30
+      }
+    }
+  },
+  {
+    "folder": "stage2_tpe/lgb-tpe-f2",
+    "slug": "tuankietquach/ds317-b7-s2-lgb-tpe-fold-2",
+    "account": "tuankietquach",
+    "device": "cpu",
+    "kind": "tpe",
+    "fold": 2,
+    "seed": 42,
+    "models": [
+      "LightGBM"
+    ],
+    "study_name": "c3-lgb-fold2-tpe",
+    "status": "collected",
+    "predicted_runtime_sec": 3600,
+    "version": 1,
+    "pushed_at": 1797334472.3205512,
+    "check_at": 1797338232.9603903,
+    "issue": null,
+    "last_api_check": 1797338283.9591115,
+    "artifact_info": {
+      "sqlite_ok": true,
+      "trial_counts": {
+        "COMPLETE": 30
+      }
+    }
+  },
+  {
+    "folder": "stage2_tpe/cat-tpe-f2",
+    "slug": "trnhnglnh/ds317-b7-s2-cat-tpe-fold-2",
+    "account": "trnhnglnh",
+    "device": "cpu",
+    "kind": "tpe",
+    "fold": 2,
+    "seed": 42,
+    "models": [
+      "CatBoost"
+    ],
+    "study_name": "c3-cat-fold2-tpe",
+    "status": "collected",
+    "predicted_runtime_sec": 4200,
+    "version": 1,
+    "pushed_at": 1797334472.2743585,
+    "check_at": 1797347615.3637986,
+    "issue": null,
+    "last_api_check": 1797347676.2830026,
+    "artifact_info": {
+      "sqlite_ok": true,
+      "trial_counts": {
+        "COMPLETE": 30
+      }
+    }
+  },
+  {
+    "folder": "stage2_tpe/lgb-tpe-f1",
+    "slug": "liem2006/ds317-b7-s2-lgb-tpe-fold-1",
+    "account": "liem2006",
+    "device": "cpu",
+    "kind": "tpe",
+    "fold": 1,
+    "seed": 42,
+    "models": [
+      "LightGBM"
+    ],
+    "study_name": "c3-lgb-fold1-tpe",
+    "status": "collected",
+    "predicted_runtime_sec": 3100,
+    "version": 1,
+    "pushed_at": 1797334477.8767269,
+    "check_at": 1797337007.2653854,
+    "issue": null,
+    "last_api_check": 1797337080.2226346,
+    "artifact_info": {
+      "sqlite_ok": true,
+      "trial_counts": {
+        "COMPLETE": 30
+      }
+    }
+  },
+  {
+    "folder": "stage2_tpe/cat-tpe-f1",
+    "slug": "lcnguynhubo/ds317-b7-s2-cat-tpe-fold-1",
+    "account": "lcnguynhubo",
+    "device": "cpu",
+    "kind": "tpe",
+    "fold": 1,
+    "seed": 42,
+    "models": [
+      "CatBoost"
+    ],
+    "study_name": "c3-cat-fold1-tpe",
+    "status": "collected",
+    "predicted_runtime_sec": 3700,
+    "version": 1,
+    "pushed_at": 1797334477.9165373,
+    "check_at": 1797341566.4279053,
+    "issue": null,
+    "last_api_check": 1797341584.5945423,
+    "artifact_info": {
+      "sqlite_ok": true,
+      "trial_counts": {
+        "COMPLETE": 30
+      }
+    }
+  },
+  {
+    "folder": "stage2_eval/lgb-tpe-eval-f1-s42",
+    "slug": "locdovan211/ds317-b7-s2-lgb-tpe-eval-f1-s42",
+    "account": "locdovan211",
+    "device": "cpu",
+    "kind": "eval",
+    "fold": 1,
+    "seed": 42,
+    "models": [
+      "LightGBM"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 2350,
+    "version": 1,
+    "pushed_at": 1797337132.6160746,
+    "check_at": 1797338916.9054575,
+    "issue": null,
+    "last_api_check": 1797338955.766735,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage2_eval/lgb-tpe-eval-f1-s100",
+    "slug": "tuankietquach/ds317-b7-s2-lgb-tpe-eval-f1-s100",
+    "account": "tuankietquach",
+    "device": "cpu",
+    "kind": "eval",
+    "fold": 1,
+    "seed": 100,
+    "models": [
+      "LightGBM"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 2350,
+    "version": 1,
+    "pushed_at": 1797337133.212784,
+    "check_at": 1797338919.9139655,
+    "issue": null,
+    "last_api_check": 1797338986.0732193,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage2_eval/lgb-tpe-eval-f1-s999",
+    "slug": "trnhnglnh/ds317-b7-s2-lgb-tpe-eval-f1-s999",
+    "account": "trnhnglnh",
+    "device": "cpu",
+    "kind": "eval",
+    "fold": 1,
+    "seed": 999,
+    "models": [
+      "LightGBM"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 2350,
+    "version": 1,
+    "pushed_at": 1797337132.8237956,
+    "check_at": 1797339244.3458784,
+    "issue": null,
+    "last_api_check": 1797339303.25363,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage2_eval/lgb-tpe-eval-f2-s42",
+    "slug": "tuankietquach/ds317-b7-s2-lgb-tpe-eval-f2-s42",
+    "account": "tuankietquach",
+    "device": "cpu",
+    "kind": "eval",
+    "fold": 2,
+    "seed": 42,
+    "models": [
+      "LightGBM"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 2700,
+    "version": 1,
+    "pushed_at": 1797338322.814792,
+    "check_at": 1797341087.6701865,
+    "issue": null,
+    "last_api_check": 1797341152.4581125,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage2_eval/lgb-tpe-eval-f2-s100",
+    "slug": "trnhnglnh/ds317-b7-s2-lgb-tpe-eval-f2-s100",
+    "account": "trnhnglnh",
+    "device": "cpu",
+    "kind": "eval",
+    "fold": 2,
+    "seed": 100,
+    "models": [
+      "LightGBM"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 2700,
+    "version": 1,
+    "pushed_at": 1797338323.860791,
+    "check_at": 1797340793.6022155,
+    "issue": null,
+    "last_api_check": 1797340850.4099536,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage2_eval/lgb-tpe-eval-f2-s999",
+    "slug": "liem2006/ds317-b7-s2-lgb-tpe-eval-f2-s999",
+    "account": "liem2006",
+    "device": "cpu",
+    "kind": "eval",
+    "fold": 2,
+    "seed": 999,
+    "models": [
+      "LightGBM"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 2700,
+    "version": 1,
+    "pushed_at": 1797338322.990366,
+    "check_at": 1797340800.3796868,
+    "issue": null,
+    "last_api_check": 1797340867.6438165,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage2_eval/lgb-tpe-eval-f3-s42",
+    "slug": "trnhnglnh/ds317-b7-s2-lgb-tpe-eval-f3-s42",
+    "account": "trnhnglnh",
+    "device": "cpu",
+    "kind": "eval",
+    "fold": 3,
+    "seed": 42,
+    "models": [
+      "LightGBM"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 3050,
+    "version": 1,
+    "pushed_at": 1797339511.613884,
+    "check_at": 1797342754.7911272,
+    "issue": null,
+    "last_api_check": 1797342771.0294747,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage2_eval/lgb-tpe-eval-f3-s100",
+    "slug": "liem2006/ds317-b7-s2-lgb-tpe-eval-f3-s100",
+    "account": "liem2006",
+    "device": "cpu",
+    "kind": "eval",
+    "fold": 3,
+    "seed": 100,
+    "models": [
+      "LightGBM"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 3050,
+    "version": 1,
+    "pushed_at": 1797339512.2800498,
+    "check_at": 1797343098.6774018,
+    "issue": null,
+    "last_api_check": 1797343161.3986893,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage2_eval/lgb-tpe-eval-f3-s999",
+    "slug": "lcnguynhubo/ds317-b7-s2-lgb-tpe-eval-f3-s999",
+    "account": "lcnguynhubo",
+    "device": "cpu",
+    "kind": "eval",
+    "fold": 3,
+    "seed": 999,
+    "models": [
+      "LightGBM"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 3050,
+    "version": 1,
+    "pushed_at": 1797339513.9544082,
+    "check_at": 1797342823.4921427,
+    "issue": null,
+    "last_api_check": 1797342861.422227,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage2_eval/cat-tpe-eval-f1-s42",
+    "slug": "locdovan211/ds317-b7-s2-cat-tpe-eval-f1-s42",
+    "account": "locdovan211",
+    "device": "cpu",
+    "kind": "eval",
+    "fold": 1,
+    "seed": 42,
+    "models": [
+      "CatBoost"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 2650,
+    "version": 1,
+    "pushed_at": 1797341620.4670882,
+    "check_at": 1797343706.3472962,
+    "issue": null,
+    "last_api_check": 1797343745.371712,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage2_eval/cat-tpe-eval-f1-s100",
+    "slug": "tuankietquach/ds317-b7-s2-cat-tpe-eval-f1-s100",
+    "account": "tuankietquach",
+    "device": "cpu",
+    "kind": "eval",
+    "fold": 1,
+    "seed": 100,
+    "models": [
+      "CatBoost"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 2650,
+    "version": 1,
+    "pushed_at": 1797341620.0774696,
+    "check_at": 1797344006.9867833,
+    "issue": null,
+    "last_api_check": 1797344043.304713,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage2_eval/cat-tpe-eval-f1-s999",
+    "slug": "trnhnglnh/ds317-b7-s2-cat-tpe-eval-f1-s999",
+    "account": "trnhnglnh",
+    "device": "cpu",
+    "kind": "eval",
+    "fold": 1,
+    "seed": 999,
+    "models": [
+      "CatBoost"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 2650,
+    "version": 1,
+    "pushed_at": 1797341620.29916,
+    "check_at": 1797344011.4324057,
+    "issue": null,
+    "last_api_check": 1797344063.4891925,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage2_eval/dl4-tpe-eval-f3-s42",
+    "slug": "kinhunhch/ds317-b7-s2-dl4-tpe-eval-f3-s42",
+    "account": "kinhunhch",
+    "device": "gpu",
+    "kind": "eval",
+    "fold": 3,
+    "seed": 42,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 3850,
+    "version": 1,
+    "pushed_at": 1797343893.7507436,
+    "check_at": 1797347678.9745955,
+    "issue": null,
+    "last_api_check": 1797347740.5230978,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage2_eval/dl4-tpe-eval-f3-s100",
+    "slug": "kienhuynh22/ds317-b7-s2-dl4-tpe-eval-f3-s100",
+    "account": "kienhuynh22",
+    "device": "gpu",
+    "kind": "eval",
+    "fold": 3,
+    "seed": 100,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 3850,
+    "version": 1,
+    "pushed_at": 1797343893.757258,
+    "check_at": 1797347683.5777667,
+    "issue": null,
+    "last_api_check": 1797347759.132006,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage2_eval/dl4-tpe-eval-f3-s999",
+    "slug": "liem2006/ds317-b7-s2-dl4-tpe-eval-f3-s999",
+    "account": "liem2006",
+    "device": "gpu",
+    "kind": "eval",
+    "fold": 3,
+    "seed": 999,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 3850,
+    "version": 1,
+    "pushed_at": 1797345051.668164,
+    "check_at": 1797348651.976365,
+    "issue": null,
+    "last_api_check": 1797348681.3276708,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage2_eval/dl4-tpe-eval-f2-s42",
+    "slug": "tuankietquach/ds317-b7-s2-dl4-tpe-eval-f2-s42",
+    "account": "tuankietquach",
+    "device": "gpu",
+    "kind": "eval",
+    "fold": 2,
+    "seed": 42,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 3400,
+    "version": 1,
+    "pushed_at": 1797345540.5646167,
+    "check_at": 1797348953.0141952,
+    "issue": null,
+    "last_api_check": 1797348960.4022577,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage2_eval/dl4-tpe-eval-f2-s100",
+    "slug": "locdovan211/ds317-b7-s2-dl4-tpe-eval-f2-s100",
+    "account": "locdovan211",
+    "device": "gpu",
+    "kind": "eval",
+    "fold": 2,
+    "seed": 100,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 3400,
+    "version": 1,
+    "pushed_at": 1797345539.8534164,
+    "check_at": 1797348752.9204516,
+    "issue": null,
+    "last_api_check": 1797348777.9089372,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage2_eval/dl4-tpe-eval-f2-s999",
+    "slug": "lcnguynhubo/ds317-b7-s2-dl4-tpe-eval-f2-s999",
+    "account": "lcnguynhubo",
+    "device": "gpu",
+    "kind": "eval",
+    "fold": 2,
+    "seed": 999,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 3400,
+    "version": 1,
+    "pushed_at": 1797345540.2862644,
+    "check_at": 1797348762.2012684,
+    "issue": null,
+    "last_api_check": 1797348796.7191799,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage2_eval/dl4-tpe-eval-f1-s42",
+    "slug": "kienvo134/ds317-b7-s2-dl4-tpe-eval-f1-s42",
+    "account": "kienvo134",
+    "device": "gpu",
+    "kind": "eval",
+    "fold": 1,
+    "seed": 42,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 2950,
+    "version": null,
+    "pushed_at": 1797347662.1169586,
+    "check_at": 1797350141.2652118,
+    "issue": null,
+    "last_api_check": 1797350220.14599,
+    "worker_status": null,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage2_eval/dl4-tpe-eval-f1-s100",
+    "slug": "trnhnglnh/ds317-b7-s2-dl4-tpe-eval-f1-s100",
+    "account": "trnhnglnh",
+    "device": "gpu",
+    "kind": "eval",
+    "fold": 1,
+    "seed": 100,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 2950,
+    "version": 1,
+    "pushed_at": 1797346013.863627,
+    "check_at": 1797349347.651248,
+    "issue": null,
+    "last_api_check": 1797349382.3686588,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage2_eval/dl4-tpe-eval-f1-s999",
+    "slug": "kinhunhch/ds317-b7-s2-dl4-tpe-eval-f1-s999",
+    "account": "kinhunhch",
+    "device": "gpu",
+    "kind": "eval",
+    "fold": 1,
+    "seed": 999,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 2950,
+    "version": 1,
+    "pushed_at": 1797347798.173625,
+    "check_at": 1797350617.035808,
+    "issue": null,
+    "last_api_check": 1797350681.3471189,
+    "worker_status": null,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage2_eval/cat-tpe-eval-f2-s42",
+    "slug": "tuankietquach/ds317-b7-s2-cat-tpe-eval-f2-s42",
+    "account": "tuankietquach",
+    "device": "cpu",
+    "kind": "eval",
+    "fold": 2,
+    "seed": 42,
+    "models": [
+      "CatBoost"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 3100,
+    "version": 1,
+    "pushed_at": 1797347735.3104253,
+    "check_at": 1797350373.3011599,
+    "issue": null,
+    "last_api_check": 1797350440.9168987,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage2_eval/cat-tpe-eval-f2-s100",
+    "slug": "trnhnglnh/ds317-b7-s2-cat-tpe-eval-f2-s100",
+    "account": "trnhnglnh",
+    "device": "cpu",
+    "kind": "eval",
+    "fold": 2,
+    "seed": 100,
+    "models": [
+      "CatBoost"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 3100,
+    "version": 1,
+    "pushed_at": 1797347732.157885,
+    "check_at": 1797350380.0756085,
+    "issue": null,
+    "last_api_check": 1797350470.9943583,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage2_eval/cat-tpe-eval-f2-s999",
+    "slug": "liem2006/ds317-b7-s2-cat-tpe-eval-f2-s999",
+    "account": "liem2006",
+    "device": "cpu",
+    "kind": "eval",
+    "fold": 2,
+    "seed": 999,
+    "models": [
+      "CatBoost"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 3100,
+    "version": 1,
+    "pushed_at": 1797347733.0346217,
+    "check_at": 1797351251.2003284,
+    "issue": null,
+    "last_api_check": 1797351264.7549455,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage2_eval/cat-tpe-eval-f3-s42",
+    "slug": "trnhnglnh/ds317-b7-s2-cat-tpe-eval-f3-s42",
+    "account": "trnhnglnh",
+    "device": "cpu",
+    "kind": "eval",
+    "fold": 3,
+    "seed": 42,
+    "models": [
+      "CatBoost"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 3550,
+    "version": 1,
+    "pushed_at": 1797352496.9154077,
+    "check_at": 1797356408.0129013,
+    "issue": null,
+    "last_api_check": 1797356435.713083,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage2_eval/cat-tpe-eval-f3-s100",
+    "slug": "liem2006/ds317-b7-s2-cat-tpe-eval-f3-s100",
+    "account": "liem2006",
+    "device": "cpu",
+    "kind": "eval",
+    "fold": 3,
+    "seed": 100,
+    "models": [
+      "CatBoost"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 3550,
+    "version": 1,
+    "pushed_at": 1797352498.9001682,
+    "check_at": 1797356695.0642228,
+    "issue": null,
+    "last_api_check": 1797356697.4024806,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "stage2_eval/cat-tpe-eval-f3-s999",
+    "slug": "lcnguynhubo/ds317-b7-s2-cat-tpe-eval-f3-s999",
+    "account": "lcnguynhubo",
+    "device": "cpu",
+    "kind": "eval",
+    "fold": 3,
+    "seed": 999,
+    "models": [
+      "CatBoost"
+    ],
+    "status": "collected",
+    "predicted_runtime_sec": 3550,
+    "version": 1,
+    "pushed_at": 1797352498.6019692,
+    "check_at": 1797356164.7720013,
+    "issue": null,
+    "last_api_check": 1797356174.7753313,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "id": "kien1344/ds317-c3-linear-eta-g1-f3-s42",
+  "title": "DS317 C3 Linear ETA g1-f3-s42",
+  "code_file": "experiment.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "kienvo134/dataset-noaa-rtma-2025",
+    "kienvo134/noaa-ais-2025-full-year-tin-x-l-nn-tng"
+  ],
+  "kernel_sources": [],
+  "competition_sources": []
+}

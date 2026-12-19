@@ -1,22 +1,76 @@
 {
   "rows": 3000,
-  "cols": 39,
-  "unique_trips": 200,
-  "unique_vessels": 189,
-  "rows_per_trip_median": 15.0,
-  "rows_per_trip_min": 15,
-  "rtma_matched_pct": 98.87,
-  "target_hours_median": 24.7831,
-  "target_hours_max": 162.915,
-  "share_lt_24h_pct": 33.5,
-  "share_24_72h_pct": 33.5,
-  "share_72_168h_pct": 33.0,
-  "is_tanker_pct": 29.5,
-  "date_min": "2025-10-02",
-  "date_max": "2025-12-31",
+  "columns": [
+    "Vessel_Hash_ID",
+    "Trip_Hash_ID",
+    "base_date_time",
+    "longitude",
+    "latitude",
+    "sog",
+    "cog",
+    "heading",
+    "cog_sin",
+    "cog_cos",
+    "heading_sin",
+    "heading_cos",
+    "status",
+    "vessel_type",
+    "length",
+    "width",
+    "draft",
+    "cargo",
+    "berth_lon",
+    "berth_lat",
+    "ata_time",
+    "Dist_To_Berth_NM",
+    "Area_Proxy",
+    "Volume_Proxy",
+    "Is_Tanker",
+    "imputation_flag",
+    "Target_Hours",
+    "rtma_domain",
+    "weather_missing_flag",
+    "rtma_TMP_C",
+    "rtma_DPT_C",
+    "rtma_PRES_hpa",
+    "rtma_VIS_nm",
+    "rtma_WIND_knots",
+    "rtma_GUST_knots",
+    "rtma_wdir_sin",
+    "rtma_wdir_cos",
+    "rtma_headwind_knots",
+    "rtma_crosswind_knots"
+  ],
+  "horizon_counts": {
+    "H1_LE_24h": 600,
+    "H2a_24_48h": 600,
+    "H2b_48_72h": 600,
+    "H3_72_168h": 600,
+    "H4_GT_168h": 600
+  },
+  "sampling": "600 per disjoint horizon; random-priority candidate sampling over complete Q4; weather-complete priority; not population representative",
+  "seed": 42,
   "has_raw_mmsi": false,
-  "csv_bytes": 1031337,
-  "parquet_bytes": 251376,
-  "csv_sha256": "9a673dc8b3128b0c7d3a931dfda32fec330c10dd215f1391278ed19348f5c193",
-  "parquet_sha256": "037e5cad2aaba39aa528a945b67f6a75cd2b0618379f23d6a97cefbda2b064ad"
+  "has_raw_trip_id": false,
+  "pseudonymization": "SHA-256 truncated to 96 bits",
+  "source_ais_sha256": "b21bb2bcd8fd7f36ea7cc3fa0b30fbbc288231249230983d265fbdcdb4a52638",
+  "source_rtma_sha256": [
+    {
+      "file": "test.parquet",
+      "sha256": "3ceca961dc3dce339d2736028ab916c49ff207821c89657d910758c8a77d9ada"
+    }
+  ],
+  "rtma_has_availability_columns": false,
+  "rtma_unknown_publication_candidates": null,
+  "availability_note": "Unknown timestamps do not establish point-in-time availability.",
+  "files": {
+    "demo_sample_3000.csv": {
+      "sha256": "f61297642f3452bca3132fa7ca565bac9e6016c211eac7b1b52c9fe877372890",
+      "bytes": 1095352
+    },
+    "demo_sample_3000.parquet": {
+      "sha256": "dd00a6540ac2b22ca7b9a3355cf2c95198869bddf46d7dcb8550a9c8f0277062",
+      "bytes": 395816
+    }
+  }
 }

@@ -1,0 +1,227 @@
+[
+  {
+    "folder": "rf-f3-s999-small1",
+    "slug": "kien1344/ds317-c3-paper-rf-f3-s999-small1",
+    "account": "kien1344",
+    "status": "collected",
+    "start": 0,
+    "stop": 23,
+    "predicted_runtime_sec": 4762,
+    "source_evidence": [
+      35939.424355541,
+      33818.921143155
+    ],
+    "pushed_at": 1797163330.012476,
+    "check_at": 1797169149.8043833
+  },
+  {
+    "folder": "rf-f3-s999-small2",
+    "slug": "tuankietquach/ds317-c3-paper-rf-f3-s999-small2",
+    "account": "tuankietquach",
+    "status": "collected",
+    "start": 23,
+    "stop": 46,
+    "predicted_runtime_sec": 4762,
+    "source_evidence": [
+      35939.424355541,
+      33818.921143155
+    ],
+    "pushed_at": 1797163329.5134785,
+    "check_at": 1797168091.5134785
+  },
+  {
+    "folder": "rf-f3-s999-small3",
+    "slug": "kienvo134/ds317-c3-paper-rf-f3-s999-small3",
+    "account": "kienvo134",
+    "status": "collected",
+    "start": 46,
+    "stop": 70,
+    "predicted_runtime_sec": 4865,
+    "source_evidence": [
+      35939.424355541,
+      33818.921143155
+    ],
+    "pushed_at": 1797163328.9601831,
+    "check_at": 1797169154.114527
+  },
+  {
+    "folder": "rf-f3-s999-small4",
+    "slug": "kien1344/ds317-c3-paper-rf-f3-s999-small4",
+    "account": "kien1344",
+    "status": "collected",
+    "start": 70,
+    "stop": 93,
+    "predicted_runtime_sec": 4762,
+    "source_evidence": [
+      35939.424355541,
+      33818.921143155
+    ],
+    "pushed_at": 1797163337.2788832,
+    "check_at": 1797169053.0141914
+  },
+  {
+    "folder": "rf-f3-s999-small5",
+    "slug": "tuankietquach/ds317-c3-paper-rf-f3-s999-small5",
+    "account": "tuankietquach",
+    "status": "collected",
+    "start": 93,
+    "stop": 116,
+    "predicted_runtime_sec": 4762,
+    "source_evidence": [
+      35939.424355541,
+      33818.921143155
+    ],
+    "pushed_at": 1797163336.435533,
+    "check_at": 1797169066.059017
+  },
+  {
+    "folder": "rf-f3-s999-small6",
+    "slug": "kienvo134/ds317-c3-paper-rf-f3-s999-small6",
+    "account": "kienvo134",
+    "status": "collected",
+    "start": 116,
+    "stop": 140,
+    "predicted_runtime_sec": 4865,
+    "source_evidence": [
+      35939.424355541,
+      33818.921143155
+    ],
+    "pushed_at": 1797163337.5788276,
+    "check_at": 1797169158.977187
+  },
+  {
+    "folder": "rf-f3-s999-small7",
+    "slug": "kien1344/ds317-c3-paper-rf-f3-s999-small7",
+    "account": "kien1344",
+    "status": "collected",
+    "start": 140,
+    "stop": 163,
+    "predicted_runtime_sec": 4762,
+    "source_evidence": [
+      35939.424355541,
+      33818.921143155
+    ],
+    "pushed_at": 1797163344.6633966,
+    "check_at": 1797169084.8604631
+  },
+  {
+    "folder": "rf-f3-s999-small8",
+    "slug": "tuankietquach/ds317-c3-paper-rf-f3-s999-small8",
+    "account": "tuankietquach",
+    "status": "collected",
+    "start": 163,
+    "stop": 186,
+    "predicted_runtime_sec": 4762,
+    "source_evidence": [
+      35939.424355541,
+      33818.921143155
+    ],
+    "pushed_at": 1797163344.3107357,
+    "check_at": 1797169101.0625982
+  },
+  {
+    "folder": "rf-f3-s999-small9",
+    "slug": "kienvo134/ds317-c3-paper-rf-f3-s999-small9",
+    "account": "kienvo134",
+    "status": "collected",
+    "start": 186,
+    "stop": 210,
+    "predicted_runtime_sec": 4865,
+    "source_evidence": [
+      35939.424355541,
+      33818.921143155
+    ],
+    "pushed_at": 1797163344.6221974,
+    "check_at": 1797169163.8176723
+  },
+  {
+    "folder": "rf-f3-s999-small10",
+    "slug": "kien1344/ds317-c3-paper-rf-f3-s999-small10",
+    "account": "kien1344",
+    "status": "collected",
+    "start": 210,
+    "stop": 233,
+    "predicted_runtime_sec": 4762,
+    "source_evidence": [
+      35939.424355541,
+      33818.921143155
+    ],
+    "pushed_at": 1797163352.0569382,
+    "check_at": 1797169111.727747
+  },
+  {
+    "folder": "rf-f3-s999-small11",
+    "slug": "tuankietquach/ds317-c3-paper-rf-f3-s999-small11",
+    "account": "tuankietquach",
+    "status": "collected",
+    "start": 233,
+    "stop": 256,
+    "predicted_runtime_sec": 4762,
+    "source_evidence": [
+      35939.424355541,
+      33818.921143155
+    ],
+    "pushed_at": 1797163351.2150416,
+    "check_at": 1797169119.766295
+  },
+  {
+    "folder": "rf-f3-s999-small12",
+    "slug": "kienvo134/ds317-c3-paper-rf-f3-s999-small12",
+    "account": "kienvo134",
+    "status": "collected",
+    "start": 256,
+    "stop": 280,
+    "predicted_runtime_sec": 4865,
+    "source_evidence": [
+      35939.424355541,
+      33818.921143155
+    ],
+    "pushed_at": 1797163351.4879687,
+    "check_at": 1797169124.0538638
+  },
+  {
+    "folder": "rf-f3-s999-small13",
+    "slug": "kien1344/ds317-c3-paper-rf-f3-s999-small13",
+    "account": "kien1344",
+    "status": "collected",
+    "start": 280,
+    "stop": 303,
+    "predicted_runtime_sec": 4762,
+    "source_evidence": [
+      35939.424355541,
+      33818.921143155
+    ],
+    "pushed_at": 1797163359.5655015,
+    "check_at": 1797169128.8198318
+  },
+  {
+    "folder": "rf-f3-s999-small14",
+    "slug": "tuankietquach/ds317-c3-paper-rf-f3-s999-small14",
+    "account": "tuankietquach",
+    "status": "collected",
+    "start": 303,
+    "stop": 326,
+    "predicted_runtime_sec": 4762,
+    "source_evidence": [
+      35939.424355541,
+      33818.921143155
+    ],
+    "pushed_at": 1797163358.25204,
+    "check_at": 1797168120.25204
+  },
+  {
+    "folder": "rf-f3-s999-small15",
+    "slug": "kienvo134/ds317-c3-paper-rf-f3-s999-small15",
+    "account": "kienvo134",
+    "status": "collected",
+    "start": 326,
+    "stop": 350,
+    "predicted_runtime_sec": 4865,
+    "source_evidence": [
+      35939.424355541,
+      33818.921143155
+    ],
+    "pushed_at": 1797163358.8690264,
+    "check_at": 1797169145.7319667
+  }
+]

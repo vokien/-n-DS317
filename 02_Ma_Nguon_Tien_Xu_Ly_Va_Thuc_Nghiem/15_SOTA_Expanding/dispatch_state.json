@@ -1,0 +1,788 @@
+[
+  {
+    "folder": "tabular-f1-s42",
+    "slug": "tuankietquach/ds317-sota-exp-tabular-f1-s42",
+    "account": "tuankietquach",
+    "dependency": [],
+    "status": "collected",
+    "fold": 1,
+    "seed": 42,
+    "profile": "tabular",
+    "models": [
+      "LightGBM",
+      "XGBoost",
+      "CatBoost",
+      "RandomForest",
+      "Stacked_Ensemble_GBDT"
+    ],
+    "device": "cpu",
+    "predicted_runtime_sec": 4255,
+    "pushed_at": 1797081700.6214075,
+    "check_at": 1797085955.6214075,
+    "last_api_check": 1797085967.4867928,
+    "source_evidence": {
+      "summary": "05_Output_Cac_Notebook/12_Tai_Lap_Bai_Bao_Nen_Tang_Optuna_Q1/optuna_sota_q1/c2379bd2f3202777c6900ea191e6d412e01f7516e46df707104dd207c432d0ad/optuna_sota_summary.csv",
+      "q1_model_sec": {
+        "LightGBM": 66.1,
+        "XGBoost": 93.15,
+        "CatBoost": 68.18,
+        "RandomForest": 2437.58,
+        "Stacked_Ensemble_GBDT": 0.1
+      },
+      "assumption": "Scale CPU refit by train quarter count and fit fraction; add 20% and 600 seconds."
+    }
+  },
+  {
+    "folder": "tabular-f1-s100",
+    "slug": "tuankietquach/ds317-sota-exp-tabular-f1-s100",
+    "account": "tuankietquach",
+    "dependency": [],
+    "status": "collected",
+    "fold": 1,
+    "seed": 100,
+    "profile": "tabular",
+    "models": [
+      "LightGBM",
+      "XGBoost",
+      "CatBoost",
+      "RandomForest",
+      "Stacked_Ensemble_GBDT"
+    ],
+    "device": "cpu",
+    "predicted_runtime_sec": 4255,
+    "pushed_at": 1797081724.9607503,
+    "check_at": 1797085979.9607503,
+    "last_api_check": 1797085995.977951,
+    "source_evidence": {
+      "summary": "05_Output_Cac_Notebook/12_Tai_Lap_Bai_Bao_Nen_Tang_Optuna_Q1/optuna_sota_q1/c2379bd2f3202777c6900ea191e6d412e01f7516e46df707104dd207c432d0ad/optuna_sota_summary.csv",
+      "q1_model_sec": {
+        "LightGBM": 66.1,
+        "XGBoost": 93.15,
+        "CatBoost": 68.18,
+        "RandomForest": 2437.58,
+        "Stacked_Ensemble_GBDT": 0.1
+      },
+      "assumption": "Scale CPU refit by train quarter count and fit fraction; add 20% and 600 seconds."
+    }
+  },
+  {
+    "folder": "tabular-f1-s999",
+    "slug": "tuankietquach/ds317-sota-exp-tabular-f1-s999",
+    "account": "tuankietquach",
+    "dependency": [],
+    "status": "collected",
+    "fold": 1,
+    "seed": 999,
+    "profile": "tabular",
+    "models": [
+      "LightGBM",
+      "XGBoost",
+      "CatBoost",
+      "RandomForest",
+      "Stacked_Ensemble_GBDT"
+    ],
+    "device": "cpu",
+    "predicted_runtime_sec": 4255,
+    "pushed_at": 1797081749.9744081,
+    "check_at": 1797086004.9744081,
+    "last_api_check": 1797086021.330887,
+    "source_evidence": {
+      "summary": "05_Output_Cac_Notebook/12_Tai_Lap_Bai_Bao_Nen_Tang_Optuna_Q1/optuna_sota_q1/c2379bd2f3202777c6900ea191e6d412e01f7516e46df707104dd207c432d0ad/optuna_sota_summary.csv",
+      "q1_model_sec": {
+        "LightGBM": 66.1,
+        "XGBoost": 93.15,
+        "CatBoost": 68.18,
+        "RandomForest": 2437.58,
+        "Stacked_Ensemble_GBDT": 0.1
+      },
+      "assumption": "Scale CPU refit by train quarter count and fit fraction; add 20% and 600 seconds."
+    }
+  },
+  {
+    "folder": "dl-a-f1-s42",
+    "slug": "tuankietquach/ds317-sota-exp-dl-a-f1-s42",
+    "account": "tuankietquach",
+    "dependency": [],
+    "status": "collected",
+    "fold": 1,
+    "seed": 42,
+    "profile": "dl-a",
+    "models": [
+      "VATP_CNN_Attn_LSTM",
+      "GRU"
+    ],
+    "device": "gpu",
+    "predicted_runtime_sec": 4000,
+    "pushed_at": 1797081986.8617272,
+    "check_at": 1797085986.8617272,
+    "last_api_check": 1797086021.335954,
+    "source_evidence": {
+      "summary": "05_Output_Cac_Notebook/12_Tai_Lap_Bai_Bao_Nen_Tang_Optuna_Q1/optuna_sota_q1/c2379bd2f3202777c6900ea191e6d412e01f7516e46df707104dd207c432d0ad/optuna_sota_summary.csv",
+      "q1_model_sec": {
+        "VATP_CNN_Attn_LSTM": 1632.42,
+        "GRU": 846.78
+      },
+      "assumption": "Scale CPU refit by train quarter count and fit fraction; add 20% and 600 seconds."
+    },
+    "notebook_url": "https://www.kaggle.com/code/tuankietquach/ds317-sota-exp-dl-a-f1-s42?scriptVersionId=381779484",
+    "script_version_id": 381779484,
+    "pushed_at_basis": "manual recommit reported by user"
+  },
+  {
+    "folder": "dl-a-f1-s100",
+    "slug": "tuankietquach/ds317-sota-exp-dl-a-f1-s100",
+    "account": "tuankietquach",
+    "dependency": [],
+    "status": "collected",
+    "fold": 1,
+    "seed": 100,
+    "profile": "dl-a",
+    "models": [
+      "VATP_CNN_Attn_LSTM",
+      "GRU"
+    ],
+    "device": "cpu",
+    "predicted_runtime_sec": 4000,
+    "pushed_at": 1797081777.758188,
+    "check_at": 1797085777.758188,
+    "last_api_check": 1797085783.043913,
+    "source_evidence": {
+      "summary": "05_Output_Cac_Notebook/12_Tai_Lap_Bai_Bao_Nen_Tang_Optuna_Q1/optuna_sota_q1/c2379bd2f3202777c6900ea191e6d412e01f7516e46df707104dd207c432d0ad/optuna_sota_summary.csv",
+      "q1_model_sec": {
+        "VATP_CNN_Attn_LSTM": 1632.42,
+        "GRU": 846.78
+      },
+      "assumption": "Scale CPU refit by train quarter count and fit fraction; add 20% and 600 seconds."
+    }
+  },
+  {
+    "folder": "dl-a-f1-s999",
+    "slug": "tuankietquach/ds317-sota-exp-dl-a-f1-s999",
+    "account": "tuankietquach",
+    "dependency": [],
+    "status": "collected",
+    "fold": 1,
+    "seed": 999,
+    "profile": "dl-a",
+    "models": [
+      "VATP_CNN_Attn_LSTM",
+      "GRU"
+    ],
+    "device": "cpu",
+    "predicted_runtime_sec": 4000,
+    "pushed_at": 1797081797.1639233,
+    "check_at": 1797085797.1639233,
+    "last_api_check": 1797085801.396883,
+    "source_evidence": {
+      "summary": "05_Output_Cac_Notebook/12_Tai_Lap_Bai_Bao_Nen_Tang_Optuna_Q1/optuna_sota_q1/c2379bd2f3202777c6900ea191e6d412e01f7516e46df707104dd207c432d0ad/optuna_sota_summary.csv",
+      "q1_model_sec": {
+        "VATP_CNN_Attn_LSTM": 1632.42,
+        "GRU": 846.78
+      },
+      "assumption": "Scale CPU refit by train quarter count and fit fraction; add 20% and 600 seconds."
+    }
+  },
+  {
+    "folder": "dl-b-f1-s42",
+    "slug": "locdovan211/ds317-sota-exp-dl-b-f1-s42",
+    "account": "locdovan211",
+    "dependency": [],
+    "status": "collected",
+    "fold": 1,
+    "seed": 42,
+    "profile": "dl-b",
+    "models": [
+      "TCN",
+      "BiLSTM_Attention"
+    ],
+    "device": "cpu",
+    "predicted_runtime_sec": 3544,
+    "pushed_at": 1797082297.9058938,
+    "check_at": 1797085841.9058938,
+    "last_api_check": 1797085866.2405062,
+    "source_evidence": {
+      "summary": "05_Output_Cac_Notebook/12_Tai_Lap_Bai_Bao_Nen_Tang_Optuna_Q1/optuna_sota_q1/c2379bd2f3202777c6900ea191e6d412e01f7516e46df707104dd207c432d0ad/optuna_sota_summary.csv",
+      "q1_model_sec": {
+        "TCN": 1183.47,
+        "BiLSTM_Attention": 963.34
+      },
+      "assumption": "Scale CPU refit by train quarter count and fit fraction; add 20% and 600 seconds."
+    }
+  },
+  {
+    "folder": "dl-b-f1-s100",
+    "slug": "kien1344/ds317-sota-exp-dl-b-f1-s100",
+    "account": "kien1344",
+    "dependency": [],
+    "status": "collected",
+    "fold": 1,
+    "seed": 100,
+    "profile": "dl-b",
+    "models": [
+      "TCN",
+      "BiLSTM_Attention"
+    ],
+    "device": "cpu",
+    "predicted_runtime_sec": 3544,
+    "pushed_at": 1797083941.1779733,
+    "check_at": 1797087485.1779733,
+    "last_api_check": 1797087496.555869,
+    "source_evidence": {
+      "summary": "05_Output_Cac_Notebook/12_Tai_Lap_Bai_Bao_Nen_Tang_Optuna_Q1/optuna_sota_q1/c2379bd2f3202777c6900ea191e6d412e01f7516e46df707104dd207c432d0ad/optuna_sota_summary.csv",
+      "q1_model_sec": {
+        "TCN": 1183.47,
+        "BiLSTM_Attention": 963.34
+      },
+      "assumption": "Scale CPU refit by train quarter count and fit fraction; add 20% and 600 seconds."
+    }
+  },
+  {
+    "folder": "dl-b-f1-s999",
+    "slug": "locdovan211/ds317-sota-exp-dl-b-f1-s999",
+    "account": "locdovan211",
+    "dependency": [],
+    "status": "collected",
+    "fold": 1,
+    "seed": 999,
+    "profile": "dl-b",
+    "models": [
+      "TCN",
+      "BiLSTM_Attention"
+    ],
+    "device": "cpu",
+    "predicted_runtime_sec": 3544,
+    "pushed_at": 1797082316.096648,
+    "check_at": 1797085860.096648,
+    "last_api_check": 1797085910.8291292,
+    "source_evidence": {
+      "summary": "05_Output_Cac_Notebook/12_Tai_Lap_Bai_Bao_Nen_Tang_Optuna_Q1/optuna_sota_q1/c2379bd2f3202777c6900ea191e6d412e01f7516e46df707104dd207c432d0ad/optuna_sota_summary.csv",
+      "q1_model_sec": {
+        "TCN": 1183.47,
+        "BiLSTM_Attention": 963.34
+      },
+      "assumption": "Scale CPU refit by train quarter count and fit fraction; add 20% and 600 seconds."
+    }
+  },
+  {
+    "folder": "tabular-f2-s42",
+    "slug": "kien1344/ds317-sota-exp-tabular-f2-s42",
+    "account": "kien1344",
+    "dependency": [],
+    "status": "collected",
+    "fold": 2,
+    "seed": 42,
+    "profile": "tabular",
+    "models": [
+      "LightGBM",
+      "XGBoost",
+      "CatBoost",
+      "RandomForest",
+      "Stacked_Ensemble_GBDT"
+    ],
+    "device": "cpu",
+    "predicted_runtime_sec": 7910,
+    "pushed_at": 1797083740.2188296,
+    "check_at": 1797091650.2188296,
+    "last_api_check": 1797091664.7524655,
+    "source_evidence": {
+      "summary": "05_Output_Cac_Notebook/12_Tai_Lap_Bai_Bao_Nen_Tang_Optuna_Q1/optuna_sota_q1/c2379bd2f3202777c6900ea191e6d412e01f7516e46df707104dd207c432d0ad/optuna_sota_summary.csv",
+      "q1_model_sec": {
+        "LightGBM": 66.1,
+        "XGBoost": 93.15,
+        "CatBoost": 68.18,
+        "RandomForest": 2437.58,
+        "Stacked_Ensemble_GBDT": 0.1
+      },
+      "assumption": "Scale CPU refit by train quarter count and fit fraction; add 20% and 600 seconds."
+    }
+  },
+  {
+    "folder": "tabular-f2-s100",
+    "slug": "locdovan211/ds317-sota-exp-tabular-f2-s100",
+    "account": "locdovan211",
+    "dependency": [],
+    "status": "collected",
+    "fold": 2,
+    "seed": 100,
+    "profile": "tabular",
+    "models": [
+      "LightGBM",
+      "XGBoost",
+      "CatBoost",
+      "RandomForest",
+      "Stacked_Ensemble_GBDT"
+    ],
+    "device": "cpu",
+    "predicted_runtime_sec": 7910,
+    "pushed_at": 1797082336.6093636,
+    "check_at": 1797090246.6093636,
+    "last_api_check": 1797090262.3990152,
+    "source_evidence": {
+      "summary": "05_Output_Cac_Notebook/12_Tai_Lap_Bai_Bao_Nen_Tang_Optuna_Q1/optuna_sota_q1/c2379bd2f3202777c6900ea191e6d412e01f7516e46df707104dd207c432d0ad/optuna_sota_summary.csv",
+      "q1_model_sec": {
+        "LightGBM": 66.1,
+        "XGBoost": 93.15,
+        "CatBoost": 68.18,
+        "RandomForest": 2437.58,
+        "Stacked_Ensemble_GBDT": 0.1
+      },
+      "assumption": "Scale CPU refit by train quarter count and fit fraction; add 20% and 600 seconds."
+    }
+  },
+  {
+    "folder": "tabular-f2-s999",
+    "slug": "kienvo134/ds317-sota-exp-tabular-f2-s999",
+    "account": "kienvo134",
+    "dependency": [],
+    "status": "collected",
+    "fold": 2,
+    "seed": 999,
+    "profile": "tabular",
+    "models": [
+      "LightGBM",
+      "XGBoost",
+      "CatBoost",
+      "RandomForest",
+      "Stacked_Ensemble_GBDT"
+    ],
+    "device": "cpu",
+    "predicted_runtime_sec": 7910,
+    "pushed_at": 1797083766.57141,
+    "check_at": 1797091676.57141,
+    "last_api_check": 1797091697.3428886,
+    "source_evidence": {
+      "summary": "05_Output_Cac_Notebook/12_Tai_Lap_Bai_Bao_Nen_Tang_Optuna_Q1/optuna_sota_q1/c2379bd2f3202777c6900ea191e6d412e01f7516e46df707104dd207c432d0ad/optuna_sota_summary.csv",
+      "q1_model_sec": {
+        "LightGBM": 66.1,
+        "XGBoost": 93.15,
+        "CatBoost": 68.18,
+        "RandomForest": 2437.58,
+        "Stacked_Ensemble_GBDT": 0.1
+      },
+      "assumption": "Scale CPU refit by train quarter count and fit fraction; add 20% and 600 seconds."
+    }
+  },
+  {
+    "folder": "dl-a-f2-s42",
+    "slug": "locdovan211/ds317-sota-exp-dl-a-f2-s42",
+    "account": "locdovan211",
+    "dependency": [],
+    "status": "collected",
+    "fold": 2,
+    "seed": 42,
+    "profile": "dl-a",
+    "models": [
+      "VATP_CNN_Attn_LSTM",
+      "GRU"
+    ],
+    "device": "cpu",
+    "predicted_runtime_sec": 7400,
+    "pushed_at": 1797082356.5653393,
+    "check_at": 1797089756.5653393,
+    "last_api_check": 1797089765.3172495,
+    "source_evidence": {
+      "summary": "05_Output_Cac_Notebook/12_Tai_Lap_Bai_Bao_Nen_Tang_Optuna_Q1/optuna_sota_q1/c2379bd2f3202777c6900ea191e6d412e01f7516e46df707104dd207c432d0ad/optuna_sota_summary.csv",
+      "q1_model_sec": {
+        "VATP_CNN_Attn_LSTM": 1632.42,
+        "GRU": 846.78
+      },
+      "assumption": "Scale CPU refit by train quarter count and fit fraction; add 20% and 600 seconds."
+    }
+  },
+  {
+    "folder": "dl-a-f2-s100",
+    "slug": "locdovan/ds317-sota-exp-dl-a-f2-s100",
+    "account": "locdovan",
+    "dependency": [],
+    "status": "collected",
+    "fold": 2,
+    "seed": 100,
+    "profile": "dl-a",
+    "models": [
+      "VATP_CNN_Attn_LSTM",
+      "GRU"
+    ],
+    "device": "cpu",
+    "predicted_runtime_sec": 7400,
+    "pushed_at": 1797082897.062816,
+    "check_at": 1797093043.5537212,
+    "last_api_check": 1797093049.1879015,
+    "source_evidence": {
+      "summary": "05_Output_Cac_Notebook/12_Tai_Lap_Bai_Bao_Nen_Tang_Optuna_Q1/optuna_sota_q1/c2379bd2f3202777c6900ea191e6d412e01f7516e46df707104dd207c432d0ad/optuna_sota_summary.csv",
+      "q1_model_sec": {
+        "VATP_CNN_Attn_LSTM": 1632.42,
+        "GRU": 846.78
+      },
+      "assumption": "Scale CPU refit by train quarter count and fit fraction; add 20% and 600 seconds."
+    }
+  },
+  {
+    "folder": "dl-a-f2-s999",
+    "slug": "locdovan211/ds317-sota-exp-dl-a-f2-s999",
+    "account": "locdovan211",
+    "dependency": [],
+    "status": "collected",
+    "fold": 2,
+    "seed": 999,
+    "profile": "dl-a",
+    "models": [
+      "VATP_CNN_Attn_LSTM",
+      "GRU"
+    ],
+    "device": "cpu",
+    "predicted_runtime_sec": 7400,
+    "pushed_at": 1797082371.3848782,
+    "check_at": 1797089771.3848782,
+    "last_api_check": 1797089794.2044747,
+    "source_evidence": {
+      "summary": "05_Output_Cac_Notebook/12_Tai_Lap_Bai_Bao_Nen_Tang_Optuna_Q1/optuna_sota_q1/c2379bd2f3202777c6900ea191e6d412e01f7516e46df707104dd207c432d0ad/optuna_sota_summary.csv",
+      "q1_model_sec": {
+        "VATP_CNN_Attn_LSTM": 1632.42,
+        "GRU": 846.78
+      },
+      "assumption": "Scale CPU refit by train quarter count and fit fraction; add 20% and 600 seconds."
+    }
+  },
+  {
+    "folder": "dl-b-f2-s42",
+    "slug": "kien1344/ds317-sota-exp-dl-b-f2-s42",
+    "account": "kien1344",
+    "dependency": [],
+    "status": "collected",
+    "fold": 2,
+    "seed": 42,
+    "profile": "dl-b",
+    "models": [
+      "TCN",
+      "BiLSTM_Attention"
+    ],
+    "device": "cpu",
+    "predicted_runtime_sec": 6488,
+    "pushed_at": 1797083754.8258572,
+    "check_at": 1797090242.8258572,
+    "last_api_check": 1797090251.3280663,
+    "source_evidence": {
+      "summary": "05_Output_Cac_Notebook/12_Tai_Lap_Bai_Bao_Nen_Tang_Optuna_Q1/optuna_sota_q1/c2379bd2f3202777c6900ea191e6d412e01f7516e46df707104dd207c432d0ad/optuna_sota_summary.csv",
+      "q1_model_sec": {
+        "TCN": 1183.47,
+        "BiLSTM_Attention": 963.34
+      },
+      "assumption": "Scale CPU refit by train quarter count and fit fraction; add 20% and 600 seconds."
+    }
+  },
+  {
+    "folder": "dl-b-f2-s100",
+    "slug": "locdovan/ds317-sota-exp-dl-b-f2-s100",
+    "account": "locdovan",
+    "dependency": [],
+    "status": "collected",
+    "fold": 2,
+    "seed": 100,
+    "profile": "dl-b",
+    "models": [
+      "TCN",
+      "BiLSTM_Attention"
+    ],
+    "device": "cpu",
+    "predicted_runtime_sec": 6488,
+    "pushed_at": 1797082908.8659534,
+    "check_at": 1797089396.8659534,
+    "last_api_check": 1797089432.8733127,
+    "source_evidence": {
+      "summary": "05_Output_Cac_Notebook/12_Tai_Lap_Bai_Bao_Nen_Tang_Optuna_Q1/optuna_sota_q1/c2379bd2f3202777c6900ea191e6d412e01f7516e46df707104dd207c432d0ad/optuna_sota_summary.csv",
+      "q1_model_sec": {
+        "TCN": 1183.47,
+        "BiLSTM_Attention": 963.34
+      },
+      "assumption": "Scale CPU refit by train quarter count and fit fraction; add 20% and 600 seconds."
+    }
+  },
+  {
+    "folder": "dl-b-f2-s999",
+    "slug": "kienvo134/ds317-sota-exp-dl-b-f2-s999",
+    "account": "kienvo134",
+    "dependency": [],
+    "status": "collected",
+    "fold": 2,
+    "seed": 999,
+    "profile": "dl-b",
+    "models": [
+      "TCN",
+      "BiLSTM_Attention"
+    ],
+    "device": "cpu",
+    "predicted_runtime_sec": 6488,
+    "pushed_at": 1797083779.231645,
+    "check_at": 1797090267.231645,
+    "last_api_check": 1797090271.3898995,
+    "source_evidence": {
+      "summary": "05_Output_Cac_Notebook/12_Tai_Lap_Bai_Bao_Nen_Tang_Optuna_Q1/optuna_sota_q1/c2379bd2f3202777c6900ea191e6d412e01f7516e46df707104dd207c432d0ad/optuna_sota_summary.csv",
+      "q1_model_sec": {
+        "TCN": 1183.47,
+        "BiLSTM_Attention": 963.34
+      },
+      "assumption": "Scale CPU refit by train quarter count and fit fraction; add 20% and 600 seconds."
+    }
+  },
+  {
+    "folder": "tabular-f3-s42",
+    "slug": "kien1344/ds317-sota-exp-tabular-f3-s42",
+    "account": "kien1344",
+    "dependency": [],
+    "status": "collected",
+    "fold": 3,
+    "seed": 42,
+    "profile": "tabular",
+    "models": [
+      "LightGBM",
+      "XGBoost",
+      "CatBoost",
+      "RandomForest",
+      "Stacked_Ensemble_GBDT"
+    ],
+    "device": "cpu",
+    "predicted_runtime_sec": 11565,
+    "pushed_at": 1797083925.6348019,
+    "check_at": 1797095490.6348019,
+    "last_api_check": 1797095494.0334463,
+    "source_evidence": {
+      "summary": "05_Output_Cac_Notebook/12_Tai_Lap_Bai_Bao_Nen_Tang_Optuna_Q1/optuna_sota_q1/c2379bd2f3202777c6900ea191e6d412e01f7516e46df707104dd207c432d0ad/optuna_sota_summary.csv",
+      "q1_model_sec": {
+        "LightGBM": 66.1,
+        "XGBoost": 93.15,
+        "CatBoost": 68.18,
+        "RandomForest": 2437.58,
+        "Stacked_Ensemble_GBDT": 0.1
+      },
+      "assumption": "Scale CPU refit by train quarter count and fit fraction; add 20% and 600 seconds."
+    }
+  },
+  {
+    "folder": "tabular-f3-s100",
+    "slug": "locdovan/ds317-sota-exp-tabular-f3-s100",
+    "account": "locdovan",
+    "dependency": [],
+    "status": "collected",
+    "fold": 3,
+    "seed": 100,
+    "profile": "tabular",
+    "models": [
+      "LightGBM",
+      "XGBoost",
+      "CatBoost",
+      "RandomForest",
+      "Stacked_Ensemble_GBDT"
+    ],
+    "device": "cpu",
+    "predicted_runtime_sec": 11565,
+    "pushed_at": 1797082919.5392332,
+    "check_at": 1797094484.5392332,
+    "last_api_check": 1797094500.5889878,
+    "source_evidence": {
+      "summary": "05_Output_Cac_Notebook/12_Tai_Lap_Bai_Bao_Nen_Tang_Optuna_Q1/optuna_sota_q1/c2379bd2f3202777c6900ea191e6d412e01f7516e46df707104dd207c432d0ad/optuna_sota_summary.csv",
+      "q1_model_sec": {
+        "LightGBM": 66.1,
+        "XGBoost": 93.15,
+        "CatBoost": 68.18,
+        "RandomForest": 2437.58,
+        "Stacked_Ensemble_GBDT": 0.1
+      },
+      "assumption": "Scale CPU refit by train quarter count and fit fraction; add 20% and 600 seconds."
+    }
+  },
+  {
+    "folder": "tabular-f3-s999",
+    "slug": "kienvo134/ds317-sota-exp-tabular-f3-s999",
+    "account": "kienvo134",
+    "dependency": [],
+    "status": "collected",
+    "fold": 3,
+    "seed": 999,
+    "profile": "tabular",
+    "models": [
+      "LightGBM",
+      "XGBoost",
+      "CatBoost",
+      "RandomForest",
+      "Stacked_Ensemble_GBDT"
+    ],
+    "device": "cpu",
+    "predicted_runtime_sec": 11565,
+    "pushed_at": 1797083791.8885393,
+    "check_at": 1797095356.8885393,
+    "last_api_check": 1797095369.4192896,
+    "source_evidence": {
+      "summary": "05_Output_Cac_Notebook/12_Tai_Lap_Bai_Bao_Nen_Tang_Optuna_Q1/optuna_sota_q1/c2379bd2f3202777c6900ea191e6d412e01f7516e46df707104dd207c432d0ad/optuna_sota_summary.csv",
+      "q1_model_sec": {
+        "LightGBM": 66.1,
+        "XGBoost": 93.15,
+        "CatBoost": 68.18,
+        "RandomForest": 2437.58,
+        "Stacked_Ensemble_GBDT": 0.1
+      },
+      "assumption": "Scale CPU refit by train quarter count and fit fraction; add 20% and 600 seconds."
+    }
+  },
+  {
+    "folder": "dl-a-f3-s42",
+    "slug": "kienvo134/ds317-sota-exp-dl-a-f3-s42",
+    "account": "kienvo134",
+    "dependency": [],
+    "status": "collected",
+    "fold": 3,
+    "seed": 42,
+    "profile": "dl-a",
+    "models": [
+      "VATP_CNN_Attn_LSTM",
+      "GRU"
+    ],
+    "device": "gpu",
+    "predicted_runtime_sec": 10800,
+    "pushed_at": 1797082473.234873,
+    "check_at": 1797093273.234873,
+    "last_api_check": 1797093286.2348504,
+    "source_evidence": {
+      "summary": "05_Output_Cac_Notebook/12_Tai_Lap_Bai_Bao_Nen_Tang_Optuna_Q1/optuna_sota_q1/c2379bd2f3202777c6900ea191e6d412e01f7516e46df707104dd207c432d0ad/optuna_sota_summary.csv",
+      "q1_model_sec": {
+        "VATP_CNN_Attn_LSTM": 1632.42,
+        "GRU": 846.78
+      },
+      "assumption": "Scale CPU refit by train quarter count and fit fraction; add 20% and 600 seconds."
+    }
+  },
+  {
+    "folder": "dl-a-f3-s100",
+    "slug": "locdovan211/ds317-sota-exp-dl-a-f3-s100",
+    "account": "locdovan211",
+    "dependency": [],
+    "status": "collected",
+    "fold": 3,
+    "seed": 100,
+    "profile": "dl-a",
+    "models": [
+      "VATP_CNN_Attn_LSTM",
+      "GRU"
+    ],
+    "device": "gpu",
+    "predicted_runtime_sec": 10800,
+    "pushed_at": 1797082584.8809805,
+    "check_at": 1797093384.8809805,
+    "last_api_check": 1797093395.0457566,
+    "source_evidence": {
+      "summary": "05_Output_Cac_Notebook/12_Tai_Lap_Bai_Bao_Nen_Tang_Optuna_Q1/optuna_sota_q1/c2379bd2f3202777c6900ea191e6d412e01f7516e46df707104dd207c432d0ad/optuna_sota_summary.csv",
+      "q1_model_sec": {
+        "VATP_CNN_Attn_LSTM": 1632.42,
+        "GRU": 846.78
+      },
+      "assumption": "Scale CPU refit by train quarter count and fit fraction; add 20% and 600 seconds."
+    }
+  },
+  {
+    "folder": "dl-a-f3-s999",
+    "slug": "locdovan/ds317-sota-exp-dl-a-f3-s999",
+    "account": "locdovan",
+    "dependency": [],
+    "status": "collected",
+    "fold": 3,
+    "seed": 999,
+    "profile": "dl-a",
+    "models": [
+      "VATP_CNN_Attn_LSTM",
+      "GRU"
+    ],
+    "device": "cpu",
+    "predicted_runtime_sec": 10800,
+    "pushed_at": 1797082929.5066013,
+    "check_at": 1797093729.5066013,
+    "last_api_check": 1797093743.8424833,
+    "source_evidence": {
+      "summary": "05_Output_Cac_Notebook/12_Tai_Lap_Bai_Bao_Nen_Tang_Optuna_Q1/optuna_sota_q1/c2379bd2f3202777c6900ea191e6d412e01f7516e46df707104dd207c432d0ad/optuna_sota_summary.csv",
+      "q1_model_sec": {
+        "VATP_CNN_Attn_LSTM": 1632.42,
+        "GRU": 846.78
+      },
+      "assumption": "Scale CPU refit by train quarter count and fit fraction; add 20% and 600 seconds."
+    }
+  },
+  {
+    "folder": "dl-b-f3-s42",
+    "slug": "kien1344/ds317-sota-exp-dl-b-f3-s42",
+    "account": "kien1344",
+    "dependency": [],
+    "status": "collected",
+    "fold": 3,
+    "seed": 42,
+    "profile": "dl-b",
+    "models": [
+      "TCN",
+      "BiLSTM_Attention"
+    ],
+    "device": "gpu",
+    "predicted_runtime_sec": 9433,
+    "pushed_at": 1797083458.9638574,
+    "check_at": 1797092891.9638574,
+    "last_api_check": 1797092900.287843,
+    "source_evidence": {
+      "summary": "05_Output_Cac_Notebook/12_Tai_Lap_Bai_Bao_Nen_Tang_Optuna_Q1/optuna_sota_q1/c2379bd2f3202777c6900ea191e6d412e01f7516e46df707104dd207c432d0ad/optuna_sota_summary.csv",
+      "q1_model_sec": {
+        "TCN": 1183.47,
+        "BiLSTM_Attention": 963.34
+      },
+      "assumption": "Scale CPU refit by train quarter count and fit fraction; add 20% and 600 seconds."
+    }
+  },
+  {
+    "folder": "dl-b-f3-s100",
+    "slug": "locdovan/ds317-sota-exp-dl-b-f3-s100",
+    "account": "locdovan",
+    "dependency": [],
+    "status": "collected",
+    "fold": 3,
+    "seed": 100,
+    "profile": "dl-b",
+    "models": [
+      "TCN",
+      "BiLSTM_Attention"
+    ],
+    "device": "gpu",
+    "predicted_runtime_sec": 9433,
+    "pushed_at": 1797083469.3796005,
+    "check_at": 1797092902.3796005,
+    "last_api_check": 1797092932.503281,
+    "source_evidence": {
+      "summary": "05_Output_Cac_Notebook/12_Tai_Lap_Bai_Bao_Nen_Tang_Optuna_Q1/optuna_sota_q1/c2379bd2f3202777c6900ea191e6d412e01f7516e46df707104dd207c432d0ad/optuna_sota_summary.csv",
+      "q1_model_sec": {
+        "TCN": 1183.47,
+        "BiLSTM_Attention": 963.34
+      },
+      "assumption": "Scale CPU refit by train quarter count and fit fraction; add 20% and 600 seconds."
+    }
+  },
+  {
+    "folder": "dl-b-f3-s999",
+    "slug": "locdovan/ds317-sota-exp-dl-b-f3-s999",
+    "account": "locdovan",
+    "dependency": [],
+    "status": "collected",
+    "fold": 3,
+    "seed": 999,
+    "profile": "dl-b",
+    "models": [
+      "TCN",
+      "BiLSTM_Attention"
+    ],
+    "device": "cpu",
+    "predicted_runtime_sec": 9433,
+    "pushed_at": 1797083072.6050582,
+    "check_at": 1797092505.6050582,
+    "last_api_check": 1797092519.9680238,
+    "source_evidence": {
+      "summary": "05_Output_Cac_Notebook/12_Tai_Lap_Bai_Bao_Nen_Tang_Optuna_Q1/optuna_sota_q1/c2379bd2f3202777c6900ea191e6d412e01f7516e46df707104dd207c432d0ad/optuna_sota_summary.csv",
+      "q1_model_sec": {
+        "TCN": 1183.47,
+        "BiLSTM_Attention": 963.34
+      },
+      "assumption": "Scale CPU refit by train quarter count and fit fraction; add 20% and 600 seconds."
+    }
+  }
+]

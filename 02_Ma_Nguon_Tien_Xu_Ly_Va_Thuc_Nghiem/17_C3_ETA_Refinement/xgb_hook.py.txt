@@ -1,0 +1,37 @@
+            if TRACK_CURVES:
+                fitted = artifact["model_obj"]
+                curves = fitted.evals_result()["validation_0"]
+                order = ("mae_log", "macro_hours", "short_hours")
+                best = {name: first_stop(curves[name]) for name in order}
+
+                def predictions(matrix):
+                    return np.column_stack([
+                        m5.inverse_transform_y(fitted.predict(matrix, iteration_range=(0, best[m]+1)))
+                        for m in order
+                    ])
+
+                cal_pred = predictions(x_val_cal)
+                ev_pred = predictions(x_eval)
+                _, base_weights = blend_weights(y_vcal_true, cal_pred[:,0], cal_pred[:,1])
+                bins_cal = np.digitize(cal_pred[:,0], ETA_EDGES, right=True)
+                bins_ev = np.digitize(ev_pred[:,0], ETA_EDGES, right=True)
+
+                def blend_two(array, bins):
+                    return array[:,0] + base_weights[bins] * (array[:,1] - array[:,0])
+
+                control_cal = blend_two(cal_pred, bins_cal)
+                control = blend_two(ev_pred, bins_ev)
+                candidates = [(REFINEMENT + "_two_checkpoint", control)]
+                if REFINEMENT == "checkpoints":
+                    weights = three_way(y_vcal_true, cal_pred)
+                    candidates += [("three_checkpoint", np.einsum("ij,ij->i",ev_pred,weights[bins_ev])),
+                                   ("short_checkpoint", ev_pred[:,2])]
+                    co, ch = alignment_hash(df_val_cal_4, y_vcal_true)
+                    eo, eh = alignment_hash(df_ev_4, y_eval_true)
+                    np.savez_compressed("/kaggle/working/blend_inputs.npz", cal=control_cal[co],
+                        eval=control[eo], y_cal=y_vcal_true[co], y_eval=y_eval_true[eo],
+                        cal_hash=ch, eval_hash=eh)
+                for name, pred in candidates:
+                    record("Eval", name, y_eval_true, pred, seed_val, f_name)
+                    SCORE_ROWS[-1]["eval_sha256"] = eval_fingerprint(df_ev_4)
+                continue
