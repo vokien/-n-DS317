@@ -7,6 +7,7 @@ Tài liệu này giúp điều độ viên cảng biển và người đọc phi
 > **Ghi chú phạm vi & giả định ước tính kịch bản:**
 > 1. Toàn bộ số liệu ROI là **ước tính theo kịch bản giả định** (`Conservative`, `Base`, `Optimistic`), sử dụng **tỷ trọng bản ghi (`Share_pct_mean` theo 5 khoảng rời)** làm đại diện (proxy) để phân bổ số lượt tàu cập cảng hàng năm (`2,400` lượt/năm ở kịch bản `Base`).
 > 2. Đòn bẩy số 3 (`M7_Adaptive CatBoost`) đã được đồng nhất hoàn toàn phạm vi và nguồn về **cửa sổ tác nghiệp `LE_168h`** từ `benchmark_5horizons_mean_std.csv` (CatBoost `M7_Global` giảm từ `1,027.9834h` xuống `M7_Adaptive = 925.3887h`, thu hẹp **`102.5947h`** × `1,897.312` lượt `LE_168h` × `6.00 USD/giờ` = **`1,167,925.19 USD/năm`**).
+> 3. **Ranh giới nguồn RTMA `q1..q4`:** Trong sheet `Model_Comparison_3Seeds`, Bảng 1 (`09_/10_`, bao gồm `C2_Plus_M4_M8` và `C3_Full_Log1p`) sử dụng số liệu **sau RTMA `q1..q4`**; còn các đòn bẩy 5 khoảng rời và `M7+` trích từ `benchmark_5horizons_mean_std.csv` và `m7_plus_summary_12strata.csv` là nguồn **`pre-RTMA 2026-12-10`**. Không trộn chéo hai nguồn trong cùng một phép đối chiếu.
 
 ---
 

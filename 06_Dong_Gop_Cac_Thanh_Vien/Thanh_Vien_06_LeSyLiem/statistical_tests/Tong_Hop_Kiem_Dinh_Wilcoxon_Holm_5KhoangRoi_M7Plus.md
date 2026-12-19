@@ -7,6 +7,8 @@
   3. `05_Output_Cac_Notebook/11_Phan_Tich_Bo_Sung_3Seeds/wilcoxon_summary_9runs_35variants.csv` (kiểm định Wilcoxon trên `35` biến thể ablations × `9` lượt Fold × Seed)
 - **Bảng CSV tóm tắt đi kèm:** [wilcoxon_5horizons_executive_summary.csv](wilcoxon_5horizons_executive_summary.csv) (`945` dòng tổng hợp theo từng cặp × độ đo × khoảng thời gian, đã tách riêng `Models_All9_Holm_Sig`, `Models_All9_Holm_Better` và `Models_All9_Holm_Worse`).
 
+> **Lưu ý ranh giới nguồn số liệu (`pre-RTMA 2026-12-10`):** Các tệp nguồn `benchmark_5horizons_wilcoxon_holm.csv`, `m7_plus_wilcoxon_holm_12strata.csv` và `wilcoxon_summary_9runs_35variants.csv` (cũng như `benchmark_5horizons_mean_std.csv` / `m7_plus_summary_12strata.csv`) là kết quả sinh ngày **`pre-RTMA 2026-12-10`**, trước đợt chạy lại thời tiết NOAA RTMA `q1..q4`. Khi đối chiếu với kết quả `M4/C2/C3` sau RTMA `q1..q4` (`09_/10_`), cần giữ rõ ranh giới nguồn và không trộn chéo số liệu.
+
 ---
 
 ## 1. Tổng Quan Hệ Thống Kiểm Định 3-Seed & Quy Tắc Đọc Hai Phía

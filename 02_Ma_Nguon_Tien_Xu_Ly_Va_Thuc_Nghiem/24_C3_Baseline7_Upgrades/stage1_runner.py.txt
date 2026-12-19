@@ -1,0 +1,613 @@
+"""Stage 1 & Stage 2 C3 evaluation helpers for all 7 Baseline models."""
+
+from pathlib import Path
+
+CURVE_ORDER = ("mae_log", "macro_hours", "short_hours")
+
+
+def build_val_masks(y_log_valid):
+    """Precompute hour targets and 4 ETA horizon masks on Val_ES."""
+    y_log = np.asarray(y_log_valid, dtype=np.float64)
+    y_hrs = np.rint(np.expm1(y_log) * 1e5) / 1e5
+    masks = (
+        (y_hrs >= 0) & (y_hrs <= 24),
+        (y_hrs > 24) & (y_hrs <= 48),
+        (y_hrs > 48) & (y_hrs <= 72),
+        (y_hrs > 72) & (y_hrs <= 168),
+    )
+    if not all(mask.any() for mask in masks):
+        raise ValueError("Val_ES is missing at least one ETA horizon band")
+    short_masks = masks[:2]
+    return y_hrs, masks, short_masks
+
+
+def eval_three_curves(y_log_valid, y_hrs, masks, short_masks, pred_log):
+    """Compute (mae_log, macro_hours, short_hours) from log1p predictions."""
+    y_log = np.asarray(y_log_valid, dtype=np.float64)
+    p_log = np.asarray(pred_log, dtype=np.float64)
+    pred_hrs = np.maximum(0.0, np.expm1(np.clip(p_log, -20.0, 10.0)))
+    err = np.abs(y_hrs - pred_hrs)
+    mae_log = float(np.abs(y_log - p_log).mean())
+    macro_h = float(np.mean([err[m].mean() for m in masks]))
+    short_h = float(np.mean([err[m].mean() for m in short_masks]))
+    return mae_log, macro_h, short_h
+
+
+def first_stop_at(values, patience=50):
+    """Return 0-based index of minimum value before patience runs out."""
+    best = 0
+    for i, value in enumerate(values):
+        if value < values[best]:
+            best = i
+        if i - best >= patience:
+            break
+    return best
+
+
+def disagreement_blend(y, base, alternate, base_eval, alternate_eval):
+    """Val_Cal-only grouped blend weighted by ETA band and model gap."""
+    delta = alternate - base
+    delta_eval = alternate_eval - base_eval
+    scope = (y >= 0) & (y <= 168)
+    weights = row_weights(y)
+    grid = np.linspace(0.0, 1.0, 11)
+
+    def choose(mask):
+        losses = [
+            np.dot(weights[mask], np.abs(y[mask] - base[mask] - a * delta[mask]))
+            for a in grid
+        ]
+        return float(grid[int(np.argmin(losses))])
+
+    global_w = choose(scope)
+    mixed = base_eval.copy()
+    bins = np.digitize(base, ETA_EDGES, right=True)
+    eval_bins = np.digitize(base_eval, ETA_EDGES, right=True)
+    for band in range(len(ETA_EDGES) + 1):
+        cal_band = (bins == band) & scope
+        if cal_band.sum() < 200:
+            continue
+        thresh = np.median(np.abs(delta[cal_band]))
+        for high in (False, True):
+            cal_m = cal_band & ((np.abs(delta) > thresh) == high)
+            ev_m = (eval_bins == band) & ((np.abs(delta_eval) > thresh) == high)
+            if cal_m.sum() >= 100 and ev_m.any():
+                mixed[ev_m] += choose(cal_m) * delta_eval[ev_m]
+    return base_eval + global_w * delta_eval, mixed
+
+
+def evaluate_six_candidates(
+    prefix,
+    cal_pred,
+    ev_pred,
+    y_vcal_true,
+    df_ev_4,
+    y_eval_true,
+    seed_val,
+    f_name,
+    meta_info,
+):
+    """Score the 3 checkpoint curves + 3 Val_Cal blends and append to SCORE_ROWS."""
+    _, base_w = blend_weights(y_vcal_true, cal_pred[:, 0], cal_pred[:, 1])
+    bins_cal = np.digitize(cal_pred[:, 0], ETA_EDGES, right=True)
+    bins_ev = np.digitize(ev_pred[:, 0], ETA_EDGES, right=True)
+    two_cal = cal_pred[:, 0] + base_w[bins_cal] * (cal_pred[:, 1] - cal_pred[:, 0])
+    two_ev = ev_pred[:, 0] + base_w[bins_ev] * (ev_pred[:, 1] - ev_pred[:, 0])
+
+    three_w = three_way(y_vcal_true, cal_pred)
+    three_cal = np.einsum("ij,ij->i", cal_pred, three_w[bins_cal])
+    three_ev = np.einsum("ij,ij->i", ev_pred, three_w[bins_ev])
+
+    _, dis_grouped_ev = disagreement_blend(
+        y_vcal_true, two_cal, three_cal, two_ev, three_ev
+    )
+    candidates = [
+        (f"{prefix}_mae_log", ev_pred[:, 0]),
+        (f"{prefix}_macro_hours", ev_pred[:, 1]),
+        (f"{prefix}_short_hours", ev_pred[:, 2]),
+        (f"{prefix}_two_checkpoint", two_ev),
+        (f"{prefix}_three_checkpoint", three_ev),
+        (f"{prefix}_disagreement_grouped_mix", dis_grouped_ev),
+    ]
+    sha = eval_fingerprint(df_ev_4)
+    for name, pred in candidates:
+        record("Eval", name, y_eval_true, pred, seed_val, f_name)
+        SCORE_ROWS[-1]["eval_sha256"] = sha
+        SCORE_ROWS[-1].update(meta_info)
+
+
+def run_xgb_multi_curve(
+    x_fit, y_fit, x_val_clean, y_vc_tr, x_val_cal, x_eval, xgb_params, seed_val
+):
+    """Fit XGBoost CPU tracking 3 Val_ES curves simultaneously."""
+    y_hrs, masks, short_masks = build_val_masks(y_vc_tr)
+    dtrain = xgb.DMatrix(x_fit, label=y_fit)
+    dval = xgb.DMatrix(x_val_clean, label=y_vc_tr)
+    dcal = xgb.DMatrix(x_val_cal)
+    deval = xgb.DMatrix(x_eval)
+
+    def custom_metrics(pred, _matrix):
+        m_log, m_macro, m_short = eval_three_curves(
+            y_vc_tr, y_hrs, masks, short_masks, pred
+        )
+        return [
+            ("mae_log", m_log),
+            ("macro_hours", m_macro),
+            ("short_hours", m_short),
+        ]
+
+    class AllCurvesEarlyStop(xgb.callback.TrainingCallback):
+        def __init__(self, patience=50):
+            self.patience = patience
+            self.best = {k: (float("inf"), -1) for k in CURVE_ORDER}
+
+        def after_iteration(self, model, epoch, evals_log):
+            val_log = evals_log.get("validation_0", {})
+            all_stale = True
+            for k in CURVE_ORDER:
+                vals = val_log.get(k)
+                if not vals:
+                    all_stale = False
+                    continue
+                cur = vals[-1]
+                best_val, best_ep = self.best[k]
+                if cur < best_val:
+                    self.best[k] = (cur, epoch)
+                if epoch - self.best[k][1] < self.patience:
+                    all_stale = False
+            return all_stale
+
+    train_p = dict(
+        xgb_params,
+        objective="reg:squarederror",
+        tree_method="hist",
+        device="cpu",
+        seed=seed_val,
+        nthread=-1,
+        disable_default_eval_metric=1,
+    )
+    history = {}
+    booster = xgb.train(
+        train_p,
+        dtrain,
+        num_boost_round=1000,
+        evals=[(dval, "validation_0")],
+        custom_metric=custom_metrics,
+        evals_result=history,
+        callbacks=[AllCurvesEarlyStop(patience=50)],
+        verbose_eval=False,
+    )
+    curves = history["validation_0"]
+    best = {k: first_stop_at(curves[k], patience=50) for k in CURVE_ORDER}
+
+    def preds_for(dmat):
+        return np.column_stack(
+            [
+                np.maximum(
+                    0.0,
+                    np.expm1(
+                        np.clip(
+                            booster.predict(dmat, iteration_range=(0, best[k] + 1)),
+                            -20.0,
+                            10.0,
+                        )
+                    ),
+                )
+                for k in CURVE_ORDER
+            ]
+        )
+
+    info = {
+        f"best_ckpt_{k}": int(best[k]) for k in CURVE_ORDER
+    }
+    info.update({f"val_es_{k}": float(curves[k][best[k]]) for k in CURVE_ORDER})
+    return preds_for(dcal), preds_for(deval), info
+
+
+def run_lgb_multi_curve(
+    x_fit, y_fit, x_val_clean, y_vc_tr, x_val_cal, x_eval, lgb_params, seed_val
+):
+    """Fit LightGBM CPU tracking 3 Val_ES curves simultaneously."""
+    y_hrs, masks, short_masks = build_val_masks(y_vc_tr)
+    dtrain = lgb.Dataset(x_fit, label=y_fit, free_raw_data=False)
+    dval = lgb.Dataset(x_val_clean, label=y_vc_tr, reference=dtrain, free_raw_data=False)
+
+    def feval_three(pred, _dataset):
+        m_log, m_macro, m_short = eval_three_curves(
+            y_vc_tr, y_hrs, masks, short_masks, pred
+        )
+        return [
+            ("mae_log", m_log, False),
+            ("macro_hours", m_macro, False),
+            ("short_hours", m_short, False),
+        ]
+
+    best_tracker = {k: [float("inf"), -1] for k in CURVE_ORDER}
+
+    def multi_stop_cb(env):
+        all_stale = True
+        seen = set()
+        for _, metric_name, val, _ in env.evaluation_result_list:
+            if metric_name in best_tracker:
+                seen.add(metric_name)
+                if val < best_tracker[metric_name][0]:
+                    best_tracker[metric_name] = [val, env.iteration]
+                if env.iteration - best_tracker[metric_name][1] < 50:
+                    all_stale = False
+        if len(seen) == len(CURVE_ORDER) and all_stale:
+            raise lgb.callback.EarlyStopException(
+                env.iteration, env.evaluation_result_list
+            )
+
+    multi_stop_cb.order = 30
+    multi_stop_cb.before_iteration = False
+
+    params = dict(
+        lgb_params,
+        objective="regression",
+        metric="None",
+        random_state=seed_val,
+        n_jobs=-1,
+        verbosity=-1,
+    )
+    history = {}
+    booster = lgb.train(
+        params,
+        dtrain,
+        num_boost_round=1000,
+        valid_sets=[dval],
+        valid_names=["validation_0"],
+        feval=feval_three,
+        callbacks=[lgb.record_evaluation(history), multi_stop_cb],
+    )
+    curves = history["validation_0"]
+    best = {k: first_stop_at(curves[k], patience=50) for k in CURVE_ORDER}
+
+    def preds_for(frame):
+        return np.column_stack(
+            [
+                np.maximum(
+                    0.0,
+                    np.expm1(
+                        np.clip(
+                            booster.predict(frame, num_iteration=best[k] + 1),
+                            -20.0,
+                            10.0,
+                        )
+                    ),
+                )
+                for k in CURVE_ORDER
+            ]
+        )
+
+    info = {f"best_ckpt_{k}": int(best[k]) for k in CURVE_ORDER}
+    info.update({f"val_es_{k}": float(curves[k][best[k]]) for k in CURVE_ORDER})
+    return preds_for(x_val_cal), preds_for(x_eval), info
+
+
+def run_cat_multi_curve(
+    x_fit, y_fit, x_val_clean, y_vc_tr, x_val_cal, x_eval, cat_params, seed_val
+):
+    """Fit CatBoost CPU and compute 3 Val_ES curves via staged_predict."""
+    y_hrs, masks, short_masks = build_val_masks(y_vc_tr)
+    params = dict(
+        cat_params,
+        loss_function="RMSE",
+        task_type="CPU",
+        thread_count=-1,
+        random_seed=seed_val,
+        verbose=0,
+    )
+    n_iters = int(params.pop("iterations", 1000))
+    model = CatBoostRegressor(iterations=n_iters, **params)
+    model.fit(x_fit, y_fit)
+
+    curves = {k: [] for k in CURVE_ORDER}
+    for pred_log in model.staged_predict(x_val_clean, eval_period=1):
+        m_log, m_macro, m_short = eval_three_curves(
+            y_vc_tr, y_hrs, masks, short_masks, pred_log
+        )
+        curves["mae_log"].append(m_log)
+        curves["macro_hours"].append(m_macro)
+        curves["short_hours"].append(m_short)
+
+    best = {k: first_stop_at(curves[k], patience=50) for k in CURVE_ORDER}
+
+    def preds_for(frame):
+        return np.column_stack(
+            [
+                np.maximum(
+                    0.0,
+                    np.expm1(
+                        np.clip(
+                            model.predict(frame, ntree_end=best[k] + 1),
+                            -20.0,
+                            10.0,
+                        )
+                    ),
+                )
+                for k in CURVE_ORDER
+            ]
+        )
+
+    info = {f"best_ckpt_{k}": int(best[k]) for k in CURVE_ORDER}
+    info.update({f"val_es_{k}": float(curves[k][best[k]]) for k in CURVE_ORDER})
+    return preds_for(x_val_cal), preds_for(x_eval), info
+
+
+def build_dl_model_with_params(model_name, in_dim, dl_params, seq_len=12):
+    """Instantiate one of the 4 Baseline DL architectures in FP32."""
+    p = dict(dl_params or {})
+    if model_name == "Bi-LSTM":
+        hidden_dim = int(p.get("hidden_dim", 64))
+        num_layers = int(p.get("num_layers", 2))
+        dropout = float(p.get("dropout", 0.1))
+
+        class CustomBiLSTM(torch.nn.Module):
+            def __init__(self):
+                super().__init__()
+                self.lstm = torch.nn.LSTM(
+                    in_dim,
+                    hidden_dim,
+                    num_layers=num_layers,
+                    batch_first=True,
+                    bidirectional=True,
+                    dropout=dropout if num_layers > 1 else 0.0,
+                )
+                self.head = torch.nn.Sequential(
+                    torch.nn.Linear(hidden_dim * 2, 32),
+                    torch.nn.ReLU(),
+                    torch.nn.Linear(32, 1),
+                )
+
+            def forward(self, x):
+                out, _ = self.lstm(x)
+                return self.head(out[:, -1, :]).squeeze(-1)
+
+        return CustomBiLSTM()
+
+    if model_name == "PatchTST":
+        patch_len = int(p.get("patch_len", 4))
+        d_model = int(p.get("d_model", 64))
+        nhead = int(p.get("nhead", 4))
+        num_layers = int(p.get("num_layers", 2))
+        dropout = float(p.get("dropout", 0.1))
+
+        class CustomPatchTST(torch.nn.Module):
+            def __init__(self):
+                super().__init__()
+                self.num_patches = seq_len // patch_len
+                self.proj = torch.nn.Linear(patch_len * in_dim, d_model)
+                self.pos_emb = torch.nn.Parameter(
+                    torch.zeros(1, self.num_patches, d_model)
+                )
+                enc = torch.nn.TransformerEncoderLayer(
+                    d_model=d_model,
+                    nhead=nhead,
+                    dim_feedforward=d_model * 2,
+                    dropout=dropout,
+                    batch_first=True,
+                )
+                self.encoder = torch.nn.TransformerEncoder(enc, num_layers=num_layers)
+                self.head = torch.nn.Linear(d_model, 1)
+
+            def forward(self, x):
+                bsz = x.shape[0]
+                x_p = x.reshape(bsz, self.num_patches, -1)
+                z = self.encoder(self.proj(x_p) + self.pos_emb)
+                return self.head(z.mean(dim=1)).squeeze(-1)
+
+        return CustomPatchTST()
+
+    if model_name == "TFT":
+        hidden_dim = int(p.get("hidden_dim", 64))
+        nhead = int(p.get("nhead", 4))
+        dropout = float(p.get("dropout", 0.1))
+
+        class CustomTFT(torch.nn.Module):
+            def __init__(self):
+                super().__init__()
+                self.vsn = torch.nn.Sequential(
+                    torch.nn.Linear(in_dim, in_dim), torch.nn.Softmax(dim=-1)
+                )
+                self.lstm = torch.nn.LSTM(in_dim, hidden_dim, batch_first=True)
+                self.attn = torch.nn.MultiheadAttention(
+                    hidden_dim, nhead, dropout=dropout, batch_first=True
+                )
+                self.norm = torch.nn.LayerNorm(hidden_dim)
+                self.head = torch.nn.Linear(hidden_dim, 1)
+
+            def forward(self, x):
+                x_sel = x * self.vsn(x)
+                h, _ = self.lstm(x_sel)
+                attn_out, _ = self.attn(h, h, h)
+                z = self.norm(h[:, -1, :] + attn_out[:, -1, :])
+                return self.head(z).squeeze(-1)
+
+        return CustomTFT()
+
+    if model_name == "ST-GNN":
+        hidden_dim = int(p.get("hidden_dim", 64))
+        dropout = float(p.get("dropout", 0.1))
+
+        class CustomSTGNN(torch.nn.Module):
+            def __init__(self):
+                super().__init__()
+                self.gru = torch.nn.GRU(in_dim, hidden_dim, batch_first=True)
+                self.gnn_proj = torch.nn.Linear(hidden_dim, hidden_dim)
+                self.gnn_drop = torch.nn.Dropout(dropout)
+                self.norm_node = torch.nn.LayerNorm(hidden_dim)
+                self.graph_scale = torch.nn.Parameter(torch.tensor(2.0))
+                self.head = torch.nn.Sequential(
+                    torch.nn.Linear(hidden_dim * 2, 32),
+                    torch.nn.ReLU(),
+                    torch.nn.Linear(32, 1),
+                )
+
+            def forward(self, x):
+                h_seq, _ = self.gru(x)
+                h_norm = torch.nn.functional.normalize(h_seq, p=2, dim=-1)
+                scores = (
+                    torch.matmul(h_norm, h_norm.transpose(-1, -2))
+                    * self.graph_scale
+                )
+                t_len = h_seq.shape[1]
+                causal_mask = torch.triu(
+                    torch.ones(t_len, t_len, device=h_seq.device, dtype=torch.bool),
+                    diagonal=1,
+                )
+                scores = scores.masked_fill(causal_mask.unsqueeze(0), float("-inf"))
+                adj = torch.softmax(scores, dim=-1)
+                agg_msg = torch.matmul(adj, self.gnn_proj(h_seq))
+                h_out = self.norm_node(h_seq + self.gnn_drop(agg_msg))
+                combined = torch.cat([h_seq[:, -1, :], h_out[:, -1, :]], dim=-1)
+                return self.head(combined).squeeze(-1)
+
+        return CustomSTGNN()
+
+    raise ValueError(f"Unsupported DL model: {model_name}")
+
+
+def run_dl_multi_curve(
+    model_name,
+    dl_fold_cache,
+    m6_loss_mod,
+    dl_params,
+    seed_val,
+    epochs=25,
+    patience=5,
+    seq_len=12,
+):
+    """Fit PyTorch DL model in FP32 tracking 3 Val_ES curves by epoch."""
+    if not torch.cuda.is_available() and IS_KAGGLE:
+        raise RuntimeError("GPU expected on Kaggle for DL notebook")
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    torch.manual_seed(seed_val)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(seed_val)
+    rng = np.random.default_rng(seed_val)
+
+    fc = dl_fold_cache
+    n_fit = int(fc["n_fit"])
+    ep_size = min(n_fit, int(MAX_DL_WINDOWS_PER_SPLIT))
+    all_perm = rng.permutation(n_fit).astype(np.int32)
+    cursor = 0
+
+    ds_fit = LazyCausalTripDataset(
+        fc["xf_sorted"], fc["ts_f"], np.arange(n_fit, dtype=np.int32),
+        y_sorted=fc["y_fit_sorted"], seq_len=seq_len,
+    )
+    ds_val_c = LazyCausalTripDataset(
+        fc["xvc_sorted"], fc["ts_vc"], np.arange(fc["n_val_clean"], dtype=np.int32),
+        y_sorted=fc["y_vc_sorted"], seq_len=seq_len,
+    )
+    ds_val_cal = LazyCausalTripDataset(
+        fc["xvcal_sorted"], fc["ts_vcal"], np.arange(fc["n_val_cal"], dtype=np.int32),
+        y_sorted=None, seq_len=seq_len,
+    )
+    ds_eval = LazyCausalTripDataset(
+        fc["xe_sorted"], fc["ts_e"], np.arange(fc["n_eval"], dtype=np.int32),
+        y_sorted=None, seq_len=seq_len,
+    )
+
+    batch_size = int((dl_params or {}).get("batch_size", 512))
+    lr = float((dl_params or {}).get("lr", 1e-3))
+    weight_decay = float((dl_params or {}).get("weight_decay", 1e-4))
+    model = build_dl_model_with_params(
+        model_name, fc["in_dim"], dl_params, seq_len=seq_len
+    ).to(device)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=weight_decay)
+
+    y_vc_sorted = fc["y_vc_sorted"]
+    y_hrs, masks, short_masks = build_val_masks(y_vc_sorted)
+    inv_vcal, inv_e = fc["inv_vcal"], fc["inv_e"]
+
+    def predict_split(ds_sp):
+        try:
+            return _predict_lazy_dl(model, ds_sp, batch_size * 8, device, is_stgnn=False)
+        except RuntimeError:
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
+            return _predict_lazy_dl(model, ds_sp, batch_size * 2, device, is_stgnn=False)
+
+    best_vals = {k: float("inf") for k in CURVE_ORDER}
+    best_epochs = {k: 0 for k in CURVE_ORDER}
+    no_imp = {k: 0 for k in CURVE_ORDER}
+    best_states = {k: None for k in CURVE_ORDER}
+    curves = {k: [] for k in CURVE_ORDER}
+
+    try:
+        ds_fit.stage_to_device(device)
+        ds_val_c.stage_to_device(device)
+        for ep in range(epochs):
+            model.train()
+            if ep_size >= n_fit:
+                shuffled = rng.permutation(n_fit).astype(np.int32)
+            else:
+                end_c = cursor + ep_size
+                if end_c <= n_fit:
+                    ep_pos = all_perm[cursor:end_c]
+                    cursor = end_c if end_c < n_fit else 0
+                    if cursor == 0:
+                        all_perm = rng.permutation(n_fit).astype(np.int32)
+                else:
+                    tail = all_perm[cursor:]
+                    need = ep_size - len(tail)
+                    all_perm = rng.permutation(n_fit).astype(np.int32)
+                    ep_pos = np.concatenate((tail, all_perm[:need]))
+                    cursor = need
+                shuffled = rng.permutation(ep_pos)
+
+            for s_i in range(0, len(shuffled), batch_size):
+                b_pos = shuffled[s_i : s_i + batch_size]
+                bx, by = ds_fit.fetch_batch_tensors(b_pos, device)
+                optimizer.zero_grad(set_to_none=True)
+                loss = m6_loss_mod.torch_loss(model(bx) - by)
+                loss.backward()
+                torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
+                optimizer.step()
+
+            vp_sorted = predict_split(ds_val_c)
+            vals = eval_three_curves(y_vc_sorted, y_hrs, masks, short_masks, vp_sorted)
+            for k, val in zip(CURVE_ORDER, vals):
+                curves[k].append(val)
+                if val < best_vals[k]:
+                    best_vals[k] = val
+                    best_epochs[k] = ep
+                    no_imp[k] = 0
+                    best_states[k] = {
+                        n: p.detach().cpu().clone() for n, p in model.state_dict().items()
+                    }
+                else:
+                    no_imp[k] += 1
+            if all(no_imp[k] >= patience for k in CURVE_ORDER):
+                break
+
+        ds_fit.release_device()
+        ds_val_c.release_device()
+
+        cal_cols, ev_cols = [], []
+        ds_val_cal.stage_to_device(device)
+        ds_eval.stage_to_device(device)
+        for k in CURVE_ORDER:
+            if best_states[k] is None:
+                raise RuntimeError(f"Non-finite validation scores for {model_name} ({k})")
+            model.load_state_dict(best_states[k])
+            model.eval()
+            vp_cal = predict_split(ds_val_cal)[inv_vcal]
+            ep_eval = predict_split(ds_eval)[inv_e]
+            cal_cols.append(np.maximum(0.0, np.expm1(np.clip(vp_cal, -20.0, 10.0))))
+            ev_cols.append(np.maximum(0.0, np.expm1(np.clip(ep_eval, -20.0, 10.0))))
+    finally:
+        ds_fit.release_device()
+        ds_val_c.release_device()
+        ds_val_cal.release_device()
+        ds_eval.release_device()
+
+    info = {f"best_ckpt_{k}": int(best_epochs[k]) for k in CURVE_ORDER}
+    info.update({f"val_es_{k}": float(best_vals[k]) for k in CURVE_ORDER})
+    del model, optimizer, best_states, ds_fit, ds_val_c, ds_val_cal, ds_eval
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
+    gc.collect()
+    return np.column_stack(cal_cols), np.column_stack(ev_cols), info

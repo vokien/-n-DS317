@@ -84,20 +84,25 @@ def _resolve_preproc_path(cfg: Dict[str, Any], candidate: Dict[str, Any]) -> Opt
 
 
 @st.cache_resource(show_spinner=False)
-def load_m7_plus_calibrator() -> Optional[Dict[str, Any]]:
+def load_m7_plus_calibrator(
+    cal_rel: Optional[str] = None,
+    cal_name: Optional[str] = None,
+) -> Optional[Dict[str, Any]]:
     """Nap bo hieu chuan M7+ 3-Seed (Aux regime p_dwell, scale sigma & E4_Asym_Norm)."""
     cfg = load_config()
     model_base = cfg["paths"]["model_dir"]
-    cal_rel = cfg["paths"].get(
+    resolved_rel = cal_rel or cfg["paths"].get(
         "calibrator_rel",
         "09_Modules/M7_Plus_Conformal_3Seeds/parameters/m7_plus_demo_calibrator_seed42_fold3.joblib",
     )
-    cal_name = cfg["paths"].get("calibrator_name", "m7_plus_demo_calibrator_seed42_fold3.joblib")
+    resolved_name = cal_name or cfg["paths"].get(
+        "calibrator_name", "m7_plus_demo_calibrator_seed42_fold3.joblib"
+    )
 
     candidates = [
-        resolve_repo_path(f"{model_base}/{cal_rel}"),
-        resolve_repo_path(f"05_Output_Cac_Notebook/09_Notebook_Tach_Le_Tung_Module/M7_Plus_Conformal_3Seeds/parameters/{cal_name}"),
-        Path(__file__).resolve().parent.parent / "saved_models" / cal_name,
+        resolve_repo_path(f"{model_base}/{resolved_rel}"),
+        resolve_repo_path(f"05_Output_Cac_Notebook/09_Notebook_Tach_Le_Tung_Module/M7_Plus_Conformal_3Seeds/parameters/{resolved_name}"),
+        Path(__file__).resolve().parent.parent / "saved_models" / resolved_name,
     ]
     for p in candidates:
         if p.is_file():
@@ -179,6 +184,8 @@ def load_model_bundle(model_key: str) -> Dict[str, Any]:
         "model": model_obj,
         "scaler": scaler_obj,
         "preproc_state": preproc_state,
+        "calibrator_rel": candidate.get("calibrator_rel"),
+        "calibrator_name": candidate.get("calibrator_name"),
         "weight_path": str(wpath) if wpath else None,
         "mode": mode,
         "load_error": load_error,
@@ -456,6 +463,8 @@ def compute_conformal_bounds(
     model_format: str = "catboost_cbm",
     operational_mode: bool = True,
     interval_method: str = "e0",
+    calibrator_rel: Optional[str] = None,
+    calibrator_name: Optional[str] = None,
 ) -> Tuple[np.ndarray, np.ndarray, np.ndarray, str]:
     """Return operational bounds or the selected conformal interval."""
     yp = np.maximum(0.0, np.asarray(y_pred, dtype=np.float64))
@@ -465,7 +474,7 @@ def compute_conformal_bounds(
         lower = np.maximum(0.0, yp - half_width)
         return lower, yp + half_width, half_width, "operational_heuristic"
 
-    cal = load_m7_plus_calibrator()
+    cal = load_m7_plus_calibrator(cal_rel=calibrator_rel, cal_name=calibrator_name)
     dist = _num_array(df, "Dist_To_Berth_NM", 150.0)
     stages = np.clip(np.digitize(dist, bins=[25.0, 75.0, 250.0]), 0, 3).astype(np.int64)
 
@@ -582,6 +591,8 @@ def predict_eta_hours(
         model_format=fmt,
         operational_mode=operational_mode,
         interval_method=interval_method,
+        calibrator_rel=bundle.get("calibrator_rel"),
+        calibrator_name=bundle.get("calibrator_name"),
     )
     res = enriched.copy()
     res["Pred_Hours"] = np.round(y_pred, 2)

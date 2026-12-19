@@ -1,0 +1,14 @@
+{
+  "trial": 2,
+  "score": 15.19149514073477,
+  "params": {
+    "learning_rate": 0.14946371222771235,
+    "depth": 8,
+    "l2_leaf_reg": 0.8498541292951697,
+    "random_strength": 0.10670649237194867,
+    "subsample": 0.8164514481212168
+  },
+  "best_iteration": 9,
+  "completed_trials": 30,
+  "target_trials": 30
+}

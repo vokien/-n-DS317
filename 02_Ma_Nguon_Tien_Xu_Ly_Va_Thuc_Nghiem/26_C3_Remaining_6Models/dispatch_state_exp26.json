@@ -1,0 +1,2477 @@
+[
+  {
+    "folder": "jobs/dl4-c3_export-s42",
+    "slug": "kienvo134/ds317-e26-dl4-c3-export-s42",
+    "account": "kienvo134",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "09_14_17_18_19_BaseExport",
+    "variant": "c3_export",
+    "seed": 42,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 180,
+    "status": "collected",
+    "predicted_runtime_sec": 4000,
+    "version": 1,
+    "pushed_at": 1797388441.4429824,
+    "check_at": 1797392538.2764144,
+    "issue": null,
+    "last_api_check": 1797392741.1640384,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/dl4-c3_export-s100",
+    "slug": "locdovan211/ds317-e26-dl4-c3-export-s100",
+    "account": "locdovan211",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "09_14_17_18_19_BaseExport",
+    "variant": "c3_export",
+    "seed": 100,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 180,
+    "status": "collected",
+    "predicted_runtime_sec": 4000,
+    "version": 1,
+    "pushed_at": 1797388441.2179766,
+    "check_at": 1797392322.572037,
+    "issue": null,
+    "last_api_check": 1797392424.964832,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/dl4-c3_export-s999",
+    "slug": "tuankietquach/ds317-e26-dl4-c3-export-s999",
+    "account": "tuankietquach",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "09_14_17_18_19_BaseExport",
+    "variant": "c3_export",
+    "seed": 999,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 180,
+    "status": "collected",
+    "predicted_runtime_sec": 4000,
+    "version": 1,
+    "pushed_at": 1797388441.1476154,
+    "check_at": 1797392325.7511163,
+    "issue": null,
+    "last_api_check": 1797392526.7753541,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/dl4-g1-s42",
+    "slug": "trnhnglnh/ds317-e26-dl4-g1-s42",
+    "account": "trnhnglnh",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "09_14_19_G1",
+    "variant": "g1",
+    "seed": 42,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 24,
+    "status": "collected",
+    "predicted_runtime_sec": 3600,
+    "version": 1,
+    "pushed_at": 1797388441.0773346,
+    "check_at": 1797392328.7273772,
+    "issue": null,
+    "last_api_check": 1797392631.3925343,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/dl4-g1-s100",
+    "slug": "liem2006/ds317-e26-dl4-g1-s100",
+    "account": "liem2006",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "09_14_19_G1",
+    "variant": "g1",
+    "seed": 100,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 24,
+    "status": "collected",
+    "predicted_runtime_sec": 3600,
+    "version": 1,
+    "pushed_at": 1797388446.72316,
+    "check_at": 1797392060.9258358,
+    "issue": null,
+    "last_api_check": 1797392092.3091116,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/dl4-g1-s999",
+    "slug": "lcnguynhubo/ds317-e26-dl4-g1-s999",
+    "account": "lcnguynhubo",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "09_14_19_G1",
+    "variant": "g1",
+    "seed": 999,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 24,
+    "status": "collected",
+    "predicted_runtime_sec": 3600,
+    "version": 1,
+    "pushed_at": 1797388446.9002345,
+    "check_at": 1797391764.502497,
+    "issue": null,
+    "last_api_check": 1797391823.0265853,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/dl4-soft_gate-s42",
+    "slug": "kinhunhch/ds317-e26-dl4-soft-gate-s42",
+    "account": "kinhunhch",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "11_Structural",
+    "variant": "soft_gate",
+    "seed": 42,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 12,
+    "status": "collected",
+    "predicted_runtime_sec": 5200,
+    "version": 1,
+    "pushed_at": 1797388445.3231192,
+    "check_at": 1797392403.43166,
+    "issue": null,
+    "last_api_check": 1797392691.432265,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/dl4-soft_gate-s100",
+    "slug": "kienhuynh22/ds317-e26-dl4-soft-gate-s100",
+    "account": "kienhuynh22",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "11_Structural",
+    "variant": "soft_gate",
+    "seed": 100,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 12,
+    "status": "collected",
+    "predicted_runtime_sec": 5200,
+    "version": 1,
+    "pushed_at": 1797388446.5644054,
+    "check_at": 1797392116.1862323,
+    "issue": null,
+    "last_api_check": 1797392165.986386,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/dl4-soft_gate-s999",
+    "slug": "lcnguynhubo/ds317-e26-dl4-soft-gate-s999",
+    "account": "lcnguynhubo",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "11_Structural",
+    "variant": "soft_gate",
+    "seed": 999,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 12,
+    "status": "collected",
+    "predicted_runtime_sec": 5200,
+    "version": 1,
+    "pushed_at": 1797391954.5919278,
+    "check_at": 1797395681.7747881,
+    "issue": null,
+    "last_api_check": 1797395761.8388429,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/dl4-objective-s42",
+    "slug": "liem2006/ds317-e26-dl4-objective-s42",
+    "account": "liem2006",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "09_Objective_Quantile",
+    "variant": "objective",
+    "seed": 42,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 24,
+    "status": "collected",
+    "predicted_runtime_sec": 4600,
+    "version": 1,
+    "pushed_at": 1797392160.846263,
+    "check_at": 1797395685.4793212,
+    "issue": null,
+    "last_api_check": 1797395767.9883642,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/dl4-objective-s100",
+    "slug": "kienhuynh22/ds317-e26-dl4-objective-s100",
+    "account": "kienhuynh22",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "09_Objective_Quantile",
+    "variant": "objective",
+    "seed": 100,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 24,
+    "status": "collected",
+    "predicted_runtime_sec": 4600,
+    "version": 1,
+    "pushed_at": 1797392294.025154,
+    "check_at": 1797395687.0898561,
+    "issue": null,
+    "last_api_check": 1797395773.8949409,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/dl4-objective-s999",
+    "slug": "locdovan211/ds317-e26-dl4-objective-s999",
+    "account": "locdovan211",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "09_Objective_Quantile",
+    "variant": "objective",
+    "seed": 999,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 24,
+    "status": "collected",
+    "predicted_runtime_sec": 4600,
+    "version": 1,
+    "pushed_at": 1797392739.0467596,
+    "check_at": 1797396580.0409713,
+    "issue": null,
+    "last_api_check": 1797396615.0188491,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/dl4-gps-s42",
+    "slug": "tuankietquach/ds317-e26-dl4-gps-s42",
+    "account": "tuankietquach",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "14_Four_Horizons",
+    "variant": "gps",
+    "seed": 42,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 36,
+    "status": "collected",
+    "predicted_runtime_sec": 3700,
+    "version": 1,
+    "pushed_at": 1797392739.0845892,
+    "check_at": 1797396113.881643,
+    "issue": null,
+    "last_api_check": 1797396174.156637,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/dl4-waiting-s42",
+    "slug": "trnhnglnh/ds317-e26-dl4-waiting-s42",
+    "account": "trnhnglnh",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "17_ETA_Refinement",
+    "variant": "waiting",
+    "seed": 42,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 36,
+    "status": "collected",
+    "predicted_runtime_sec": 3700,
+    "version": 1,
+    "pushed_at": 1797392739.0491,
+    "check_at": 1797396116.0819094,
+    "issue": null,
+    "last_api_check": 1797396179.9969885,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/dl4-ais-s42",
+    "slug": "kinhunhch/ds317-e26-dl4-ais-s42",
+    "account": "kinhunhch",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "18_Pipeline_Upgrade",
+    "variant": "ais",
+    "seed": 42,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 36,
+    "status": "collected",
+    "predicted_runtime_sec": 3700,
+    "version": 1,
+    "pushed_at": 1797392739.0878806,
+    "check_at": 1797396118.2944586,
+    "issue": null,
+    "last_api_check": 1797396184.5113006,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/dl4-gps-s100",
+    "slug": "kienvo134/ds317-e26-dl4-gps-s100",
+    "account": "kienvo134",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "14_Four_Horizons",
+    "variant": "gps",
+    "seed": 100,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 36,
+    "status": "collected",
+    "predicted_runtime_sec": 3700,
+    "version": 1,
+    "pushed_at": 1797393156.8840847,
+    "check_at": 1797396860.0394301,
+    "issue": null,
+    "last_api_check": 1797396890.359315,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/dl4-waiting-s100",
+    "slug": "liem2006/ds317-e26-dl4-waiting-s100",
+    "account": "liem2006",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "17_ETA_Refinement",
+    "variant": "waiting",
+    "seed": 100,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 36,
+    "status": "collected",
+    "predicted_runtime_sec": 3700,
+    "version": 1,
+    "pushed_at": 1797395798.727921,
+    "check_at": 1797399105.6028447,
+    "issue": null,
+    "last_api_check": 1797399124.2189336,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/dl4-ais-s100",
+    "slug": "lcnguynhubo/ds317-e26-dl4-ais-s100",
+    "account": "lcnguynhubo",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "18_Pipeline_Upgrade",
+    "variant": "ais",
+    "seed": 100,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 36,
+    "status": "collected",
+    "predicted_runtime_sec": 3700,
+    "version": 1,
+    "pushed_at": 1797395799.466175,
+    "check_at": 1797399173.508963,
+    "issue": null,
+    "last_api_check": 1797399207.2598605,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/dl4-gps-s999",
+    "slug": "kienhuynh22/ds317-e26-dl4-gps-s999",
+    "account": "kienhuynh22",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "14_Four_Horizons",
+    "variant": "gps",
+    "seed": 999,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 36,
+    "status": "collected",
+    "predicted_runtime_sec": 3700,
+    "version": 1,
+    "pushed_at": 1797395798.1757443,
+    "check_at": 1797399452.9558415,
+    "issue": null,
+    "last_api_check": 1797399500.1210108,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/dl4-waiting-s999",
+    "slug": "tuankietquach/ds317-e26-dl4-waiting-s999",
+    "account": "tuankietquach",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "17_ETA_Refinement",
+    "variant": "waiting",
+    "seed": 999,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 36,
+    "status": "collected",
+    "predicted_runtime_sec": 3700,
+    "version": 1,
+    "pushed_at": 1797396196.5050938,
+    "check_at": 1797400073.0662587,
+    "issue": null,
+    "last_api_check": 1797400109.4480891,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/dl4-ais-s999",
+    "slug": "trnhnglnh/ds317-e26-dl4-ais-s999",
+    "account": "trnhnglnh",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "18_Pipeline_Upgrade",
+    "variant": "ais",
+    "seed": 999,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 36,
+    "status": "collected",
+    "predicted_runtime_sec": 3700,
+    "version": 1,
+    "pushed_at": 1797396197.2916367,
+    "check_at": 1797399816.7434707,
+    "issue": null,
+    "last_api_check": 1797399835.3068507,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/dl4-approach-s42",
+    "slug": "kinhunhch/ds317-e26-dl4-approach-s42",
+    "account": "kinhunhch",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "11_Structural",
+    "variant": "approach",
+    "seed": 42,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 12,
+    "status": "collected",
+    "predicted_runtime_sec": 3600,
+    "version": 1,
+    "pushed_at": 1797396195.8671389,
+    "check_at": 1797399241.584003,
+    "issue": null,
+    "last_api_check": 1797399291.6049502,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/dl4-weighted-s42",
+    "slug": "locdovan211/ds317-e26-dl4-weighted-s42",
+    "account": "locdovan211",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "18_Pipeline_Upgrade",
+    "variant": "weighted",
+    "seed": 42,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 36,
+    "status": "collected",
+    "predicted_runtime_sec": 3600,
+    "version": 1,
+    "pushed_at": 1797396637.0164378,
+    "check_at": 1797400220.1784303,
+    "issue": null,
+    "last_api_check": 1797400252.2101028,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/dl4-approach-s100",
+    "slug": "kienvo134/ds317-e26-dl4-approach-s100",
+    "account": "kienvo134",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "11_Structural",
+    "variant": "approach",
+    "seed": 100,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 12,
+    "status": "collected",
+    "predicted_runtime_sec": 3600,
+    "version": 1,
+    "pushed_at": 1797396913.0060234,
+    "check_at": 1797400765.7121992,
+    "issue": null,
+    "last_api_check": 1797400785.901,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/dl4-weighted-s100",
+    "slug": "liem2006/ds317-e26-dl4-weighted-s100",
+    "account": "liem2006",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "18_Pipeline_Upgrade",
+    "variant": "weighted",
+    "seed": 100,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 36,
+    "status": "collected",
+    "predicted_runtime_sec": 3600,
+    "version": 1,
+    "pushed_at": 1797399145.0731099,
+    "check_at": 1797402989.4061358,
+    "issue": null,
+    "last_api_check": 1797403025.9594247,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/dl4-approach-s999",
+    "slug": "lcnguynhubo/ds317-e26-dl4-approach-s999",
+    "account": "lcnguynhubo",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "11_Structural",
+    "variant": "approach",
+    "seed": 999,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 12,
+    "status": "collected",
+    "predicted_runtime_sec": 3600,
+    "version": 1,
+    "pushed_at": 1797399223.490899,
+    "check_at": 1797402797.4598312,
+    "issue": null,
+    "last_api_check": 1797402818.2581525,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/dl4-weighted-s999",
+    "slug": "kinhunhch/ds317-e26-dl4-weighted-s999",
+    "account": "kinhunhch",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "18_Pipeline_Upgrade",
+    "variant": "weighted",
+    "seed": 999,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 36,
+    "status": "collected",
+    "predicted_runtime_sec": 3600,
+    "version": 1,
+    "pushed_at": 1797399306.9959652,
+    "check_at": 1797403136.1693673,
+    "issue": null,
+    "last_api_check": 1797403159.736293,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/dl4-g1_g4-s42",
+    "slug": "kienhuynh22/ds317-e26-dl4-g1-g4-s42",
+    "account": "kienhuynh22",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "09_M3_Ablation",
+    "variant": "g1_g4",
+    "seed": 42,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 12,
+    "status": "collected",
+    "predicted_runtime_sec": 3500,
+    "version": 1,
+    "pushed_at": 1797399511.3587778,
+    "check_at": 1797403337.9212427,
+    "issue": null,
+    "last_api_check": 1797403358.8763256,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/dl4-without_g2-s42",
+    "slug": "trnhnglnh/ds317-e26-dl4-without-g2-s42",
+    "account": "trnhnglnh",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "09_M3_Ablation",
+    "variant": "without_g2",
+    "seed": 42,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 12,
+    "status": "collected",
+    "predicted_runtime_sec": 3500,
+    "version": 1,
+    "pushed_at": 1797399851.7837014,
+    "check_at": 1797403138.2653553,
+    "issue": null,
+    "last_api_check": 1797403164.40094,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/dl4-g1_g4-s100",
+    "slug": "tuankietquach/ds317-e26-dl4-g1-g4-s100",
+    "account": "tuankietquach",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "09_M3_Ablation",
+    "variant": "g1_g4",
+    "seed": 100,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 12,
+    "status": "collected",
+    "predicted_runtime_sec": 3500,
+    "version": 1,
+    "pushed_at": 1797400125.442705,
+    "check_at": 1797403409.9717975,
+    "issue": null,
+    "last_api_check": 1797403428.6170912,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/dl4-without_g2-s100",
+    "slug": "locdovan211/ds317-e26-dl4-without-g2-s100",
+    "account": "locdovan211",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "09_M3_Ablation",
+    "variant": "without_g2",
+    "seed": 100,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 12,
+    "status": "collected",
+    "predicted_runtime_sec": 3500,
+    "version": 1,
+    "pushed_at": 1797400273.2217984,
+    "check_at": 1797403796.2447937,
+    "issue": null,
+    "last_api_check": 1797403803.768859,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/dl4-g1_g4-s999",
+    "slug": "kienvo134/ds317-e26-dl4-g1-g4-s999",
+    "account": "kienvo134",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "09_M3_Ablation",
+    "variant": "g1_g4",
+    "seed": 999,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 12,
+    "status": "collected",
+    "predicted_runtime_sec": 3500,
+    "version": 1,
+    "pushed_at": 1797400807.9197133,
+    "check_at": 1797404295.862668,
+    "issue": null,
+    "last_api_check": 1797404301.4787436,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/dl4-without_g2-s999",
+    "slug": "lcnguynhubo/ds317-e26-dl4-without-g2-s999",
+    "account": "lcnguynhubo",
+    "device": "gpu",
+    "kind": "exp26",
+    "group": "09_M3_Ablation",
+    "variant": "without_g2",
+    "seed": 999,
+    "models": [
+      "Bi-LSTM",
+      "PatchTST",
+      "TFT",
+      "ST-GNN"
+    ],
+    "expected_eval_rows": 12,
+    "status": "collected",
+    "predicted_runtime_sec": 3500,
+    "version": 1,
+    "pushed_at": 1797402833.7966135,
+    "check_at": 1797405943.3852184,
+    "issue": null,
+    "last_api_check": 1797405946.5219338,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-lgb-c3_export-s42",
+    "slug": "kienvo134/ds317-e26-lgb-c3-export-s42",
+    "account": "kienvo134",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_14_17_18_19_BaseExport",
+    "variant": "c3_export",
+    "seed": 42,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 45,
+    "status": "collected",
+    "predicted_runtime_sec": 5200,
+    "version": 1,
+    "pushed_at": 1797388457.49918,
+    "check_at": 1797392118.5073133,
+    "issue": null,
+    "last_api_check": 1797392171.6770036,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-cat-c3_export-s42",
+    "slug": "locdovan211/ds317-e26-cat-c3-export-s42",
+    "account": "locdovan211",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_14_17_18_19_BaseExport",
+    "variant": "c3_export",
+    "seed": 42,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 45,
+    "status": "collected",
+    "predicted_runtime_sec": 5200,
+    "version": 1,
+    "pushed_at": 1797388458.513643,
+    "check_at": 1797392446.4111946,
+    "issue": null,
+    "last_api_check": 1797392842.1499734,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-lgb-c3_export-s100",
+    "slug": "tuankietquach/ds317-e26-lgb-c3-export-s100",
+    "account": "tuankietquach",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_14_17_18_19_BaseExport",
+    "variant": "c3_export",
+    "seed": 100,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 45,
+    "status": "collected",
+    "predicted_runtime_sec": 5200,
+    "version": 1,
+    "pushed_at": 1797388457.6760411,
+    "check_at": 1797392124.107122,
+    "issue": null,
+    "last_api_check": 1797392209.1807063,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-cat-c3_export-s100",
+    "slug": "trnhnglnh/ds317-e26-cat-c3-export-s100",
+    "account": "trnhnglnh",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_14_17_18_19_BaseExport",
+    "variant": "c3_export",
+    "seed": 100,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 45,
+    "status": "collected",
+    "predicted_runtime_sec": 5200,
+    "version": 1,
+    "pushed_at": 1797388457.969402,
+    "check_at": 1797392482.4883215,
+    "issue": null,
+    "last_api_check": 1797392880.4727502,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-lgb-c3_export-s999",
+    "slug": "liem2006/ds317-e26-lgb-c3-export-s999",
+    "account": "liem2006",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_14_17_18_19_BaseExport",
+    "variant": "c3_export",
+    "seed": 999,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 45,
+    "status": "collected",
+    "predicted_runtime_sec": 5200,
+    "version": 1,
+    "pushed_at": 1797388461.907812,
+    "check_at": 1797392129.7863424,
+    "issue": null,
+    "last_api_check": 1797392244.5137062,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-cat-c3_export-s999",
+    "slug": "lcnguynhubo/ds317-e26-cat-c3-export-s999",
+    "account": "lcnguynhubo",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_14_17_18_19_BaseExport",
+    "variant": "c3_export",
+    "seed": 999,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 45,
+    "status": "collected",
+    "predicted_runtime_sec": 5200,
+    "version": 1,
+    "pushed_at": 1797388462.673057,
+    "check_at": 1797392521.877527,
+    "issue": null,
+    "last_api_check": 1797392922.5375004,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-lgb-g1-s42",
+    "slug": "kinhunhch/ds317-e26-lgb-g1-s42",
+    "account": "kinhunhch",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_14_19_G1",
+    "variant": "g1",
+    "seed": 42,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 6,
+    "status": "collected",
+    "predicted_runtime_sec": 4600,
+    "version": 1,
+    "pushed_at": 1797388462.8776321,
+    "check_at": 1797391786.6593869,
+    "issue": null,
+    "last_api_check": 1797391895.2307475,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-cat-g1-s42",
+    "slug": "kienhuynh22/ds317-e26-cat-g1-s42",
+    "account": "kienhuynh22",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_14_19_G1",
+    "variant": "g1",
+    "seed": 42,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 6,
+    "status": "collected",
+    "predicted_runtime_sec": 4600,
+    "version": 1,
+    "pushed_at": 1797388463.4691274,
+    "check_at": 1797392524.284009,
+    "issue": null,
+    "last_api_check": 1797392962.2731383,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-lgb-g1-s100",
+    "slug": "kien1344/ds317-e26-lgb-g1-s100",
+    "account": "kien1344",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_14_19_G1",
+    "variant": "g1",
+    "seed": 100,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 6,
+    "status": "collected",
+    "predicted_runtime_sec": 4600,
+    "version": 1,
+    "pushed_at": 1797388473.0031388,
+    "check_at": 1797391791.9116085,
+    "issue": null,
+    "last_api_check": 1797391911.6644373,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-cat-g1-s100",
+    "slug": "locdovan/ds317-e26-cat-g1-s100",
+    "account": "locdovan",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_14_19_G1",
+    "variant": "g1",
+    "seed": 100,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 6,
+    "status": "collected",
+    "predicted_runtime_sec": 4600,
+    "version": 1,
+    "pushed_at": 1797388473.503712,
+    "check_at": 1797393496.208691,
+    "issue": null,
+    "last_api_check": 1797393513.9012141,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-lgb-g1-s999",
+    "slug": "kinhunhch/ds317-e26-lgb-g1-s999",
+    "account": "kinhunhch",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_14_19_G1",
+    "variant": "g1",
+    "seed": 999,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 6,
+    "status": "collected",
+    "predicted_runtime_sec": 4600,
+    "version": 1,
+    "pushed_at": 1797388472.7604282,
+    "check_at": 1797391511.264068,
+    "issue": null,
+    "last_api_check": 1797391618.2753952,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-cat-g1-s999",
+    "slug": "kienhuynh22/ds317-e26-cat-g1-s999",
+    "account": "kienhuynh22",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_14_19_G1",
+    "variant": "g1",
+    "seed": 999,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 6,
+    "status": "collected",
+    "predicted_runtime_sec": 4600,
+    "version": 1,
+    "pushed_at": 1797388473.3514457,
+    "check_at": 1797392545.2373514,
+    "issue": null,
+    "last_api_check": 1797392982.5716608,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-lgb-objective-s42",
+    "slug": "kien1344/ds317-e26-lgb-objective-s42",
+    "account": "kien1344",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_Objective_Quantile",
+    "variant": "objective",
+    "seed": 42,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 6,
+    "status": "collected",
+    "predicted_runtime_sec": 5600,
+    "version": 1,
+    "pushed_at": 1797388478.4296694,
+    "check_at": 1797392548.7488554,
+    "issue": null,
+    "last_api_check": 1797393000.7730787,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-cat-objective-s42",
+    "slug": "locdovan/ds317-e26-cat-objective-s42",
+    "account": "locdovan",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_Objective_Quantile",
+    "variant": "objective",
+    "seed": 42,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 6,
+    "status": "collected",
+    "predicted_runtime_sec": 5600,
+    "version": 1,
+    "pushed_at": 1797388478.1937242,
+    "check_at": 1797394977.4194565,
+    "issue": null,
+    "last_api_check": 1797395054.1076705,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-xgb-objective-s42",
+    "slug": "kienvo134/ds317-e26-xgb-objective-s42",
+    "account": "kienvo134",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_Objective_Quantile",
+    "variant": "objective",
+    "seed": 42,
+    "models": [
+      "XGBoost"
+    ],
+    "expected_eval_rows": 6,
+    "status": "collected",
+    "predicted_runtime_sec": 5600,
+    "version": 1,
+    "pushed_at": 1797388478.9501426,
+    "check_at": 1797394342.5445297,
+    "issue": null,
+    "last_api_check": 1797394421.084975,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-lgb-objective-s100",
+    "slug": "locdovan211/ds317-e26-lgb-objective-s100",
+    "account": "locdovan211",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_Objective_Quantile",
+    "variant": "objective",
+    "seed": 100,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 6,
+    "status": "collected",
+    "predicted_runtime_sec": 5600,
+    "version": 1,
+    "pushed_at": 1797388479.558333,
+    "check_at": 1797391882.7381744,
+    "issue": null,
+    "last_api_check": 1797391966.0960221,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-cat-objective-s100",
+    "slug": "tuankietquach/ds317-e26-cat-objective-s100",
+    "account": "tuankietquach",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_Objective_Quantile",
+    "variant": "objective",
+    "seed": 100,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 6,
+    "status": "collected",
+    "predicted_runtime_sec": 5600,
+    "version": 1,
+    "pushed_at": 1797388489.256612,
+    "check_at": 1797392557.352421,
+    "issue": null,
+    "last_api_check": 1797393012.2046669,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-xgb-objective-s100",
+    "slug": "trnhnglnh/ds317-e26-xgb-objective-s100",
+    "account": "trnhnglnh",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_Objective_Quantile",
+    "variant": "objective",
+    "seed": 100,
+    "models": [
+      "XGBoost"
+    ],
+    "expected_eval_rows": 6,
+    "status": "collected",
+    "predicted_runtime_sec": 5600,
+    "version": 1,
+    "pushed_at": 1797388490.6166453,
+    "check_at": 1797394147.9044802,
+    "issue": null,
+    "last_api_check": 1797394181.2388587,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-lgb-objective-s999",
+    "slug": "liem2006/ds317-e26-lgb-objective-s999",
+    "account": "liem2006",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_Objective_Quantile",
+    "variant": "objective",
+    "seed": 999,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 6,
+    "status": "collected",
+    "predicted_runtime_sec": 5600,
+    "version": 1,
+    "pushed_at": 1797388489.0561414,
+    "check_at": 1797391891.524555,
+    "issue": null,
+    "last_api_check": 1797391979.717507,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-cat-objective-s999",
+    "slug": "lcnguynhubo/ds317-e26-cat-objective-s999",
+    "account": "lcnguynhubo",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_Objective_Quantile",
+    "variant": "objective",
+    "seed": 999,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 6,
+    "status": "collected",
+    "predicted_runtime_sec": 5600,
+    "version": 1,
+    "pushed_at": 1797388489.5466335,
+    "check_at": 1797392563.9272096,
+    "issue": null,
+    "last_api_check": 1797393025.776993,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-xgb-objective-s999",
+    "slug": "kinhunhch/ds317-e26-xgb-objective-s999",
+    "account": "kinhunhch",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_Objective_Quantile",
+    "variant": "objective",
+    "seed": 999,
+    "models": [
+      "XGBoost"
+    ],
+    "expected_eval_rows": 6,
+    "status": "collected",
+    "predicted_runtime_sec": 5600,
+    "version": 1,
+    "pushed_at": 1797388493.2561269,
+    "check_at": 1797394425.854583,
+    "issue": null,
+    "last_api_check": 1797394505.3230317,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-lgb-soft_gate-s42",
+    "slug": "kienhuynh22/ds317-e26-lgb-soft-gate-s42",
+    "account": "kienhuynh22",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "11_Structural",
+    "variant": "soft_gate",
+    "seed": 42,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 3,
+    "status": "collected",
+    "predicted_runtime_sec": 5400,
+    "version": 1,
+    "pushed_at": 1797388493.4083114,
+    "check_at": 1797392568.48321,
+    "issue": null,
+    "last_api_check": 1797393037.4240165,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-cat-soft_gate-s42",
+    "slug": "kien1344/ds317-e26-cat-soft-gate-s42",
+    "account": "kien1344",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "11_Structural",
+    "variant": "soft_gate",
+    "seed": 42,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 3,
+    "status": "collected",
+    "predicted_runtime_sec": 5400,
+    "version": 1,
+    "pushed_at": 1797388494.689894,
+    "check_at": 1797393874.8021543,
+    "issue": null,
+    "last_api_check": 1797393912.930371,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-lgb-soft_gate-s100",
+    "slug": "locdovan/ds317-e26-lgb-soft-gate-s100",
+    "account": "locdovan",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "11_Structural",
+    "variant": "soft_gate",
+    "seed": 100,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 3,
+    "status": "collected",
+    "predicted_runtime_sec": 5400,
+    "version": 1,
+    "pushed_at": 1797388497.2722523,
+    "check_at": 1797393876.923644,
+    "issue": null,
+    "last_api_check": 1797393923.850505,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-cat-soft_gate-s100",
+    "slug": "kienvo134/ds317-e26-cat-soft-gate-s100",
+    "account": "kienvo134",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "11_Structural",
+    "variant": "soft_gate",
+    "seed": 100,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 3,
+    "status": "collected",
+    "predicted_runtime_sec": 5400,
+    "version": 1,
+    "pushed_at": 1797388507.5488625,
+    "check_at": 1797394751.495185,
+    "issue": null,
+    "last_api_check": 1797394819.244427,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-lgb-soft_gate-s999",
+    "slug": "locdovan211/ds317-e26-lgb-soft-gate-s999",
+    "account": "locdovan211",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "11_Structural",
+    "variant": "soft_gate",
+    "seed": 999,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 3,
+    "status": "collected",
+    "predicted_runtime_sec": 5400,
+    "version": 1,
+    "pushed_at": 1797388508.553732,
+    "check_at": 1797392579.8415031,
+    "issue": null,
+    "last_api_check": 1797393050.5452979,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-cat-soft_gate-s999",
+    "slug": "tuankietquach/ds317-e26-cat-soft-gate-s999",
+    "account": "tuankietquach",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "11_Structural",
+    "variant": "soft_gate",
+    "seed": 999,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 3,
+    "status": "collected",
+    "predicted_runtime_sec": 5400,
+    "version": 1,
+    "pushed_at": 1797388507.6582677,
+    "check_at": 1797393295.4643729,
+    "issue": null,
+    "last_api_check": 1797393337.8409288,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-lgb-ais-s42",
+    "slug": "trnhnglnh/ds317-e26-lgb-ais-s42",
+    "account": "trnhnglnh",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "18_Pipeline_Upgrade",
+    "variant": "ais",
+    "seed": 42,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 9,
+    "status": "collected",
+    "predicted_runtime_sec": 4900,
+    "version": 1,
+    "pushed_at": 1797388508.5657544,
+    "check_at": 1797392244.199504,
+    "issue": null,
+    "last_api_check": 1797392345.3907175,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-cat-ais-s42",
+    "slug": "liem2006/ds317-e26-cat-ais-s42",
+    "account": "liem2006",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "18_Pipeline_Upgrade",
+    "variant": "ais",
+    "seed": 42,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 9,
+    "status": "collected",
+    "predicted_runtime_sec": 4900,
+    "version": 1,
+    "pushed_at": 1797388512.1793835,
+    "check_at": 1797392591.7868457,
+    "issue": null,
+    "last_api_check": 1797393058.555745,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-lgb-ais-s100",
+    "slug": "lcnguynhubo/ds317-e26-lgb-ais-s100",
+    "account": "lcnguynhubo",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "18_Pipeline_Upgrade",
+    "variant": "ais",
+    "seed": 100,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 9,
+    "status": "collected",
+    "predicted_runtime_sec": 4900,
+    "version": 1,
+    "pushed_at": 1797388512.7369733,
+    "check_at": 1797392250.4510336,
+    "issue": null,
+    "last_api_check": 1797392355.3341072,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-cat-ais-s100",
+    "slug": "kienhuynh22/ds317-e26-cat-ais-s100",
+    "account": "kienhuynh22",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "18_Pipeline_Upgrade",
+    "variant": "ais",
+    "seed": 100,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 9,
+    "status": "collected",
+    "predicted_runtime_sec": 4900,
+    "version": 1,
+    "pushed_at": 1797388513.125074,
+    "check_at": 1797392600.8617415,
+    "issue": null,
+    "last_api_check": 1797393066.9721768,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-lgb-ais-s999",
+    "slug": "kinhunhch/ds317-e26-lgb-ais-s999",
+    "account": "kinhunhch",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "18_Pipeline_Upgrade",
+    "variant": "ais",
+    "seed": 999,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 9,
+    "status": "collected",
+    "predicted_runtime_sec": 4900,
+    "version": 1,
+    "pushed_at": 1797388513.129211,
+    "check_at": 1797391627.618701,
+    "issue": null,
+    "last_api_check": 1797391695.9038067,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-cat-ais-s999",
+    "slug": "kien1344/ds317-e26-cat-ais-s999",
+    "account": "kien1344",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "18_Pipeline_Upgrade",
+    "variant": "ais",
+    "seed": 999,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 9,
+    "status": "collected",
+    "predicted_runtime_sec": 4900,
+    "version": 1,
+    "pushed_at": 1797388523.9823108,
+    "check_at": 1797393586.9221125,
+    "issue": null,
+    "last_api_check": 1797393642.4277432,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-lgb-approach-s42",
+    "slug": "locdovan/ds317-e26-lgb-approach-s42",
+    "account": "locdovan",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "11_Structural",
+    "variant": "approach",
+    "seed": 42,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 3,
+    "status": "collected",
+    "predicted_runtime_sec": 4800,
+    "version": 1,
+    "pushed_at": 1797388523.8712811,
+    "check_at": 1797391942.6127546,
+    "issue": null,
+    "last_api_check": 1797392017.7317946,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-lgb-gps-s42",
+    "slug": "trnhnglnh/ds317-e26-lgb-gps-s42",
+    "account": "trnhnglnh",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "14_Four_Horizons",
+    "variant": "gps",
+    "seed": 42,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 9,
+    "status": "collected",
+    "predicted_runtime_sec": 4800,
+    "version": 1,
+    "pushed_at": 1797388523.6979287,
+    "check_at": 1797391635.2488534,
+    "issue": null,
+    "last_api_check": 1797391705.3203588,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-cat-gps-s42",
+    "slug": "liem2006/ds317-e26-cat-gps-s42",
+    "account": "liem2006",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "14_Four_Horizons",
+    "variant": "gps",
+    "seed": 42,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 9,
+    "status": "collected",
+    "predicted_runtime_sec": 4800,
+    "version": 1,
+    "pushed_at": 1797388523.111551,
+    "check_at": 1797392604.8731537,
+    "issue": null,
+    "last_api_check": 1797393076.6622016,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-lgb-waiting-s42",
+    "slug": "lcnguynhubo/ds317-e26-lgb-waiting-s42",
+    "account": "lcnguynhubo",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "17_ETA_Refinement",
+    "variant": "waiting",
+    "seed": 42,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 9,
+    "status": "collected",
+    "predicted_runtime_sec": 4800,
+    "version": 1,
+    "pushed_at": 1797388528.6298187,
+    "check_at": 1797391954.5361855,
+    "issue": null,
+    "last_api_check": 1797392026.786124,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-cat-waiting-s42",
+    "slug": "kienvo134/ds317-e26-cat-waiting-s42",
+    "account": "kienvo134",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "17_ETA_Refinement",
+    "variant": "waiting",
+    "seed": 42,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 9,
+    "status": "collected",
+    "predicted_runtime_sec": 4800,
+    "version": 1,
+    "pushed_at": 1797388528.6527712,
+    "check_at": 1797392606.9673388,
+    "issue": null,
+    "last_api_check": 1797393087.0550876,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-lgb-approach-s100",
+    "slug": "locdovan211/ds317-e26-lgb-approach-s100",
+    "account": "locdovan211",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "11_Structural",
+    "variant": "approach",
+    "seed": 100,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 3,
+    "status": "collected",
+    "predicted_runtime_sec": 4800,
+    "version": 1,
+    "pushed_at": 1797388528.8615894,
+    "check_at": 1797392294.4638276,
+    "issue": null,
+    "last_api_check": 1797392368.9500265,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-lgb-gps-s100",
+    "slug": "tuankietquach/ds317-e26-lgb-gps-s100",
+    "account": "tuankietquach",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "14_Four_Horizons",
+    "variant": "gps",
+    "seed": 100,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 9,
+    "status": "collected",
+    "predicted_runtime_sec": 4800,
+    "version": 1,
+    "pushed_at": 1797388529.2921197,
+    "check_at": 1797392296.546435,
+    "issue": null,
+    "last_api_check": 1797392701.203731,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-cat-gps-s100",
+    "slug": "kienhuynh22/ds317-e26-cat-gps-s100",
+    "account": "kienhuynh22",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "14_Four_Horizons",
+    "variant": "gps",
+    "seed": 100,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 9,
+    "status": "collected",
+    "predicted_runtime_sec": 4800,
+    "version": 1,
+    "pushed_at": 1797388539.0292087,
+    "check_at": 1797393778.2941678,
+    "issue": null,
+    "last_api_check": 1797393819.674708,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-lgb-waiting-s100",
+    "slug": "kinhunhch/ds317-e26-lgb-waiting-s100",
+    "account": "kinhunhch",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "17_ETA_Refinement",
+    "variant": "waiting",
+    "seed": 100,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 9,
+    "status": "collected",
+    "predicted_runtime_sec": 4800,
+    "version": 1,
+    "pushed_at": 1797388538.553531,
+    "check_at": 1797392299.8510635,
+    "issue": null,
+    "last_api_check": 1797392708.0039604,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-cat-waiting-s100",
+    "slug": "locdovan/ds317-e26-cat-waiting-s100",
+    "account": "locdovan",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "17_ETA_Refinement",
+    "variant": "waiting",
+    "seed": 100,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 9,
+    "status": "collected",
+    "predicted_runtime_sec": 4800,
+    "version": 1,
+    "pushed_at": 1797388539.4902492,
+    "check_at": 1797393418.1718888,
+    "issue": null,
+    "last_api_check": 1797393541.4807594,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-lgb-approach-s999",
+    "slug": "trnhnglnh/ds317-e26-lgb-approach-s999",
+    "account": "trnhnglnh",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "11_Structural",
+    "variant": "approach",
+    "seed": 999,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 3,
+    "status": "collected",
+    "predicted_runtime_sec": 4800,
+    "version": 1,
+    "pushed_at": 1797388539.3823388,
+    "check_at": 1797391989.4998913,
+    "issue": null,
+    "last_api_check": 1797392064.7512536,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-lgb-gps-s999",
+    "slug": "liem2006/ds317-e26-lgb-gps-s999",
+    "account": "liem2006",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "14_Four_Horizons",
+    "variant": "gps",
+    "seed": 999,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 9,
+    "status": "collected",
+    "predicted_runtime_sec": 4800,
+    "version": 1,
+    "pushed_at": 1797388543.8001897,
+    "check_at": 1797391385.069799,
+    "issue": null,
+    "last_api_check": 1797391484.9512646,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-cat-gps-s999",
+    "slug": "lcnguynhubo/ds317-e26-cat-gps-s999",
+    "account": "lcnguynhubo",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "14_Four_Horizons",
+    "variant": "gps",
+    "seed": 999,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 9,
+    "status": "collected",
+    "predicted_runtime_sec": 4800,
+    "version": 1,
+    "pushed_at": 1797388544.4113128,
+    "check_at": 1797392615.1082497,
+    "issue": null,
+    "last_api_check": 1797393095.983397,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-lgb-waiting-s999",
+    "slug": "kien1344/ds317-e26-lgb-waiting-s999",
+    "account": "kien1344",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "17_ETA_Refinement",
+    "variant": "waiting",
+    "seed": 999,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 9,
+    "status": "collected",
+    "predicted_runtime_sec": 4800,
+    "version": 1,
+    "pushed_at": 1797388544.1944222,
+    "check_at": 1797392174.2768266,
+    "issue": null,
+    "last_api_check": 1797392377.435563,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-cat-waiting-s999",
+    "slug": "kienvo134/ds317-e26-cat-waiting-s999",
+    "account": "kienvo134",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "17_ETA_Refinement",
+    "variant": "waiting",
+    "seed": 999,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 9,
+    "status": "collected",
+    "predicted_runtime_sec": 4800,
+    "version": 1,
+    "pushed_at": 1797388545.3397026,
+    "check_at": 1797392623.4617162,
+    "issue": null,
+    "last_api_check": 1797393104.2787578,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-lgb-weighted-s42",
+    "slug": "locdovan211/ds317-e26-lgb-weighted-s42",
+    "account": "locdovan211",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "18_Pipeline_Upgrade",
+    "variant": "weighted",
+    "seed": 42,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 9,
+    "status": "collected",
+    "predicted_runtime_sec": 4700,
+    "version": 1,
+    "pushed_at": 1797388555.4409776,
+    "check_at": 1797392179.367372,
+    "issue": null,
+    "last_api_check": 1797392386.482133,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-cat-weighted-s42",
+    "slug": "tuankietquach/ds317-e26-cat-weighted-s42",
+    "account": "tuankietquach",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "18_Pipeline_Upgrade",
+    "variant": "weighted",
+    "seed": 42,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 9,
+    "status": "collected",
+    "predicted_runtime_sec": 4700,
+    "version": 1,
+    "pushed_at": 1797388555.5869875,
+    "check_at": 1797392633.9945788,
+    "issue": null,
+    "last_api_check": 1797393113.675862,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-lgb-weighted-s100",
+    "slug": "liem2006/ds317-e26-lgb-weighted-s100",
+    "account": "liem2006",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "18_Pipeline_Upgrade",
+    "variant": "weighted",
+    "seed": 100,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 9,
+    "status": "collected",
+    "predicted_runtime_sec": 4700,
+    "version": 1,
+    "pushed_at": 1797391510.9399145,
+    "check_at": 1797394980.2387564,
+    "issue": null,
+    "last_api_check": 1797395065.3901217,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-cat-weighted-s100",
+    "slug": "kinhunhch/ds317-e26-cat-weighted-s100",
+    "account": "kinhunhch",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "18_Pipeline_Upgrade",
+    "variant": "weighted",
+    "seed": 100,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 9,
+    "status": "collected",
+    "predicted_runtime_sec": 4700,
+    "version": 1,
+    "pushed_at": 1797391681.8596134,
+    "check_at": 1797396026.1097205,
+    "issue": null,
+    "last_api_check": 1797396091.8146806,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-lgb-weighted-s999",
+    "slug": "trnhnglnh/ds317-e26-lgb-weighted-s999",
+    "account": "trnhnglnh",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "18_Pipeline_Upgrade",
+    "variant": "weighted",
+    "seed": 999,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 9,
+    "status": "collected",
+    "predicted_runtime_sec": 4700,
+    "version": 1,
+    "pushed_at": 1797391726.9850311,
+    "check_at": 1797394825.217969,
+    "issue": null,
+    "last_api_check": 1797394898.2994833,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-cat-weighted-s999",
+    "slug": "kinhunhch/ds317-e26-cat-weighted-s999",
+    "account": "kinhunhch",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "18_Pipeline_Upgrade",
+    "variant": "weighted",
+    "seed": 999,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 9,
+    "status": "collected",
+    "predicted_runtime_sec": 4700,
+    "version": 1,
+    "pushed_at": 1797391726.139644,
+    "check_at": 1797395759.1826923,
+    "issue": null,
+    "last_api_check": 1797395802.0817635,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-lgb-g1_g4-s42",
+    "slug": "kinhunhch/ds317-e26-lgb-g1-g4-s42",
+    "account": "kinhunhch",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_M3_Ablation",
+    "variant": "g1_g4",
+    "seed": 42,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 3,
+    "status": "collected",
+    "predicted_runtime_sec": 4400,
+    "version": 1,
+    "pushed_at": 1797391954.538078,
+    "check_at": 1797395310.987335,
+    "issue": null,
+    "last_api_check": 1797395369.4068017,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-cat-g1_g4-s42",
+    "slug": "kien1344/ds317-e26-cat-g1-g4-s42",
+    "account": "kien1344",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_M3_Ablation",
+    "variant": "g1_g4",
+    "seed": 42,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 3,
+    "status": "collected",
+    "predicted_runtime_sec": 4400,
+    "version": 1,
+    "pushed_at": 1797391954.6002111,
+    "check_at": 1797395614.636965,
+    "issue": null,
+    "last_api_check": 1797395681.452144,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-lgb-without_g2-s42",
+    "slug": "locdovan211/ds317-e26-lgb-without-g2-s42",
+    "account": "locdovan211",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_M3_Ablation",
+    "variant": "without_g2",
+    "seed": 42,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 3,
+    "status": "collected",
+    "predicted_runtime_sec": 4400,
+    "version": 1,
+    "pushed_at": 1797392046.6235964,
+    "check_at": 1797395460.7495816,
+    "issue": null,
+    "last_api_check": 1797395521.3522778,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-cat-without_g2-s42",
+    "slug": "liem2006/ds317-e26-cat-without-g2-s42",
+    "account": "liem2006",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_M3_Ablation",
+    "variant": "without_g2",
+    "seed": 42,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 3,
+    "status": "collected",
+    "predicted_runtime_sec": 4400,
+    "version": 1,
+    "pushed_at": 1797392045.8131254,
+    "check_at": 1797396341.0189161,
+    "issue": null,
+    "last_api_check": 1797396414.833245,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-lgb-g1_g4-s100",
+    "slug": "lcnguynhubo/ds317-e26-lgb-g1-g4-s100",
+    "account": "lcnguynhubo",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_M3_Ablation",
+    "variant": "g1_g4",
+    "seed": 100,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 3,
+    "status": "collected",
+    "predicted_runtime_sec": 4400,
+    "version": 1,
+    "pushed_at": 1797392045.8515828,
+    "check_at": 1797395212.564321,
+    "issue": null,
+    "last_api_check": 1797395225.8983896,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-cat-g1_g4-s100",
+    "slug": "locdovan/ds317-e26-cat-g1-g4-s100",
+    "account": "locdovan",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_M3_Ablation",
+    "variant": "g1_g4",
+    "seed": 100,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 3,
+    "status": "collected",
+    "predicted_runtime_sec": 4400,
+    "version": 1,
+    "pushed_at": 1797392045.094083,
+    "check_at": 1797395471.7652833,
+    "issue": null,
+    "last_api_check": 1797395530.055169,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-lgb-without_g2-s100",
+    "slug": "trnhnglnh/ds317-e26-lgb-without-g2-s100",
+    "account": "trnhnglnh",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_M3_Ablation",
+    "variant": "without_g2",
+    "seed": 100,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 3,
+    "status": "collected",
+    "predicted_runtime_sec": 4400,
+    "version": 1,
+    "pushed_at": 1797392080.3855903,
+    "check_at": 1797395542.4025035,
+    "issue": null,
+    "last_api_check": 1797395609.9061098,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-cat-without_g2-s100",
+    "slug": "kienvo134/ds317-e26-cat-without-g2-s100",
+    "account": "kienvo134",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_M3_Ablation",
+    "variant": "without_g2",
+    "seed": 100,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 3,
+    "status": "collected",
+    "predicted_runtime_sec": 4400,
+    "version": 1,
+    "pushed_at": 1797392295.2612672,
+    "check_at": 1797396204.2104716,
+    "issue": null,
+    "last_api_check": 1797396269.064876,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-lgb-g1_g4-s999",
+    "slug": "liem2006/ds317-e26-lgb-g1-g4-s999",
+    "account": "liem2006",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_M3_Ablation",
+    "variant": "g1_g4",
+    "seed": 999,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 3,
+    "status": "collected",
+    "predicted_runtime_sec": 4400,
+    "version": 1,
+    "pushed_at": 1797392294.5194297,
+    "check_at": 1797395618.9728456,
+    "issue": null,
+    "last_api_check": 1797395695.7240756,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-cat-g1_g4-s999",
+    "slug": "tuankietquach/ds317-e26-cat-g1-g4-s999",
+    "account": "tuankietquach",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_M3_Ablation",
+    "variant": "g1_g4",
+    "seed": 999,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 3,
+    "status": "collected",
+    "predicted_runtime_sec": 4400,
+    "version": 1,
+    "pushed_at": 1797392294.907442,
+    "check_at": 1797396028.6050925,
+    "issue": null,
+    "last_api_check": 1797396103.8579443,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-lgb-without_g2-s999",
+    "slug": "kien1344/ds317-e26-lgb-without-g2-s999",
+    "account": "kien1344",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_M3_Ablation",
+    "variant": "without_g2",
+    "seed": 999,
+    "models": [
+      "LightGBM"
+    ],
+    "expected_eval_rows": 3,
+    "status": "collected",
+    "predicted_runtime_sec": 4400,
+    "version": 1,
+    "pushed_at": 1797392421.9687843,
+    "check_at": 1797395856.310213,
+    "issue": null,
+    "last_api_check": 1797395881.0161006,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  },
+  {
+    "folder": "jobs/cpu-cat-without_g2-s999",
+    "slug": "locdovan211/ds317-e26-cat-without-g2-s999",
+    "account": "locdovan211",
+    "device": "cpu",
+    "kind": "exp26",
+    "group": "09_M3_Ablation",
+    "variant": "without_g2",
+    "seed": 999,
+    "models": [
+      "CatBoost"
+    ],
+    "expected_eval_rows": 3,
+    "status": "collected",
+    "predicted_runtime_sec": 4400,
+    "version": 1,
+    "pushed_at": 1797392421.9594615,
+    "check_at": 1797395859.3039198,
+    "issue": null,
+    "last_api_check": 1797395887.4350295,
+    "artifact_info": {
+      "metrics_csv": true
+    }
+  }
+]

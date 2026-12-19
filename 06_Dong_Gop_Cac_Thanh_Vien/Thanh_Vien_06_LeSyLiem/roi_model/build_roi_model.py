@@ -599,6 +599,8 @@ def build_roi_workbook() -> None:
         ("Đòn bẩy M7_Adaptive (LE_168h)", "Đồng nhất phạm vi LE_168h từ benchmark_5horizons_mean_std.csv: CatBoost M7_Global (1,027.9834h) -> M7_Adaptive (925.3887h), thu hẹp 102.5947h."),
         ("Giả định tỷ trọng lượt tàu (Proxy)", "Mô hình ROI là ước tính theo kịch bản, sử dụng tỷ trọng bản ghi (Share_pct_mean theo 5 khoảng rời) làm đại diện ước lượng tỷ trọng số lượt tàu mỗi năm."),
         ("Nguồn kinh tế M7+ Conformal", "05_Output_Cac_Notebook/11_Phan_Tich_Bo_Sung_3Seeds/benchmark_5horizons/m7_plus_summary_12strata.csv (Exp_Berth_Cost_USD)."),
+        ("Ranh giới nguồn RTMA q1..q4", "Bảng 1 (09_/10_) dùng số liệu sau RTMA q1..q4; các đầu vào 5 khoảng rời và M7+ từ benchmark_5horizons/ là nguồn pre-RTMA 2026-12-10 (không trộn chéo với 09_/10_)."),
+        ("Nguyên tắc không cộng dồn (No Double-Counting)", "Không cộng dồn Đòn bẩy 3 (M7_Adaptive CatBoost = 1,167,925.19 USD/năm trên LE_168h) với mức giảm M7+ E4_Asym_Norm Exp_Berth_Cost_USD."),
         ("Chuẩn mực đơn giá cảng biển", "ILWU-PMA Wage 56.85 USD/h (tổ 12 người = 682.20 USD/h), Cargo 15,800-35,000 USD/ngày, Tanker 35,000-90,500 USD/ngày."),
     ]
     for r_i, (k, v) in enumerate(notes, 3):
