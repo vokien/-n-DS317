@@ -99,22 +99,22 @@ DS317_R11_Nhom03_HoSoNopDoAn/
 
 ### B.2. Cấu trúc chi tiết Kho Mã nguồn Thực nghiệm (`02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/`)
 
-Kho mã nguồn thực nghiệm tập trung chứa **`1,101` tệp (`29.76 MB`)**, gồm **`97` notebook `.ipynb`** và **`55` script `.py`**, trải rộng qua **26 thư mục con** theo trình tự thực nghiệm từ tiền xử lý đến mở rộng C3/M7+ và xuất model Demo:
+Kho mã nguồn thực nghiệm tập trung chứa **`1,103` tệp (`29.80 MB`)**, gồm **`98` notebook `.ipynb`** và **`55` script `.py`**, trải rộng qua **26 thư mục con** theo trình tự thực nghiệm từ tiền xử lý đến mở rộng C3/M7+ và xuất model Demo:
 
 | Giai đoạn | Thư mục mã nguồn | Số tệp (`.ipynb` / `.py`) | Nhiệm vụ kỹ thuật chính |
 | :---: | :--- | :---: | :--- |
-| **1** | `01_Pipeline_Tien_Xu_Ly_Va_BTVN/` | `8` (`7` / `0`) | Tiền xử lý 2-Pass (`RAW_18` -> `Base22` -> `PREP_27`), kiểm toán DAMA 6 chiều, Baseline Ridge, tải và ghép thời tiết NOAA RTMA 2025 (`q1..q4`), tổng hợp BTVN. |
+| **1** | `01_Pipeline_Tien_Xu_Ly_Va_BTVN/` | `9` (`8` / `0`) | Tiền xử lý 2-Pass (`RAW_18` -> `Base22` -> `PREP_27`), kiểm toán DAMA 6 chiều, Baseline Ridge, tải và ghép thời tiết NOAA RTMA 2025 (`q1..q4`), tổng hợp BTVN. |
 | **2** | `03_Notebook_Tach_Le_Tung_Module/` | `11` (`10` / `0`) | Thực nghiệm Engine v2.1 tách lẻ 3 seed (`42, 100, 999`) trên 7 mô hình x 3-Fold Expanding Window cho `00_Baseline` và 8 module `M1..M8`. |
 | **3** | `04_Ket_Hop_Module_Va_Lam_Giau_3Seeds/` | `3` (`2` / `0`) | Đối chứng không làm giàu vs làm giàu (`EXP0..EXP4`) và kết hợp tích lũy đa module (`C0..C3`). |
 | **4** | `05_Notebook_Xuat_Model_3Seeds/` | `57` (`49` / `0`) | Bộ `49` notebook xuất tham số, trọng số Fold 3 và dự đoán chi tiết cho ma trận `2,268` lượt kiểm toán parity. |
 | **5** | `06_Notebook_SHAP_Va_Kiem_Dinh_3Seeds/` | `21` (`18` / `2`) | Giải thích TreeSHAP trên `~3.48M` dòng, kiểm định Wilcoxon 35 cặp (Holm-Bonferroni), đánh giá 5 khoảng rời (`H1..H4`), chẩn đoán AccTEMPO (`V0..V3`) và Data Drift (`PSI/JSD`). |
 | **6** | `07_Tai_Lap_Bai_Bao_Nen_Tang_Optuna_Q1/` | `3` (`1` / `0`) | Tái lập và tối ưu siêu tham số Optuna (`25` trials/mô hình) cho 9 mô hình SOTA từ các bài báo nền tảng trên Q1. |
-| **7** | `08_Ensemble_C3/` đến `26_C3_Remaining_6Models/` | `984` (`10` / `50`) | Chuỗi thực nghiệm mở rộng sau M7+ (19 thư mục): ensemble tuyến tính/OLS (`08_`, `19_`, `20_`), cải tiến đặc trưng/lịch sử/cấu trúc/4 khoảng chân trời (`09_`..`18_`), tối ưu Optuna TPE đa fold (`21_`..`23_`), nâng cấp toàn diện 7 mô hình và 6 mô hình còn lại (`24_`..`26_C3_Remaining_6Models/`). |
+| **7** | `08_Ensemble_C3/` đến `26_C3_Remaining_6Models/` | `985` (`10` / `50`) | Chuỗi thực nghiệm mở rộng sau M7+ (19 thư mục): ensemble tuyến tính/OLS (`08_`, `19_`, `20_`), cải tiến đặc trưng/lịch sử/cấu trúc/4 khoảng chân trời (`09_`..`18_`), tối ưu Optuna TPE đa fold (`21_`..`23_`), nâng cấp toàn diện 7 mô hình và 6 mô hình còn lại (`24_`..`26_C3_Remaining_6Models/`). |
 | **8** | `27_CatBoost_Quantile_Demo_Export/` | `13` (`0` / `3`) | Huấn luyện và xuất bộ trọng số `CatBoost Quantile` (`C3_Quantile_Log`) kèm bộ hiệu chuẩn khoảng dự báo phục vụ ứng dụng Demo. |
 
 ### B.3. Tóm tắt kết quả Kiểm toán Tái lập (`Kiem_Tra_Tai_Lap_Code.md`)
 
-- **Độc lập đường dẫn cục bộ:** Quét tự động toàn bộ `250` tệp `.ipynb` và `.py` cho kết quả **`0` đường dẫn máy cá nhân** (`C:\Users\...`, `/Users/...`, `/home/...`).
+- **Độc lập đường dẫn cục bộ:** Quét tự động toàn bộ `251` tệp `.ipynb` và `.py` cho kết quả **`0` đường dẫn máy cá nhân** (`C:\Users\...`, `/Users/...`, `/home/...`).
 - **Tính toàn vẹn cú pháp Python:** `11/11` tệp `.py` trong `03_SourceCode/` (bao gồm `demo_app/`) và `dong_bo_ho_so_nop.py` biên dịch sạch (`py_compile` đạt `100%`).
 - **Tính tương thích thư viện:** Kiểm thử `pip install --dry-run -r requirements.txt` trên Python `3.12.8` giải quyết trọn vẹn `45` gói phụ thuộc với **`0` xung đột phiên bản**; `environment.yml` đồng nhất 1-1 về 15 thư viện lõi.
 - **Tính nhất quán đồng bộ:** `dong_bo_ho_so_nop.py --dry-run` xác nhận `3,418` tệp đủ điều kiện đồng bộ (`0` tệp vượt ngưỡng `95 MB`); mọi số liệu đếm tệp trong `README.md` cấp gốc, `03_SourceCode/README.md`, `05_Model/README.md` và `06_Results/README.md` đã được đối chiếu khớp thực tế trên đĩa.

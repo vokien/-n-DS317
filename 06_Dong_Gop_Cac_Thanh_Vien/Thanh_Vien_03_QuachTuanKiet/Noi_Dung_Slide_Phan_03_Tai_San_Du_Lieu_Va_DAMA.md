@@ -39,7 +39,7 @@
   - Bộ `demo_sample_3000` (Q4 + RTMA): chia đều **600 dòng (`20.00%`) mỗi khoảng `H1..H4`**, bút danh hóa 100% (`Vessel_Hash_ID`, `Trip_Hash_ID`, 0 cột MMSI/trip_id gốc).
 * **Phân loại Dữ liệu & Nhãn khách quan (Không dùng $\kappa$):**
   - **Structured:** 100% đầu vào mô hình (`RAW_18`, `PREP_27`, và sidecar `weather_rtma_2025_sidecar/q1..q4.parquet` + `rtma_sidecar_manifest.json`) lưu chuẩn Apache Parquet (`schema-on-write`).
-  - **Semi-structured & Thô chuyên biệt:** Tệp CSV thô NOAA (`.csv.zst`), `556` tệp JSON metadata/log (`05_Model/`, `06_Results/`), và lưới thời tiết `RTMA` (`GRIB2 + .idx` trước khi bảng hóa). **Khẳng định KHÔNG dùng `Unstructured`.**
+  - **Semi-structured & Thô chuyên biệt:** Tệp CSV thô NOAA (`.csv.zst`), `2,356` tệp `.json` metadata/tham số/trọng số (`2,342` trong `05_Model/`, `14` trong `06_Results/`; tổng `2,360` tệp `.json` toàn hồ sơ nộp), `config.yaml` của Demo và lưới thời tiết `RTMA` (`GRIB2 + .idx` trước khi bảng hóa). **Khẳng định KHÔNG dùng `Unstructured`.**
   - **Ground Truth `Target_Hours` (hồi quy liên tục):** Tự sinh 100% tất định từ cảm biến AIS (`status == 5.0` & `sog < 0.5` kn, không dùng ETA tự khai báo); vì không gán nhãn thủ công bởi $\ge 2$ người đánh giá nên **không áp dụng hệ số đồng thuận `kappa`**, thay bằng kiểm chứng vật lý (`Consistency = 99.99%`, Spearman $\rho = +0.6229$).
 
 #### C. Speaker Notes (Lời thoại - ~35 giây)

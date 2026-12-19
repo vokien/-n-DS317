@@ -38,9 +38,9 @@ Thư mục này là kho dữ liệu thực nghiệm trung tâm của toàn bộ 
 Khi soạn thảo các mục phân tích trong Báo cáo Đồ án Cuối kỳ và Slide, các thành viên tra cứu trực tiếp theo bảng dưới đây:
 
 - **Báo cáo tổng hợp đầy đủ 3-seed:** [`../../03_Bao_Cao_Va_Ket_Qua_Thuc_Nghiem/Tong_Hop_Ket_Qua_Thuc_Nghiem_Ablation_7_Module.md`](../../03_Bao_Cao_Va_Ket_Qua_Thuc_Nghiem/Tong_Hop_Ket_Qua_Thuc_Nghiem_Ablation_7_Module.md).
-- **Kỷ lục Kết hợp Đa Module (`Engine_v2_1_3Seeds/10_Combined_Enrichment/Ket_Hop_Module_3Seeds/results/combined_3seed_mean_std.csv`):**
-  - Toàn cục `All` tốt nhất (`C2_Plus_M4_M8`): **`CatBoost`** đạt `MAE_All = 106.1229 ± 4.2787h` (`R2_All = 0.0619`, `AsymCost = 169,832.40`); **`XGBoost`** đạt `106.4498 ± 3.6860h`.
-  - Tầng điều phối cầu bến `LE_168h` tốt nhất (`C3_Full_Log1p`): **`XGBoost`** đạt `LE_168h MAE = 20.8892 ± 0.3608h` (`LE_168h R2 = 0.2237`, `MAE_All = 106.8563 ± 3.8754h`), **`CatBoost`** đạt `20.9493 ± 0.3003h` (`LE_168h R2 = 0.2286`), **`LightGBM`** đạt `21.0606 ± 0.2414h` (`LE_168h R2 = 0.2069`).
+- **Kỷ lục Kết hợp Đa Module sau RTMA `q1..q4` (`Engine_v2_1_3Seeds/10_Combined_Enrichment/Ket_Hop_Module_3Seeds/results/combined_3seed_mean_std.csv`):**
+  - Toàn cục `All` tốt nhất (`C2_Plus_M4_M8`): **`XGBoost`** đạt `MAE_All = 106.5993 ± 3.3704h` (`R2_All = 0.0515`, `AsymCost = 171,715.71`); **`CatBoost`** đạt `106.6108 ± 3.4548h` (`R2_All = 0.0565`, `AsymCost = 170,835.25`).
+  - Tầng điều phối cầu bến `LE_168h` tốt nhất (`C3_Full_Log1p`): **`XGBoost`** đạt `LE_168h MAE = 20.9445 ± 0.3513h` (`LE_168h R2 = 0.2211`, `MAE_All = 107.1672 ± 3.6584h`), **`CatBoost`** đạt `21.0378 ± 0.2950h` (`LE_168h R2 = 0.2264`), **`LightGBM`** đạt `21.1130 ± 0.2416h` (`LE_168h R2 = 0.2038`).
 - **Module đơn lẻ `M5` (`M5_Chon_Loc_Dac_Trung/results/m5_v2_master_summary_mean_std.csv`):**
   - `ST1_mi16_log1p CatBoost` đạt `LE_168h MAE = 21.6887h` (`LE_168h R2 = 0.1777`); `T1_all20_log1p CatBoost` đạt `21.7168h` (`LE_168h R2 = 0.1755`); `T1_all20_log1p XGBoost` đạt `21.7481h` (`LE_168h R2 = 0.1680`).
 - **Số liệu kiểm định Wilcoxon theo `trip_id` (Holm-Bonferroni):** Tra cứu sẵn tại `m1_v2_common_rows_3seed_summary_delta.csv`, `enrichment_vs_baseline_3seed_delta.csv`, `combined_vs_baseline_3seed_common_rows_delta.csv` và script [`DS317_R11_Nhom03_HoSoNopDoAn/03_SourceCode/kiem_dinh_thong_ke_wilcoxon_dm.py`](../03_SourceCode/kiem_dinh_thong_ke_wilcoxon_dm.py).

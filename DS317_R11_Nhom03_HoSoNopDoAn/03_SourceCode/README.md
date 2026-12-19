@@ -1,6 +1,6 @@
 # Mã Nguồn Chính Thức & Hướng Dẫn Tái Lập Môi Trường (`03_SourceCode/`)
 
-Thư mục này chứa cấu hình môi trường thực thi (`requirements.txt`, `environment.yml`), ứng dụng Demo (`demo_app/`, `33` tệp gồm `8` tệp `.py`), **87 notebook sạch** trong `notebooks/` (đồng bộ từ 6 phân hệ cốt lõi `01_`..`07_`; tổng kho nguồn [`02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/`](../../02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/) hiện có **1,101 tệp**, gồm **97 notebook `.ipynb`** và **55 script `.py`** trải rộng qua **26 thư mục con** từ `01_Pipeline_Tien_Xu_Ly_Va_BTVN/` đến `27_CatBoost_Quantile_Demo_Export/`), script kiểm định ý nghĩa thống kê, công cụ đồng bộ mã nguồn sạch và hướng dẫn chạy lại toàn bộ pipeline thực nghiệm của **Nhóm 03 (DS317.R11)**.
+Thư mục này chứa cấu hình môi trường thực thi (`requirements.txt`, `environment.yml`), ứng dụng Demo (`demo_app/`, `33` tệp gồm `8` tệp `.py`), **87 notebook sạch** trong `notebooks/` (đồng bộ từ 6 phân hệ cốt lõi `01_`..`07_`; tổng kho nguồn [`02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/`](../../02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/) hiện có **1,103 tệp**, gồm **98 notebook `.ipynb`** và **55 script `.py`** trải rộng qua **26 thư mục con** từ `01_Pipeline_Tien_Xu_Ly_Va_BTVN/` đến `27_CatBoost_Quantile_Demo_Export/`), script kiểm định ý nghĩa thống kê, công cụ đồng bộ mã nguồn sạch và hướng dẫn chạy lại toàn bộ pipeline thực nghiệm của **Nhóm 03 (DS317.R11)**.
 
 ---
 
@@ -53,7 +53,7 @@ Mã nguồn gốc được duy trì tập trung tại [`02_Ma_Nguon_Tien_Xu_Ly_V
 7. **Giai đoạn 7 - Chuỗi Thực Nghiệm Mở Rộng C3, Tối Ưu Optuna & Xuất Model Demo (`08_Ensemble_C3/` đến `27_CatBoost_Quantile_Demo_Export/`):**
    - Bao gồm **20 thư mục con** mở rộng sau M7+ tại `02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/` (**10 notebook `.ipynb`** và **53 script `.py`** điều phối/sinh kernel Kaggle), phục vụ thử nghiệm ensemble tuyến tính/OLS (`08_`, `19_`, `20_`), nâng cấp đặc trưng/lịch sử/cấu trúc/4 khoảng chân trời (`09_`..`18_`), tối ưu siêu tham số Optuna TPE đa fold (`21_`..`23_`), nâng cấp toàn diện 7 mô hình và 6 mô hình còn lại (`24_`..`26_C3_Remaining_6Models/`), và xuất trọng số CatBoost Quantile phục vụ ứng dụng Demo (`27_CatBoost_Quantile_Demo_Export/`).
 8. **Giai đoạn 8 - Ứng dụng Demo (`demo_app/`) & Kiểm định Thống kê (`kiem_dinh_thong_ke_wilcoxon_dm.py`):**
-   - `demo_app/app.py`: Dashboard Streamlit 4 tab chạy trọng số 3-seed thật trong `05_Model/Engine_v2_1_3Seeds/` và `05_Model/saved_models/`, kèm `tech_mode` tra cứu `experiment_log.csv`, Wilcoxon `35` cặp và SHAP `~3.48M` dòng.
+   - `demo_app/app.py`: Dashboard Streamlit **4 tab** (`tab1_dispatch`, `tab2_pipeline`, `tab3_monitoring`, `tab4_eda_results`) hỗ trợ **11 cấu hình mô hình** trong `config.yaml` (gồm `10` mô hình 3-seed từ `05_Model/Engine_v2_1_3Seeds/` với mặc định `C3_Full_Log1p XGBoost` và tùy chọn `C3_Full_Log1p + CatBoost Quantile_Log` kèm 2 bộ calibrator `m7_plus_*_calibrator_seed42_fold3.joblib`, cùng `1` `Baseline Ridge` từ `05_Model/04_Baseline_Ridge/` và bản sao dự phòng cục bộ tại `demo_app/saved_models/`), tích hợp tra cứu `experiment_log.csv`, `acctempo_diagnostic_summary.csv`, `wape_mase_summary_3seeds.csv`, Wilcoxon `35` cặp và SHAP `~3.48M` dòng.
    - `kiem_dinh_thong_ke_wilcoxon_dm.py`: Kiểm định **Wilcoxon signed-rank test** và **Diebold-Mariano test** trên `detailed_predictions/`.
 
 ---
@@ -76,10 +76,10 @@ python DS317_R11_Nhom03_HoSoNopDoAn/03_SourceCode/kiem_dinh_thong_ke_wilcoxon_dm
 
 ## 4. Đồng Bộ Mã Nguồn Sạch Khi Đóng Gói Nộp Đồ Án
 
-Để giữ kho Git gọn nhẹ trong lúc phát triển và sao chép toàn bộ **97 notebook `.ipynb`** hiện có trong `02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/` (`87` notebook của 6 phân hệ cốt lõi `01_`..`07_` đang lưu sẵn trong `03_SourceCode/notebooks/`, cộng thêm `10` notebook từ `08_Ensemble_C3/`, `20_C3_OLS_Fit/`, `22_C3_Optuna_TPE/`, `23_C3_Optuna_TPE_Folds23/`) vào `03_SourceCode/notebooks/`, sử dụng [`dong_bo_ma_nguon.py`](dong_bo_ma_nguon.py):
+Để giữ kho Git gọn nhẹ trong lúc phát triển và sao chép toàn bộ **98 notebook `.ipynb`** hiện có trong `02_Ma_Nguon_Tien_Xu_Ly_Va_Thuc_Nghiem/` (`87` notebook của 6 phân hệ cốt lõi `01_`..`07_` đang lưu sẵn trong `03_SourceCode/notebooks/`, cộng thêm `DS317_5b_fixed_data_RTMA.ipynb` ở `01_` và `10` notebook từ `08_Ensemble_C3/`, `20_C3_OLS_Fit/`, `22_C3_Optuna_TPE/`, `23_C3_Optuna_TPE_Folds23/`) vào `03_SourceCode/notebooks/`, sử dụng [`dong_bo_ma_nguon.py`](dong_bo_ma_nguon.py):
 
 ```bash
-# Xem truoc danh sach 97 notebook se sao chep (khong ghi file)
+# Xem truoc danh sach 98 notebook se sao chep (khong ghi file)
 python DS317_R11_Nhom03_HoSoNopDoAn/03_SourceCode/dong_bo_ma_nguon.py --dry-run
 
 # Thuc hien sao chep ma nguon sach vao 03_SourceCode/notebooks/

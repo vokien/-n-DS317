@@ -37,7 +37,7 @@ Dữ liệu mô hình được tổ chức phân tầng rõ ràng giữa "Tham s
 
 ## 3. Quản Trị Trọng Số và Hướng Dẫn Tải Đầy Đủ Toàn Bộ Fold/Seed
 
-- **Tham số & Trọng số đại diện trên GitHub:** Toàn bộ `2,280` tệp tham số (`*_meta.json`, `*_Fold_3_preprocessors.joblib`), `49` `export_manifest.json` và `84` trọng số đại diện (`Seed 42, Fold 3` cho `00_Baseline`, `M4`, `M5`, `M6`, `M7`, `M8`, `C1`..`C3`) đều `< 95 MB` mỗi tệp và được đồng bộ đầy đủ tại chỗ.
+- **Tham số & Trọng số đại diện trên GitHub:** Toàn bộ `2,306` tệp tham số (`*_meta.json`, `*_Fold_3_preprocessors.joblib`, calibrator M7+ và metadata Baseline Ridge), `50` `export_manifest.json` và `99` trọng số đại diện (`Seed 42, Fold 3` cho `00_Baseline`, `M4`, `M5`, `M6`, `M7`, `M8`, `C1`..`C3`, bộ `CatBoost Quantile` M7+ và `Baseline Ridge`) đều `< 95 MB` mỗi tệp và được đồng bộ đầy đủ tại chỗ.
 - **Trọng số đầy đủ mọi Fold × Seed (`detailed_predictions/*.parquet` & full ZIP):** Được lưu trên Kaggle Output của nhóm (tra cứu danh sách link trong `06_Results/Engine_v2_1_3Seeds/pull_inventory_49_notebooks.md`) và liên kết Google Drive:
   - **Liên kết Google Drive chính thức:** [`Nhom_03.txt`](../../00_Quan_Ly_Va_Tai_Lieu_Chung/Nhom_03.txt)
 
